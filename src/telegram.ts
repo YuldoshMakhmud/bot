@@ -29,6 +29,9 @@ type TgWebApp = {
     notificationOccurred: (type: 'error' | 'success' | 'warning') => void
   }
   BackButton?: TgButton
+  setHeaderColor?: (color: string) => void
+  setBackgroundColor?: (color: string) => void
+  setBottomBarColor?: (color: string) => void
   showConfirm?: (message: string, cb: (ok: boolean) => void) => void
 }
 
@@ -47,6 +50,14 @@ export function initTelegram() {
   if (!tg) return
   tg.ready()
   tg.expand()
+  // Do'kon dizayni har doim oq fonda
+  try {
+    tg.setHeaderColor?.('#ffffff')
+    tg.setBackgroundColor?.('#ffffff')
+    tg.setBottomBarColor?.('#ffffff')
+  } catch {
+    /* eski Telegram versiyalari */
+  }
 }
 
 export function getUser(): TgUser | undefined {

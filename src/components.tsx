@@ -16,14 +16,15 @@ export function QtyControl({ id, compact }: { id: number; compact?: boolean }) {
   if (!qty) {
     return (
       <button
-        className={compact ? 'btn btn-sm' : 'btn'}
+        className={compact ? 'add-btn' : 'btn'}
+        aria-label={t.addToCart}
         onClick={(e) => {
           e.stopPropagation()
           haptic('light')
           setQty(id, 1)
         }}
       >
-        {compact ? `+ ${t.addShort}` : t.addToCart}
+        {compact ? '+' : t.addToCart}
       </button>
     )
   }

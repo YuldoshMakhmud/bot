@@ -1,26 +1,30 @@
 /* Telegram mavzusi ranglari (yorug'/qorong'i) avtomatik olinadi */
 :root {
-  --bg: var(--tg-theme-bg-color, #ffffff);
-  --bg2: var(--tg-theme-secondary-bg-color, #f1f2f6);
-  --text: var(--tg-theme-text-color, #111318);
-  --hint: var(--tg-theme-hint-color, #8a8f98);
-  --link: var(--tg-theme-link-color, #2481cc);
-  --accent: var(--tg-theme-button-color, #2481cc);
-  --accent-text: var(--tg-theme-button-text-color, #ffffff);
-  --danger: var(--tg-theme-destructive-text-color, #e5484d);
-  --line: color-mix(in srgb, var(--hint) 22%, transparent);
-  --soft: color-mix(in srgb, var(--accent) 12%, transparent);
-  --radius: 16px;
-  --tabbar-h: calc(60px + env(safe-area-inset-bottom));
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  /* Do'kon uslubi: oq fon, to'q sariq urg'u rang */
+  --bg: #ffffff;
+  --bg2: #f6f6f8;
+  --card: #f2f2f4;
+  --text: #121212;
+  --hint: #8e8e93;
+  --link: #ff6a13;
+  --accent: #ff6a13;
+  --accent-text: #ffffff;
+  --dark: #121212;
+  --danger: #e5484d;
+  --line: #ececef;
+  --soft: #fff1e8;
+  --radius: 20px;
+  --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: var(--bg2);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--bg2); }
+body { margin: 0; min-height: 100vh; background: var(--bg); }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--link); text-decoration: none; }
 svg { width: 22px; height: 22px; }
@@ -28,21 +32,22 @@ svg { width: 22px; height: 22px; }
 main.with-tabs { padding-bottom: calc(var(--tabbar-h) + 8px); }
 main.with-sticky { padding-bottom: 12px; }
 main.with-sticky .page { min-height: calc(100vh - 12px); }
+main.with-tabs .page { min-height: calc(100vh - var(--tabbar-h) - 8px); }
 
 .page {
   max-width: 640px;
   margin: 0 auto;
-  padding: 12px 12px 16px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   animation: fade .18s ease-out;
 }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
 
-.card { background: var(--bg); border-radius: var(--radius); padding: 14px; }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .card.list { padding: 4px 14px; }
-.section-title { font-size: 20px; margin: 6px 4px 0; }
+.section-title { font-size: 22px; font-weight: 600; margin: 4px 0 0; }
 .muted { color: var(--hint); margin: 0; font-size: 14px; line-height: 1.45; }
 .small { font-size: 13px; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -51,7 +56,7 @@ main.with-sticky .page { min-height: calc(100vh - 12px); }
 
 /* Tugmalar */
 .btn {
-  width: 100%; padding: 14px; border: 0; border-radius: 12px;
+  width: 100%; padding: 15px; border: 0; border-radius: 14px;
   background: var(--accent); color: var(--accent-text);
   font-size: 16px; font-weight: 600; cursor: pointer;
   transition: transform .1s, opacity .2s;
@@ -65,41 +70,70 @@ main.with-sticky .page { min-height: calc(100vh - 12px); }
 .icon-btn { border: 0; background: none; color: var(--hint); padding: 6px; cursor: pointer; display: grid; place-items: center; }
 .icon-btn svg { width: 20px; height: 20px; }
 
-/* Qidiruv va kategoriyalar */
-.search {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--bg); border-radius: 12px; padding: 0 12px; color: var(--hint);
+/* Salomlashish */
+.greet { display: flex; align-items: center; justify-content: space-between; padding-top: 4px; }
+.greet-hi { font-size: 14px; color: var(--hint); }
+.greet-title { font-size: 22px; font-weight: 600; margin-top: 2px; }
+.greet-avatar {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; overflow: hidden; cursor: pointer;
+  background: var(--soft); color: var(--accent); font-size: 18px; font-weight: 600;
 }
-.search svg { width: 18px; height: 18px; flex: none; }
-.search input { flex: 1; border: 0; background: none; padding: 12px 0; outline: none; color: var(--text); font-size: 16px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+.greet-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Qidiruv va kategoriyalar */
+.search-row { display: flex; gap: 10px; }
+.search { flex: 1; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; background: var(--bg); }
+.search input { flex: 1; border: 0; background: none; padding: 13px 0; outline: none; color: var(--text); font-size: 15px; }
+.search-btn {
+  width: 50px; flex: none; border: 0; border-radius: 14px; background: var(--dark); color: #fff;
+  display: grid; place-items: center; cursor: pointer;
+}
+.search-btn svg { width: 20px; height: 20px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; flex: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; border: 0; border-radius: 999px; padding: 8px 14px;
-  background: var(--bg); color: var(--text); font-size: 14px; cursor: pointer; white-space: nowrap;
+  flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px;
+  background: var(--bg); color: var(--text); font-size: 13px; cursor: pointer; white-space: nowrap;
 }
-.chip.active { background: var(--accent); color: var(--accent-text); }
+.chip.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+/* Banner */
+.banner {
+  position: relative; overflow: hidden; cursor: pointer; min-height: 150px;
+  border-radius: 24px; background: linear-gradient(135deg, #ff8a3d, #ff6a13);
+  color: #fff; display: flex; align-items: center;
+}
+.banner-text { position: relative; z-index: 1; padding: 20px; max-width: 58%; display: flex; flex-direction: column; gap: 4px; }
+.banner-tag { align-self: flex-start; font-size: 11px; font-weight: 600; background: rgba(255,255,255,.25); padding: 3px 10px; border-radius: 999px; }
+.banner-name { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.banner-price { font-size: 14px; opacity: .9; }
+.banner-btn { align-self: flex-start; margin-top: 8px; background: #fff; color: var(--accent); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+.banner img { position: absolute; right: -10px; top: 50%; transform: translateY(-50%) rotate(-12deg); width: 52%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
 
 /* Mahsulotlar to'ri */
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
 @media (min-width: 520px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-.product-card { background: var(--bg); border-radius: var(--radius); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
-.product-card .thumb { aspect-ratio: 1; }
-.product-info { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.product-name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.product-card { cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.product-img { position: relative; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--card); margin-bottom: 6px; }
+.product-add { position: absolute; right: 8px; bottom: 8px; }
+.add-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--accent); color: #fff; font-size: 22px; line-height: 1;
+  box-shadow: 0 4px 12px rgba(255, 106, 19, .4);
+}
+.product-add .qty-sm { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12); border-radius: 999px; }
+.product-name { font-size: 14px; font-weight: 500; line-height: 1.35; }
 .product-card .product-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.product-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-.product-bottom .btn-sm, .product-bottom .qty-sm { width: 100%; }
-.product-bottom .qty-sm button { width: 40px; }
-.price { font-weight: 700; font-size: 15px; }
+.price { font-weight: 600; font-size: 14px; }
+.price.accent { color: var(--accent); font-size: 20px; white-space: nowrap; }
 .price.big { font-size: 22px; margin-top: 6px; }
 
-.thumb { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--bg2); }
+.thumb { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--card); }
 .thumb-empty { display: grid; place-items: center; color: var(--hint); }
 .thumb-empty svg { width: 32px; height: 32px; opacity: .5; }
 
 /* Soni tanlash */
-.qty { display: flex; align-items: center; justify-content: space-between; background: var(--soft); border-radius: 12px; }
+.qty { display: flex; align-items: center; justify-content: space-between; background: var(--soft); border-radius: 14px; }
 .qty button { border: 0; background: none; color: var(--accent); font-size: 22px; font-weight: 600; width: 52px; height: 48px; cursor: pointer; }
 .qty span { font-weight: 700; font-size: 17px; }
 .qty-sm { border-radius: 10px; }
@@ -107,14 +141,22 @@ main.with-sticky .page { min-height: calc(100vh - 12px); }
 .qty-sm span { font-size: 15px; min-width: 18px; text-align: center; }
 
 /* Mahsulot sahifasi */
-.hero-img { margin: -12px -12px 0; aspect-ratio: 1; max-height: 60vh; background: var(--bg); }
-.title { font-size: 22px; margin: 4px 0 0; }
-.desc { white-space: pre-wrap; margin: 12px 0 0; line-height: 1.5; font-size: 15px; }
+.hero-img { margin: -16px -18px 0; aspect-ratio: 1; max-height: 58vh; background: var(--card); border-radius: 0 0 32px 32px; overflow: hidden; }
+.hero-img .thumb { background: var(--card); }
+.product-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.title { font-size: 22px; font-weight: 600; margin: 2px 0 0; line-height: 1.25; }
+.sub-title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.desc { white-space: pre-wrap; margin: 0; line-height: 1.6; font-size: 14px; color: #555; }
+.buy-bar { flex-direction: row !important; align-items: center; }
+.buy-bar > * { flex: 1; }
+.buy-qty .btn { background: var(--bg); color: var(--text); border: 1.5px solid var(--dark); padding: 13.5px 8px; font-size: 15px; }
+.buy-qty .qty { border-radius: 14px; }
+.buy-bar > .btn { font-size: 15px; box-shadow: 0 8px 20px rgba(255, 106, 19, .35); }
 
 /* Pastga yopishgan blok */
 .sticky-bottom {
   position: sticky; bottom: 0; z-index: 5; margin-top: auto;
-  margin-left: -12px; margin-right: -12px; margin-bottom: -16px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  margin-left: -18px; margin-right: -18px; margin-bottom: -18px; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
   background: var(--bg); box-shadow: 0 -1px 0 var(--line);
   display: flex; flex-direction: column; gap: 10px;
 }
@@ -125,7 +167,7 @@ main.with-sticky .page { min-height: calc(100vh - 12px); }
 .cart-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .cart-row:last-child { border-bottom: 0; }
 .cart-row.clickable { cursor: pointer; }
-.cart-thumb { width: 72px; height: 72px; border-radius: 12px; overflow: hidden; flex: none; cursor: pointer; }
+.cart-thumb { width: 76px; height: 76px; border-radius: 16px; background: var(--card); overflow: hidden; flex: none; cursor: pointer; }
 .cart-thumb.big { width: 96px; height: 96px; }
 .cart-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .cart-actions { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
@@ -137,7 +179,7 @@ main.with-sticky .page { min-height: calc(100vh - 12px); }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--hint); }
 input, textarea, select {
   width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
-  background: var(--bg2); font-size: 16px; outline: none; resize: vertical;
+  background: var(--bg); font-size: 16px; outline: none; resize: vertical;
 }
 input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 .form .switch-row { flex-direction: row; align-items: center; justify-content: space-between; color: var(--text); font-size: 15px; }
@@ -155,8 +197,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 .segmented { display: flex; background: var(--bg2); border-radius: 10px; padding: 3px; gap: 2px; }
 .segmented button { border: 0; background: none; padding: 7px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; flex: 1; }
 .segmented button.active { background: var(--bg); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); font-weight: 600; }
-.segmented.wide { background: var(--bg); }
-.segmented.wide button.active { background: var(--accent); color: var(--accent-text); box-shadow: none; }
+.segmented.wide { background: var(--bg2); }
+.segmented.wide button.active { background: var(--dark); color: #fff; box-shadow: none; }
 .order { display: flex; flex-direction: column; gap: 8px; }
 .order-items { font-size: 14px; display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .contact { font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
@@ -176,13 +218,13 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   height: var(--tabbar-h); padding-bottom: env(safe-area-inset-bottom);
-  display: flex; background: var(--bg); box-shadow: 0 -1px 0 var(--line);
+  display: flex; background: var(--bg); box-shadow: 0 -1px 0 var(--line), 0 -8px 24px rgba(0,0,0,.04);
 }
 .tabbar button {
   flex: 1; border: 0; background: none; color: var(--hint); cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px;
 }
-.tabbar button.active { color: var(--accent); }
+.tabbar button.active { color: var(--accent); font-weight: 600; }
 .tab-icon { position: relative; display: grid; }
 .tab-badge {
   position: absolute; top: -5px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px;

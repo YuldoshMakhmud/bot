@@ -2,8 +2,14 @@
 
 Loyiha nomi (Vercel): `telegram-mini-app` (birinchi deploy'dan keyin aniq nomi shu yerga yoziladi)
 
+Telegram'dagi onlayn do'kon: katalog, qidiruv, savat, buyurtma (adminga bot orqali xabar),
+profil (buyurtmalar tarixi), admin panel (mahsulot, kategoriya, buyurtma holati), o'zbek/rus tili.
+
 ## Stack
-- React + TypeScript + Vite
+- React + TypeScript + Vite (frontend, `src/`)
+- Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)
+- Baza sxemasi: `supabase/schema.sql`
+- Har bir API so'rovi Telegram `initData` imzosi bilan tekshiriladi (`api/_lib.ts`), adminlar `ADMIN_IDS` orqali
 - Telegram WebApp SDK (`index.html` dagi `<script>`), yordamchi: `src/telegram.ts`
 - Ranglar Telegram mavzusidan olinadi (`--tg-theme-*` CSS o'zgaruvchilari)
 
@@ -12,9 +18,16 @@ Loyiha nomi (Vercel): `telegram-mini-app` (birinchi deploy'dan keyin aniq nomi s
 npm install
 npm run dev     # lokal
 npm run build   # tekshirish
+npx tsc -p api/tsconfig.json   # API turlarini tekshirish
 ```
 
+## Environment o'zgaruvchilari (Vercel)
+`TELEGRAM_BOT_TOKEN`, `ADMIN_IDS`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (namuna: `.env.example`).
+Foydalanuvchi uchun to'liq qo'llanma: `QOLLANMA.md`.
+
 ## Deploy tartibi
+Asosiy yo'l: Vercel GitHub repo'ga ulangan, `main` ga push bo'lsa o'zi deploy qiladi.
+Qo'lda (CLI orqali):
 Vercel'ga production deploy:
 ```
 npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"

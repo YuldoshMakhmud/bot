@@ -1,0 +1,56 @@
+import { HttpError, check, db, handle, json, readJson, requireAdmin, str } from '../_lib.js'
+
+type Body = {
+  id?: number
+  category_id?: number | null
+  name_uz?: string
+  name_ru?: string
+  description_uz?: string
+  description_ru?: string
+  price?: number
+  image_url?: string | null
+  in_stock?: boolean
+}
+
+function clean(b: Body) {
+  const row = {
+    category_id: b.category_id ? Number(b.category_id) : null,
+    name_uz: str(b.name_uz, 120),
+    name_ru: str(b.name_ru, 120),
+    description_uz: str(b.description_uz, 2000),
+    description_ru: str(b.description_ru, 2000),
+    price: Math.round(Number(b.price)),
+    image_url: str(b.image_url, 1000) || null,
+    in_stock: b.in_stock !== false,
+  }
+  if (!row.name_uz || !row.name_ru || !(row.price >= 0)) throw new HttpError(400, 'invalid_product')
+  return row
+}
+
+// Admin uchun barcha mahsulotlar (sotuvda bo'lmaganlari ham).
+export const GET = handle(async (req) => {
+  requireAdmin(req)
+  return json({ products: check(await db.from('products').select('*').order('id', { ascending: false })) })
+})
+
+export const POST = handle(async (req) => {
+  requireAdmin(req)
+  const row = clean(await readJson<Body>(req))
+  return json({ product: check(await db.from('products').insert(row).select().single()) })
+})
+
+export const PUT = handle(async (req) => {
+  requireAdmin(req)
+  const body = await readJson<Body>(req)
+  if (!body.id) throw new HttpError(400, 'missing_id')
+  const row = clean(body)
+  return json({ product: check(await db.from('products').update(row).eq('id', body.id).select().single()) })
+})
+
+export const DELETE = handle(async (req) => {
+  requireAdmin(req)
+  const id = Number(new URL(req.url).searchParams.get('id'))
+  if (!id) throw new HttpError(400, 'missing_id')
+  check(await db.from('products').delete().eq('id', id))
+  return json({ ok: true })
+})

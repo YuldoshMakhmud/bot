@@ -10,6 +10,13 @@ type TgUser = {
   photo_url?: string
 }
 
+type TgButton = {
+  show: () => void
+  hide: () => void
+  onClick: (cb: () => void) => void
+  offClick: (cb: () => void) => void
+}
+
 type TgWebApp = {
   initData: string
   initDataUnsafe: { user?: TgUser }
@@ -17,14 +24,12 @@ type TgWebApp = {
   ready: () => void
   expand: () => void
   close: () => void
-  HapticFeedback?: { impactOccurred: (style: 'light' | 'medium' | 'heavy') => void }
-  MainButton: {
-    setText: (text: string) => void
-    show: () => void
-    hide: () => void
-    onClick: (cb: () => void) => void
-    offClick: (cb: () => void) => void
+  HapticFeedback?: {
+    impactOccurred: (style: 'light' | 'medium' | 'heavy') => void
+    notificationOccurred: (type: 'error' | 'success' | 'warning') => void
   }
+  BackButton?: TgButton
+  showConfirm?: (message: string, cb: (ok: boolean) => void) => void
 }
 
 declare global {
@@ -50,4 +55,16 @@ export function getUser(): TgUser | undefined {
 
 export function haptic(style: 'light' | 'medium' | 'heavy' = 'light') {
   tg?.HapticFeedback?.impactOccurred(style)
+}
+
+export function notify(type: 'error' | 'success' | 'warning') {
+  tg?.HapticFeedback?.notificationOccurred(type)
+}
+
+/** Telegram'ning o'z tasdiqlash oynasi, brauzerda esa window.confirm. */
+export function confirmAction(message: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (tg?.showConfirm && insideTelegram) tg.showConfirm(message, resolve)
+    else resolve(window.confirm(message))
+  })
 }

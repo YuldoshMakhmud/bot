@@ -1,0 +1,31 @@
+export type Category = { id: number; name_uz: string; name_ru: string; sort: number }
+
+export type Product = {
+  id: number
+  category_id: number | null
+  name_uz: string
+  name_ru: string
+  description_uz: string
+  description_ru: string
+  price: number
+  image_url: string | null
+  in_stock: boolean
+}
+
+export type OrderStatus = 'new' | 'confirmed' | 'delivering' | 'done' | 'cancelled'
+
+export type OrderItem = { id: number; name_uz: string; name_ru: string; price: number; qty: number }
+
+export type Order = {
+  id: number
+  tg_user_id: number
+  tg_username: string | null
+  customer_name: string
+  phone: string
+  address: string
+  comment: string
+  items: OrderItem[]
+  total: number
+  status: OrderStatus
+  created_at: string
+}

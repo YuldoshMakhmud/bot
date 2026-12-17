@@ -36,19 +36,22 @@ Sizga faqat ikkita qiymatni olish kerak:
 
 Keyin har safar GitHub'dagi `main` o'zgarsa, Vercel o'zi yangilaydi.
 
-## 5. Manzilni botga ulash
-1. @BotFather → `/mybots` → botingizni tanlang.
-2. **Bot Settings → Menu Button → Configure menu button**.
-3. Vercel manzilini yuboring, keyin tugma nomini yozing (masalan `Do'kon`).
-4. Ixtiyoriy: **Bot Settings → Configure Mini App → Enable Mini App** va shu manzilni yuboring.
-5. Botni oching va `/start` bosing (bot sizga buyurtma xabarlarini yubora olishi uchun bu shart).
+## 5. Botni sozlash (bitta havola)
+1. Telegram'da botingizni oching va `/start` bosing.
+2. Telefon brauzerida shu manzilni oching (o'z Vercel manzilingiz bilan):
+   `https://SIZNING-SAYT.vercel.app/api/setup`
+3. Ekranda `"ok": true` va `Bot sozlandi ✅` chiqsa, tayyor. Bu bitta qadam botga menyu tugmasini
+   (**Do'kon**), `/start` va `/admin` buyruqlarini o'zi ulaydi.
 
 ## 6. Tekshirish
-- Botdagi **Do'kon** tugmasini bosing. Pastda **Admin** bo'limi ko'rinsa, siz admin ekansiz.
-- **Admin → Kategoriyalar** da kategoriya, **Admin → Mahsulotlar** da mahsulot qo'shing.
+- Botda `/start` bosing: **Do'konni ochish** tugmasi chiqadi. Pastdagi **Do'kon** menyu tugmasi ham ishlaydi.
+- Mijozlar faqat do'konni ko'radi. Admin panel do'konda yo'q.
+- Botga `/admin` yozing: faqat sizga (`ADMIN_IDS`) **Admin panelni ochish** tugmasi chiqadi.
+  Boshqa odam yozsa, "faqat adminlar uchun" javobi oladi.
+- Admin panelda avval kategoriya, keyin mahsulot qo'shing.
 - Boshqa telefondan buyurtma berib ko'ring: buyurtma botga xabar bo'lib keladi.
 
 ## Muammo bo'lsa
 - "Xatolik yuz berdi" chiqsa: Vercel'dagi 4 ta qiymat to'g'ri yozilganini tekshiring va **Redeploy** qiling.
-- Admin bo'limi ko'rinmasa: `ADMIN_IDS` raqami @userinfobot bergan raqamga tengmi, tekshiring.
+- `/admin` ishlamasa: `ADMIN_IDS` raqami @userinfobot bergan raqamga tengmi, tekshiring, keyin `/api/setup` ni qayta oching.
 - Buyurtma xabari kelmasa: botda `/start` bosilganmi, tekshiring.

@@ -18,7 +18,7 @@ type Store = {
   setQty: (id: number, qty: number) => void
   clearCart: () => void
   cartCount: number
-  isAdmin: boolean
+  isAdmin: boolean | null // null = hali tekshirilmoqda
   toast: (text: string) => void
 }
 
@@ -42,7 +42,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return {}
     }
   })
-  const [isAdmin, setIsAdmin] = useState(false)
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(insideTelegram ? null : false)
   const [toastText, setToastText] = useState<string | null>(null)
 
   const reloadCatalog = useCallback(() => {
@@ -59,7 +59,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(reloadCatalog, [reloadCatalog])
 
   useEffect(() => {
-    if (insideTelegram) api.me().then((d) => setIsAdmin(d.isAdmin)).catch(() => {})
+    if (insideTelegram) api.me().then((d) => setIsAdmin(d.isAdmin)).catch(() => setIsAdmin(false))
   }, [])
 
   useEffect(() => localStorage.setItem('cart', JSON.stringify(cart)), [cart])

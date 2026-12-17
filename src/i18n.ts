@@ -76,6 +76,8 @@ const uz = {
   newCategory: 'Yangi kategoriya',
   customer: 'Mijoz',
   notAdmin: "Bu bo'lim faqat adminlar uchun",
+  notAdminHint: "Admin panel botdagi /admin buyrug'i orqali ochiladi.",
+  adminPanel: 'Admin panel',
   statuses: {
     new: 'Yangi',
     confirmed: 'Tasdiqlandi',
@@ -160,6 +162,8 @@ const ru: Dict = {
   newCategory: 'Новая категория',
   customer: 'Клиент',
   notAdmin: 'Этот раздел только для админов',
+  notAdminHint: 'Админ-панель открывается командой /admin в боте.',
+  adminPanel: 'Админ-панель',
   statuses: {
     new: 'Новый',
     confirmed: 'Подтверждён',

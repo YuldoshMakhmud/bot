@@ -3,7 +3,8 @@
 Loyiha nomi (Vercel): `telegram-mini-app` (birinchi deploy'dan keyin aniq nomi shu yerga yoziladi)
 
 Telegram'dagi onlayn do'kon: katalog, qidiruv, savat, buyurtma (adminga bot orqali xabar),
-profil (buyurtmalar tarixi), admin panel (mahsulot, kategoriya, buyurtma holati), o'zbek/rus tili.
+profil (buyurtmalar tarixi), o'zbek/rus tili. Admin panel do'kondan alohida: `/admin` sahifasi,
+botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `api/bot.ts`, bir martalik sozlash: `/api/setup`.
 
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)

@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { Product } from './types.ts'
 
-export type Tab = 'shop' | 'cart' | 'profile' | 'admin'
+export type Tab = 'shop' | 'cart' | 'profile'
 
 export type Screen =
   | { name: 'product'; id: number }

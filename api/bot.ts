@@ -1,0 +1,55 @@
+import { createHash } from 'node:crypto'
+import { handle, isAdmin, json, type TgUser } from './_lib.js'
+
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? ''
+
+/** Webhook so'rovlari haqiqatan Telegram'dan kelganini tekshirish uchun maxfiy so'z. */
+export function webhookSecret() {
+  return createHash('sha256').update('webhook:' + TOKEN).digest('hex').slice(0, 48)
+}
+
+export function appUrl(req: Request) {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || req.headers.get('x-forwarded-host') || new URL(req.url).host
+  return `https://${host}`
+}
+
+export async function tgApi(method: string, body: unknown) {
+  const res = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  return (await res.json()) as { ok: boolean; description?: string }
+}
+
+type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
+
+// Telegram bot webhook: /start va /admin buyruqlari.
+export const POST = handle(async (req) => {
+  if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
+  const update = (await req.json()) as Update
+  const msg = update.message
+  if (!msg?.text || !msg.from || msg.chat.type !== 'private') return json({ ok: true })
+  const cmd = msg.text.split(/[\s@]/)[0]
+  const ru = msg.from.language_code === 'ru'
+  const url = appUrl(req)
+
+  if (cmd === '/admin') {
+    if (isAdmin(msg.from)) {
+      await tgApi('sendMessage', {
+        chat_id: msg.chat.id,
+        text: ru ? '⚙️ Админ-панель' : '⚙️ Admin panel',
+        reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть админ-панель' : 'Admin panelni ochish', web_app: { url: `${url}/admin` } }]] },
+      })
+    } else {
+      await tgApi('sendMessage', { chat_id: msg.chat.id, text: ru ? 'Эта команда только для админов.' : "Bu buyruq faqat adminlar uchun." })
+    }
+  } else if (cmd === '/start') {
+    await tgApi('sendMessage', {
+      chat_id: msg.chat.id,
+      text: ru ? '👋 Добро пожаловать! Нажмите кнопку, чтобы открыть магазин.' : "👋 Xush kelibsiz! Do'konni ochish uchun tugmani bosing.",
+      reply_markup: { inline_keyboard: [[{ text: ru ? '🛍 Открыть магазин' : "🛍 Do'konni ochish", web_app: { url } }]] },
+    })
+  }
+  return json({ ok: true })
+})

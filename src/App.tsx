@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { IconBack, IconCart, IconSettings, IconShop, IconUser } from './icons.tsx'
+import { IconBack, IconCart, IconShop, IconUser } from './icons.tsx'
 import { NavCtx, type Nav, type Screen, type Tab } from './nav.ts'
 import Admin from './pages/Admin.tsx'
 import Cart from './pages/Cart.tsx'
@@ -19,8 +19,11 @@ export default function App() {
   )
 }
 
+// Admin panel alohida manzilda: /admin (demo'da #admin)
+const adminPage = location.pathname.startsWith('/admin') || location.hash === '#admin'
+
 function Shell() {
-  const { t, cartCount, isAdmin } = useStore()
+  const { t, cartCount } = useStore()
   const [tab, setTabState] = useState<Tab>('shop')
   const [stack, setStack] = useState<Screen[]>([])
 
@@ -54,7 +57,6 @@ function Shell() {
     { id: 'shop', label: t.shop, icon: <IconShop /> },
     { id: 'cart', label: t.cart, icon: <IconCart />, badge: cartCount },
     { id: 'profile', label: t.profile, icon: <IconUser /> },
-    ...(isAdmin ? [{ id: 'admin' as Tab, label: t.admin, icon: <IconSettings /> }] : []),
   ]
 
   return (
@@ -62,16 +64,19 @@ function Shell() {
       {screen && !tg?.BackButton && (
         <button className="web-back" onClick={nav.pop}><IconBack /></button>
       )}
-      <main className={screen ? 'with-sticky' : 'with-tabs'}>
+      <main className={screen ? 'with-sticky' : adminPage ? '' : 'with-tabs'}>
         {screen?.name === 'product' && <ProductPage id={screen.id} />}
         {screen?.name === 'checkout' && <Checkout />}
         {screen?.name === 'productForm' && <ProductForm product={screen.product} onSaved={screen.onSaved} />}
-        {!screen && tab === 'shop' && <Catalog />}
-        {!screen && tab === 'cart' && <Cart />}
-        {!screen && tab === 'profile' && <Profile />}
-        {!screen && tab === 'admin' && <Admin />}
+        {!screen && (adminPage ? <Admin /> : (
+          <>
+            {tab === 'shop' && <Catalog />}
+            {tab === 'cart' && <Cart />}
+            {tab === 'profile' && <Profile />}
+          </>
+        ))}
       </main>
-      {!screen && (
+      {!screen && !adminPage && (
         <nav className="tabbar">
           {tabs.map((x) => (
             <button key={x.id} className={tab === x.id ? 'active' : ''} onClick={() => nav.setTab(x.id)}>

@@ -13,10 +13,12 @@ type Section = 'orders' | 'products' | 'categories'
 export default function Admin() {
   const { t, isAdmin } = useStore()
   const [section, setSection] = useState<Section>('orders')
-  if (!isAdmin) return <Empty title={t.notAdmin} />
+  if (isAdmin === null) return <Loader />
+  if (!isAdmin) return <Empty title={t.notAdmin} hint={t.notAdminHint} />
 
   return (
     <div className="page">
+      <h1 className="admin-title">{t.adminPanel}</h1>
       <div className="segmented wide">
         {(['orders', 'products', 'categories'] as Section[]).map((s) => (
           <button key={s} className={section === s ? 'active' : ''} onClick={() => setSection(s)}>{t[s]}</button>

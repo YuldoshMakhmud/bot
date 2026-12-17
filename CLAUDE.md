@@ -8,7 +8,7 @@ profil (buyurtmalar tarixi), admin panel (mahsulot, kategoriya, buyurtma holati)
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)
-- Baza sxemasi: `supabase/schema.sql`
+- Baza sxemasi: `supabase/schema.sql` (Supabase loyihasi `telegram-shop`, ref `lfddyyoterhpzbgzboaf`, eu-central-1)
 - Har bir API so'rovi Telegram `initData` imzosi bilan tekshiriladi (`api/_lib.ts`), adminlar `ADMIN_IDS` orqali
 - Telegram WebApp SDK (`index.html` dagi `<script>`), yordamchi: `src/telegram.ts`
 - Ranglar Telegram mavzusidan olinadi (`--tg-theme-*` CSS o'zgaruvchilari)

@@ -21,12 +21,12 @@ Sizga 4 ta qiymat kerak bo'ladi va ularni **faqat Vercel sozlamalariga** yozasiz
 2. U yozgan `Id:` raqam sizning `ADMIN_IDS` qiymatingiz. Bir nechta admin bo'lsa vergul bilan yozing: `111,222`.
 
 ## 3. Baza (Supabase)
-1. [supabase.com/dashboard](https://supabase.com/dashboard) ga kiring, **New project** bosing (yoki Claude sizga tayyorlab beradi).
-2. Loyiha ochilgach, chap menyudan **SQL Editor** ga kiring.
-3. Repodagi `supabase/schema.sql` faylining hammasini nusxalab, joylashtiring va **Run** bosing.
-4. **Project Settings → API** (yoki **Data API**) bo'limidan:
-   - **Project URL** → `SUPABASE_URL`
-   - **service_role** (secret) kalit → `SUPABASE_SERVICE_ROLE_KEY`
+Baza allaqachon tayyor: **telegram-shop** loyihasi, jadvallar va rasm papkasi yaratilgan.
+Sizga faqat ikkita qiymatni olish kerak:
+- `SUPABASE_URL` = `https://lfddyyoterhpzbgzboaf.supabase.co`
+- `SUPABASE_SERVICE_ROLE_KEY`: [shu sahifani oching](https://supabase.com/dashboard/project/lfddyyoterhpzbgzboaf/settings/api-keys),
+  **service_role** (yoki **Secret keys**) qatoridagi kalitni ko'rsatib (**Reveal**), nusxalang.
+  Bu maxfiy kalit: uni faqat Vercel'ga yozing, hech kimga yubormang.
 
 ## 4. Vercel'ga joylash
 1. [vercel.com](https://vercel.com) ga GitHub akkauntingiz bilan kiring.

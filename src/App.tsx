@@ -9,7 +9,7 @@ import ProductForm from './pages/ProductForm.tsx'
 import ProductPage from './pages/ProductPage.tsx'
 import Profile from './pages/Profile.tsx'
 import { StoreProvider, useStore } from './store.tsx'
-import { haptic, insideTelegram, tg } from './telegram.ts'
+import { haptic, tg } from './telegram.ts'
 
 export default function App() {
   return (
@@ -59,7 +59,7 @@ function Shell() {
 
   return (
     <NavCtx.Provider value={nav}>
-      {screen && !insideTelegram && (
+      {screen && !tg?.BackButton && (
         <button className="web-back" onClick={nav.pop}><IconBack /></button>
       )}
       <main className={screen ? 'with-sticky' : 'with-tabs'}>

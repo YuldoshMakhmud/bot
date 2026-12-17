@@ -7,7 +7,7 @@ import {
 export const GET = handle(async (req) => {
   const user = requireUser(req)
   const orders = check(
-    await db.from('orders').select('*').eq('tg_user_id', user.id)
+    await db.from('shop_orders').select('*').eq('tg_user_id', user.id)
       .order('created_at', { ascending: false }).limit(50),
   )
   return json({ orders })
@@ -39,7 +39,7 @@ export const POST = handle(async (req) => {
   if (!wanted.size) throw new HttpError(400, 'empty_cart')
 
   const products = check<ProductRow[]>(
-    await db.from('products').select('id,name_uz,name_ru,price,in_stock').in('id', [...wanted.keys()]),
+    await db.from('shop_products').select('id,name_uz,name_ru,price,in_stock').in('id', [...wanted.keys()]),
   )
   const items = products
     .filter((p) => p.in_stock)
@@ -48,7 +48,7 @@ export const POST = handle(async (req) => {
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
 
   const order = check<OrderRow>(
-    await db.from('orders').insert({
+    await db.from('shop_orders').insert({
       tg_user_id: user.id,
       tg_username: user.username ?? null,
       customer_name: name,

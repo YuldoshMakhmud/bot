@@ -10,7 +10,7 @@ export const POST = handle(async (req) => {
   const bytes = Buffer.from(m[2], 'base64')
   if (bytes.length > 3 * 1024 * 1024) throw new HttpError(413, 'too_large')
   const path = `${randomUUID()}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`
-  const { error } = await db.storage.from('products').upload(path, bytes, { contentType: `image/${m[1]}` })
+  const { error } = await db.storage.from('shop_products').upload(path, bytes, { contentType: `image/${m[1]}` })
   if (error) throw new Error(error.message)
-  return json({ url: db.storage.from('products').getPublicUrl(path).data.publicUrl })
+  return json({ url: db.storage.from('shop_products').getPublicUrl(path).data.publicUrl })
 })

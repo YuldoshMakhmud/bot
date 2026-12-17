@@ -30,13 +30,13 @@ function clean(b: Body) {
 // Admin uchun barcha mahsulotlar (sotuvda bo'lmaganlari ham).
 export const GET = handle(async (req) => {
   requireAdmin(req)
-  return json({ products: check(await db.from('products').select('*').order('id', { ascending: false })) })
+  return json({ products: check(await db.from('shop_products').select('*').order('id', { ascending: false })) })
 })
 
 export const POST = handle(async (req) => {
   requireAdmin(req)
   const row = clean(await readJson<Body>(req))
-  return json({ product: check(await db.from('products').insert(row).select().single()) })
+  return json({ product: check(await db.from('shop_products').insert(row).select().single()) })
 })
 
 export const PUT = handle(async (req) => {
@@ -44,13 +44,13 @@ export const PUT = handle(async (req) => {
   const body = await readJson<Body>(req)
   if (!body.id) throw new HttpError(400, 'missing_id')
   const row = clean(body)
-  return json({ product: check(await db.from('products').update(row).eq('id', body.id).select().single()) })
+  return json({ product: check(await db.from('shop_products').update(row).eq('id', body.id).select().single()) })
 })
 
 export const DELETE = handle(async (req) => {
   requireAdmin(req)
   const id = Number(new URL(req.url).searchParams.get('id'))
   if (!id) throw new HttpError(400, 'missing_id')
-  check(await db.from('products').delete().eq('id', id))
+  check(await db.from('shop_products').delete().eq('id', id))
   return json({ ok: true })
 })

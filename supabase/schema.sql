@@ -1,6 +1,6 @@
 -- Do'kon uchun baza. Supabase -> SQL Editor ga to'liq nusxalab, "Run" bosing.
 
-create table if not exists categories (
+create table if not exists shop_categories (
   id bigint generated always as identity primary key,
   name_uz text not null,
   name_ru text not null,
@@ -8,9 +8,9 @@ create table if not exists categories (
   created_at timestamptz not null default now()
 );
 
-create table if not exists products (
+create table if not exists shop_products (
   id bigint generated always as identity primary key,
-  category_id bigint references categories(id) on delete set null,
+  category_id bigint references shop_categories(id) on delete set null,
   name_uz text not null,
   name_ru text not null,
   description_uz text not null default '',
@@ -21,7 +21,7 @@ create table if not exists products (
   created_at timestamptz not null default now()
 );
 
-create table if not exists orders (
+create table if not exists shop_orders (
   id bigint generated always as identity primary key,
   tg_user_id bigint not null,
   tg_username text,
@@ -36,15 +36,15 @@ create table if not exists orders (
   created_at timestamptz not null default now()
 );
 
-create index if not exists orders_user_idx on orders (tg_user_id, created_at desc);
-create index if not exists products_category_idx on products (category_id);
+create index if not exists shop_orders_user_idx on shop_orders (tg_user_id, created_at desc);
+create index if not exists shop_products_category_idx on shop_products (category_id);
 
 -- Jadvallarga faqat server (service role kaliti) kira oladi.
-alter table categories enable row level security;
-alter table products enable row level security;
-alter table orders enable row level security;
+alter table shop_categories enable row level security;
+alter table shop_products enable row level security;
+alter table shop_orders enable row level security;
 
 -- Mahsulot rasmlari uchun ochiq bucket.
 insert into storage.buckets (id, name, public)
-values ('products', 'products', true)
+values ('shop-products', 'shop-products', true)
 on conflict (id) do nothing;

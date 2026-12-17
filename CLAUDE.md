@@ -1,0 +1,41 @@
+# Telegram Mini App
+
+Loyiha nomi (Vercel): `telegram-mini-app` (birinchi deploy'dan keyin aniq nomi shu yerga yoziladi)
+
+Telegram'dagi onlayn do'kon: katalog, qidiruv, savat, buyurtma (adminga bot orqali xabar),
+profil (buyurtmalar tarixi), o'zbek/rus tili. Admin panel do'kondan alohida: `/admin` sahifasi,
+botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `api/bot.ts`, bir martalik sozlash: `/api/setup`.
+
+## Stack
+- React + TypeScript + Vite (frontend, `src/`)
+- Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)
+- Baza sxemasi: `supabase/schema.sql` (Supabase loyihasi `telegram-shop`, ref `lfddyyoterhpzbgzboaf`, eu-central-1)
+- Har bir API so'rovi Telegram `initData` imzosi bilan tekshiriladi (`api/_lib.ts`), adminlar `ADMIN_IDS` orqali
+- Telegram WebApp SDK (`index.html` dagi `<script>`), yordamchi: `src/telegram.ts`
+- Ranglar Telegram mavzusidan olinadi (`--tg-theme-*` CSS o'zgaruvchilari)
+
+## Ishga tushirish
+```
+npm install
+npm run dev     # lokal
+npm run build   # tekshirish
+npx tsc -p api/tsconfig.json   # API turlarini tekshirish
+```
+
+## Environment o'zgaruvchilari (Vercel)
+`TELEGRAM_BOT_TOKEN`, `ADMIN_IDS`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (namuna: `.env.example`).
+Foydalanuvchi uchun to'liq qo'llanma: `QOLLANMA.md`.
+
+## Deploy tartibi
+Asosiy yo'l: Vercel GitHub repo'ga ulangan, `main` ga push bo'lsa o'zi deploy qiladi.
+Qo'lda (CLI orqali):
+Vercel'ga production deploy:
+```
+npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+```
+`VERCEL_TOKEN` hech qachon repoga yozilmaydi. Deploy'dan keyin chiqqan manzil BotFather'da
+bot menyu tugmasiga (Menu Button) yoki Mini App sozlamasiga ulanadi.
+
+## Qoidalar
+- Foydalanuvchi dasturchi emas: javoblar o'zbek tilida, oddiy va qadamma-qadam.
+- Maxfiy kalitlar (bot token, Vercel token, Supabase service key) faqat environment o'zgaruvchilarida.

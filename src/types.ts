@@ -28,4 +28,7 @@ export type Order = {
   total: number
   status: OrderStatus
   created_at: string
+  receipt_url?: string | null
 }
+
+export type PaymentSettings = { card_number: string; card_type: string; card_holder: string }

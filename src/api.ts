@@ -1,5 +1,5 @@
 import { tg } from './telegram.ts'
-import type { Category, Order, OrderStatus, Product } from './types.ts'
+import type { Category, Order, OrderStatus, PaymentSettings, Product } from './types.ts'
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(path, {
@@ -20,6 +20,7 @@ const body = (b: unknown) => JSON.stringify(b)
 export const api = {
   catalog: () => request<{ categories: Category[]; products: Product[] }>('/api/catalog'),
   me: () => request<{ isAdmin: boolean }>('/api/me'),
+  settings: () => request<{ payment: PaymentSettings }>('/api/settings'),
   myOrders: () => request<{ orders: Order[] }>('/api/orders'),
   createOrder: (data: {
     items: { id: number; qty: number }[]
@@ -27,6 +28,7 @@ export const api = {
     phone: string
     address: string
     comment: string
+    receipt?: string
   }) => request<{ order: Order }>('/api/orders', { method: 'POST', body: body(data) }),
 
   admin: {
@@ -41,6 +43,8 @@ export const api = {
       request<{ orders: Order[] }>('/api/admin/orders' + (status ? '?status=' + status : '')),
     setStatus: (id: number, status: OrderStatus) =>
       request<{ order: Order }>('/api/admin/orders', { method: 'PATCH', body: body({ id, status }) }),
+    savePayment: (payment: PaymentSettings) =>
+      request<{ payment: PaymentSettings }>('/api/admin/settings', { method: 'PUT', body: body({ payment }) }),
     upload: (data: string) => request<{ url: string }>('/api/admin/upload', { method: 'POST', body: body({ data }) }),
   },
 }

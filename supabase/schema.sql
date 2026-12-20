@@ -48,3 +48,17 @@ alter table shop_orders enable row level security;
 insert into storage.buckets (id, name, public)
 values ('shop-products', 'shop-products', true)
 on conflict (id) do nothing;
+
+-- To'lov kartasi va boshqa sozlamalar (admin paneldan o'zgartiriladi).
+create table if not exists shop_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table shop_settings enable row level security;
+
+-- To'lov cheki (yopiq bucket, admin faqat vaqtinchalik havola orqali ko'radi).
+alter table shop_orders add column if not exists receipt_path text;
+insert into storage.buckets (id, name, public)
+values ('shop-receipts', 'shop-receipts', false)
+on conflict (id) do nothing;

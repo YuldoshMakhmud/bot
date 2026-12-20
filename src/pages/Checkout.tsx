@@ -1,26 +1,68 @@
-import { useState } from 'react'
-import { api } from '../api.ts'
-import { Empty } from '../components.tsx'
-import { IconCheck } from '../icons.tsx'
+import { useEffect, useState } from 'react'
+import { api, resizeImage } from '../api.ts'
+import { Empty, Loader } from '../components.tsx'
+import { IconCheck, IconCopy, IconImage } from '../icons.tsx'
 import { formatPrice, pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
-import { getUser, insideTelegram, notify } from '../telegram.ts'
+import { getUser, haptic, insideTelegram, notify } from '../telegram.ts'
+import type { PaymentSettings } from '../types.ts'
+
+function readContact(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem('contact') ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    // Eski WebView'lar uchun
+    const el = document.createElement('textarea')
+    el.value = text
+    el.style.position = 'fixed'
+    el.style.opacity = '0'
+    document.body.appendChild(el)
+    el.select()
+    const ok = document.execCommand('copy')
+    el.remove()
+    return ok
+  }
+}
+
+/** Karta raqamini 4 tadan guruhlab ko'rsatadi. */
+function formatCard(n: string) {
+  const d = n.replace(/\D/g, '')
+  return d.length >= 12 ? d.replace(/(.{4})(?=.)/g, '$1 ') : n
+}
 
 export default function Checkout() {
   const { cart, products, lang, t, clearCart, toast } = useStore()
   const { setTab } = useNav()
   const user = getUser()
-  const saved = JSON.parse(localStorage.getItem('contact') ?? '{}') as Record<string, string>
+  const saved = readContact()
   const [name, setName] = useState(saved.name ?? [user?.first_name, user?.last_name].filter(Boolean).join(' '))
   const [phone, setPhone] = useState(saved.phone ?? '+998 ')
   const [address, setAddress] = useState(saved.address ?? '')
   const [comment, setComment] = useState('')
+  const [payment, setPayment] = useState<PaymentSettings | null>(null)
+  const [receipt, setReceipt] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [doneId, setDoneId] = useState<number | null>(null)
 
+  useEffect(() => {
+    api.settings()
+      .then((d) => setPayment(d.payment))
+      .catch(() => setPayment({ card_number: '', card_type: '', card_holder: '' }))
+  }, [])
+
   const lines = products.filter((p) => cart[p.id]).map((p) => ({ p, qty: cart[p.id] }))
   const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0)
+  const needReceipt = Boolean(payment?.card_number)
 
   if (doneId) {
     return (
@@ -37,16 +79,39 @@ export default function Checkout() {
     )
   }
 
+  async function pickReceipt(file?: File) {
+    if (!file) return
+    try {
+      setReceipt(await resizeImage(file, 1280))
+      haptic('light')
+    } catch {
+      toast(t.error)
+    }
+  }
+
+  async function copyCard() {
+    if (!payment) return
+    if (await copyText(payment.card_number.replace(/\D/g, ''))) {
+      haptic('light')
+      toast(t.copied)
+    }
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (!insideTelegram) return toast(t.openInTelegram)
     if (!name.trim() || phone.replace(/\D/g, '').length < 9 || !address.trim()) return toast(t.fillAll)
+    if (needReceipt && !receipt) {
+      notify('warning')
+      return toast(t.receiptRequired)
+    }
     setBusy(true)
     try {
       localStorage.setItem('contact', JSON.stringify({ name, phone, address }))
       const { order } = await api.createOrder({
         items: lines.map((l) => ({ id: l.p.id, qty: l.qty })),
         name, phone, address, comment,
+        receipt: receipt ?? undefined,
       })
       clearCart()
       notify('success')
@@ -62,12 +127,7 @@ export default function Checkout() {
   return (
     <form className="page" onSubmit={submit}>
       <h2 className="section-title">{t.checkout}</h2>
-      <div className="card form">
-        <label>{t.yourName}<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-        <label>{t.phone}<input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" /></label>
-        <label>{t.address}<textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={2} /></label>
-        <label>{t.comment}<textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} /></label>
-      </div>
+
       <div className="card list">
         {lines.map(({ p, qty }) => (
           <div key={p.id} className="summary-row">
@@ -76,9 +136,46 @@ export default function Checkout() {
           </div>
         ))}
       </div>
+
+      <h3 className="sub-title">{t.delivery}</h3>
+      <div className="card form">
+        <label>{t.yourName}<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
+        <label>{t.phone}<input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" /></label>
+        <label>{t.address}<textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={2} /></label>
+        <label>{t.comment}<textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} /></label>
+      </div>
+
+      {!payment ? <Loader /> : needReceipt && (
+        <>
+          <h3 className="sub-title">{t.payment}</h3>
+          <div className="pay-card">
+            <div className="pay-top">
+              <span>{t.payToCard}</span>
+              {payment.card_type && <span className="pay-type">{payment.card_type}</span>}
+            </div>
+            <div className="pay-number">{formatCard(payment.card_number)}</div>
+            <div className="pay-bottom">
+              <span>{payment.card_holder}</span>
+              <button type="button" className="pay-copy" onClick={copyCard}><IconCopy /> {t.copy}</button>
+            </div>
+          </div>
+          <p className="muted small">{t.payNote}</p>
+
+          <label className={receipt ? 'receipt receipt-done' : 'receipt'}>
+            {receipt ? <img src={receipt} alt={t.receipt} /> : <span className="receipt-icon"><IconImage /></span>}
+            <span className="receipt-text">
+              <b>{t.receipt}</b>
+              <span className="muted small">{receipt ? t.changeReceipt : t.uploadReceipt}</span>
+            </span>
+            {receipt && <span className="receipt-ok"><IconCheck /></span>}
+            <input type="file" accept="image/*" hidden onChange={(e) => pickReceipt(e.target.files?.[0])} />
+          </label>
+        </>
+      )}
+
       <div className="sticky-bottom">
         <div className="total-row"><span>{t.total}</span><b>{formatPrice(total, lang)}</b></div>
-        <button className="btn" disabled={busy || !lines.length}>{busy ? t.sending : t.confirmOrder}</button>
+        <button className="btn" disabled={busy || !lines.length || !payment}>{busy ? t.sending : t.confirmOrder}</button>
       </div>
     </form>
   )

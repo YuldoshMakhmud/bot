@@ -1,6 +1,7 @@
+import { randomUUID } from 'node:crypto'
 import {
-  HttpError, adminIds, check, db, escapeHtml, handle, json, money, readJson, requireUser,
-  sendMessage, str, type OrderRow, type ProductRow,
+  HttpError, adminIds, check, db, decodeImage, escapeHtml, getPayment, handle, json, money, readJson,
+  requireUser, sendMessage, sendPhoto, str, type OrderRow, type ProductRow,
 } from './_lib.js'
 
 // Foydalanuvchining o'z buyurtmalari.
@@ -19,6 +20,7 @@ type Body = {
   phone?: string
   address?: string
   comment?: string
+  receipt?: string // to'lov cheki rasmi (data URL)
 }
 
 // Yangi buyurtma. Narxlar bazadan olinadi (mijoz narxni o'zgartira olmaydi).
@@ -30,6 +32,10 @@ export const POST = handle(async (req) => {
   const address = str(body.address, 300)
   const comment = str(body.comment, 500)
   if (!name || !phone || !address) throw new HttpError(400, 'missing_fields')
+  // Admin karta raqamini kiritgan bo'lsa, to'lov cheki majburiy
+  const payment = await getPayment()
+  if (payment.card_number && !body.receipt) throw new HttpError(400, 'receipt_required')
+  const receipt = body.receipt ? decodeImage(body.receipt) : null
 
   const wanted = new Map<number, number>()
   for (const it of body.items ?? []) {
@@ -60,13 +66,21 @@ export const POST = handle(async (req) => {
     }).select().single(),
   )
 
+  if (receipt) {
+    const path = `${order.id}-${randomUUID()}.${receipt.ext}`
+    const up = await db.storage.from('shop-receipts').upload(path, receipt.bytes, { contentType: receipt.type })
+    if (up.error) console.error('receipt upload failed', up.error.message)
+    else await db.from('shop_orders').update({ receipt_path: path }).eq('id', order.id)
+  }
+
   const lines = items.map((i) => `• ${escapeHtml(i.name_uz)} × ${i.qty} = ${money(i.price * i.qty)}`).join('\n')
   const adminText =
     `🛒 <b>Yangi buyurtma #${order.id}</b>\n\n${lines}\n\n<b>Jami: ${money(total)}</b>\n\n` +
     `👤 ${escapeHtml(name)}${user.username ? ` (@${escapeHtml(user.username)})` : ''}\n` +
     `📞 ${escapeHtml(phone)}\n📍 ${escapeHtml(address)}` +
-    (comment ? `\n💬 ${escapeHtml(comment)}` : '')
-  await Promise.all(adminIds().map((id) => sendMessage(id, adminText)))
+    (comment ? `\n💬 ${escapeHtml(comment)}` : '') +
+    (receipt ? "\n\n🧾 To'lov cheki ilova qilingan" : '')
+  await Promise.all(adminIds().map((id) => (receipt ? sendPhoto(id, receipt, adminText) : sendMessage(id, adminText))))
   await sendMessage(
     user.id,
     `✅ Buyurtmangiz #${order.id} qabul qilindi. Jami: ${money(total)}\n` +

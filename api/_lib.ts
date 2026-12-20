@@ -109,6 +109,41 @@ export async function sendMessage(chatId: number, text: string) {
   }
 }
 
+export type PaymentSettings = { card_number: string; card_type: string; card_holder: string }
+
+export const EMPTY_PAYMENT: PaymentSettings = { card_number: '', card_type: '', card_holder: '' }
+
+export async function getPayment(): Promise<PaymentSettings> {
+  const { data, error } = await db.from('shop_settings').select('value').eq('key', 'payment').maybeSingle()
+  if (error) throw new Error(error.message)
+  return { ...EMPTY_PAYMENT, ...((data?.value as Partial<PaymentSettings>) ?? {}) }
+}
+
+/** data:image/...;base64 ni baytlarga aylantiradi (3 MB gacha). */
+export function decodeImage(data: unknown): { bytes: Buffer; ext: string; type: string } {
+  const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(typeof data === 'string' ? data : '')
+  if (!m) throw new HttpError(400, 'invalid_image')
+  const bytes = Buffer.from(m[2], 'base64')
+  if (bytes.length > 3 * 1024 * 1024) throw new HttpError(413, 'too_large')
+  return { bytes, ext: m[1] === 'jpeg' ? 'jpg' : m[1], type: `image/${m[1]}` }
+}
+
+export async function sendPhoto(chatId: number, photo: { bytes: Buffer; type: string; ext: string }, caption: string) {
+  if (!BOT_TOKEN) return
+  try {
+    const form = new FormData()
+    form.append('chat_id', String(chatId))
+    form.append('caption', caption.slice(0, 1024))
+    form.append('parse_mode', 'HTML')
+    form.append('photo', new Blob([new Uint8Array(photo.bytes)], { type: photo.type }), `receipt.${photo.ext}`)
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: 'POST', body: form })
+    if (!res.ok) throw new Error(await res.text())
+  } catch (e) {
+    console.error('telegram sendPhoto failed', e)
+    await sendMessage(chatId, caption)
+  }
+}
+
 export function escapeHtml(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -137,7 +172,7 @@ export function check<R = any>(res: { data: unknown; error: { message: string } 
   return res.data as R
 }
 
-export type OrderRow = { id: number; tg_user_id: number; status: string; total: number }
+export type OrderRow = { id: number; tg_user_id: number; status: string; total: number; receipt_path: string | null }
 export type ProductRow = { id: number; name_uz: string; name_ru: string; price: number; in_stock: boolean }
 
 export const STATUSES = ['new', 'confirmed', 'delivering', 'done', 'cancelled'] as const

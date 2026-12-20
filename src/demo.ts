@@ -62,6 +62,7 @@ if (import.meta.env.VITE_DEMO) {
     },
   ]
   let nextId = 13
+  let payment = { card_number: '8600 1234 5678 9012', card_type: 'UZCARD', card_holder: 'Mahmud Y.' }
 
   const realFetch = window.fetch.bind(window)
   window.fetch = async (input, init) => {
@@ -74,6 +75,11 @@ if (import.meta.env.VITE_DEMO) {
     switch (url.pathname) {
       case '/api/catalog':
         return ok({ categories, products: products.filter((p) => p.in_stock) })
+      case '/api/settings':
+        return ok({ payment })
+      case '/api/admin/settings':
+        payment = body.payment
+        return ok({ payment })
       case '/api/me':
         return ok({ isAdmin: true })
       case '/api/orders':
@@ -85,7 +91,7 @@ if (import.meta.env.VITE_DEMO) {
           })
           const order = {
             id: nextId++, tg_user_id: 1, tg_username: 'demo', customer_name: body.name, phone: body.phone,
-            address: body.address, comment: body.comment, items, status: 'new', created_at: new Date().toISOString(),
+            address: body.address, comment: body.comment, items, status: 'new', receipt_url: body.receipt ?? null, created_at: new Date().toISOString(),
             total: items.reduce((s, i) => s + i.price * i.qty, 0),
           }
           orders.unshift(order)

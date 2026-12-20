@@ -1,9 +1,10 @@
 # Telegram Mini App
 
-Loyiha nomi (Vercel): `telegram-mini-app` (birinchi deploy'dan keyin aniq nomi shu yerga yoziladi)
+Sayt (Vercel, production): https://bot-orpin-nine.vercel.app (Vercel GitHub repo orqali `main` dan deploy qiladi)
 
 Telegram'dagi onlayn do'kon: katalog, qidiruv, savat, buyurtma (adminga bot orqali xabar),
-profil (buyurtmalar tarixi), o'zbek/rus tili. Admin panel do'kondan alohida: `/admin` sahifasi,
+profil (buyurtmalar tarixi), o'zbek/rus tili. Checkout'da to'lov kartasi (admin paneldagi "To'lov" bo'limidan
+o'zgaradi, `shop_settings`) va to'lov cheki yuklash (yopiq `shop-receipts` bucket, adminga botda rasm bo'lib keladi). Admin panel do'kondan alohida: `/admin` sahifasi,
 botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `api/bot.ts`, bir martalik sozlash: `/api/setup`.
 
 ## Stack

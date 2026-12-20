@@ -1,5 +1,5 @@
 import { tg } from './telegram.ts'
-import type { Category, Country, Order, OrderStatus, PaymentSettings, Product } from './types.ts'
+import type { Banner, Category, Country, Order, OrderStatus, PaymentSettings, Product } from './types.ts'
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(path, {
@@ -18,7 +18,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 const body = (b: unknown) => JSON.stringify(b)
 
 export const api = {
-  catalog: () => request<{ categories: Category[]; products: Product[] }>('/api/catalog'),
+  catalog: () => request<{ categories: Category[]; products: Product[]; banners: Banner[] }>('/api/catalog'),
   me: () => request<{ isAdmin: boolean }>('/api/me'),
   settings: () => request<{ payments: Record<Country, PaymentSettings> }>('/api/settings'),
   myOrders: () => request<{ orders: Order[] }>('/api/orders'),
@@ -46,6 +46,10 @@ export const api = {
       request<{ order: Order }>('/api/admin/orders', { method: 'PATCH', body: body({ id, status }) }),
     savePayment: (country: Country, payment: PaymentSettings) =>
       request<{ payment: PaymentSettings }>('/api/admin/settings', { method: 'PUT', body: body({ country, payment }) }),
+    banners: () => request<{ banners: Banner[] }>('/api/admin/banners'),
+    saveBanner: (b: Partial<Banner>) =>
+      request<{ banner: Banner }>('/api/admin/banners', { method: b.id ? 'PUT' : 'POST', body: body(b) }),
+    deleteBanner: (id: number) => request('/api/admin/banners?id=' + id, { method: 'DELETE' }),
     upload: (data: string) => request<{ url: string }>('/api/admin/upload', { method: 'POST', body: body({ data }) }),
   },
 }

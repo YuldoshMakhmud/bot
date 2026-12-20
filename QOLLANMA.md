@@ -51,6 +51,8 @@ Keyin har safar GitHub'dagi `main` o'zgarsa, Vercel o'zi yangilaydi.
 - Admin panelda avval kategoriya, keyin mahsulot qo'shing.
 - Do'kon tepasida **O'zbekiston / Koreya** tanlanadi. Mahsulot qo'shganda har davlat uchun alohida narx yozasiz
   (so'm va won). Narx bo'sh qolgan davlatda mahsulot ko'rinmaydi.
+- Admin panel → **Bannerlar** bo'limida bosh sahifadagi aylanib turadigan bannerlarni qo'shasiz (gorizontal rasm, 2:1).
+  Banner bosilganda ochiladigan kategoriyani va qaysi davlatda ko'rinishini tanlash mumkin.
 - Admin panel → **To'lov** bo'limida har davlat uchun alohida karta (raqam, turi yoki bank, egasi) yozing.
   Mijoz buyurtma berayotganda shu kartani ko'radi, pulni o'tkazadi va chek rasmini yuklaydi.
   Chek buyurtma xabari bilan birga botga keladi va admin panelda buyurtma ichida ko'rinadi.

@@ -62,6 +62,15 @@ if (import.meta.env.VITE_DEMO) {
     },
   ]
   let nextId = 13
+  const bannerArt = (c1: string, c2: string, shape: string) =>
+    'data:image/svg+xml,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>` +
+      `<rect width="800" height="400" fill="url(#g)"/><g transform="translate(400 20) scale(.9)" fill="#fff" opacity=".9">${shape}</g></svg>`)
+  const banners: Record<string, unknown>[] = [
+    { id: 1, image_url: bannerArt('#ff8a3d', '#ff5a00', shoe), title_uz: 'Yangi krossovkalar −20%', title_ru: 'Новые кроссовки −20%', category_id: 1, country: null, sort: 0, active: true },
+    { id: 2, image_url: bannerArt('#4f7cff', '#2747c9', shirt), title_uz: 'Qishki kolleksiya', title_ru: 'Зимняя коллекция', category_id: 2, country: null, sort: 1, active: true },
+    { id: 3, image_url: bannerArt('#2f9e6e', '#11744b', bag), title_uz: 'Koreyaga tez yetkazish', title_ru: 'Быстрая доставка по Корее', category_id: 3, country: 'kr', sort: 2, active: true },
+  ]
   const payments: Record<string, unknown> = {
     uz: { card_number: '8600 1234 5678 9012', card_type: 'UZCARD', card_holder: 'Mahmud Y.' },
     kr: { card_number: '508-1329-6462-8', card_type: 'Daegu Bank', card_holder: 'Yuldoshev' },
@@ -77,7 +86,7 @@ if (import.meta.env.VITE_DEMO) {
     await new Promise((r) => setTimeout(r, 250))
     switch (url.pathname) {
       case '/api/catalog':
-        return ok({ categories, products: products.filter((p) => p.in_stock) })
+        return ok({ categories, products: products.filter((p) => p.in_stock), banners: banners.filter((b) => b.active) })
       case '/api/settings':
         return ok({ payments })
       case '/api/admin/settings':
@@ -132,6 +141,19 @@ if (import.meta.env.VITE_DEMO) {
         if (i >= 0) categories[i] = category
         else categories.push(category)
         return ok({ category })
+      }
+      case '/api/admin/banners': {
+        if (method === 'GET') return ok({ banners })
+        if (method === 'DELETE') {
+          const i = banners.findIndex((b) => b.id === Number(url.searchParams.get('id')))
+          if (i >= 0) banners.splice(i, 1)
+          return ok({ ok: true })
+        }
+        const banner = { ...body, id: body.id ?? Math.max(0, ...banners.map((b) => Number(b.id))) + 1 }
+        const i = banners.findIndex((b) => b.id === banner.id)
+        if (i >= 0) banners[i] = banner
+        else banners.push(banner)
+        return ok({ banner })
       }
       case '/api/admin/upload':
         return ok({ url: body.data })

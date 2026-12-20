@@ -1,5 +1,16 @@
 export type Country = 'uz' | 'kr'
 
+export type Banner = {
+  id: number
+  image_url: string
+  title_uz: string
+  title_ru: string
+  category_id: number | null
+  country: Country | null // null = ikkala davlatda
+  sort: number
+  active: boolean
+}
+
 export type Category = { id: number; name_uz: string; name_ru: string; sort: number }
 
 export type Product = {

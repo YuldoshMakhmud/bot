@@ -113,10 +113,23 @@ export type PaymentSettings = { card_number: string; card_type: string; card_hol
 
 export const EMPTY_PAYMENT: PaymentSettings = { card_number: '', card_type: '', card_holder: '' }
 
-export async function getPayment(): Promise<PaymentSettings> {
-  const { data, error } = await db.from('shop_settings').select('value').eq('key', 'payment').maybeSingle()
+export const COUNTRIES = ['uz', 'kr'] as const
+export type Country = (typeof COUNTRIES)[number]
+
+export function asCountry(v: unknown): Country {
+  return v === 'kr' ? 'kr' : 'uz'
+}
+
+/** Mahsulotning shu davlatdagi narxi (null = u yerda sotilmaydi). */
+export function priceIn(p: { price: number | null; price_kr: number | null }, c: Country) {
+  return c === 'kr' ? p.price_kr : p.price
+}
+
+export async function getPayments(): Promise<Record<Country, PaymentSettings>> {
+  const { data, error } = await db.from('shop_settings').select('key,value').in('key', ['payment_uz', 'payment_kr'])
   if (error) throw new Error(error.message)
-  return { ...EMPTY_PAYMENT, ...((data?.value as Partial<PaymentSettings>) ?? {}) }
+  const get = (k: string) => ({ ...EMPTY_PAYMENT, ...((data?.find((r) => r.key === k)?.value as Partial<PaymentSettings>) ?? {}) })
+  return { uz: get('payment_uz'), kr: get('payment_kr') }
 }
 
 /** data:image/...;base64 ni baytlarga aylantiradi (3 MB gacha). */
@@ -148,9 +161,12 @@ export function escapeHtml(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
-export function money(n: number) {
-  return `${Math.round(n).toLocaleString('ru-RU')} so'm`
+export function money(n: number, c: Country = 'uz') {
+  const v = Math.round(n).toLocaleString('ru-RU')
+  return c === 'kr' ? `${v} ₩` : `${v} so'm`
 }
+
+export const FLAG: Record<Country, string> = { uz: '🇺🇿', kr: '🇰🇷' }
 
 export async function readJson<T>(req: Request): Promise<T> {
   try {
@@ -172,8 +188,8 @@ export function check<R = any>(res: { data: unknown; error: { message: string } 
   return res.data as R
 }
 
-export type OrderRow = { id: number; tg_user_id: number; status: string; total: number; receipt_path: string | null }
-export type ProductRow = { id: number; name_uz: string; name_ru: string; price: number; in_stock: boolean }
+export type OrderRow = { id: number; tg_user_id: number; status: string; total: number; receipt_path: string | null; country: string }
+export type ProductRow = { id: number; name_uz: string; name_ru: string; price: number | null; price_kr: number | null; in_stock: boolean }
 
 export const STATUSES = ['new', 'confirmed', 'delivering', 'done', 'cancelled'] as const
 export type Status = (typeof STATUSES)[number]

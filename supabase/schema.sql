@@ -62,3 +62,10 @@ alter table shop_orders add column if not exists receipt_path text;
 insert into storage.buckets (id, name, public)
 values ('shop-receipts', 'shop-receipts', false)
 on conflict (id) do nothing;
+
+-- Davlatlar: O'zbekiston (price, so'm) va Koreya (price_kr, won).
+-- Narx bo'sh (null) bo'lsa, mahsulot o'sha davlatda sotilmaydi.
+alter table shop_products alter column price drop not null;
+alter table shop_products add column if not exists price_kr bigint check (price_kr >= 0);
+alter table shop_orders add column if not exists country text not null default 'uz' check (country in ('uz', 'kr'));
+-- To'lov kartalari: shop_settings dagi payment_uz va payment_kr kalitlari.

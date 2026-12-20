@@ -1,11 +1,11 @@
 import { Empty, QtyControl, Thumb } from '../components.tsx'
-import { formatPrice, pick } from '../i18n.ts'
+import { pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { haptic } from '../telegram.ts'
 
 export default function ProductPage({ id }: { id: number }) {
-  const { products, lang, t, categories, cart, setQty } = useStore()
+  const { available: products, lang, t, categories, cart, setQty, priceOf, money } = useStore()
   const { push } = useNav()
   const p = products.find((x) => x.id === id)
   if (!p) return <Empty title={t.nothingFound} />
@@ -26,7 +26,7 @@ export default function ProductPage({ id }: { id: number }) {
           {cat && <div className="muted small">{pick(cat, 'name', lang)}</div>}
           <h1 className="title">{pick(p, 'name', lang)}</h1>
         </div>
-        <div className="price accent">{formatPrice(p.price, lang)}</div>
+        <div className="price accent">{money(priceOf(p)!)}</div>
       </div>
       {desc && (
         <div>

@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { Empty, ErrorBox, Loader, QtyControl, Thumb } from '../components.tsx'
 import { IconSearch } from '../icons.tsx'
-import { formatPrice, pick } from '../i18n.ts'
+import { pick } from '../i18n.ts'
+import { CountrySwitch } from '../components.tsx'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { getUser } from '../telegram.ts'
@@ -12,7 +13,7 @@ function greeting(t: ReturnType<typeof useStore>['t']) {
 }
 
 export default function Catalog() {
-  const { t, lang, categories, products, catalogState, reloadCatalog } = useStore()
+  const { t, lang, categories, available: products, catalogState, reloadCatalog, priceOf, money } = useStore()
   const { push, setTab } = useNav()
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState<number | null>(null)
@@ -47,6 +48,8 @@ export default function Catalog() {
         </button>
       </header>
 
+      <CountrySwitch />
+
       <div className="search-row">
         <div className="search">
           <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} />
@@ -61,7 +64,7 @@ export default function Catalog() {
           <div className="banner-text">
             <span className="banner-tag">{t.newArrival}</span>
             <div className="banner-name">{pick(featured, 'name', lang)}</div>
-            <div className="banner-price">{formatPrice(featured.price, lang)}</div>
+            <div className="banner-price">{money(priceOf(featured)!)}</div>
             <span className="banner-btn">{t.view} →</span>
           </div>
           <img src={featured.image_url!} alt="" />
@@ -80,7 +83,7 @@ export default function Catalog() {
       )}
 
       {products.length === 0 ? (
-        <Empty title={t.emptyShop} />
+        <Empty title={t.emptyCountry} />
       ) : list.length === 0 ? (
         <Empty title={t.nothingFound} />
       ) : (
@@ -92,7 +95,7 @@ export default function Catalog() {
                 <div className="product-add"><QtyControl id={p.id} compact /></div>
               </div>
               <div className="product-name">{pick(p, 'name', lang)}</div>
-              <div className="price">{formatPrice(p.price, lang)}</div>
+              <div className="price">{money(priceOf(p)!)}</div>
             </div>
           ))}
         </div>

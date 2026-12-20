@@ -1,14 +1,14 @@
 import { Empty, QtyControl, Thumb } from '../components.tsx'
 import { IconTrash } from '../icons.tsx'
-import { formatPrice, pick } from '../i18n.ts'
+import { pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 
 export default function Cart() {
-  const { cart, products, lang, t, setQty } = useStore()
+  const { cart, available: products, lang, t, setQty, priceOf, money } = useStore()
   const { push, setTab } = useNav()
   const lines = products.filter((p) => cart[p.id]).map((p) => ({ p, qty: cart[p.id] }))
-  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0)
+  const total = lines.reduce((s, l) => s + priceOf(l.p)! * l.qty, 0)
 
   if (!lines.length) {
     return (
@@ -31,7 +31,7 @@ export default function Cart() {
             </div>
             <div className="cart-info">
               <div className="product-name">{pick(p, 'name', lang)}</div>
-              <div className="price">{formatPrice(p.price * qty, lang)}</div>
+              <div className="price">{money(priceOf(p)! * qty)}</div>
               <div className="cart-actions">
                 <QtyControl id={p.id} compact />
                 <button className="icon-btn" onClick={() => setQty(p.id, 0)} aria-label={t.delete}><IconTrash /></button>
@@ -41,7 +41,7 @@ export default function Cart() {
         ))}
       </div>
       <div className="sticky-bottom">
-        <div className="total-row"><span>{t.total}</span><b>{formatPrice(total, lang)}</b></div>
+        <div className="total-row"><span>{t.total}</span><b>{money(total)}</b></div>
         <button className="btn" onClick={() => push({ name: 'checkout' })}>{t.checkout}</button>
       </div>
     </div>

@@ -7,9 +7,17 @@ type Body = {
   name_ru?: string
   description_uz?: string
   description_ru?: string
-  price?: number
+  price?: number | null
+  price_kr?: number | null
   image_url?: string | null
   in_stock?: boolean
+}
+
+/** Bo'sh yoki noto'g'ri narx = shu davlatda sotilmaydi. */
+function optPrice(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null
+  const n = Math.round(Number(v))
+  return Number.isFinite(n) && n >= 0 ? n : null
 }
 
 function clean(b: Body) {
@@ -19,11 +27,13 @@ function clean(b: Body) {
     name_ru: str(b.name_ru, 120),
     description_uz: str(b.description_uz, 2000),
     description_ru: str(b.description_ru, 2000),
-    price: Math.round(Number(b.price)),
+    price: optPrice(b.price),
+    price_kr: optPrice(b.price_kr),
     image_url: str(b.image_url, 1000) || null,
     in_stock: b.in_stock !== false,
   }
-  if (!row.name_uz || !row.name_ru || !(row.price >= 0)) throw new HttpError(400, 'invalid_product')
+  // Kamida bitta davlatda narx bo'lishi kerak
+  if (!row.name_uz || !row.name_ru || (row.price === null && row.price_kr === null)) throw new HttpError(400, 'invalid_product')
   return row
 }
 

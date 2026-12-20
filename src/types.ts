@@ -1,3 +1,5 @@
+export type Country = 'uz' | 'kr'
+
 export type Category = { id: number; name_uz: string; name_ru: string; sort: number }
 
 export type Product = {
@@ -7,7 +9,8 @@ export type Product = {
   name_ru: string
   description_uz: string
   description_ru: string
-  price: number
+  price: number | null // O'zbekiston, so'm (null = sotilmaydi)
+  price_kr: number | null // Koreya, won
   image_url: string | null
   in_stock: boolean
 }
@@ -29,6 +32,7 @@ export type Order = {
   status: OrderStatus
   created_at: string
   receipt_url?: string | null
+  country?: Country
 }
 
 export type PaymentSettings = { card_number: string; card_type: string; card_holder: string }

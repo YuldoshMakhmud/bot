@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { api, resizeImage } from '../api.ts'
 import { Empty, Loader } from '../components.tsx'
 import { IconCheck, IconCopy, IconImage } from '../icons.tsx'
-import { formatPrice, pick } from '../i18n.ts'
+import { FLAGS, pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { getUser, haptic, insideTelegram, notify } from '../telegram.ts'
-import type { PaymentSettings } from '../types.ts'
+import type { Country, PaymentSettings } from '../types.ts'
 
 function readContact(): Record<string, string> {
   try {
@@ -37,31 +37,36 @@ async function copyText(text: string) {
 /** Karta raqamini 4 tadan guruhlab ko'rsatadi. */
 function formatCard(n: string) {
   const d = n.replace(/\D/g, '')
-  return d.length >= 12 ? d.replace(/(.{4})(?=.)/g, '$1 ') : n
+  // 16 xonali karta: 4 tadan guruh; boshqa (masalan Koreya hisob raqami) o'zgarishsiz
+  return d.length === 16 && d === n.replace(/\s/g, '') ? d.replace(/(.{4})(?=.)/g, '$1 ') : n
 }
 
 export default function Checkout() {
-  const { cart, products, lang, t, clearCart, toast } = useStore()
+  const { cart, available: products, lang, t, clearCart, toast, country, priceOf, money } = useStore()
   const { setTab } = useNav()
   const user = getUser()
   const saved = readContact()
   const [name, setName] = useState(saved.name ?? [user?.first_name, user?.last_name].filter(Boolean).join(' '))
-  const [phone, setPhone] = useState(saved.phone ?? '+998 ')
+  const [phone, setPhone] = useState(saved.phone ?? (country === 'kr' ? '+82 ' : '+998 '))
   const [address, setAddress] = useState(saved.address ?? '')
   const [comment, setComment] = useState('')
-  const [payment, setPayment] = useState<PaymentSettings | null>(null)
+  const [payments, setPayments] = useState<Record<Country, PaymentSettings> | null>(null)
+  const payment = payments?.[country] ?? null
   const [receipt, setReceipt] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [doneId, setDoneId] = useState<number | null>(null)
 
   useEffect(() => {
     api.settings()
-      .then((d) => setPayment(d.payment))
-      .catch(() => setPayment({ card_number: '', card_type: '', card_holder: '' }))
+      .then((d) => setPayments(d.payments))
+      .catch(() => {
+        const empty = { card_number: '', card_type: '', card_holder: '' }
+        setPayments({ uz: empty, kr: empty })
+      })
   }, [])
 
   const lines = products.filter((p) => cart[p.id]).map((p) => ({ p, qty: cart[p.id] }))
-  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0)
+  const total = lines.reduce((s, l) => s + priceOf(l.p)! * l.qty, 0)
   const needReceipt = Boolean(payment?.card_number)
 
   if (doneId) {
@@ -112,6 +117,7 @@ export default function Checkout() {
         items: lines.map((l) => ({ id: l.p.id, qty: l.qty })),
         name, phone, address, comment,
         receipt: receipt ?? undefined,
+        country,
       })
       clearCart()
       notify('success')
@@ -132,7 +138,7 @@ export default function Checkout() {
         {lines.map(({ p, qty }) => (
           <div key={p.id} className="summary-row">
             <span>{pick(p, 'name', lang)} × {qty}</span>
-            <span>{formatPrice(p.price * qty, lang)}</span>
+            <span>{money(priceOf(p)! * qty)}</span>
           </div>
         ))}
       </div>
@@ -150,7 +156,7 @@ export default function Checkout() {
           <h3 className="sub-title">{t.payment}</h3>
           <div className="pay-card">
             <div className="pay-top">
-              <span>{t.payToCard}</span>
+              <span>{FLAGS[country]} {country === 'kr' ? t.payToAccount : t.payToCard}</span>
               {payment.card_type && <span className="pay-type">{payment.card_type}</span>}
             </div>
             <div className="pay-number">{formatCard(payment.card_number)}</div>
@@ -174,7 +180,7 @@ export default function Checkout() {
       )}
 
       <div className="sticky-bottom">
-        <div className="total-row"><span>{t.total}</span><b>{formatPrice(total, lang)}</b></div>
+        <div className="total-row"><span>{t.total}</span><b>{money(total)}</b></div>
         <button className="btn" disabled={busy || !lines.length || !payment}>{busy ? t.sending : t.confirmOrder}</button>
       </div>
     </form>

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import {
-  HttpError, adminIds, check, db, decodeImage, escapeHtml, getPayment, handle, json, money, readJson,
+  FLAG, HttpError, adminIds, asCountry, check, db, decodeImage, escapeHtml, getPayments, handle, priceIn, json, money, readJson,
   requireUser, sendMessage, sendPhoto, str, type OrderRow, type ProductRow,
 } from './_lib.js'
 
@@ -21,6 +21,7 @@ type Body = {
   address?: string
   comment?: string
   receipt?: string // to'lov cheki rasmi (data URL)
+  country?: string
 }
 
 // Yangi buyurtma. Narxlar bazadan olinadi (mijoz narxni o'zgartira olmaydi).
@@ -33,7 +34,8 @@ export const POST = handle(async (req) => {
   const comment = str(body.comment, 500)
   if (!name || !phone || !address) throw new HttpError(400, 'missing_fields')
   // Admin karta raqamini kiritgan bo'lsa, to'lov cheki majburiy
-  const payment = await getPayment()
+  const country = asCountry(body.country)
+  const payment = (await getPayments())[country]
   if (payment.card_number && !body.receipt) throw new HttpError(400, 'receipt_required')
   const receipt = body.receipt ? decodeImage(body.receipt) : null
 
@@ -45,11 +47,11 @@ export const POST = handle(async (req) => {
   if (!wanted.size) throw new HttpError(400, 'empty_cart')
 
   const products = check<ProductRow[]>(
-    await db.from('shop_products').select('id,name_uz,name_ru,price,in_stock').in('id', [...wanted.keys()]),
+    await db.from('shop_products').select('id,name_uz,name_ru,price,price_kr,in_stock').in('id', [...wanted.keys()]),
   )
   const items = products
-    .filter((p) => p.in_stock)
-    .map((p) => ({ id: p.id, name_uz: p.name_uz, name_ru: p.name_ru, price: p.price, qty: wanted.get(p.id)! }))
+    .filter((p) => p.in_stock && priceIn(p, country) !== null)
+    .map((p) => ({ id: p.id, name_uz: p.name_uz, name_ru: p.name_ru, price: priceIn(p, country)!, qty: wanted.get(p.id)! }))
   if (!items.length) throw new HttpError(400, 'out_of_stock')
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
 
@@ -63,6 +65,7 @@ export const POST = handle(async (req) => {
       comment,
       items,
       total,
+      country,
     }).select().single(),
   )
 
@@ -73,9 +76,9 @@ export const POST = handle(async (req) => {
     else await db.from('shop_orders').update({ receipt_path: path }).eq('id', order.id)
   }
 
-  const lines = items.map((i) => `• ${escapeHtml(i.name_uz)} × ${i.qty} = ${money(i.price * i.qty)}`).join('\n')
+  const lines = items.map((i) => `• ${escapeHtml(i.name_uz)} × ${i.qty} = ${money(i.price * i.qty, country)}`).join('\n')
   const adminText =
-    `🛒 <b>Yangi buyurtma #${order.id}</b>\n\n${lines}\n\n<b>Jami: ${money(total)}</b>\n\n` +
+    `🛒 <b>Yangi buyurtma #${order.id}</b> ${FLAG[country]}\n\n${lines}\n\n<b>Jami: ${money(total, country)}</b>\n\n` +
     `👤 ${escapeHtml(name)}${user.username ? ` (@${escapeHtml(user.username)})` : ''}\n` +
     `📞 ${escapeHtml(phone)}\n📍 ${escapeHtml(address)}` +
     (comment ? `\n💬 ${escapeHtml(comment)}` : '') +
@@ -83,8 +86,8 @@ export const POST = handle(async (req) => {
   await Promise.all(adminIds().map((id) => (receipt ? sendPhoto(id, receipt, adminText) : sendMessage(id, adminText))))
   await sendMessage(
     user.id,
-    `✅ Buyurtmangiz #${order.id} qabul qilindi. Jami: ${money(total)}\n` +
-      `✅ Ваш заказ #${order.id} принят. Итого: ${money(total).replace("so'm", 'сум')}`,
+    `✅ Buyurtmangiz #${order.id} qabul qilindi. Jami: ${money(total, country)}\n` +
+      `✅ Ваш заказ #${order.id} принят. Итого: ${money(total, country).replace("so'm", 'сум')}`,
   )
 
   return json({ order })

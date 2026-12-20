@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.ts'
 import { Empty, ErrorBox, Loader, StatusBadge } from '../components.tsx'
-import { formatPrice, pick, type Lang } from '../i18n.ts'
+import { FLAGS, formatPrice, pick, type Lang } from '../i18n.ts'
 import { useStore } from '../store.tsx'
 import { getUser, insideTelegram } from '../telegram.ts'
 import type { Order } from '../types.ts'
@@ -49,14 +49,14 @@ export default function Profile() {
         orders.map((o) => (
           <div key={o.id} className="card order">
             <div className="row-between">
-              <b>{t.order} #{o.id}</b>
+              <b>{FLAGS[o.country ?? 'uz']} {t.order} #{o.id}</b>
               <StatusBadge status={o.status} />
             </div>
             <div className="muted small">{new Date(o.created_at).toLocaleString(lang === 'ru' ? 'ru-RU' : 'uz-UZ')}</div>
             <div className="order-items">
               {o.items.map((i) => <div key={i.id}>{pick(i, 'name', lang)} × {i.qty}</div>)}
             </div>
-            <div className="row-between"><span>{t.total}</span><b>{formatPrice(o.total, lang)}</b></div>
+            <div className="row-between"><span>{t.total}</span><b>{formatPrice(o.total, lang, o.country)}</b></div>
           </div>
         ))
       )}

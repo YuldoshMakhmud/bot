@@ -1,5 +1,5 @@
 import { getUser } from './telegram.ts'
-import type { OrderStatus } from './types.ts'
+import type { Country, OrderStatus } from './types.ts'
 
 export type Lang = 'uz' | 'ru'
 
@@ -47,6 +47,14 @@ const uz = {
   fillAll: "Ism, telefon va manzilni to'ldiring",
   openInTelegram: 'Buyurtma berish uchun ilovani Telegram bot orqali oching',
   sum: "so'm",
+  won: '₩',
+  countryUz: "O'zbekiston",
+  countryKr: 'Koreya',
+  priceUz: "Narx O'zbekistonda (so'm)",
+  priceKr: 'Narx Koreyada (₩, won)',
+  priceHint: "Bo'sh qoldirilgan davlatda mahsulot ko'rinmaydi.",
+  needPrice: 'Kamida bitta davlat uchun narx kiriting',
+  emptyCountry: "Bu davlat uchun hozircha mahsulot yo'q",
   products: 'Mahsulotlar',
   categories: 'Kategoriyalar',
   orders: 'Buyurtmalar',
@@ -78,6 +86,7 @@ const uz = {
   notAdmin: "Bu bo'lim faqat adminlar uchun",
   payment: "To'lov",
   payToCard: "To'lov kartasi",
+  payToAccount: "To'lov hisobi",
   payNote: "Jami summani shu kartaga o'tkazing va to'lov chekini (skrinshot) yuklang.",
   copy: 'Nusxalash',
   copied: 'Karta raqami nusxalandi',
@@ -90,7 +99,8 @@ const uz = {
   cardNumber: 'Karta raqami',
   cardType: 'Karta turi (UZCARD, HUMO, VISA...)',
   cardHolder: 'Karta egasi',
-  paymentHint: "Bu karta mijozlarga buyurtma berishda ko'rsatiladi. Bo'sh qoldirsangiz, chek so'ralmaydi.",
+  bankName: 'Bank nomi (masalan: Daegu Bank)',
+  paymentHint: "Mijoz qaysi davlatni tanlagan bo'lsa, o'sha davlat kartasi ko'rsatiladi. Bo'sh qoldirsangiz, chek so'ralmaydi.",
   delivery: 'Yetkazish',
   notAdminHint: "Admin panel botdagi /admin buyrug'i orqali ochiladi.",
   adminPanel: 'Admin panel',
@@ -149,6 +159,14 @@ const ru: Dict = {
   fillAll: 'Заполните имя, телефон и адрес',
   openInTelegram: 'Чтобы оформить заказ, откройте приложение через Telegram бота',
   sum: 'сум',
+  won: '₩',
+  countryUz: 'Узбекистан',
+  countryKr: 'Корея',
+  priceUz: 'Цена в Узбекистане (сум)',
+  priceKr: 'Цена в Корее (₩, вон)',
+  priceHint: 'В стране без цены товар не показывается.',
+  needPrice: 'Укажите цену хотя бы для одной страны',
+  emptyCountry: 'Для этой страны пока нет товаров',
   products: 'Товары',
   categories: 'Категории',
   orders: 'Заказы',
@@ -180,6 +198,7 @@ const ru: Dict = {
   notAdmin: 'Этот раздел только для админов',
   payment: 'Оплата',
   payToCard: 'Карта для оплаты',
+  payToAccount: 'Счёт для оплаты',
   payNote: 'Переведите итоговую сумму на эту карту и загрузите чек (скриншот) об оплате.',
   copy: 'Копировать',
   copied: 'Номер карты скопирован',
@@ -192,7 +211,8 @@ const ru: Dict = {
   cardNumber: 'Номер карты',
   cardType: 'Тип карты (UZCARD, HUMO, VISA...)',
   cardHolder: 'Владелец карты',
-  paymentHint: 'Эта карта показывается клиентам при оформлении заказа. Если оставить пустым, чек не требуется.',
+  bankName: 'Название банка (например: Daegu Bank)',
+  paymentHint: 'Клиенту показывается карта той страны, которую он выбрал. Если оставить пустым, чек не требуется.',
   delivery: 'Доставка',
   notAdminHint: 'Админ-панель открывается командой /admin в боте.',
   adminPanel: 'Админ-панель',
@@ -213,9 +233,12 @@ export function initialLang(): Lang {
   return getUser()?.language_code === 'ru' ? 'ru' : 'uz'
 }
 
-export function formatPrice(n: number, lang: Lang) {
-  return `${Math.round(n).toLocaleString('ru-RU')} ${dicts[lang].sum}`
+export function formatPrice(n: number, lang: Lang, country: Country = 'uz') {
+  const v = Math.round(n).toLocaleString('ru-RU')
+  return country === 'kr' ? `${v} ${dicts[lang].won}` : `${v} ${dicts[lang].sum}`
 }
+
+export const FLAGS: Record<Country, string> = { uz: '🇺🇿', kr: '🇰🇷' }
 
 /** Bazadagi ikki tilli maydondan kerakli tildagisini oladi. */
 export function pick<T extends Record<string, unknown>>(row: T, field: string, lang: Lang): string {

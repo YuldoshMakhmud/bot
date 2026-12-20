@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.ts'
 import { Empty, ErrorBox, Loader, StatusBadge, Thumb } from '../components.tsx'
 import { IconTrash } from '../icons.tsx'
-import { formatPrice, pick } from '../i18n.ts'
+import { FLAGS, formatPrice, pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { confirmAction, haptic } from '../telegram.ts'
-import type { Category, Order, OrderStatus, PaymentSettings, Product } from '../types.ts'
+import type { Category, Country, Order, OrderStatus, PaymentSettings, Product } from '../types.ts'
 
 type Section = 'orders' | 'products' | 'categories' | 'payment'
 
@@ -69,12 +69,12 @@ function OrdersAdmin() {
       {failed ? <ErrorBox onRetry={load} /> : !orders ? <Loader /> : orders.length === 0 ? <Empty title={t.noOrders} /> : (
         orders.map((o) => (
           <div key={o.id} className="card order">
-            <div className="row-between"><b>#{o.id}</b><StatusBadge status={o.status} /></div>
+            <div className="row-between"><b>{FLAGS[o.country ?? 'uz']} #{o.id}</b><StatusBadge status={o.status} /></div>
             <div className="muted small">{new Date(o.created_at).toLocaleString(lang === 'ru' ? 'ru-RU' : 'uz-UZ')}</div>
             <div className="order-items">
-              {o.items.map((i) => <div key={i.id}>{pick(i, 'name', lang)} × {i.qty} — {formatPrice(i.price * i.qty, lang)}</div>)}
+              {o.items.map((i) => <div key={i.id}>{pick(i, 'name', lang)} × {i.qty} — {formatPrice(i.price * i.qty, lang, o.country)}</div>)}
             </div>
-            <div className="row-between"><span>{t.total}</span><b>{formatPrice(o.total, lang)}</b></div>
+            <div className="row-between"><span>{t.total}</span><b>{formatPrice(o.total, lang, o.country)}</b></div>
             <div className="contact">
               <div>👤 {o.customer_name}{o.tg_username && <> · <a href={`https://t.me/${o.tg_username}`}>@{o.tg_username}</a></>}</div>
               <div>📞 <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a></div>
@@ -125,7 +125,9 @@ function ProductsAdmin() {
               <div className="cart-thumb"><Thumb src={p.image_url} alt="" /></div>
               <div className="cart-info">
                 <div className="product-name">{pick(p, 'name', lang)}</div>
-                <div className="price">{formatPrice(p.price, lang)}</div>
+                <div className="price">
+                  {[p.price !== null && `${FLAGS.uz} ${formatPrice(p.price, lang, 'uz')}`, p.price_kr !== null && `${FLAGS.kr} ${formatPrice(p.price_kr, lang, 'kr')}`].filter(Boolean).join('  ·  ')}
+                </div>
                 {!p.in_stock && <span className="badge badge-cancelled">{t.outOfStock}</span>}
               </div>
             </div>
@@ -202,24 +204,36 @@ function CategoryRow({ c, onSave, onDelete }: { c: Category; onSave: (c: Categor
 }
 
 function PaymentAdmin() {
-  const { t, toast } = useStore()
-  const [p, setP] = useState<PaymentSettings | null>(null)
+  const { t } = useStore()
+  const [all, setAll] = useState<Record<Country, PaymentSettings> | null>(null)
   const [failed, setFailed] = useState(false)
-  const [busy, setBusy] = useState(false)
 
   const load = useCallback(() => {
     setFailed(false)
-    api.settings().then((d) => setP(d.payment)).catch(() => setFailed(true))
+    api.settings().then((d) => setAll(d.payments)).catch(() => setFailed(true))
   }, [])
   useEffect(load, [load])
 
   if (failed) return <ErrorBox onRetry={load} />
-  if (!p) return <Loader />
+  if (!all) return <Loader />
+  return (
+    <>
+      <p className="muted small">{t.paymentHint}</p>
+      <PaymentCardForm country="uz" title={`${FLAGS.uz} ${t.countryUz}`} initial={all.uz} />
+      <PaymentCardForm country="kr" title={`${FLAGS.kr} ${t.countryKr}`} initial={all.kr} />
+    </>
+  )
+}
+
+function PaymentCardForm({ country, title, initial }: { country: Country; title: string; initial: PaymentSettings }) {
+  const { t, toast } = useStore()
+  const [p, setP] = useState(initial)
+  const [busy, setBusy] = useState(false)
 
   async function save() {
     setBusy(true)
     try {
-      setP((await api.admin.savePayment(p!)).payment)
+      setP((await api.admin.savePayment(country, p)).payment)
       haptic('medium')
       toast(t.saved)
     } catch {
@@ -231,13 +245,12 @@ function PaymentAdmin() {
 
   return (
     <div className="card form">
-      <b>{t.payToCard}</b>
-      <p className="muted small">{t.paymentHint}</p>
+      <b>{title}</b>
       <label>{t.cardNumber}
-        <input value={p.card_number} inputMode="numeric" placeholder="8600 0000 0000 0000"
+        <input value={p.card_number} inputMode="numeric" placeholder={country === 'kr' ? '000-0000-0000-00' : '8600 0000 0000 0000'}
           onChange={(e) => setP({ ...p, card_number: e.target.value })} />
       </label>
-      <label>{t.cardType}<input value={p.card_type} onChange={(e) => setP({ ...p, card_type: e.target.value })} /></label>
+      <label>{country === 'kr' ? t.bankName : t.cardType}<input value={p.card_type} onChange={(e) => setP({ ...p, card_type: e.target.value })} /></label>
       <label>{t.cardHolder}<input value={p.card_holder} onChange={(e) => setP({ ...p, card_holder: e.target.value })} /></label>
       <button className="btn" disabled={busy} onClick={save}>{t.save}</button>
     </div>

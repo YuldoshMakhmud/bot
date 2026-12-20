@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api } from './api.ts'
-import { dicts, initialLang, type Lang } from './i18n.ts'
-import { insideTelegram } from './telegram.ts'
-import type { Category, Product } from './types.ts'
+import { dicts, formatPrice, initialLang, type Lang } from './i18n.ts'
+import { getUser, insideTelegram } from './telegram.ts'
+import type { Category, Country, Product } from './types.ts'
 
 type Cart = Record<number, number> // productId -> soni
 
@@ -18,6 +18,14 @@ type Store = {
   setQty: (id: number, qty: number) => void
   clearCart: () => void
   cartCount: number
+  country: Country
+  setCountry: (c: Country) => void
+  /** Mahsulotning tanlangan davlatdagi narxi (null = sotilmaydi) */
+  priceOf: (p: Product) => number | null
+  /** Narxni tanlangan davlat valyutasida yozadi */
+  money: (n: number) => string
+  /** Tanlangan davlatda sotiladigan mahsulotlar */
+  available: Product[]
   isAdmin: boolean | null // null = hali tekshirilmoqda
   toast: (text: string) => void
 }
@@ -32,6 +40,13 @@ export function useStore() {
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang)
+  const [country, setCountryState] = useState<Country>(() => {
+    try {
+      const c = localStorage.getItem('country')
+      if (c === 'uz' || c === 'kr') return c
+    } catch { /* */ }
+    return getUser()?.language_code === 'ko' ? 'kr' : 'uz'
+  })
   const [categories, setCategories] = useState<Category[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [catalogState, setCatalogState] = useState<Store['catalogState']>('loading')
@@ -71,12 +86,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [toastText])
 
   const value = useMemo<Store>(() => {
-    // Savatda faqat hozir katalogda bor mahsulotlar hisoblanadi.
-    const known = new Set(products.map((p) => p.id))
+    const priceOf = (p: Product) => (country === 'kr' ? p.price_kr : p.price)
+    const available = products.filter((p) => priceOf(p) !== null)
+    // Savatda faqat tanlangan davlatda sotiladigan mahsulotlar hisoblanadi.
+    const known = new Set(available.map((p) => p.id))
     const cartCount = Object.entries(cart)
       .filter(([id]) => catalogState !== 'ready' || known.has(Number(id)))
       .reduce((s, [, q]) => s + q, 0)
     return {
+      country,
+      setCountry: (c) => {
+        try { localStorage.setItem('country', c) } catch { /* */ }
+        setCountryState(c)
+      },
+      priceOf,
+      money: (n) => formatPrice(n, lang, country),
+      available,
       lang,
       setLang: (l) => {
         localStorage.setItem('lang', l)
@@ -100,7 +125,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isAdmin,
       toast: setToastText,
     }
-  }, [lang, categories, products, catalogState, reloadCatalog, cart, isAdmin])
+  }, [country, lang, categories, products, catalogState, reloadCatalog, cart, isAdmin])
 
   return (
     <Ctx.Provider value={value}>

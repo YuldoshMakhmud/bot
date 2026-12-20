@@ -1,5 +1,7 @@
 import { IconImage } from './icons.tsx'
+import { FLAGS } from './i18n.ts'
 import { useStore } from './store.tsx'
+import type { Country } from './types.ts'
 import { haptic } from './telegram.ts'
 
 export function Thumb({ src, alt }: { src: string | null; alt: string }) {
@@ -65,4 +67,20 @@ export function Empty({ title, hint, action }: { title: string; hint?: string; a
 export function StatusBadge({ status }: { status: keyof ReturnType<typeof useStore>['t']['statuses'] }) {
   const { t } = useStore()
   return <span className={`badge badge-${status}`}>{t.statuses[status]}</span>
+}
+
+/** Tepadagi davlat tanlash: O'zbekiston / Koreya */
+export function CountrySwitch() {
+  const { country, setCountry, t } = useStore()
+  const items: [Country, string][] = [['uz', t.countryUz], ['kr', t.countryKr]]
+  return (
+    <div className="country-switch" role="tablist">
+      {items.map(([c, label]) => (
+        <button key={c} role="tab" aria-selected={country === c} className={country === c ? 'active' : ''}
+          onClick={() => { haptic('light'); setCountry(c) }}>
+          <span className="flag">{FLAGS[c]}</span> {label}
+        </button>
+      ))}
+    </div>
+  )
 }

@@ -41,8 +41,8 @@ if (import.meta.env.VITE_DEMO) {
     { id: 2, name_uz: 'Kiyim', name_ru: 'Одежда', sort: 1 },
     { id: 3, name_uz: 'Aksessuar', name_ru: 'Аксессуары', sort: 2 },
   ]
-  const P = (id: number, category_id: number, name_uz: string, name_ru: string, price: number, image_url: string, d_uz: string, d_ru: string) => ({
-    id, category_id, name_uz, name_ru, price, image_url, in_stock: true, description_uz: d_uz, description_ru: d_ru,
+  const P = (id: number, category_id: number, name_uz: string, name_ru: string, price: number | null, image_url: string, d_uz: string, d_ru: string, price_kr: number | null = price === null ? null : Math.round(price / 9.6 / 100) * 100) => ({
+    id, category_id, name_uz, name_ru, price, price_kr, image_url, in_stock: true, description_uz: d_uz, description_ru: d_ru,
   })
   const products = [
     P(1, 1, 'Krossovka Runner', 'Кроссовки Runner', 459000, art('#f2f2f4', '#ff6a13', shoe), "Yengil va qulay yugurish krossovkasi. O'lchamlar: 39–45.", 'Лёгкие и удобные беговые кроссовки. Размеры: 39–45.'),
@@ -50,7 +50,7 @@ if (import.meta.env.VITE_DEMO) {
     P(3, 2, 'Paxta futbolka', 'Хлопковая футболка', 129000, art('#f2f2f4', '#4f7cff', shirt), "100% paxta. O'lchamlar S–XL.", '100% хлопок. Размеры S–XL.'),
     P(4, 3, 'Ryukzak City', 'Рюкзак City', 279000, art('#f2f2f4', '#2f9e6e', bag), 'Noutbuk uchun bo‘limi bor.', 'С отделением для ноутбука.'),
     P(5, 3, 'Kepka Sport', 'Кепка Sport', 89000, art('#f2f2f4', '#e5484d', cap), '', ''),
-    P(6, 3, 'Soat Smart', 'Часы Smart', 699000, art('#f2f2f4', '#121212', watch), "Qadam, yurak urishi va uyqu nazorati.", 'Шаги, пульс и контроль сна.'),
+    P(6, 3, 'Soat Smart', 'Часы Smart', null, art('#f2f2f4', '#121212', watch), "Qadam, yurak urishi va uyqu nazorati. Faqat Koreyada.", 'Шаги, пульс и контроль сна. Только в Корее.', 79000),
   ]
   type Order = Record<string, unknown> & { id: number; status: string }
   const orders: Order[] = [
@@ -62,7 +62,10 @@ if (import.meta.env.VITE_DEMO) {
     },
   ]
   let nextId = 13
-  let payment = { card_number: '8600 1234 5678 9012', card_type: 'UZCARD', card_holder: 'Mahmud Y.' }
+  const payments: Record<string, unknown> = {
+    uz: { card_number: '8600 1234 5678 9012', card_type: 'UZCARD', card_holder: 'Mahmud Y.' },
+    kr: { card_number: '508-1329-6462-8', card_type: 'Daegu Bank', card_holder: 'Yuldoshev' },
+  }
 
   const realFetch = window.fetch.bind(window)
   window.fetch = async (input, init) => {
@@ -76,10 +79,10 @@ if (import.meta.env.VITE_DEMO) {
       case '/api/catalog':
         return ok({ categories, products: products.filter((p) => p.in_stock) })
       case '/api/settings':
-        return ok({ payment })
+        return ok({ payments })
       case '/api/admin/settings':
-        payment = body.payment
-        return ok({ payment })
+        payments[body.country] = body.payment
+        return ok({ payment: body.payment })
       case '/api/me':
         return ok({ isAdmin: true })
       case '/api/orders':
@@ -87,11 +90,11 @@ if (import.meta.env.VITE_DEMO) {
         if (method === 'POST') {
           const items = (body.items as { id: number; qty: number }[]).map((i) => {
             const p = products.find((x) => x.id === i.id)!
-            return { id: p.id, name_uz: p.name_uz, name_ru: p.name_ru, price: p.price, qty: i.qty }
+            return { id: p.id, name_uz: p.name_uz, name_ru: p.name_ru, price: (body.country === 'kr' ? p.price_kr : p.price) ?? 0, qty: i.qty }
           })
           const order = {
             id: nextId++, tg_user_id: 1, tg_username: 'demo', customer_name: body.name, phone: body.phone,
-            address: body.address, comment: body.comment, items, status: 'new', receipt_url: body.receipt ?? null, created_at: new Date().toISOString(),
+            address: body.address, comment: body.comment, items, status: 'new', receipt_url: body.receipt ?? null, country: body.country, created_at: new Date().toISOString(),
             total: items.reduce((s, i) => s + i.price * i.qty, 0),
           }
           orders.unshift(order)

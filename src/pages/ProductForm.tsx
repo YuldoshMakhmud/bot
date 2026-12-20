@@ -9,7 +9,7 @@ import type { Product } from '../types.ts'
 
 const EMPTY: Partial<Product> = {
   name_uz: '', name_ru: '', description_uz: '', description_ru: '',
-  price: 0, image_url: null, in_stock: true, category_id: null,
+  price: null, price_kr: null, image_url: null, in_stock: true, category_id: null,
 }
 
 export default function ProductForm({ product, onSaved }: { product?: Product; onSaved: () => void }) {
@@ -62,7 +62,9 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
     }
   }
 
-  const valid = p.name_uz?.trim() && p.name_ru?.trim() && Number(p.price) >= 0
+  const hasPrice = p.price != null || p.price_kr != null
+  const valid = p.name_uz?.trim() && p.name_ru?.trim() && hasPrice
+  const priceInput = (v: string) => (v.trim() === '' ? null : Math.max(0, Math.round(Number(v))))
 
   return (
     <form className="page" onSubmit={save}>
@@ -77,7 +79,11 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
         </div>
         <label>{t.nameUz}<input value={p.name_uz} onChange={(e) => set('name_uz', e.target.value)} /></label>
         <label>{t.nameRu}<input value={p.name_ru} onChange={(e) => set('name_ru', e.target.value)} /></label>
-        <label>{t.price}<input type="number" inputMode="numeric" min={0} value={p.price || ''} onChange={(e) => set('price', Number(e.target.value))} /></label>
+        <div className="price-pair">
+          <label>🇺🇿 {t.priceUz}<input type="number" inputMode="numeric" min={0} value={p.price ?? ''} onChange={(e) => set('price', priceInput(e.target.value))} /></label>
+          <label>🇰🇷 {t.priceKr}<input type="number" inputMode="numeric" min={0} value={p.price_kr ?? ''} onChange={(e) => set('price_kr', priceInput(e.target.value))} /></label>
+          <span className={hasPrice ? 'muted small' : 'small warn'}>{hasPrice ? t.priceHint : t.needPrice}</span>
+        </div>
         <label>{t.category}
           <select value={p.category_id ?? ''} onChange={(e) => set('category_id', e.target.value ? Number(e.target.value) : null)}>
             <option value="">{t.noCategory}</option>

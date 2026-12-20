@@ -69,3 +69,18 @@ alter table shop_products alter column price drop not null;
 alter table shop_products add column if not exists price_kr bigint check (price_kr >= 0);
 alter table shop_orders add column if not exists country text not null default 'uz' check (country in ('uz', 'kr'));
 -- To'lov kartalari: shop_settings dagi payment_uz va payment_kr kalitlari.
+
+-- Bosh sahifadagi aylanib turadigan bannerlar (admin paneldan boshqariladi).
+-- country null = ikkala davlatda ko'rinadi; category_id bo'lsa, bosilganda shu kategoriya ochiladi.
+create table if not exists shop_banners (
+  id bigint generated always as identity primary key,
+  image_url text not null,
+  title_uz text not null default '',
+  title_ru text not null default '',
+  category_id bigint references shop_categories(id) on delete set null,
+  country text check (country in ('uz', 'kr')),
+  sort int not null default 0,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table shop_banners enable row level security;

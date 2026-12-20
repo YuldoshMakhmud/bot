@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Empty, ErrorBox, Loader, QtyControl, Thumb } from '../components.tsx'
 import { IconSearch } from '../icons.tsx'
 import { pick } from '../i18n.ts'
-import { CountrySwitch } from '../components.tsx'
+import { BannerCarousel, CountrySwitch } from '../components.tsx'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { getUser } from '../telegram.ts'
@@ -13,7 +13,7 @@ function greeting(t: ReturnType<typeof useStore>['t']) {
 }
 
 export default function Catalog() {
-  const { t, lang, categories, available: products, catalogState, reloadCatalog, priceOf, money } = useStore()
+  const { t, lang, categories, banners, available: products, catalogState, reloadCatalog, priceOf, money } = useStore()
   const { push, setTab } = useNav()
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState<number | null>(null)
@@ -33,7 +33,9 @@ export default function Catalog() {
   if (catalogState === 'error') return <ErrorBox onRetry={reloadCatalog} />
 
   const usedCats = categories.filter((c) => products.some((p) => p.category_id === c.id))
-  const featured = !query && cat === null ? products.find((p) => p.image_url) : undefined
+  const showTop = !query && cat === null
+  // Admin banner qo'shmagan bo'lsa, eng yangi mahsulot banner bo'ladi
+  const featured = showTop && !banners.length ? products.find((p) => p.image_url) : undefined
   const name = user?.first_name ?? t.guest
 
   return (
@@ -58,6 +60,8 @@ export default function Catalog() {
           <IconSearch />
         </button>
       </div>
+
+      {showTop && banners.length > 0 && <BannerCarousel onOpenCategory={(id) => setCat(id)} />}
 
       {featured && (
         <div className="banner" onClick={() => push({ name: 'product', id: featured.id })}>

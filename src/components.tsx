@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { IconImage } from './icons.tsx'
-import { FLAGS } from './i18n.ts'
+import { FLAGS, pick } from './i18n.ts'
 import { useStore } from './store.tsx'
 import type { Country } from './types.ts'
 import { haptic } from './telegram.ts'
@@ -81,6 +82,69 @@ export function CountrySwitch() {
           <span className="flag">{FLAGS[c]}</span> {label}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** Bosh sahifadagi aylanib turadigan bannerlar (4 soniyada bir almashadi, barmoq bilan suriladi). */
+export function BannerCarousel({ onOpenCategory }: { onOpenCategory: (id: number) => void }) {
+  const { banners, lang } = useStore()
+  const ref = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+  const paused = useRef(false)
+
+  // Hozir qaysi slayd ko'rinayotganini kuzatish
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const onScroll = () => setIndex(Math.round(el.scrollLeft / el.clientWidth))
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Avtomatik aylanish
+  useEffect(() => {
+    if (banners.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => {
+      const el = ref.current
+      if (!el || paused.current) return
+      const next = (Math.round(el.scrollLeft / el.clientWidth) + 1) % banners.length
+      el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' })
+    }, 4000)
+    return () => clearInterval(id)
+  }, [banners.length])
+
+  const go = (i: number) => ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: 'smooth' })
+
+  return (
+    <div className="carousel">
+      <div
+        className="carousel-track"
+        ref={ref}
+        onPointerDown={() => (paused.current = true)}
+        onPointerUp={() => setTimeout(() => (paused.current = false), 3000)}
+      >
+        {banners.map((b) => {
+          const title = pick(b, 'title', lang)
+          return (
+            <div
+              key={b.id}
+              className={b.category_id ? 'slide clickable' : 'slide'}
+              onClick={() => { if (b.category_id) { haptic('light'); onOpenCategory(b.category_id) } }}
+            >
+              <img src={b.image_url} alt={title} draggable={false} />
+              {title && <div className="slide-title">{title}</div>}
+            </div>
+          )
+        })}
+      </div>
+      {banners.length > 1 && (
+        <div className="dots">
+          {banners.map((b, i) => (
+            <button key={b.id} className={i === index ? 'active' : ''} onClick={() => go(i)} aria-label={String(i + 1)} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

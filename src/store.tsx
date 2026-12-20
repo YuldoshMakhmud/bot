@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { api } from './api.ts'
 import { dicts, formatPrice, initialLang, type Lang } from './i18n.ts'
 import { getUser, insideTelegram } from './telegram.ts'
-import type { Category, Country, Product } from './types.ts'
+import type { Banner, Category, Country, Product } from './types.ts'
 
 type Cart = Record<number, number> // productId -> soni
 
@@ -11,6 +11,8 @@ type Store = {
   setLang: (l: Lang) => void
   t: (typeof dicts)['uz']
   categories: Category[]
+  /** Tanlangan davlatdagi faol bannerlar */
+  banners: Banner[]
   products: Product[]
   catalogState: 'loading' | 'ready' | 'error'
   reloadCatalog: () => void
@@ -49,6 +51,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   })
   const [categories, setCategories] = useState<Category[]>([])
   const [products, setProducts] = useState<Product[]>([])
+  const [allBanners, setBanners] = useState<Banner[]>([])
   const [catalogState, setCatalogState] = useState<Store['catalogState']>('loading')
   const [cart, setCart] = useState<Cart>(() => {
     try {
@@ -66,6 +69,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then((d) => {
         setCategories(d.categories)
         setProducts(d.products)
+        setBanners(d.banners ?? [])
         setCatalogState('ready')
       })
       .catch(() => setCatalogState('error'))
@@ -109,6 +113,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       t: dicts[lang],
       categories,
+      banners: allBanners.filter((b) => !b.country || b.country === country),
       products,
       catalogState,
       reloadCatalog,
@@ -125,7 +130,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isAdmin,
       toast: setToastText,
     }
-  }, [country, lang, categories, products, catalogState, reloadCatalog, cart, isAdmin])
+  }, [country, lang, categories, allBanners, products, catalogState, reloadCatalog, cart, isAdmin])
 
   return (
     <Ctx.Provider value={value}>

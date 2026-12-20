@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api } from '../api.ts'
+import { api, resizeImage } from '../api.ts'
 import { Empty, ErrorBox, Loader, StatusBadge, Thumb } from '../components.tsx'
 import { IconTrash } from '../icons.tsx'
 import { FLAGS, formatPrice, pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { confirmAction, haptic } from '../telegram.ts'
-import type { Category, Country, Order, OrderStatus, PaymentSettings, Product } from '../types.ts'
+import type { Banner, Category, Country, Order, OrderStatus, PaymentSettings, Product } from '../types.ts'
 
-type Section = 'orders' | 'products' | 'categories' | 'payment'
+type Section = 'orders' | 'products' | 'categories' | 'banners' | 'payment'
 
 export default function Admin() {
   const { t, isAdmin } = useStore()
@@ -20,13 +20,14 @@ export default function Admin() {
     <div className="page">
       <h1 className="admin-title">{t.adminPanel}</h1>
       <div className="segmented wide">
-        {(['orders', 'products', 'categories', 'payment'] as Section[]).map((s) => (
+        {(['orders', 'products', 'categories', 'banners', 'payment'] as Section[]).map((s) => (
           <button key={s} className={section === s ? 'active' : ''} onClick={() => setSection(s)}>{t[s]}</button>
         ))}
       </div>
       {section === 'orders' && <OrdersAdmin />}
       {section === 'products' && <ProductsAdmin />}
       {section === 'categories' && <CategoriesAdmin />}
+      {section === 'banners' && <BannersAdmin />}
       {section === 'payment' && <PaymentAdmin />}
     </div>
   )
@@ -254,5 +255,116 @@ function PaymentCardForm({ country, title, initial }: { country: Country; title:
       <label>{t.cardHolder}<input value={p.card_holder} onChange={(e) => setP({ ...p, card_holder: e.target.value })} /></label>
       <button className="btn" disabled={busy} onClick={save}>{t.save}</button>
     </div>
+  )
+}
+
+const EMPTY_BANNER: Partial<Banner> = { image_url: '', title_uz: '', title_ru: '', category_id: null, country: null, sort: 0, active: true }
+
+function BannersAdmin() {
+  const { t, lang, categories, reloadCatalog, toast } = useStore()
+  const [list, setList] = useState<Banner[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [draft, setDraft] = useState<Partial<Banner>>(EMPTY_BANNER)
+  const [uploading, setUploading] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  const load = useCallback(() => {
+    setFailed(false)
+    api.admin.banners().then((d) => setList(d.banners)).catch(() => setFailed(true))
+  }, [])
+  useEffect(load, [load])
+
+  async function upload(file?: File) {
+    if (!file) return
+    setUploading(true)
+    try {
+      const { url } = await api.admin.upload(await resizeImage(file, 1600))
+      setDraft((d) => ({ ...d, image_url: url }))
+    } catch {
+      toast(t.error)
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  async function save(b: Partial<Banner>) {
+    setBusy(true)
+    try {
+      await api.admin.saveBanner(b)
+      if (!b.id) setDraft(EMPTY_BANNER)
+      load()
+      reloadCatalog()
+      haptic('medium')
+      toast(t.saved)
+    } catch {
+      toast(t.error)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function remove(b: Banner) {
+    if (!(await confirmAction(t.confirmDelete))) return
+    try {
+      await api.admin.deleteBanner(b.id)
+      load()
+      reloadCatalog()
+      toast(t.deleted)
+    } catch {
+      toast(t.error)
+    }
+  }
+
+  const countryLabel = (c: Country | null) => (c ? `${FLAGS[c]} ${c === 'uz' ? t.countryUz : t.countryKr}` : t.bothCountries)
+
+  return (
+    <>
+      <div className="card form">
+        <b>{t.newBanner}</b>
+        <label className="banner-preview file-btn">
+          {draft.image_url ? <img src={draft.image_url} alt="" /> : <span>{uploading ? t.uploading : t.bannerImage}</span>}
+          <input type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0])} />
+        </label>
+        <label>{t.titleUz}<input value={draft.title_uz} onChange={(e) => setDraft({ ...draft, title_uz: e.target.value })} /></label>
+        <label>{t.titleRu}<input value={draft.title_ru} onChange={(e) => setDraft({ ...draft, title_ru: e.target.value })} /></label>
+        <label>{t.openCategory}
+          <select value={draft.category_id ?? ''} onChange={(e) => setDraft({ ...draft, category_id: e.target.value ? Number(e.target.value) : null })}>
+            <option value="">{t.noLink}</option>
+            {categories.map((c) => <option key={c.id} value={c.id}>{pick(c, 'name', lang)}</option>)}
+          </select>
+        </label>
+        <label>{t.showIn}
+          <select value={draft.country ?? ''} onChange={(e) => setDraft({ ...draft, country: (e.target.value || null) as Country | null })}>
+            <option value="">{t.bothCountries}</option>
+            <option value="uz">{countryLabel('uz')}</option>
+            <option value="kr">{countryLabel('kr')}</option>
+          </select>
+        </label>
+        <button className="btn" disabled={busy || uploading || !draft.image_url} onClick={() => save(draft)}>{t.add}</button>
+      </div>
+
+      {failed ? <ErrorBox onRetry={load} /> : !list ? <Loader /> : list.length === 0 ? (
+        <p className="muted small">{t.noBanners}</p>
+      ) : (
+        <div className="card list">
+          {list.map((b) => (
+            <div key={b.id} className={b.active ? 'banner-admin' : 'banner-admin off'}>
+              <img src={b.image_url} alt="" />
+              <div className="row-between">
+                <span className="small">
+                  {pick(b, 'title', lang) || '—'} · {countryLabel(b.country)}
+                  {b.category_id && ` · ${pick(categories.find((c) => c.id === b.category_id) ?? { name_uz: '' }, 'name', lang)}`}
+                </span>
+                <span className={b.active ? 'badge badge-done' : 'badge badge-cancelled'}>{b.active ? t.active : t.hidden}</span>
+              </div>
+              <div className="row-actions">
+                <button className="btn btn-ghost btn-sm" onClick={() => save({ ...b, active: !b.active })}>{b.active ? t.hide : t.show}</button>
+                <button className="icon-btn" onClick={() => remove(b)} aria-label={t.delete}><IconTrash /></button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
   )
 }

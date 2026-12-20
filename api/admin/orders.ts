@@ -8,7 +8,17 @@ export const GET = handle(async (req) => {
   const status = new URL(req.url).searchParams.get('status')
   let q = db.from('shop_orders').select('*').order('created_at', { ascending: false }).limit(200)
   if (status && (STATUSES as readonly string[]).includes(status)) q = q.eq('status', status)
-  return json({ orders: check(await q) })
+  const orders = check<OrderRow[]>(await q)
+  // Chek rasmlari yopiq bucket'da: admin uchun 1 soatlik havola
+  const paths = orders.map((o) => o.receipt_path).filter((p): p is string => !!p)
+  const urls = new Map<string, string>()
+  if (paths.length) {
+    const { data } = await db.storage.from('shop-receipts').createSignedUrls(paths, 3600)
+    for (const d of data ?? []) if (d.path && d.signedUrl) urls.set(d.path, d.signedUrl)
+  }
+  return json({
+    orders: orders.map(({ receipt_path, ...o }) => ({ ...o, receipt_url: receipt_path ? urls.get(receipt_path) ?? null : null })),
+  })
 })
 
 // Buyurtma holatini o'zgartirish va mijozga xabar yuborish.

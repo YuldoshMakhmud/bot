@@ -49,6 +49,9 @@ Keyin har safar GitHub'dagi `main` o'zgarsa, Vercel o'zi yangilaydi.
 - Botga `/admin` yozing: faqat sizga (`ADMIN_IDS`) **Admin panelni ochish** tugmasi chiqadi.
   Boshqa odam yozsa, "faqat adminlar uchun" javobi oladi.
 - Admin panelda avval kategoriya, keyin mahsulot qo'shing.
+- Admin panel → **To'lov** bo'limida karta raqami, turi (UZCARD/HUMO) va egasini yozing.
+  Mijoz buyurtma berayotganda shu kartani ko'radi, pulni o'tkazadi va chek rasmini yuklaydi.
+  Chek buyurtma xabari bilan birga botga keladi va admin panelda buyurtma ichida ko'rinadi.
 - Boshqa telefondan buyurtma berib ko'ring: buyurtma botga xabar bo'lib keladi.
 
 ## Muammo bo'lsa

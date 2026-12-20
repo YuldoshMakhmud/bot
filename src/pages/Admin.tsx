@@ -6,9 +6,9 @@ import { formatPrice, pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { confirmAction, haptic } from '../telegram.ts'
-import type { Category, Order, OrderStatus, Product } from '../types.ts'
+import type { Category, Order, OrderStatus, PaymentSettings, Product } from '../types.ts'
 
-type Section = 'orders' | 'products' | 'categories'
+type Section = 'orders' | 'products' | 'categories' | 'payment'
 
 export default function Admin() {
   const { t, isAdmin } = useStore()
@@ -20,13 +20,14 @@ export default function Admin() {
     <div className="page">
       <h1 className="admin-title">{t.adminPanel}</h1>
       <div className="segmented wide">
-        {(['orders', 'products', 'categories'] as Section[]).map((s) => (
+        {(['orders', 'products', 'categories', 'payment'] as Section[]).map((s) => (
           <button key={s} className={section === s ? 'active' : ''} onClick={() => setSection(s)}>{t[s]}</button>
         ))}
       </div>
       {section === 'orders' && <OrdersAdmin />}
       {section === 'products' && <ProductsAdmin />}
       {section === 'categories' && <CategoriesAdmin />}
+      {section === 'payment' && <PaymentAdmin />}
     </div>
   )
 }
@@ -80,6 +81,13 @@ function OrdersAdmin() {
               <div>📍 {o.address}</div>
               {o.comment && <div>💬 {o.comment}</div>}
             </div>
+            {o.receipt_url ? (
+              <a className="receipt-link" href={o.receipt_url} target="_blank" rel="noreferrer">
+                <img className="receipt-thumb" src={o.receipt_url} alt={t.receipt} /> {t.viewReceipt}
+              </a>
+            ) : (
+              <div className="muted small">🧾 {t.noReceipt}</div>
+            )}
             <select value={o.status} onChange={(e) => change(o, e.target.value as OrderStatus)}>
               {STATUSES.map((s) => <option key={s} value={s}>{t.statuses[s]}</option>)}
             </select>
@@ -189,6 +197,49 @@ function CategoryRow({ c, onSave, onDelete }: { c: Category; onSave: (c: Categor
       ) : (
         <button className="icon-btn" onClick={() => onDelete(c)} aria-label={t.delete}><IconTrash /></button>
       )}
+    </div>
+  )
+}
+
+function PaymentAdmin() {
+  const { t, toast } = useStore()
+  const [p, setP] = useState<PaymentSettings | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  const load = useCallback(() => {
+    setFailed(false)
+    api.settings().then((d) => setP(d.payment)).catch(() => setFailed(true))
+  }, [])
+  useEffect(load, [load])
+
+  if (failed) return <ErrorBox onRetry={load} />
+  if (!p) return <Loader />
+
+  async function save() {
+    setBusy(true)
+    try {
+      setP((await api.admin.savePayment(p!)).payment)
+      haptic('medium')
+      toast(t.saved)
+    } catch {
+      toast(t.error)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="card form">
+      <b>{t.payToCard}</b>
+      <p className="muted small">{t.paymentHint}</p>
+      <label>{t.cardNumber}
+        <input value={p.card_number} inputMode="numeric" placeholder="8600 0000 0000 0000"
+          onChange={(e) => setP({ ...p, card_number: e.target.value })} />
+      </label>
+      <label>{t.cardType}<input value={p.card_type} onChange={(e) => setP({ ...p, card_type: e.target.value })} /></label>
+      <label>{t.cardHolder}<input value={p.card_holder} onChange={(e) => setP({ ...p, card_holder: e.target.value })} /></label>
+      <button className="btn" disabled={busy} onClick={save}>{t.save}</button>
     </div>
   )
 }

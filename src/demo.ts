@@ -1,0 +1,134 @@
+// DEMO rejim: `npm run build:demo`. Server va Telegram'siz, namunaviy ma'lumotlar bilan ishlaydi.
+// Oddiy build'da bu fayl hech narsa qilmaydi.
+
+if (import.meta.env.VITE_DEMO) {
+  // Sandbox ichida localStorage xato berishi mumkin
+  try {
+    localStorage.getItem('x')
+  } catch {
+    const m = new Map<string, string>()
+    Object.defineProperty(window, 'localStorage', {
+      value: { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => m.set(k, v), removeItem: (k: string) => m.delete(k) },
+    })
+  }
+
+  const noop = () => {}
+  window.Telegram = {
+    WebApp: {
+      initData: 'demo',
+      initDataUnsafe: { user: { id: 1, first_name: 'Mahmud', username: 'demo' } },
+      colorScheme: 'light',
+      ready: noop,
+      expand: noop,
+      close: noop,
+    },
+  }
+
+  const art = (bg: string, fg: string, shape: string) =>
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/>` +
+        `<g fill="${fg}">${shape}</g></svg>`,
+    )
+  const shoe = '<path d="M60 250c0-30 20-60 40-70l40-10 30 30c20 15 60 20 90 20 50 0 80 15 80 40v20H60z"/><rect x="60" y="275" width="280" height="22" rx="10" opacity=".6"/>'
+  const shirt = '<path d="M130 100l-70 40 25 55 35-15v130h160V180l35 15 25-55-70-40c-10 25-40 35-70 35s-60-10-70-35z"/>'
+  const bag = '<rect x="100" y="150" width="200" height="170" rx="24"/><path d="M150 150v-30a50 50 0 0 1 100 0v30" fill="none" stroke="currentColor" stroke-width="16"/>'
+  const cap = '<path d="M90 230a110 100 0 0 1 220 0z"/><rect x="190" y="220" width="160" height="22" rx="11"/>'
+  const watch = '<rect x="170" y="80" width="60" height="240" rx="20" opacity=".6"/><circle cx="200" cy="200" r="70"/>'
+
+  const categories = [
+    { id: 1, name_uz: 'Poyabzal', name_ru: 'Обувь', sort: 0 },
+    { id: 2, name_uz: 'Kiyim', name_ru: 'Одежда', sort: 1 },
+    { id: 3, name_uz: 'Aksessuar', name_ru: 'Аксессуары', sort: 2 },
+  ]
+  const P = (id: number, category_id: number, name_uz: string, name_ru: string, price: number, image_url: string, d_uz: string, d_ru: string) => ({
+    id, category_id, name_uz, name_ru, price, image_url, in_stock: true, description_uz: d_uz, description_ru: d_ru,
+  })
+  const products = [
+    P(1, 1, 'Krossovka Runner', 'Кроссовки Runner', 459000, art('#f2f2f4', '#ff6a13', shoe), "Yengil va qulay yugurish krossovkasi. O'lchamlar: 39–45.", 'Лёгкие и удобные беговые кроссовки. Размеры: 39–45.'),
+    P(2, 1, 'Krossovka Classic', 'Кроссовки Classic', 389000, art('#f2f2f4', '#121212', shoe), 'Har kunlik klassik model.', 'Классическая модель на каждый день.'),
+    P(3, 2, 'Paxta futbolka', 'Хлопковая футболка', 129000, art('#f2f2f4', '#4f7cff', shirt), "100% paxta. O'lchamlar S–XL.", '100% хлопок. Размеры S–XL.'),
+    P(4, 3, 'Ryukzak City', 'Рюкзак City', 279000, art('#f2f2f4', '#2f9e6e', bag), 'Noutbuk uchun bo‘limi bor.', 'С отделением для ноутбука.'),
+    P(5, 3, 'Kepka Sport', 'Кепка Sport', 89000, art('#f2f2f4', '#e5484d', cap), '', ''),
+    P(6, 3, 'Soat Smart', 'Часы Smart', 699000, art('#f2f2f4', '#121212', watch), "Qadam, yurak urishi va uyqu nazorati.", 'Шаги, пульс и контроль сна.'),
+  ]
+  type Order = Record<string, unknown> & { id: number; status: string }
+  const orders: Order[] = [
+    {
+      id: 12, tg_user_id: 1, tg_username: 'demo', customer_name: 'Mahmud', phone: '+998 90 123 45 67',
+      address: 'Toshkent, Chilonzor 5', comment: '', total: 258000, status: 'delivering',
+      items: [{ id: 3, name_uz: 'Paxta futbolka', name_ru: 'Хлопковая футболка', price: 129000, qty: 2 }],
+      created_at: new Date(Date.now() - 86400000).toISOString(),
+    },
+  ]
+  let nextId = 13
+
+  const realFetch = window.fetch.bind(window)
+  window.fetch = async (input, init) => {
+    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, location.href)
+    if (!url.pathname.startsWith('/api/')) return realFetch(input, init)
+    const method = init?.method ?? 'GET'
+    const body = init?.body ? JSON.parse(String(init.body)) : {}
+    const ok = (d: unknown) => new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json' } })
+    await new Promise((r) => setTimeout(r, 250))
+    switch (url.pathname) {
+      case '/api/catalog':
+        return ok({ categories, products: products.filter((p) => p.in_stock) })
+      case '/api/me':
+        return ok({ isAdmin: true })
+      case '/api/orders':
+      case '/api/admin/orders': {
+        if (method === 'POST') {
+          const items = (body.items as { id: number; qty: number }[]).map((i) => {
+            const p = products.find((x) => x.id === i.id)!
+            return { id: p.id, name_uz: p.name_uz, name_ru: p.name_ru, price: p.price, qty: i.qty }
+          })
+          const order = {
+            id: nextId++, tg_user_id: 1, tg_username: 'demo', customer_name: body.name, phone: body.phone,
+            address: body.address, comment: body.comment, items, status: 'new', created_at: new Date().toISOString(),
+            total: items.reduce((s, i) => s + i.price * i.qty, 0),
+          }
+          orders.unshift(order)
+          return ok({ order })
+        }
+        if (method === 'PATCH') {
+          const o = orders.find((x) => x.id === body.id)!
+          o.status = body.status
+          return ok({ order: o })
+        }
+        const st = url.searchParams.get('status')
+        return ok({ orders: st ? orders.filter((o) => o.status === st) : orders })
+      }
+      case '/api/admin/products': {
+        if (method === 'GET') return ok({ products })
+        if (method === 'DELETE') {
+          const i = products.findIndex((p) => p.id === Number(url.searchParams.get('id')))
+          if (i >= 0) products.splice(i, 1)
+          return ok({ ok: true })
+        }
+        const product = { ...body, id: body.id ?? Math.max(0, ...products.map((p) => p.id)) + 1 }
+        const i = products.findIndex((p) => p.id === product.id)
+        if (i >= 0) products[i] = product
+        else products.unshift(product)
+        return ok({ product })
+      }
+      case '/api/admin/categories': {
+        if (method === 'DELETE') {
+          const i = categories.findIndex((c) => c.id === Number(url.searchParams.get('id')))
+          if (i >= 0) categories.splice(i, 1)
+          return ok({ ok: true })
+        }
+        const category = { ...body, id: body.id ?? Math.max(0, ...categories.map((c) => c.id)) + 1 }
+        const i = categories.findIndex((c) => c.id === category.id)
+        if (i >= 0) categories[i] = category
+        else categories.push(category)
+        return ok({ category })
+      }
+      case '/api/admin/upload':
+        return ok({ url: body.data })
+    }
+    return new Response('{"error":"not_found"}', { status: 404 })
+  }
+}
+
+export {}

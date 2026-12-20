@@ -1,0 +1,64 @@
+import { tg } from './telegram.ts'
+import type { Category, Order, OrderStatus, Product } from './types.ts'
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(path, {
+    ...init,
+    headers: {
+      'content-type': 'application/json',
+      authorization: `tma ${tg?.initData ?? ''}`,
+      ...init.headers,
+    },
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error((data as { error?: string }).error ?? `HTTP ${res.status}`)
+  return data as T
+}
+
+const body = (b: unknown) => JSON.stringify(b)
+
+export const api = {
+  catalog: () => request<{ categories: Category[]; products: Product[] }>('/api/catalog'),
+  me: () => request<{ isAdmin: boolean }>('/api/me'),
+  myOrders: () => request<{ orders: Order[] }>('/api/orders'),
+  createOrder: (data: {
+    items: { id: number; qty: number }[]
+    name: string
+    phone: string
+    address: string
+    comment: string
+  }) => request<{ order: Order }>('/api/orders', { method: 'POST', body: body(data) }),
+
+  admin: {
+    products: () => request<{ products: Product[] }>('/api/admin/products'),
+    saveProduct: (p: Partial<Product>) =>
+      request<{ product: Product }>('/api/admin/products', { method: p.id ? 'PUT' : 'POST', body: body(p) }),
+    deleteProduct: (id: number) => request('/api/admin/products?id=' + id, { method: 'DELETE' }),
+    saveCategory: (c: Partial<Category>) =>
+      request<{ category: Category }>('/api/admin/categories', { method: c.id ? 'PUT' : 'POST', body: body(c) }),
+    deleteCategory: (id: number) => request('/api/admin/categories?id=' + id, { method: 'DELETE' }),
+    orders: (status?: OrderStatus) =>
+      request<{ orders: Order[] }>('/api/admin/orders' + (status ? '?status=' + status : '')),
+    setStatus: (id: number, status: OrderStatus) =>
+      request<{ order: Order }>('/api/admin/orders', { method: 'PATCH', body: body({ id, status }) }),
+    upload: (data: string) => request<{ url: string }>('/api/admin/upload', { method: 'POST', body: body({ data }) }),
+  },
+}
+
+/** Rasmni 1200px gacha kichraytirib, JPEG data URL qiladi. */
+export function resizeImage(file: File, max = 1200): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(img.width * k)
+      canvas.height = Math.round(img.height * k)
+      canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
+      URL.revokeObjectURL(img.src)
+      resolve(canvas.toDataURL('image/jpeg', 0.85))
+    }
+    img.onerror = reject
+    img.src = URL.createObjectURL(file)
+  })
+}

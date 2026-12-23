@@ -1,6 +1,9 @@
 import { adminIds, handle, json } from './_lib.js'
 import { appUrl, tgApi, webhookSecret } from './bot.js'
 
+export const BOT_DESCRIPTION =
+  "Assalomu alaykum, xush kelibsiz! 🛍\n\nBu sotuv boti. Ishga tushirish uchun «Start» tugmasini bosing."
+
 // Botni bir marta sozlash: brauzerda https://<sayt>/api/setup ni oching.
 // Webhook'ni faqat shu saytning o'ziga ulaydi, shuning uchun qayta ochish xavfsiz.
 export const GET = handle(async (req) => {
@@ -17,6 +20,8 @@ export const GET = handle(async (req) => {
     }),
     // Hamma uchun faqat /start, /admin esa faqat adminlarning menyusida ko'rinadi
     commands: await tgApi('setMyCommands', { commands: [{ command: 'start', description: "Do'konni ochish" }] }),
+    // Botga birinchi kirganda, Start bosishdan oldin bo'sh chatda ko'rinadigan matn
+    description: await tgApi('setMyDescription', { description: BOT_DESCRIPTION }),
   }
   const adminCommands = await Promise.all(
     adminIds().map((id) =>

@@ -4,6 +4,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/sohalar",
+      "destination": "/sohalar.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

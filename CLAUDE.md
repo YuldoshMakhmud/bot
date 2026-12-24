@@ -8,6 +8,9 @@ narx null bo'lsa mahsulot o'sha davlatda ko'rinmaydi; to'lov kartalari `shop_set
 o'zgaradi) va to'lov cheki yuklash (yopiq `shop-receipts` bucket, adminga botda rasm bo'lib keladi). Bosh sahifa bannerlari `shop_banners` (admin "Bannerlar" bo'limi, davlat va kategoriya bo'yicha). Admin panel do'kondan alohida: `/admin` sahifasi,
 botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `api/bot.ts`, bir martalik sozlash: `/api/setup`.
 
+Mijozlarga ko'rsatiladigan landing page: `/sohalar` (`public/sohalar.html`, rasmlar `public/sohalar/`), do'kondan mustaqil, bitta HTML fayl.
+5 soha x 3 dizayn uslubi, namunaviy ma'lumotlar bilan. To'g'ri havola: `/sohalar#telefon-toza`. Aloqa uchun fayldagi `TELEGRAM` ga username yoziladi.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

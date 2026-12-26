@@ -8,6 +8,10 @@
       "destination": "/sohalar.html"
     },
     {
+      "source": "/halal-market",
+      "destination": "/halal-market.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

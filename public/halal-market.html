@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/halal-market/logo.webp">
+<title>Halal Market Люблино</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Пример онлайн-магазина: халяль мясо, фрукты, овощи и продукты из Кыргызстана.">
+<meta property="og:title" content="Halal Market Люблино">
+<meta property="og:description" content="Пример вашего онлайн-магазина. Откройте и соберите корзину.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/halal-market/muqova.jpg">
+<meta name="theme-color" content="#04190f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--deep:#04190f;--green:#17683f;--gold:#e9bd62;--red:#c4213a;--page:#edf2ec;--ink:#13211a;--mute:#56665d;--line:#d3ddd4}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:var(--page);color:var(--ink);font:16px/1.4 Onest,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h2{font-size:22px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Покупатель / Владелец */
+.mode{background:#071c13;color:#c9d8ce;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.mode div{display:flex;background:#ffffff17;border-radius:10px;padding:3px}
+.mode button{min-height:36px;padding:0 12px;border-radius:8px;font-weight:600}
+.mode [aria-pressed=true]{background:#fff;color:var(--deep)}
+.mode em{font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:0 6px;margin-left:5px}
+
+/* Шапка с вывеской магазина */
+.top{background:var(--deep);color:#fff;padding:14px 16px 16px;text-align:center}
+.top h1{margin:0}.top h1 img{width:210px;margin:0 auto}
+.find{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:0 14px;margin-top:16px}
+.find svg{width:20px;flex:none;color:var(--mute)}
+.find input{border:0;background:none;outline:0;height:48px;flex:1;width:100%}
+.find:focus-within{outline:3px solid var(--gold)}
+.find input::placeholder{color:var(--mute)}
+
+.cats{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;background:#ffffff1c;color:#fff;font-weight:600}
+.cats [aria-pressed=true]{background:var(--gold);color:var(--deep)}
+
+main{padding:16px 16px 130px}
+section{margin-bottom:28px}
+section>h2{margin-bottom:12px}
+
+/* Набор на 1000 рублей */
+.set{background:var(--red);color:#fff;border-radius:20px;padding:18px;overflow:hidden}
+.set strong{display:block;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.set p{font-size:17px;font-weight:600;margin-top:4px}
+.set ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}
+.set li{background:#fff;border-radius:11px;padding:4px}
+.set button{width:100%;min-height:50px;border-radius:14px;background:#fff;color:#a3142b;font-weight:800}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column}
+.card>button:first-child{text-align:left;flex:1;display:flex;flex-direction:column}
+.card img{padding:6px;aspect-ratio:1}
+.card h3{font-size:15px;font-weight:600;line-height:1.25;margin-top:4px}
+.pr{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto;padding-top:6px;white-space:nowrap}
+.pr small{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+.step{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;margin-top:10px;white-space:nowrap}
+.step button{width:44px;height:44px;font-size:23px;line-height:1;flex:none}
+.add{width:100%;min-height:44px;border-radius:12px;background:#dfece2;color:#0f5030;font-weight:600;margin-top:10px}
+.none{color:var(--mute);padding:36px 0;text-align:center}
+.foot{color:var(--mute);font-size:14px}
+
+.bar{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#edf2ec00,var(--page) 34%)}
+.main{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;background:var(--green);color:#fff;font-weight:800;font-size:17px;padding:8px 18px;text-decoration:none;text-align:center}
+.bar .main{justify-content:space-between}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:16px;border:2px solid var(--green);color:#0f5030;font-weight:600;text-decoration:none;margin-top:10px}
+
+.head{display:flex;align-items:center;gap:6px;padding:12px 16px 4px 8px}
+.head button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.head svg{width:24px}
+.box{background:#fff;border-radius:18px;padding:4px 14px}
+.row{display:grid;grid-template-columns:58px 1fr 124px;gap:10px;align-items:center;padding:10px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row .step{margin:0}.row b{display:block;font-size:15px;font-weight:600;line-height:1.25}.row span.s{font-weight:800}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:16px 2px 24px}
+form label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+form input:not([type=radio]),form textarea{display:block;width:100%;min-height:50px;border:1.5px solid #a9b8ad;border-radius:14px;background:#fff;padding:12px 14px;margin-top:6px;font-weight:400;font-size:16px}
+form textarea{min-height:76px;resize:vertical}
+fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+fieldset label{margin:0;position:relative}
+fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:grid;place-items:center;min-height:50px;border-radius:14px;border:1.5px solid #a9b8ad;background:#fff}
+fieldset input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#a3142b;font-weight:600;font-size:14px;margin:-6px 0 14px}
+
+dialog{border:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#071c13b8}
+dialog img{max-width:270px;margin:0 auto}
+dialog .x{float:right;width:44px;height:44px;border-radius:50%;background:var(--page);display:grid;place-items:center;position:relative;z-index:1}
+dialog .x svg{width:20px}
+dialog p{margin:8px 0;color:var(--mute)}
+dialog .pr{font-size:26px}
+dialog .step,dialog .add{height:54px;min-height:54px;border-radius:16px}dialog .step button{width:60px;height:54px}
+dialog .add{background:var(--green);color:#fff;font-weight:800}
+
+.done{text-align:center;padding-top:34px}
+.done>svg{width:76px;color:var(--green);margin:0 auto 14px;display:block}
+.done h2{font-size:28px}.done>p{margin:8px 0 22px}
+.done .box{text-align:left;padding:14px 16px;margin-bottom:20px}
+
+/* Владелец */
+.sum{display:flex;gap:28px;margin:4px 0 18px}
+.sum b{display:block;font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.sum span{color:var(--mute);font-size:14px}
+.ord{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.ord.new{box-shadow:0 0 0 3px var(--gold)}
+.ord .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ord h3{font-size:18px;font-weight:800}
+.ord ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px solid var(--line)}
+.ord li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.ord li span:last-child{white-space:nowrap}
+.ord p{font-size:15px}.ord .m{color:var(--mute);font-size:14px}
+.ord a{color:#0f5030;font-weight:600}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.st button{min-height:44px;border-radius:12px;background:var(--page);font-weight:600;font-size:14px}
+.st [aria-pressed=true]{background:var(--deep);color:#fff}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="mode"><span>Пример магазина</span><div id="mode"></div></div>
+<div id="app"></div>
+<div class="bar" id="bar" hidden></div>
+<dialog id="sheet" aria-label="Товар"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar: haqiqiy tovarlar kelganda faqat shu qismni almashtiring ----------
+   Rasmlar: public/halal-market/<img>.webp (oq fon, kvadrat). step: qancha qo'shiladi (kg uchun 0.5). */
+const WHATSAPP = "79777828754";
+const CATS = [["meat", "Мясо"], ["kg", "Из Кыргызстана"], ["fresh", "Овощи и фрукты"], ["food", "Продукты"]];
+const ITEMS = [
+  {id: "beef", cat: "meat", name: "Говядина для плова", price: 690, unit: "кг", step: .5, text: "Мякоть, нарезана кубиками."},
+  {id: "lamb", cat: "meat", name: "Баранина на кости", price: 850, unit: "кг", step: .5, text: "Рёбрышки на кости для шурпы или жарки."},
+  {id: "mince", cat: "meat", name: "Фарш говяжий", price: 590, unit: "кг", step: .5, text: "Для мантов, самсы и котлет."},
+  {id: "chicken", cat: "meat", name: "Курица целая", price: 290, unit: "кг", step: .5, text: "Охлаждённая тушка."},
+  {id: "sausage", cat: "meat", name: "Колбаса говяжья халяль", price: 520, unit: "кг", step: .5, text: "Варёная, из говядины."},
+  {id: "kazy", cat: "meat", name: "Казы", price: 1500, unit: "кг", step: .5, text: "Конская колбаса, к бешбармаку и на праздничный стол."},
+  {id: "kurut", cat: "kg", name: "Курут", price: 180, unit: "200 г", step: 1, text: "Сушёные солёные шарики из кисломолочного продукта."},
+  {id: "honey", cat: "kg", name: "Мёд белый горный", price: 650, unit: "банка", step: 1, text: "Густой светлый мёд."},
+  {id: "raspberry", cat: "kg", name: "Варенье малиновое", price: 320, unit: "банка", step: 1, text: "К чаю, блинам и боорсокам."},
+  {id: "apricot", cat: "kg", name: "Варенье абрикосовое", price: 300, unit: "банка", step: 1, text: "С половинками абрикосов."},
+  {id: "boorsok", cat: "kg", name: "Боорсоки", price: 150, unit: "300 г", step: 1, text: "Обжаренные кусочки теста к чаю."},
+  {id: "lepeshka", cat: "kg", name: "Лепёшка тандырная", price: 50, unit: "шт", step: 1, text: "С кунжутом."},
+  {id: "driedapricot", cat: "kg", name: "Курага", price: 420, unit: "500 г", step: 1, text: "Сушёные абрикосы."},
+  {id: "walnut", cat: "kg", name: "Грецкие орехи", price: 380, unit: "500 г", step: 1, text: "В скорлупе."},
+  {id: "tomato", cat: "fresh", name: "Помидоры", price: 210, unit: "кг", step: .5, text: "Спелые, на ветке."},
+  {id: "potato", cat: "fresh", name: "Картофель", price: 55, unit: "кг", step: .5, text: "Для супов, жарки и гарнира."},
+  {id: "onion", cat: "fresh", name: "Лук красный", price: 60, unit: "кг", step: .5, text: "Для салатов и шашлыка."},
+  {id: "carrot", cat: "fresh", name: "Морковь", price: 60, unit: "кг", step: .5, text: "Для плова и супов."},
+  {id: "greens", cat: "fresh", name: "Зелень", price: 70, unit: "пучок", step: 1, text: "Укроп, петрушка и кинза."},
+  {id: "cucumber", cat: "fresh", name: "Огурцы", price: 160, unit: "кг", step: .5, text: "Свежие, хрустящие."},
+  {id: "pepper", cat: "fresh", name: "Перец болгарский", price: 220, unit: "кг", step: .5, text: "Зелёный, для лагмана и фаршировки."},
+  {id: "apple", cat: "fresh", name: "Яблоки", price: 140, unit: "кг", step: .5, text: "Красные, сладкие."},
+  {id: "lemon", cat: "fresh", name: "Лимоны", price: 190, unit: "кг", step: .5, text: "К чаю и мясу."},
+  {id: "strawberry", cat: "fresh", name: "Клубника", price: 350, unit: "500 г", step: 1, text: "Свежая ягода."},
+  {id: "rice", cat: "food", name: "Рис для плова", price: 160, unit: "кг", step: 1, text: "Упаковка 1 кг."},
+  {id: "noodles", cat: "food", name: "Лапша для лагмана", price: 130, unit: "500 г", step: 1, text: "Длинная пшеничная лапша."},
+  {id: "flour", cat: "food", name: "Мука пшеничная", price: 110, unit: "2 кг", step: 1, text: "Для лепёшек, мантов и боорсоков."},
+  {id: "oil", cat: "food", name: "Масло подсолнечное", price: 150, unit: "1 л", step: 1, text: "Рафинированное."},
+  {id: "eggs", cat: "food", name: "Яйца", price: 120, unit: "10 шт", step: 1, text: "Куриные, десяток."},
+  {id: "milk", cat: "food", name: "Молоко", price: 95, unit: "1 л", step: 1, text: "Пастеризованное."}
+];
+const SET = {chicken: 1, potato: 1.5, onion: 1, rice: 1, oil: 1, eggs: 1, lepeshka: 2};
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const by = Object.fromEntries(ITEMS.map(p => [p.id, p]));
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+const num = n => String(n).replace(".", ",");
+const qty = (p, q) => p.unit === "кг" ? `${num(q)} кг` : p.unit === "шт" ? `${q} шт` : `${q} × ${p.unit}`;
+const word = n => n % 10 === 1 && n % 100 !== 11 ? "товар" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "товара" : "товаров";
+const img = p => `<img src="/halal-market/${p.id}.webp" alt="" width="440" height="440">`;
+const total = c => Object.entries(c).reduce((t, [id, q]) => t + by[id].price * q, 0);
+const press = on => `aria-pressed="${on}"`;
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("hm-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("hm-" + k, JSON.stringify(v)); } catch {} };
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {back: svg('<path d="M15 5l-7 7 7 7"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), find: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'), ok: svg('<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/>')};
+
+/* ---------- Holat ---------- */
+let cart = load("cart", {}), orders = load("orders", []), cat = "", q = "", way = "Самовывоз", homeY = 0, view = "";
+cart = Object.fromEntries(Object.entries(cart).filter(([id, n]) => by[id] && n > 0));
+const SAMPLE = [
+  {no: 102, at: "Вчера, 23:47", items: {beef: 1.5, rice: 2, onion: 1}, name: "Айгуль", tel: "", way: "Самовывоз", adr: "", note: "Заберу утром", st: 0, demo: true},
+  {no: 101, at: "Вчера, 18:20", items: {lepeshka: 4, honey: 1, kurut: 2}, name: "Бакыт", tel: "", way: "Доставка", adr: "Люблино", note: "", st: 2, demo: true}
+];
+let sampleSt = load("sample", [0, 2]);
+const allOrders = () => [...orders, ...SAMPLE.map((o, k) => ({...o, st: sampleSt[k]}))];
+const ST = ["Новый", "Собираем", "Выдан"];
+
+/* ---------- Xaridor ---------- */
+const control = p => cart[p.id]
+  ? `<div class="step"><button data-sub="${p.id}" aria-label="Меньше: ${p.name}">−</button><span>${p.unit === "кг" ? qty(p, cart[p.id]) : cart[p.id] + " шт"}</span><button data-add="${p.id}" aria-label="Больше: ${p.name}">+</button></div>`
+  : `<button class="add" data-add="${p.id}" aria-label="В корзину: ${p.name}">В корзину</button>`;
+const price = p => `<div class="pr">${rub(p.price)} <small>/ ${p.unit}</small></div>`;
+const card = p => `<div class="card"><button data-open="${p.id}">${img(p)}<h3>${p.name}</h3>${price(p)}</button><div data-c="${p.id}">${control(p)}</div></div>`;
+const setCard = () => `<section class="set"><strong>1000 ₽</strong><p>Что можно купить на эту сумму?</p><ul>${Object.keys(SET).slice(0, 6).map(id => `<li>${img(by[id])}</li>`).join("")}</ul><button data-set>Взять набор за ${rub(total(SET))}</button></section>`;
+function listing() {
+  const s = q.trim().toLowerCase().replace(/ё/g, "е");
+  const hit = ITEMS.filter(p => (!cat || p.cat === cat) && (!s || p.name.toLowerCase().replace(/ё/g, "е").includes(s)));
+  if (!hit.length) return `<p class="none">Ничего не нашли. Попробуйте другое слово.</p>`;
+  return (!cat && !s ? setCard() : "") + CATS.map(([id, n]) => {
+    const l = hit.filter(p => p.cat === id);
+    return l.length ? `<section><h2>${n}</h2><div class="grid">${l.map(card).join("")}</div></section>` : "";
+  }).join("") + `<p class="foot">Это пример. Товары, фото и цены условные, мы заменим их на ваши.</p>`;
+}
+const chips = () => [["", "Все"], ...CATS].map(([id, n]) => `<button data-cat="${id}" ${press(cat === id)}>${n}</button>`).join("");
+const home = () => `<header class="top"><h1><img src="/halal-market/logo.webp" alt="Halal Market Люблино" width="640" height="640"></h1>
+  <label class="find">${I.find}<input id="q" type="search" placeholder="Мясо, курут, рис…" aria-label="Поиск товара" value="${esc(q)}" autocomplete="off"></label></header>
+  <nav class="cats" id="cats" aria-label="Разделы">${chips()}</nav><main id="list">${listing()}</main>`;
+
+const rows = () => Object.entries(cart).map(([id, n]) => `<div class="row">${img(by[id])}<div><b>${by[id].name}</b><span class="s">${rub(by[id].price * n)}</span></div>${control(by[id])}</div>`).join("");
+const head = t => `<div class="head"><button data-go="" aria-label="Назад в магазин">${I.back}</button><h2>${t}</h2></div>`;
+const checkout = () => !Object.keys(cart).length
+  ? `${head("Корзина")}<main><p class="none">Корзина пока пустая.</p><button class="main" data-go="">Перейти к товарам</button></main>`
+  : `${head("Корзина")}<main><div class="box" id="rows">${rows()}</div><div class="tot"><span>Итого</span><span id="tot">${rub(total(cart))}</span></div>
+  <form id="form" novalidate><fieldset>${["Самовывоз", "Доставка"].map(w => `<label><input type="radio" name="way" value="${w}" ${way === w ? "checked" : ""}><span>${w}</span></label>`).join("")}</fieldset>
+  <label>Ваше имя<input name="name" autocomplete="name" maxlength="60"></label>
+  <label>Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="24"></label>
+  <label id="adr" ${way === "Доставка" ? "" : "hidden"}>Адрес доставки<input name="adr" autocomplete="street-address" maxlength="160"></label>
+  <label>Комментарий, если нужен<textarea name="note" maxlength="300"></textarea></label>
+  <p class="err" id="err" role="alert" hidden></p><button class="main">Оформить заказ</button></form></main>`;
+
+const message = o => `Ассаламу алейкум! Пробный заказ №${o.no} из приложения Halal Market Люблино\n\n${Object.entries(o.items).map(([id, n]) => `• ${by[id].name}, ${qty(by[id], n)}: ${rub(by[id].price * n)}`).join("\n")}\n\nИтого: ${rub(total(o.items))}\n${o.way}${o.adr ? ": " + o.adr : ""}\n${o.name}, ${o.tel}${o.note ? "\n" + o.note : ""}`;
+const done = () => {
+  const o = orders[0];
+  if (!o) return checkout();
+  return `<main class="done">${I.ok}<h2>Заказ №${o.no} принят</h2><p>${esc(o.name)}, магазин свяжется с вами по номеру ${esc(o.tel)}.</p>
+  <div class="box">${Object.entries(o.items).map(([id, n]) => `<div>${by[id].name}, ${qty(by[id], n)}</div>`).join("")}<b>Итого ${rub(total(o.items))}</b></div>
+  <button class="main" data-go="owner">Посмотреть глазами владельца</button>
+  <a class="alt" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message(o))}">Отправить заказ в WhatsApp</a>
+  <button class="alt" data-go="">Вернуться в магазин</button></main>`;
+};
+
+/* ---------- Egasi ---------- */
+const owner = () => {
+  const l = allOrders();
+  return `<main><h2>Заказы магазина</h2><div class="sum" style="margin-top:14px"><div><b>${l.filter(o => !o.st).length}</b><span>новых</span></div><div><b>${rub(l.reduce((t, o) => t + total(o.items), 0))}</b><span>сумма ${l.length} заказов</span></div></div>
+  ${l.map(o => `<article class="ord${o.st ? "" : " new"}"><div class="r"><h3>№${o.no}</h3><span class="m">${esc(o.at)}${o.demo ? ", образец" : ""}</span></div>
+  <ul>${Object.entries(o.items).map(([id, n]) => `<li><span>${by[id].name}, ${qty(by[id], n)}</span><span>${rub(by[id].price * n)}</span></li>`).join("")}<li><b>Итого</b><b>${rub(total(o.items))}</b></li></ul>
+  <p>${esc(o.name)}${o.tel ? `, <a href="tel:${esc(o.tel.replace(/[^\d+]/g, ""))}">${esc(o.tel)}</a>` : ""}</p><p>${o.way}${o.adr ? ": " + esc(o.adr) : ""}</p>${o.note ? `<p class="m">${esc(o.note)}</p>` : ""}
+  <div class="st" role="group" aria-label="Статус заказа ${o.no}">${ST.map((s, k) => `<button data-st="${o.no}-${k}" ${press(o.st === k)}>${s}</button>`).join("")}</div></article>`).join("")}
+  <p class="foot">В этом примере заказы хранятся только на вашем телефоне. В готовом магазине здесь будут заказы всех покупателей.</p></main>`;
+};
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function mode() {
+  const n = allOrders().filter(o => !o.st).length, own = view === "owner";
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>Покупатель</button><button data-go="owner" ${press(own)}>Владелец${n ? `<em>${n}</em>` : ""}</button>`;
+}
+function bar() {
+  const n = Object.keys(cart).length;
+  $("bar").hidden = view !== "home" || !n;
+  $("bar").innerHTML = `<button class="main" data-go="cart"><span>Корзина, ${n} ${word(n)}</span><span>${rub(total(cart))}</span></button>`;
+}
+function sheet(p) {
+  $("sheet").innerHTML = `<button class="x" data-close aria-label="Закрыть">${I.x}</button>${img(p)}<h2>${p.name}</h2><p>${p.text}</p>${price(p)}<div data-c="${p.id}">${control(p)}</div>`;
+  if (!$("sheet").open) $("sheet").showModal();
+}
+function route() {
+  const h = location.hash.slice(1), p = h.startsWith("t-") && by[h.slice(2)];
+  const next = {cart: "cart", done: "done", owner: "owner"}[h] || "home";
+  if (!p && $("sheet").open) $("sheet").close();
+  if (next !== view || next !== "home") {
+    view = next;
+    $("app").innerHTML = {home, cart: checkout, done, owner}[view]();
+    scrollTo(0, view === "home" ? homeY : 0);
+  } else if (!p) scrollTo(0, homeY);
+  mode(); bar();
+  if (p) sheet(p);
+}
+function change(id, dir) {
+  const n = Math.round(((cart[id] || 0) + dir * by[id].step) * 10) / 10;
+  if (n > 0) cart[id] = Math.min(n, 99); else delete cart[id];
+  save("cart", cart);
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(e => {
+    const had = e.contains(document.activeElement); e.innerHTML = control(by[id]);
+    if (had) e.querySelector("[data-add]").focus({preventScroll: true});
+  });
+  if (view === "cart") {
+    if (Object.keys(cart).length) { $("rows").innerHTML = rows(); $("tot").textContent = rub(total(cart)); }
+    else $("app").innerHTML = checkout();
+  }
+  bar();
+}
+addEventListener("scroll", () => { if (view === "home" && !$("sheet").open) homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (e.target === $("sheet")) return go("");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.add) change(d.add, 1);
+  else if (d.sub) change(d.sub, -1);
+  else if (d.open) go("t-" + d.open);
+  else if ("close" in d) go("");
+  else if ("go" in d) go(d.go);
+  else if ("set" in d) { for (const id in SET) cart[id] = Math.max(cart[id] || 0, SET[id]); save("cart", cart); go("cart"); }
+  else if ("cat" in d) {
+    cat = d.cat; $("cats").innerHTML = chips(); $("list").innerHTML = listing();
+    const y = $("list").offsetTop - $("cats").offsetHeight; if (scrollY > y) scrollTo(0, y);
+    const on = $("cats").querySelector("[aria-pressed=true]"); $("cats").scrollTo({left: on.offsetLeft - 16}); on.focus({preventScroll: true});
+  }
+  else if (d.st) {
+    const [no, k] = d.st.split("-").map(Number), o = orders.find(x => x.no === no);
+    if (o) { o.st = k; save("orders", orders); } else { sampleSt[SAMPLE.findIndex(x => x.no === no)] = k; save("sample", sampleSt); }
+    $("app").innerHTML = owner(); mode(); document.querySelector(`[data-st="${d.st}"]`).focus({preventScroll: true});
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { q = e.target.value; $("list").innerHTML = listing(); }
+  if (e.target.name === "way") { way = e.target.value; $("adr").hidden = way !== "Доставка"; }
+});
+$("sheet").addEventListener("cancel", e => { e.preventDefault(); go(""); });
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()]));
+  const bad = !v.name ? ["name", "Напишите ваше имя."] : v.tel.replace(/\D/g, "").length < 10 ? ["tel", "Проверьте номер телефона, в нём не хватает цифр."] : v.way === "Доставка" && !v.adr ? ["adr", "Напишите адрес доставки."] : null;
+  if (bad) { $("err").textContent = bad[1]; $("err").hidden = false; f.elements[bad[0]].focus(); return; }
+  if (v.way !== "Доставка") v.adr = "";
+  const at = "Сегодня, " + new Date().toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"});
+  orders.unshift({no: 103 + orders.length, at, items: cart, ...v, st: 0});
+  save("orders", orders); cart = {}; save("cart", cart);
+  history.replaceState(null, "", "#done"); route();
+});
+route();
+</script>
+</body>
+</html>

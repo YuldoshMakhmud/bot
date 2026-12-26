@@ -11,6 +11,9 @@ botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `ap
 Mijozlarga ko'rsatiladigan landing page: `/sohalar` (`public/sohalar.html`, rasmlar `public/sohalar/`), do'kondan mustaqil, bitta HTML fayl.
 5 soha x 3 dizayn uslubi, namunaviy ma'lumotlar bilan. To'g'ri havola: `/sohalar#telefon-toza`. Aloqa uchun fayldagi `TELEGRAM` ga username yoziladi.
 
+Mijoz uchun namuna do'kon: `/halal-market` (`public/halal-market.html`, rasmlar `public/halal-market/`), Halal Market Люблино (Moskva), rus tilida,
+asosiy do'kon va bazadan mustaqil. Tovarlar fayl boshidagi `ITEMS` da, buyurtmalar faqat brauzerda saqlanadi.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

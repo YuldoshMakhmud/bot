@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/ilgak/kobalt.webp">
+<title>ILGAK/06, xudilar do'koni</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Olti rang, bitta ilgich. Suring, solishtiring, o'lchamni tanlang.">
+<meta property="og:title" content="ILGAK/06">
+<meta property="og:description" content="Olti rang, bitta ilgich. Suring, solishtiring, o'lchamni tanlang.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/ilgak/muqova.jpg">
+<meta name="theme-color" content="#f8f8f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Onest:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<script async src="https://telegram.org/js/telegram-web-app.js" id="tgsdk"></script>
+<style>
+:root{color-scheme:light;--page:#f8f8f6;--ink:#111214;--mute:#686b70;--line:#dedfdc;--hot:#d9501f;--ok:#22513a;--pad:20px}
+*{box-sizing:border-box;min-width:0}
+html{background:#e9e9e6;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:15px/1.4 Onest,system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,p,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+
+.app{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;background:var(--page);display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+
+/* Tepa qism */
+.top{position:relative;z-index:5;height:60px;flex:none;display:flex;align-items:center;margin:0 var(--pad);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:7px;font-size:20px;font-weight:700;letter-spacing:-.05em;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.logo svg{width:27px;height:27px;color:var(--hot)}
+.back{position:absolute;left:0;height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.size .back{opacity:1;visibility:visible}
+.size .logo{transform:translateX(var(--shift,90px))}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.lang{height:44px;min-width:40px;font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.bag{position:relative;width:44px;height:44px;display:grid;place-items:center;margin-right:-8px}
+.bag svg{width:25px;height:25px}
+.bag b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;border-radius:10px;padding:0 5px;background:var(--ink);color:#fff;font-size:11px;line-height:19px;text-align:center;transition:background .2s}
+.bag b.on{background:var(--hot)}
+
+/* Ranglar va ilgich */
+.stage{position:relative;flex:1;min-height:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.info{position:absolute;z-index:4;inset:0 var(--pad) auto;padding-top:12px;transition:opacity .25s,visibility .25s,transform .4s}
+.size .info{opacity:0;visibility:hidden;transform:translateY(-14px)}
+.colors{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -6px}
+.colors button{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mute);padding:2px 0 4px}
+.colors i{width:44px;height:44px;border-radius:50%;background:#fff center 24%/225% no-repeat;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
+.colors [aria-pressed=true]{color:var(--ink);font-weight:600}
+.colors [aria-pressed=true] i{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--hot)}
+.tag{display:flex;justify-content:space-between;gap:12px;font:11px/1.4 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute)}
+.info .tag{margin-top:12px}
+.rail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.item{position:absolute;left:0;top:0;transform-origin:49.5% 2.6%;will-change:transform;pointer-events:none}
+.item img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.item::after{content:"";position:absolute;left:12%;right:12%;bottom:-7%;height:6%;background:radial-gradient(closest-side,#0000002b,#0000);opacity:var(--shade,1)}
+
+/* Nom, narx, tugmalar */
+.panel{position:relative;z-index:3;flex:none;padding:0 var(--pad);text-align:center}
+.name{transform:translateY(58px);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.size .name{transform:none}
+.dots{display:flex;justify-content:center;gap:4px;height:14px;transition:opacity .2s}
+.dots i{width:14px;height:3px;border-radius:2px;background:#d3d4d1;transition:background .25s}
+.dots i.on{background:var(--hot)}
+.size .dots{opacity:0}
+h1{font:800 37px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase}
+.price{font-weight:600;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:48px;margin:12px 0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.size .sizes{opacity:1;visibility:visible;transition-delay:.12s}
+.sizes button{border:1px solid #c9cac7;border-radius:8px;font-weight:600;transition:background .18s,color .18s}
+.sizes [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.go{position:relative;width:100%;min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;padding:0 52px;transition:background .25s,color .25s,transform .12s}
+.go:active{transform:scale(.985)}
+.go svg{position:absolute;right:20px;top:50%;margin-top:-11px}
+.go[aria-disabled=true]{background:#dfe0dd;color:#595c60}
+.go.done{background:var(--ok)}
+.hint{height:48px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:14px}
+.hint button{width:48px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.foot{border-top:1px solid var(--line);padding:10px 0 14px}
+.foot div:last-child{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;letter-spacing:-.05em;font-size:17px}
+.bars{width:92px;height:18px;background:repeating-linear-gradient(90deg,#111 0 2px,#0000 2px 3px,#111 3px 4px,#0000 4px 7px,#111 7px 10px,#0000 10px 11px,#111 11px 12px,#0000 12px 14px)}
+@media (max-width:350px){.colors button{font-size:11px}.colors i{width:38px;height:38px}}
+@media (max-height:700px){.foot{display:none}.panel{padding-bottom:4px}.top{height:52px}h1{font-size:33px}}
+.fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0;transform-origin:0 0}
+
+/* Savat */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;background:var(--page);color:inherit;border-radius:20px 20px 0 0;overscroll-behavior:contain}
+dialog::backdrop{background:#11121480}
+.sheet{padding:18px var(--pad) calc(22px + env(safe-area-inset-bottom))}
+.sheet header{display:flex;justify-content:space-between;align-items:center}
+.sheet header button{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+h2{font:800 32px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase}
+.row{display:grid;grid-template-columns:66px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);list-style:none}
+.row img{width:66px;height:auto;display:block}
+.row strong{display:block;font-weight:600}
+.row span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;border:1px solid #c9cac7;border-radius:22px}
+.qty button{width:42px;height:42px;font-size:20px}
+.qty b{min-width:18px;text-align:center;font-weight:600}
+.sheet .go{padding:0 14px}
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:16px 0;font-variant-numeric:tabular-nums}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+input{display:block;width:100%;height:50px;margin-top:5px;border:1px solid #b9bab7;border-radius:10px;background:#fff;padding:0 14px;font-size:16px}
+[aria-invalid=true]{border-color:#b3261e}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:8px}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0;text-align:center}
+.empty{padding:26px 0 30px;color:var(--mute)}
+a.go{display:grid;place-items:center;text-decoration:none}
+.ghost{width:100%;height:50px;margin-top:8px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(80px);opacity:.3}}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <button class="back" id="back"></button>
+    <div class="logo" id="logo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8a3 3 0 1 1 3 3v3L3 21.5h22L14 14"/></svg>ILGAK/06</div>
+    <nav><button class="lang" id="lang"></button><button class="bag" id="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button></nav>
+  </header>
+  <div class="stage" id="stage">
+    <svg class="rail" aria-hidden="true" fill="none"><path id="r1" stroke="#8d9094" stroke-width="5"/><path id="r2" stroke="#f3f3f1" stroke-width="2.4"/></svg>
+    <div class="info" id="info"><div class="colors" id="colors"></div><div class="tag"><span id="t-drop"></span><span id="t-series"></span></div></div>
+  </div>
+  <div class="panel">
+    <div class="name" aria-live="polite"><div class="dots" id="dots" aria-hidden="true"></div><h1 id="title"></h1><p class="price" id="price"></p></div>
+    <div class="sizes" id="sizes" role="group"></div>
+    <button class="go" id="go"></button>
+    <div class="hint" id="hint"></div>
+    <div class="foot"><div class="tag"><span id="t-cloth"></span><span>470 g/m²</span></div><div>ILGAK/06<span class="bars"></span></div></div>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-h"><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+/* ============ SHU YERNI O'ZGARTIRING ============
+   Tovar qo'shish: rasmni public/ilgak/<id>.webp ga qo'ying va pastga bitta qator yozing.
+   Narx so'mda. TG: buyurtma boradigan Telegram username (@ belgisisiz). */
+const TG = "Lifetime06";
+const SIZES = ["S", "M", "L", "XL"];
+const ITEMS = [
+  {id: "kobalt",  price: 420000, uz: "Kobalt",  ru: "Кобальт"},
+  {id: "zumrad",  price: 390000, uz: "Zumrad",  ru: "Изумруд"},
+  {id: "kulrang", price: 390000, uz: "Kulrang", ru: "Серый"},
+  {id: "sut",     price: 390000, uz: "Sutrang", ru: "Молоко"},
+  {id: "vino",    price: 390000, uz: "Vino",    ru: "Винный"},
+  {id: "qora",    price: 390000, uz: "Qora",    ru: "Чёрный"}
+];
+const TEXT = {
+  uz: {other: "RU", otherName: "Русский язык", hoodie: "xudi", sum: "so'm", drop: "06-to'plam", series: "Qalin seriya", cloth: "Futer mato", choose: "O'lchamni tanlash", swipe: "Suring", pick: "O'lchamni tanlang", add: "Savatga qo'shish", adding: "Qo'shilmoqda…", added: "Savatga qo'shildi", fit: "Erkin bichim / Qalin paxta", back: "Orqaga", bag: "Savat", empty: "Savat hozircha bo'sh. Rangni tanlab, o'lchamini belgilang.", toShop: "Xudilarni ko'rish", size: "O'lcham", total: "Jami", name: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", order: "Buyurtmani Telegramda yuborish", needName: "Ismingizni yozing.", needPhone: "Telefon raqamini to'liq yozing, masalan +998 90 123 45 67.", needAddr: "Yetkazish manzilini yozing.", how: "Telegram ochiladi va buyurtma matni tayyor turadi. Yuborish tugmasini bosing.", ready: "Oxirgi qadam", readyText: "Telegramda tayyor xabarni yuboring, shundan keyin buyurtma do'konga yetib boradi.", again: "Telegramni qayta ochish", close: "Yopish", prev: "Oldingi rang", next: "Keyingi rang", hello: "Assalomu alaykum! Buyurtma:", less: "Kamaytirish", more: "Ko'paytirish"},
+  ru: {other: "UZ", otherName: "O'zbek tili", hoodie: "худи", sum: "сум", drop: "Дроп 06", series: "Плотная серия", cloth: "Футер", choose: "Выбрать размер", swipe: "Листайте", pick: "Выберите размер", add: "В корзину", adding: "Добавляем…", added: "Добавлено в корзину", fit: "Свободный крой / Плотный хлопок", back: "Назад", bag: "Корзина", empty: "В корзине пока пусто. Выберите цвет и размер.", toShop: "Смотреть худи", size: "Размер", total: "Итого", name: "Ваше имя", phone: "Ваш телефон", addr: "Адрес доставки", order: "Отправить заказ в Telegram", needName: "Напишите имя.", needPhone: "Напишите телефон полностью, например +998 90 123 45 67.", needAddr: "Напишите адрес доставки.", how: "Откроется Telegram с готовым текстом заказа. Нажмите «Отправить».", ready: "Последний шаг", readyText: "Отправьте готовое сообщение в Telegram, после этого заказ дойдёт до магазина.", again: "Открыть Telegram ещё раз", close: "Закрыть", prev: "Предыдущий цвет", next: "Следующий цвет", hello: "Здравствуйте! Заказ:", less: "Меньше", more: "Больше"}
+};
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id), N = ITEMS.length;
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("ilgak-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("ilgak-" + k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = {l: svg("M20 12H4m5-5l-5 5 5 5"), r: svg("M4 12h16m-5-5l5 5-5 5"), plus: svg("M12 5v14M5 12h14"), ok: svg("M5 12.5l4.5 4.5L19 7.5"), x: svg("M6 6l12 12M18 6L6 18")};
+const src = p => `/ilgak/${p.id}.webp`;
+const mod = n => ((n % N) + N) % N, lerp = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const wa = () => window.Telegram?.WebApp;
+const buzz = (kind = "tap") => { try { const h = wa()?.HapticFeedback; kind === "ok" ? h?.notificationOccurred("success") : h?.selectionChanged(); } catch {} };
+
+let lang = load("lang", "") || (/^ru/i.test(navigator.language) ? "ru" : "uz"), t = TEXT[lang] || TEXT.uz;
+let view = "", size = "", busy = false;
+let cart = load("cart", []);
+cart = Array.isArray(cart) ? cart.filter(c => ITEMS.some(p => p.id === c.id) && SIZES.includes(c.size) && c.n > 0) : [];
+const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + t.sum;
+const full = p => `${p[lang]} ${t.hoodie}`;
+const item = id => ITEMS.find(p => p.id === id);
+const total = () => cart.reduce((s, c) => s + item(c.id).price * c.n, 0);
+
+/* ---------- Ilgich: surish, tebranish, kattalashish ---------- */
+const AR = 726 / 978, stage = $("stage");
+const nodes = ITEMS.map(p => {
+  const el = document.createElement("div");
+  el.className = "item";
+  el.innerHTML = `<img src="${src(p)}" alt="" width="726" height="978" draggable="false">`;
+  stage.insertBefore(el, $("info"));
+  return {el, a: 0, va: 0};
+});
+let W = 0, H = 0, infoH = 0, small = 0, big = 0;
+let pos = 0, vel = 0, target = 0, zoom = 0, vz = 0, drag = null, frame = 0, last = 0;
+
+function measure() {
+  W = stage.clientWidth; H = stage.clientHeight; infoH = $("info").offsetHeight;
+  small = Math.max(120, Math.min(H + 58 - infoH - 50, W * .56 / AR));
+  big = Math.max(150, Math.min(H - 34, W * .74 / AR));
+  for (const n of nodes) n.el.style.width = Math.max(small, big) * AR + "px";
+  $("app").style.setProperty("--shift", (W - 40 - $("logo").offsetWidth) / 2 + "px");
+  wake();
+}
+function draw() {
+  const top = Math.max(small, big), h = lerp(small, big, zoom), y0 = lerp(infoH + 12, 16, zoom), sag = lerp(15, 0, zoom);
+  const gap = lerp(Math.min(W * .43, small * AR * .96), W * .66, zoom), c = W / 2;
+  const d = `M-20 ${y0}Q${c} ${y0 + sag * 2} ${W + 20} ${y0}`;
+  $("r1").setAttribute("d", d); $("r2").setAttribute("d", d);
+  nodes.forEach((n, i) => {
+    let k = mod(i - pos); if (k > N / 2) k -= N;
+    const far = Math.min(Math.abs(k), 1), s = h / top * (1 - .24 * far), x = c + k * gap;
+    const y = y0 + sag * (1 - ((x - c) / (c + 20)) ** 2);
+    const o = (1 - zoom * far) * Math.max(0, Math.min(1, (2.8 - Math.abs(k)) * 3));
+    n.el.style.visibility = o < .01 ? "hidden" : "visible";
+    n.el.style.opacity = o;
+    n.el.style.setProperty("--shade", Math.max(0, 1 - Math.abs(n.a) / 7));
+    n.el.style.zIndex = Math.abs(k) < .5 ? 2 : 1;
+    n.el.style.transform = `translate(${x - top * AR * .495}px,${y - top * .026}px) rotate(${n.a}deg) scale(${s})`;
+  });
+}
+function step(now) {
+  const total = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const zt = view === "size" ? 1 : 0;
+  if (calm.matches) { if (!drag) pos = target; vel = 0; zoom = zt; vz = 0; }
+  else for (let left = total; left > 0; left -= .008) {
+    const dt = Math.min(.008, left);
+    if (!drag) { vel += ((target - pos) * 150 - vel * 21) * dt; pos += vel * dt; }
+    vz += ((zt - zoom) * 170 - vz * 25) * dt; zoom += vz * dt;
+    nodes.forEach((n, i) => {
+      const lean = Math.max(-13, Math.min(13, vel * 3.2));
+      n.va += ((lean - n.a) * (95 + i * 7) - n.va * 6.5) * dt; n.a += n.va * dt;
+    });
+  }
+  if (drag) vel *= Math.exp(-total * 9);
+  const now2 = mod(Math.round(pos));
+  if (now2 !== shown) { shown = now2; label(); buzz(); }
+  draw();
+  const moving = drag || Math.abs(target - pos) > .0005 || Math.abs(vel) > .002 || Math.abs(zt - zoom) > .0005 || nodes.some(n => Math.abs(n.a) > .02 || Math.abs(n.va) > .1);
+  if (moving) frame = requestAnimationFrame(step);
+  else { pos = target; zoom = zt; draw(); frame = 0; }
+}
+let shown = 0;
+const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+const move = by => { if (!busy) { target = Math.round(target) + by; wake(); } };
+const goTo = i => { let k = mod(i - target); if (k > N / 2) k -= N; move(k); };
+
+stage.addEventListener("pointerdown", e => {
+  if (e.target.closest("button") || busy || !e.isPrimary || e.button) return;
+  drag = {id: e.pointerId, x: e.clientX, x0: e.clientX, p: pos, start: Math.round(target), time: e.timeStamp, far: 0};
+  stage.setPointerCapture(e.pointerId); wake();
+});
+stage.addEventListener("pointermove", e => {
+  if (e.pointerId !== drag?.id) return;
+  const gap = W * (view === "size" ? .66 : .43), dt = Math.max(1, e.timeStamp - drag.time) / 1000;
+  const v = -(e.clientX - drag.x) / gap / dt;
+  vel = lerp(vel, Math.max(-9, Math.min(9, v)), .5);
+  drag.x = e.clientX; drag.time = e.timeStamp; drag.far = Math.max(drag.far, Math.abs(e.clientX - drag.x0));
+  pos = drag.p - (e.clientX - drag.x0) / gap;
+});
+const drop = e => {
+  if (e.pointerId !== drag?.id) return;
+  const g = drag; drag = null;
+  if (g.far < 7) {
+    target = g.start;
+    const x = (e.clientX - stage.getBoundingClientRect().left) / W;
+    if (e.type === "pointerup") { if (x < .26) move(-1); else if (x > .74) move(1); else if (!view) open("size"); }
+  } else {
+    let to = Math.round(pos + vel * .16);
+    if (to === g.start && g.far > 34) to += g.x < g.x0 ? 1 : -1;
+    target = Math.max(g.start - 2, Math.min(g.start + 2, to));
+  }
+  wake();
+};
+stage.addEventListener("pointerup", drop);
+stage.addEventListener("pointercancel", drop);
+addEventListener("keydown", e => {
+  if ($("dlg").open) return;
+  if (e.key === "ArrowLeft") move(-1); else if (e.key === "ArrowRight") move(1); else if (e.key === "Escape" && view) back();
+});
+
+/* ---------- Matnlar ---------- */
+function label() {
+  const p = ITEMS[shown];
+  $("title").textContent = full(p); $("price").textContent = money(p.price);
+  [...$("colors").children].forEach((b, i) => b.setAttribute("aria-pressed", i === shown));
+  [...$("dots").children].forEach((b, i) => b.classList.toggle("on", i === shown));
+}
+function button() {
+  const g = $("go");
+  g.classList.remove("done");
+  g.setAttribute("aria-disabled", view === "size" && !size);
+  g.innerHTML = view !== "size" ? t.choose + I.r : size ? t.add + I.plus : t.pick;
+  $("hint").innerHTML = view === "size" ? t.fit : `<button data-by="-1" aria-label="${t.prev}">${I.l}</button>${t.swipe}<button data-by="1" aria-label="${t.next}">${I.r}</button>`;
+  [...$("sizes").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === size));
+}
+function count() {
+  const n = cart.reduce((s, c) => s + c.n, 0);
+  $("count").textContent = n; $("count").classList.toggle("on", n > 0);
+  $("bag").setAttribute("aria-label", `${t.bag}: ${n}`);
+}
+function texts() {
+  t = TEXT[lang]; document.documentElement.lang = lang;
+  $("lang").textContent = t.other; $("lang").setAttribute("aria-label", t.otherName);
+  $("back").innerHTML = I.l + t.back;
+  $("t-drop").textContent = t.drop; $("t-series").textContent = t.series; $("t-cloth").textContent = t.cloth;
+  $("sizes").setAttribute("aria-label", t.size);
+  $("colors").innerHTML = ITEMS.map((p, i) => `<button data-i="${i}"><i style="background-image:url(${src(p)})"></i>${p[lang]}</button>`).join("");
+  $("dots").innerHTML = "<i></i>".repeat(N);
+  label(); button(); count();
+}
+$("sizes").innerHTML = SIZES.map(s => `<button>${s}</button>`).join("");
+
+/* ---------- Ekranlar: telefonning "orqaga" tugmasi ham ishlaydi ---------- */
+function show(v) {
+  view = v;
+  $("app").classList.toggle("size", v === "size");
+  if (v !== "size" && v !== "bag") size = "";
+  if (v === "bag") { sheet(); if (!$("dlg").open) $("dlg").showModal(); } else if ($("dlg").open) $("dlg").close();
+  try { wa()?.BackButton?.[v ? "show" : "hide"](); } catch {}
+  button(); wake();
+}
+const open = v => { history.pushState({v}, ""); show(v); };
+const back = () => { if (view && !busy) history.back(); };
+addEventListener("popstate", e => show(e.state?.v || ""));
+history.replaceState({v: ""}, "");
+
+$("back").onclick = back;
+$("bag").onclick = () => { if (!busy) open("bag"); };
+$("lang").onclick = () => { if (busy) return; lang = lang === "uz" ? "ru" : "uz"; save("lang", lang); texts(); measure(); };
+$("colors").onclick = e => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.i); };
+$("hint").onclick = e => { const b = e.target.closest("button"); if (b) move(+b.dataset.by); };
+$("sizes").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { size = b.textContent; buzz(); button(); } };
+$("go").onclick = () => { if (busy) return; if (view !== "size") open("size"); else if (size) add(); };
+
+async function add() {
+  busy = true;
+  const i = mod(target), p = ITEMS[i], s = size, g = $("go");
+  pos = target = Math.round(target);
+  g.textContent = t.adding;
+  if (!calm.matches) {
+    const from = nodes[i].el.getBoundingClientRect(), to = $("bag").getBoundingClientRect(), f = new Image();
+    f.src = src(p); f.className = "fly"; f.style.width = from.width + "px"; f.alt = "";
+    document.body.append(f);
+    const at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`;
+    const ex = to.left + 12, ey = to.top + 10;
+    try {
+      await f.animate([
+        {transform: at(from.left, from.top, 1), opacity: 1},
+        {transform: at(lerp(from.left, ex, .45) + from.width * .16, from.top + 6, .55), opacity: 1, offset: .5},
+        {transform: at(ex, ey, .07), opacity: .5}
+      ], {duration: 620, easing: "cubic-bezier(.45,.05,.3,1)"}).finished;
+    } catch {}
+    f.remove();
+    $("count").animate([{transform: "scale(1)"}, {transform: "scale(1.45)"}, {transform: "scale(1)"}], {duration: 320});
+  }
+  const same = cart.find(c => c.id === p.id && c.size === s);
+  same ? same.n++ : cart.push({id: p.id, size: s, n: 1});
+  save("cart", cart); count(); buzz("ok");
+  g.classList.add("done"); g.innerHTML = t.added + I.ok;
+  await new Promise(r => setTimeout(r, 1000));
+  busy = false;
+  if (view === "size") back();
+}
+
+/* ---------- Savat va buyurtma ---------- */
+const head = h => `<header><h2 id="dlg-h">${h}</h2><button data-x aria-label="${t.close}">${I.x}</button></header>`;
+function sheet() {
+  const me = {...load("me", {}), ...typed};
+  $("sheet").innerHTML = head(t.bag) + (!cart.length ? `<p class="empty">${t.empty}</p><button class="go" data-x>${t.toShop}</button>` : `
+  <ul>${cart.map((c, i) => { const p = item(c.id); return `<li class="row"><img src="${src(p)}" alt="" width="726" height="978"><div><strong>${full(p)}</strong><span>${t.size} ${c.size}<br>${money(p.price * c.n)}</span></div><div class="qty"><button data-q="-1" data-n="${i}" aria-label="${t.less}">−</button><b>${c.n}</b><button data-q="1" data-n="${i}" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul>
+  <p class="sum"><span>${t.total}</span><span>${money(total())}</span></p>
+  <form id="form" novalidate>
+    <label>${t.name}<input name="name" autocomplete="name" maxlength="60" value="${esc(me.name || "")}"></label>
+    <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="24" value="${esc(me.phone || "")}"></label>
+    <label>${t.addr}<input name="addr" autocomplete="street-address" maxlength="160" value="${esc(me.addr || "")}"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="go">${t.order}</button><p class="note">${t.how}</p>
+  </form>`);
+}
+let typed = {};
+$("sheet").addEventListener("input", e => { typed[e.target.name] = e.target.value; e.target.removeAttribute("aria-invalid"); $("err").textContent = ""; });
+$("sheet").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("x" in b.dataset) return back();
+  if (b.dataset.q) {
+    const i = +b.dataset.n, c = cart[i]; c.n += +b.dataset.q;
+    if (c.n < 1) cart.splice(i, 1);
+    save("cart", cart); count(); buzz(); sheet();
+    ($("sheet").querySelector(`[data-n="${i}"][data-q="${b.dataset.q}"]`) || $("sheet").querySelector("button")).focus();
+  }
+});
+$("sheet").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = Object.fromEntries([...new FormData(e.target)].map(([k, x]) => [k, x.trim()]));
+  const bad = !v.name ? ["name", t.needName] : v.phone.replace(/\D/g, "").length < 9 ? ["phone", t.needPhone] : !v.addr ? ["addr", t.needAddr] : null;
+  if (bad) { const f = e.target.elements[bad[0]]; $("err").textContent = bad[1]; f.setAttribute("aria-invalid", true); f.focus(); return; }
+  save("me", v);
+  const text = [t.hello, ...cart.map(c => `• ${full(item(c.id))}, ${c.size}, ${c.n} x ${money(item(c.id).price)}`), `${t.total}: ${money(total())}`, "", `${t.name}: ${v.name}`, `${t.phone}: ${v.phone}`, `${t.addr}: ${v.addr}`].join("\n");
+  const url = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+  cart = []; typed = {}; save("cart", cart); count(); buzz("ok");
+  $("sheet").innerHTML = head(t.ready) + `<p class="empty">${t.readyText}</p><a class="go" id="tg" target="_blank" rel="noopener" href="${esc(url)}">${t.again}</a><button class="ghost" data-x>${t.close}</button>`;
+  $("tg").onclick = ev => { if (wa()?.initData) { ev.preventDefault(); wa().openTelegramLink(url); } };
+  $("tg").click();
+});
+$("dlg").addEventListener("cancel", e => { e.preventDefault(); back(); });
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) back(); });
+
+/* ---------- Telegram ichida ochilsa ---------- */
+function telegram() {
+  const w = wa(); if (!w?.initData) return;
+  try { w.ready(); w.expand(); w.setHeaderColor?.("#f8f8f6"); w.setBackgroundColor?.("#f8f8f6"); w.disableVerticalSwipes?.(); w.BackButton?.onClick(back); } catch {}
+}
+wa() ? telegram() : $("tgsdk").addEventListener("load", telegram);
+
+if (!TEXT[lang]) lang = "uz";
+texts();
+new ResizeObserver(measure).observe(stage);
+document.fonts?.ready.then(measure);
+</script>
+</body>
+</html>

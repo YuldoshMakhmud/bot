@@ -31,6 +31,13 @@ Xona rasm (`xona.webp`), 7 xil shokolad kod bilan chizilgan 3D (`shokolad.js` mo
 Orqa devorda 2 ta javon, 24 ta brend (`BRAND` ro'yxati html da, qadoqlar `javon.js` da kod bilan chizilgan, asl logotiplar ishlatilmagan).
 Bu yerdagi `three.js` ham 0.188, lekin velosipednikidan boshqa to'plam, almashtirmang.
 
+Sotuv katalogi: `/katalog` (`public/katalog.html`, rasm va videolar `public/katalog/`), businessUp uslubida, o'zbek/rus tili. Pastdagi uchta namunani sotadi,
+narx ataylab yozilmagan. Aloqa uchun username fayldagi `TELEGRAM` da. Katalogdagi videolar namunalarning ekran yozuvi: namuna o'zgarsa, qayta yoziladi.
+Uchta namuna (faqat UI, bazadan mustaqil, buyurtma yuborilmaydi, nom va narxlar namunaviy, `?til=ru` ruscha ochadi):
+- `/pitsa` (`public/pitsa.html`, rasmlar `public/pitsa/`), O'choq: mijoz pitsani o'zi yig'adi, pechda pishadi, oshxonaga raqamli buyurtma.
+- `/bolalar` (`public/bolalar.html`, rasmlar `public/bolalar/`), Do'mboq: kiyimlar halqada aylanadi, rang (rasmlar kulrang, kodda bo'yaladi), lupa, bo'ydan razmer.
+- `/butik` (`public/butik.html`, rasmlar `public/butik/`), Zarhal: ilgichdagi liboslar, matoni yaqindan ko'rish, kiyib ko'rishga yozilish. Xona kod bilan chizilgan.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

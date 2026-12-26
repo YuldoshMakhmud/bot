@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>O'choq pitsa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pitsani o'zingiz yig'ing: masalliqni bosing, pechga qo'ying, buyurtma oshxonaga tushadi.">
+<meta property="og:title" content="O'choq pitsa: o'zingiz yig'ing">
+<meta property="og:description" content="Masalliqni bosing, pechga qo'ying, buyurtma oshxonaga tushadi.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/pitsa/muqova.jpg">
+<meta name="theme-color" content="#cfdfb4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23e9b665'/><circle cx='16' cy='16' r='10.5' fill='%23c92d16'/><circle cx='12' cy='13' r='3' fill='%23fff3d6'/><circle cx='20' cy='19' r='3' fill='%23fff3d6'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#cfdfb4;--ink:#17331f;--soft:#41583f;--hot:#c92d16;--card:#e1ecca;--paper:#fbfaf0;--pad:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Golos Text",system-ui,sans-serif;overscroll-behavior:none;overflow:hidden}
+h1,h2,p,ul,ol{margin:0;padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--pad) calc(14px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;height:52px;flex:none}
+.logo{font:22px/1 "Yeseva One",serif;margin-right:auto}
+header button{min-width:44px;height:44px;font-weight:600;position:relative}
+#bag{display:grid;place-items:center;margin-right:-8px}
+#bag svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#bag b{position:absolute;top:1px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--hot);color:#fff;font-size:12px;line-height:19px}
+.top{display:grid;flex:none}.top>*{grid-area:1/1}#sizes{place-self:end}
+h1{max-width:7em;font:400 33px/1.02 "Yeseva One",serif;letter-spacing:-.01em}
+#sizes{display:flex;flex:none;background:var(--card);border-radius:22px;padding:3px}
+#sizes button{min-width:44px;height:40px;border-radius:20px;font-weight:600;font-size:15px;padding:0 8px}
+#sizes [aria-pressed=true]{background:var(--ink);color:#fff}
+#table{flex:1;min-height:170px;position:relative;display:grid;place-items:center}
+#pz{position:absolute;touch-action:manipulation}
+#cap{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--soft);font-size:15px;transition:opacity .3s}
+#oven{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle at 50% 40%,#ffcf7d 0 18%,#f0701f 56%,#7a1e08 90%)}
+.bake #oven{opacity:1}.bake #table{z-index:5}.bake #cap{color:#fff3d6;font-weight:600;font-size:17px}
+#list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:none;margin:8px 0 12px}
+#list li{position:relative}
+#list .add{width:100%;height:88px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 2px 8px;font-size:13px;line-height:1.1;font-weight:500;transition:background .2s,transform .12s}
+#list .add:active{transform:scale(.95)}
+#list img{height:46px;width:52px;object-fit:contain}
+#list .on .add{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+#list .less{position:absolute;left:-5px;top:-7px;width:44px;height:44px;display:grid;place-items:center}
+#list .less i,#list em{width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font:600 15px/24px "Golos Text",sans-serif;text-align:center}
+#list em{position:absolute;right:5px;top:5px;background:var(--hot);pointer-events:none}
+.go{width:100%;min-height:56px;flex:none;border-radius:28px;background:var(--hot);color:#fff;font-weight:600;font-size:17px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .12s,background .2s}
+.go:active{transform:scale(.985)}.go[disabled]{background:#7e8c70}
+.go span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+dialog{border:0;padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:24px 24px 0 0;background:var(--paper);color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#17331f8c}
+.dh{display:flex;justify-content:space-between;align-items:center}
+h2{font:400 28px/1.1 "Yeseva One",serif}
+.x{width:44px;height:44px;font-size:26px;margin-right:-10px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #17331f24}
+.it canvas{width:64px;height:64px}.it b{font-weight:600}.it p{font-size:14px;color:var(--soft)}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:22px}.qty b{min-width:18px;text-align:center}
+.seg{display:flex;gap:6px;margin:16px 0}
+.seg button{flex:1;min-height:46px;border-radius:23px;background:#e8eed6;font-weight:500;font-size:15px}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
+input{display:block;width:100%;height:50px;margin-top:4px;border:1.5px solid #17331f59;border-radius:14px;background:#fff;padding:0 14px;font-size:16px;color:var(--ink)}
+.note{color:var(--soft);font-size:14px;text-align:center;margin-top:12px}
+.no{font:400 62px/1 "Yeseva One",serif;color:var(--hot);margin-top:4px}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps li{flex:1;border-top:4px solid #17331f26;padding-top:7px;font-size:14px;color:var(--soft);transition:border-color .4s,color .4s}
+.steps .ok{border-color:var(--hot);color:var(--ink);font-weight:600}
+.msg{background:#dfe9f3;border-radius:18px;padding:14px 14px 16px;color:#13202c}
+.msg small{display:block;font-size:14px;margin-bottom:8px;color:#3c5063}
+.msg div{background:#fff;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:15px;white-space:pre-line}
+@media(max-height:690px){h1{font-size:27px}#list .add{height:76px}#list img{height:36px}.go{min-height:50px}}
+@media(min-width:900px){
+ #app{max-width:1120px;display:grid;grid-template:52px auto 1fr auto / 1fr 420px;column-gap:56px;padding-block:20px 48px}
+ header{grid-column:1/-1}#table{grid-area:2/1/5/2}.top{grid-area:2/2;margin-top:6vh}#sizes{grid-area:2/1;place-self:start;margin-top:14px}h1{font-size:54px;max-width:none}
+ #list{grid-area:3/2;align-self:center}#list .add{height:104px;font-size:14px}#list img{height:58px}.go.main{grid-area:4/2}
+ dialog{margin:auto;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+ <header><span class="logo">O'choq</span><button id="lang" aria-label="Til / Язык">RU</button><button id="bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg><b hidden></b></button></header>
+ <div class="top"><h1 id="h"></h1><div id="sizes" role="group"></div></div>
+ <div id="table"><canvas id="pz"></canvas><p id="cap" aria-live="polite"></p></div>
+ <ul id="list"></ul>
+ <button class="go main" id="go"><span></span><span></span></button>
+ <div id="oven"></div>
+</main>
+<dialog id="cart"></dialog><dialog id="done"></dialog>
+<script>
+/* Namuna: narxlar o'ylab topilgan, buyurtma hech qayerga yuborilmaydi. */
+const SIZES=[{cm:25,p:39000,k:.8},{cm:30,p:52000,k:.9},{cm:35,p:68000,k:1}];
+/* id, uz, ru, narx, dona, o'lcham (pitsa diametriga nisbatan). Tartib = qatlam tartibi */
+const TOP=[["pishloq","Mozzarella","Моцарелла",9000,30,.125],["pomidor","Pomidor","Помидор",5000,6,.17],["pepperoni","Pepperoni","Пепперони",12000,8,.155],["qoziqorin","Qo'ziqorin","Грибы",7000,8,.14],["qalampir","Qalampir","Перец",5000,6,.165],["piyoz","Qizil piyoz","Красный лук",4000,6,.15],["zaytun","Zaytun","Маслины",6000,12,.075],["rayhon","Rayhon","Базилик",4000,6,.13]].map(a=>({id:a[0],uz:a[1],ru:a[2],p:a[3],n:a[4],s:a[5]}));
+const L={uz:{h:"Pitsani o'zingiz yig'ing",cap:"Masalliqni bosing, pitsaga tushadi",go:"Pechga qo'yish",bake:"Pishyapti…",ready:"Tayyor, savatga tushdi",cart:"Savatingiz",empty:"Hali pitsa yo'q. Bittasini yig'ing.",cm:"sm",how:["Olib ketish","Zalda","Yetkazish"],addr:"Manzil",table:"Stol raqami",phone:"Telefon",send:"Buyurtma berish",sum:"so'm",sent:"Buyurtma oshxonada",st:["Qabul qilindi","Pishyapti","Tayyor"],bot:"Oshxona telefoniga kelgan xabar",new:"Yangi buyurtma",note:"Bu namuna: buyurtma hech qayerga yuborilmaydi.",more:"Yana pitsa yig'ish",less:"Kamaytirish",plain:"faqat sous",total:"Jami",close:"Yopish",bagl:"Savat",sz:"O'lcham"},
+ru:{h:"Соберите свою пиццу",cap:"Нажмите на начинку, она упадёт на пиццу",go:"В печь",bake:"Печём…",ready:"Готово, пицца в корзине",cart:"Ваша корзина",empty:"Пока пусто. Соберите первую пиццу.",cm:"см",how:["Самовывоз","В зале","Доставка"],addr:"Адрес",table:"Номер стола",phone:"Телефон",send:"Заказать",sum:"сум",sent:"Заказ на кухне",st:["Принят","Печётся","Готов"],bot:"Сообщение на телефоне кухни",new:"Новый заказ",note:"Это образец: заказ никуда не отправляется.",more:"Собрать ещё одну",less:"Убрать порцию",plain:"только соус",total:"Итого",close:"Закрыть",bagl:"Корзина",sz:"Размер"}};
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+let lang=q.get("til")==="ru"?"ru":"uz",size=1,cnt={},pieces=[],cart=[],how=0,bake=0,busy=false,kNow=.9,timers=[];
+const t=()=>L[lang],fmt=n=>n.toLocaleString("ru-RU").replace(/\u00a0/g," ")+" "+t().sum,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const price=(s,c)=>SIZES[s].p+TOP.reduce((a,x)=>a+x.p*(c[x.id]||0),0);
+const say=c=>TOP.filter(x=>c[x.id]).map(x=>x[lang]+(c[x.id]>1?" ×"+c[x.id]:"")).join(", ")||t().plain;
+
+/* Rasmlar: har bir masalliq soyasi bilan oldindan chiziladi */
+const load=n=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src="pitsa/"+n+".webp"});
+let base,spr={};
+function sprites(D){for(const x of TOP){const im=x.im;if(!im)continue;const w=D*x.s,k=w/Math.max(im.width,im.height),m=Math.ceil(D*.02),c=document.createElement("canvas");c.width=im.width*k+2*m;c.height=im.height*k+2*m;const g=c.getContext("2d");g.shadowColor="#3a0c02a6";g.shadowBlur=D*.011;g.shadowOffsetY=D*.006;g.shadowOffsetX=D*.003;g.drawImage(im,m,m,im.width*k,im.height*k);spr[x.id]=c}}
+/* Bo'sh joyni qidirib tashlash: 18 nomzoddan qo'shnisidan eng uzog'i */
+function scatter(x,portion){const out=[];for(let i=0;i<x.n;i++){let best,bd=-1;for(let j=0;j<18;j++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*(.405-x.s*.42),p={x:Math.cos(a)*r,y:Math.sin(a)*r};let d=9;for(const o of pieces.concat(out)){const e=Math.hypot(o.x-p.x,o.y-p.y)*(o.id===x.id?1:o.id==="pishloq"||x.id==="pishloq"?9:1.7);if(e<d)d=e}if(d>bd){bd=d;best=p}}out.push({...best,id:x.id,portion,z:TOP.indexOf(x),r:Math.random()*6.283,t0:performance.now()+i*(x.n>20?14:42),dx:(Math.random()-.5)*.5})}return out}
+const cv=$("pz"),cx=cv.getContext("2d");let D=0,raf=0;
+function fit(){const b=$("table").getBoundingClientRect(),s=Math.floor(Math.min(b.width+16,b.height-30)),d=Math.min(devicePixelRatio||1,2);if(s<60)return;cv.style.width=cv.style.height=s+"px";cv.style.top=Math.max(0,(b.height-30-s)/2)+"px";cv.style.left=(b.width-s)/2+"px";cv.width=cv.height=D=s*d;if(base)sprites(D*.94);draw()}
+function paint(g,S,list,b,k,now){const R=S*.94*k;g.clearRect(0,0,S,S);g.save();g.translate(S/2,S/2);
+ g.save();g.shadowColor="#1c301a66";g.shadowBlur=S*.03;g.shadowOffsetY=S*.012;g.drawImage(base,-R/2,-R/2,R,R);g.restore();
+ let live=false;
+ for(const o of list){const s=spr[o.id];if(!s)continue;let p=now==null?1:(now-o.t0)/420;if(p<0){live=true;continue}if(p<1)live=true;else p=1;
+  const e=1-Math.pow(1-p,3),bounce=p<1?1+Math.sin(p*Math.PI)*.12:1,z=(1+(1-e)*1.5)*bounce*k*(S/D),x=o.x*R+(1-e)*o.dx*S*.4,y=o.y*R-(1-e)*S*.5;
+  if(o.id==="pishloq"&&b>0){g.globalAlpha=b*.62;const q=g.createRadialGradient(x,y,0,x,y,R*.088);q.addColorStop(0,"#ffe9ad");q.addColorStop(.62,"#fbd988");q.addColorStop(1,"#fbd98800");g.fillStyle=q;g.beginPath();g.arc(x,y,R*.088,0,7);g.fill()}
+  g.globalAlpha=Math.min(1,p*3)*(o.id==="pishloq"?1-b*.55:1);g.save();g.translate(x,y);g.rotate(o.r+(1-e)*1.4);g.scale(z,z);g.drawImage(s,-s.width/2,-s.height/2);g.restore()}
+ g.globalAlpha=1;
+ if(b>0){g.globalCompositeOperation="source-atop";const q=g.createRadialGradient(0,0,R*.1,0,0,R*.5);q.addColorStop(0,`rgba(214,120,30,${.1*b})`);q.addColorStop(.8,`rgba(176,82,14,${.2*b})`);q.addColorStop(1,`rgba(120,52,8,${.42*b})`);g.fillStyle=q;g.fillRect(-S/2,-S/2,S,S);g.globalCompositeOperation="source-over"}
+ g.restore();return live}
+function draw(){cancelAnimationFrame(raf);const f=now=>{if(!base||!D)return;const goal=SIZES[size].k;kNow+=(goal-kNow)*(calm?1:.16);if(Math.abs(goal-kNow)<.002)kNow=goal;const live=paint(cx,D,pieces,bake,kNow,calm?null:now);if(live||kNow!==goal||busy)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+
+function ui(){document.documentElement.lang=lang;const T=t();$("h").textContent=T.h;$("lang").textContent=lang==="uz"?"RU":"UZ";$("bag").setAttribute("aria-label",T.bagl);$("sizes").setAttribute("aria-label",T.sz);
+ $("sizes").innerHTML=SIZES.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===size}">${s.cm}${i===size?" "+T.cm:""}</button>`).join("");
+ $("list").innerHTML=TOP.map(x=>{const n=cnt[x.id]||0;return `<li class="${n?"on":""}"><button class="add" data-add="${x.id}"><img src="pitsa/${x.id}.webp" alt=""><span>${x[lang]}</span></button>${n?`<em>${n}</em><button class="less" data-less="${x.id}" aria-label="${T.less}: ${x[lang]}"><i>−</i></button>`:""}</li>`}).join("");
+ const g=$("go").children;g[0].textContent=T.go;g[1].textContent=fmt(price(size,cnt));if(!busy)$("cap").textContent=pieces.length?"":T.cap;
+ const n=cart.reduce((a,c)=>a+c.n,0),b=$("bag").querySelector("b");b.hidden=!n;b.textContent=n}
+function add(id){if(busy||(cnt[id]||0)>=3)return;const x=TOP.find(a=>a.id===id);cnt[id]=(cnt[id]||0)+1;pieces=pieces.concat(scatter(x,cnt[id])).sort((a,b)=>a.z-b.z);ui();draw()}
+function less(id){if(busy)return;const c=cnt[id];pieces=pieces.filter(p=>!(p.id===id&&p.portion===c));if(c>1)cnt[id]=c-1;else delete cnt[id];ui();draw()}
+async function cook(){if(busy)return;busy=true;$("go").disabled=true;document.body.classList.add("bake");$("cap").textContent=t().bake;const t0=performance.now(),D0=calm?300:2300;draw();
+ await new Promise(r=>{const f=()=>{bake=Math.min(1,(performance.now()-t0)/D0);bake<1?setTimeout(f,30):r()};f()});
+ const pic=document.createElement("canvas");pic.width=pic.height=160;const old=D,hi=document.createElement("canvas");hi.width=hi.height=D;paint(hi.getContext("2d"),D,pieces,1,1,null);pic.getContext("2d").drawImage(hi,0,0,160,160);
+ cart.push({size,cnt:{...cnt},n:1,pic});$("cap").textContent=t().ready;ui();$("cap").textContent=t().ready;await new Promise(r=>setTimeout(r,900));
+ document.body.classList.remove("bake");busy=false;$("go").disabled=false;cnt={};pieces=[];bake=0;ui();draw();openCart()}
+function cartHtml(){const T=t(),c=$("cart"),old=[...c.querySelectorAll("input")].map(i=>i.value),sum=cart.reduce((a,i)=>a+price(i.size,i.cnt)*i.n,0);
+ c.innerHTML=`<div class="dh"><h2>${T.cart}</h2><button class="x" data-x aria-label="${T.close}">×</button></div>`+(cart.length?`<ul>${cart.map((i,k)=>`<li class="it"><span data-pic="${k}"></span><div><b>${SIZES[i.size].cm} ${T.cm}, ${fmt(price(i.size,i.cnt))}</b><p>${say(i.cnt)}</p></div><div class="qty"><button data-m="${k}" aria-label="−1">−</button><b>${i.n}</b><button data-p="${k}" aria-label="+1">+</button></div></li>`).join("")}</ul>
+ <div class="seg" role="group">${T.how.map((h,i)=>`<button data-h="${i}" aria-pressed="${i===how}">${h}</button>`).join("")}</div>
+ ${how?`<label>${how===1?T.table:T.addr}<input id="f1" ${how===1?'inputmode="numeric"':""} autocomplete="off"></label>`:""}<label>${T.phone}<input id="f2" type="tel" placeholder="+998" autocomplete="off"></label>
+ <button class="go" data-send><span>${T.send}</span><span>${fmt(sum)}</span></button><p class="note">${T.note}</p>`:`<p class="note" style="padding:26px 0">${T.empty}</p>`);
+ c.querySelectorAll("[data-pic]").forEach(e=>e.append(cart[e.dataset.pic].pic));const ph=c.querySelector("#f2");if(ph&&old.length)ph.value=old[old.length-1]}
+function openCart(){cartHtml();if(!$("cart").open)$("cart").showModal()}
+function send(){const T=t(),no=100+Math.floor(Math.random()*800),sum=cart.reduce((a,i)=>a+price(i.size,i.cnt)*i.n,0),f1=$("f1")?.value.trim(),f2=$("f2").value.trim();
+ const lines=[`🔔 ${T.new} №${no}`,...cart.map(i=>`🍕 ${SIZES[i.size].cm} ${T.cm} ×${i.n}: ${say(i.cnt)}`),`📍 ${T.how[how]}${f1?": "+f1:""}`,f2&&`📞 ${f2}`,`💰 ${T.total}: ${fmt(sum)}`].filter(Boolean).join("\n");
+ $("cart").close();$("done").innerHTML=`<div class="dh"><h2>${T.sent}</h2><button class="x" data-x aria-label="${T.close}">×</button></div><p class="no">№${no}</p><ol class="steps">${T.st.map((s,i)=>`<li class="${i?"":"ok"}">${s}</li>`).join("")}</ol><div class="msg"><small>${T.bot}</small><div>${esc(lines)}</div></div><button class="go" data-x style="margin-top:16px;justify-content:center">${T.more}</button><p class="note">${T.note}</p>`;
+ $("done").showModal();cart=[];ui();timers.forEach(clearTimeout);timers=[2500,6000].map((d,i)=>setTimeout(()=>$("done").querySelectorAll(".steps li")[i+1]?.classList.add("ok"),d))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target.tagName==="DIALOG")return e.target.close();if(!b)return;const d=b.dataset;
+ if(d.add)add(d.add);else if(d.less)less(d.less);else if(d.s){if(!busy){size=+d.s;ui();draw()}}else if(b.id==="go")cook();else if(b.id==="bag")openCart();
+ else if(b.id==="lang"){if(!busy){lang=lang==="uz"?"ru":"uz";ui()}}else if("x" in d)b.closest("dialog").close();else if(d.h){how=+d.h;cartHtml()}else if("send" in d)send();
+ else if(d.p){cart[d.p].n++;cartHtml();ui()}else if(d.m){if(--cart[d.m].n<1)cart.splice(d.m,1);cartHtml();ui()}});
+ui();addEventListener("resize",fit);document.fonts?.ready.then(fit);
+Promise.all([load("asos"),...TOP.map(async x=>x.im=await load(x.id))]).then(([b])=>{base=b;fit()});
+window.Telegram?.WebApp?.expand?.();
+</script>
+</body>
+</html>

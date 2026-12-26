@@ -1,11 +1,11 @@
-import { Empty, QtyControl, Thumb } from '../components.tsx'
+import { Empty, PriceTag, ProductBadges, QtyControl, Thumb } from '../components.tsx'
 import { pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
 import { useStore } from '../store.tsx'
 import { haptic } from '../telegram.ts'
 
 export default function ProductPage({ id }: { id: number }) {
-  const { available: products, lang, t, categories, cart, setQty, priceOf, money } = useStore()
+  const { available: products, lang, t, categories, cart, setQty, priceOf, oldPriceOf, money } = useStore()
   const { push } = useNav()
   const p = products.find((x) => x.id === id)
   if (!p) return <Empty title={t.nothingFound} />
@@ -20,13 +20,16 @@ export default function ProductPage({ id }: { id: number }) {
 
   return (
     <div className="page product-page">
-      <div className="hero-img"><Thumb src={p.image_url} alt={pick(p, 'name', lang)} /></div>
+      <div className="hero-img"><Thumb src={p.image_url} alt={pick(p, 'name', lang)} /><ProductBadges p={p} /></div>
       <div className="product-head">
         <div>
           {cat && <div className="muted small">{pick(cat, 'name', lang)}</div>}
           <h1 className="title">{pick(p, 'name', lang)}</h1>
         </div>
-        <div className="price accent">{money(priceOf(p)!)}</div>
+        <div className="price-col">
+          <PriceTag p={p} accent />
+          {oldPriceOf(p) && <div className="save-note">{t.youSave}: {money(oldPriceOf(p)! - priceOf(p)!)}</div>}
+        </div>
       </div>
       {desc && (
         <div>

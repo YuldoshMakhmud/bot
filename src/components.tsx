@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { IconImage } from './icons.tsx'
 import { FLAGS, pick } from './i18n.ts'
 import { useStore } from './store.tsx'
-import type { Country } from './types.ts'
+import type { Country, Product } from './types.ts'
+import { useNav } from './nav.ts'
 import { haptic } from './telegram.ts'
 
 export function Thumb({ src, alt }: { src: string | null; alt: string }) {
@@ -145,6 +146,56 @@ export function BannerCarousel({ onOpenCategory }: { onOpenCategory: (id: number
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+/** Chegirma foizi (masalan 20), chegirma bo'lmasa 0 */
+export function discountPercent(now: number | null, old: number | null) {
+  if (now === null || old === null || old <= now) return 0
+  return Math.round((1 - now / old) * 100)
+}
+
+/** Mahsulot rasmining burchagidagi belgilar: -20%, Top, Yangi */
+export function ProductBadges({ p }: { p: Product }) {
+  const { t, priceOf, oldPriceOf } = useStore()
+  const off = discountPercent(priceOf(p), oldPriceOf(p))
+  if (!off && !p.is_top && !p.is_new) return null
+  return (
+    <div className="badges">
+      {off > 0 && <span className="badge badge-sale">-{off}%</span>}
+      {p.is_top && <span className="badge badge-top">🔥 {t.tagTop}</span>}
+      {p.is_new && <span className="badge badge-new">{t.tagNew}</span>}
+    </div>
+  )
+}
+
+/** Narx: chegirma bo'lsa eski narx chizilgan holda yonida */
+export function PriceTag({ p, accent }: { p: Product; accent?: boolean }) {
+  const { priceOf, oldPriceOf, money } = useStore()
+  const now = priceOf(p)
+  const old = oldPriceOf(p)
+  if (now === null) return null
+  return (
+    <div className={accent ? 'price-tag big' : 'price-tag'}>
+      <span className={old ? 'price sale' : accent ? 'price accent' : 'price'}>{money(now)}</span>
+      {old && <s className="old-price">{money(old)}</s>}
+    </div>
+  )
+}
+
+export function ProductCard({ p, small }: { p: Product; small?: boolean }) {
+  const { lang } = useStore()
+  const { push } = useNav()
+  return (
+    <div className={small ? 'product-card small' : 'product-card'} onClick={() => push({ name: 'product', id: p.id })}>
+      <div className="product-img">
+        <Thumb src={p.image_url} alt={pick(p, 'name', lang)} />
+        <ProductBadges p={p} />
+        <div className="product-add"><QtyControl id={p.id} compact /></div>
+      </div>
+      <div className="product-name">{pick(p, 'name', lang)}</div>
+      <PriceTag p={p} />
     </div>
   )
 }

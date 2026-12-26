@@ -327,3 +327,36 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); }
 .row-actions { display: flex; gap: 8px; align-items: center; }
 .row-actions .btn { flex: 1; }
 .form label.banner-preview { display: grid; place-items: center; cursor: pointer; color: var(--accent); font-size: 14px; border: 1.5px dashed color-mix(in srgb, var(--accent) 50%, transparent); }
+
+/* Belgilar: chegirma, Top, Yangi */
+.hero-img { position: relative; }
+.badges { position: absolute; left: 8px; top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none; }
+.hero-img .badges { left: auto; right: 18px; top: 18px; align-items: flex-end; }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; line-height: 1.3; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.badge-sale { background: #e5383b; }
+.badge-top { background: var(--accent); }
+.badge-new { background: #2a9d8f; }
+
+/* Narx va eski narx */
+.price-tag { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.price.sale { color: #e5383b; }
+.price-tag.big .price { font-size: 20px; white-space: nowrap; }
+.old-price { color: var(--hint); font-size: 12px; }
+.price-tag.big .old-price { font-size: 14px; }
+.price-col { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.price-col .price-tag { justify-content: flex-end; }
+.save-note { font-size: 12px; font-weight: 600; color: #2a9d8f; }
+
+/* Bosh sahifa javonlari: Top, Yangi, Chegirma */
+.shelf { display: flex; flex-direction: column; gap: 8px; }
+.shelf-head { display: flex; justify-content: space-between; align-items: center; }
+.shelf-head .sub-title { margin: 0; }
+.link-btn { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; cursor: pointer; padding: 4px 0; }
+.shelf-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 4px; scroll-snap-type: x proximity; }
+.shelf-row::-webkit-scrollbar { display: none; }
+.product-card.small { flex: none; width: 140px; scroll-snap-align: start; }
+.product-card.small .product-name { font-size: 13px; }
+
+/* Saralash */
+.sort-row { white-space: nowrap; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sort-select { width: auto; flex: none; border: 1px solid var(--line); background: var(--bg2); color: inherit; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; }

@@ -149,13 +149,13 @@ const C = {
 };
 /* price: bir dona narxi (so'm), g: bir dona og'irligi */
 const LIST = [
-  {shape: "yurak", name: ["Yurak", "Сердце"], line: ["Ichida qulupnay murabbosi, ustida ingichka chiziqlar", "Внутри клубничный джем, сверху тонкие полоски"], inside: ["Qulupnay murabbosi", "Клубничный джем"], price: 18000, g: 28, coats: ["ruby", "sut", "qora", "oq"]},
+  {shape: "yurak", name: ["Yurak", "Сердце"], line: ["Ichida yumshoq qulupnay murabbosi", "Внутри нежный клубничный джем"], inside: ["Qulupnay murabbosi", "Клубничный джем"], price: 18000, g: 28, coats: ["ruby", "sut", "qora", "oq"]},
   {shape: "funduk", name: ["Funduk", "Фундук"], line: ["Yong'oqli krem va ustida butun funduk", "Ореховый крем и целый фундук сверху"], inside: ["Yong'oqli krem", "Ореховый крем"], price: 14000, g: 18, coats: ["sut", "qora", "oq", "karamel"]},
   {shape: "qulupnay", name: ["Qulupnay", "Клубника"], line: ["Yangi qulupnay shokoladga botirilgan", "Свежая клубника в шоколаде"], inside: ["Yangi qulupnay", "Свежая клубника"], price: 16000, g: 32, coats: ["oq", "qora", "sut", "ruby"]},
   {shape: "plitka", name: ["Plitka", "Плитка"], line: ["Klassik plitka, butun funduklar bilan", "Классическая плитка с цельным фундуком"], inside: ["Butun funduk", "Цельный фундук"], price: 45000, g: 100, coats: ["karamel", "sut", "qora", "ruby", "oq"]},
   {shape: "pista", name: ["Pista", "Фисташка"], line: ["Pista kremi va qarsildoq kadayif", "Фисташковый крем и хрустящий кадаиф"], inside: ["Pista va kadayif", "Фисташка и кадаиф"], price: 65000, g: 120, coats: ["sut", "pista", "qora", "oq"]},
   {shape: "tryufel", name: ["Tryufel", "Трюфель"], line: ["Yumshoq ganash, maydalangan yong'oqda", "Мягкий ганаш в дроблёном орехе"], inside: ["Yumshoq ganash", "Мягкий ганаш"], price: 12000, g: 15, coats: ["qora", "sut", "karamel", "pista"]},
-  {shape: "mendiant", name: ["Mendiant", "Мендиант"], line: ["Yupqa shokolad, yong'oq va quritilgan mevalar", "Тонкий шоколад, орехи и сухофрукты"], inside: ["Yong'oq va mevalar", "Орехи и ягоды"], price: 24000, g: 40, coats: ["oq", "qora", "sut", "ruby"]},
+  {shape: "mendiant", name: ["Mendiant", "Мендиант"], line: ["Yupqa shokolad, yong'oq va mevalar", "Тонкий шоколад, орехи и сухофрукты"], inside: ["Yong'oq va mevalar", "Орехи и ягоды"], price: 24000, g: 40, coats: ["oq", "qora", "sut", "ruby"]},
 ].map(p => ({...p, c: 0, n: 0, keys: p.coats, coats: p.coats.map(k => C[k])}));
 const PACK = [1, 6, 12], GIFT = 25000;
 const TEXT = [
@@ -235,7 +235,7 @@ const bar = p => document.querySelector("#wait i").style.setProperty("--p", p + 
 try {
   bar(15); const {room} = await import("./shokolad/sahna.js"); bar(35);
   const s = await room({canvas: $("stage"), photo: $("photo"), list: LIST, still: matchMedia("(prefers-reduced-motion:reduce)").matches,
-    onIndex: i => { now = i; opened = false; calm(); buzz("selectionChanged"); show(); if (near) place(); }, onTap: () => near ? slice(!opened) : closer(true)});
+    onIndex: i => { now = i; opened = false; calm(); buzz("selectionChanged"); show(); place(); }, onTap: () => near ? slice(!opened) : closer(true)});
   for (let i = 0; i < LIST.length; i++) { await s.add(i); bar(35 + (i + 1) * 9); await new Promise(r => setTimeout(r)); }
   stage = s; if (now) s.start = now; place(); s.open(); $("wait").hidden = true; $("stage").classList.add("on"); if (near) s.detail(true);
   if (location.hash === "#test") window.shop = s;

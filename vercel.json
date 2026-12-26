@@ -12,6 +12,10 @@
       "destination": "/halal-market.html"
     },
     {
+      "source": "/infini-beauty",
+      "destination": "/infini-beauty.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Do'mboq, bolalar kiyimi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bolalar kiyimi halqada aylanadi: rangini almashtiring, matosini lupada ko'ring, bo'yiga qarab razmerini toping.">
+<meta property="og:title" content="Do'mboq, bolalar kiyimi">
+<meta property="og:description" content="Rangini almashtiring, matosini lupada ko'ring, bo'yiga qarab razmerini toping.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/bolalar/muqova.jpg">
+<meta name="theme-color" content="#cfe0f3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='9' rx='13' ry='4' fill='none' stroke='%23b98545' stroke-width='3'/><path d='M16 13v5' stroke='%232b2d5c' stroke-width='1.5'/><circle cx='16' cy='23' r='6' fill='%23d9667a'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--tone:#cfe0f3;--ink:#26284f;--soft:#4b4e78;--paper:#fff;--pad:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tone);color:var(--ink);font:500 16px/1.4 Nunito,system-ui,sans-serif;overscroll-behavior:none;overflow:hidden;transition:background-color .6s}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;height:52px;flex:none;padding:0 var(--pad);position:relative;z-index:3}
+.logo{font:700 24px/1 "Balsamiq Sans",sans-serif;margin-right:auto}
+header button{min-width:44px;height:44px;font-weight:800;position:relative;display:grid;place-items:center}
+.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bag{margin-right:-8px}
+#bag b{position:absolute;top:1px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;line-height:19px}
+#stage{flex:1;position:relative;min-height:220px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage:active{cursor:grabbing}
+#stage canvas.g{position:absolute;left:0;top:0;transform-origin:50% 0;will-change:transform}
+#stage svg.r{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#hint{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:15px;color:var(--soft);pointer-events:none;transition:opacity .4s;z-index:300}
+#lens{position:absolute;z-index:400;width:172px;height:172px;margin:-86px 0 0 -86px;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 30px #26284f4d;background:var(--tone);pointer-events:none}
+#zoom{position:absolute;z-index:401;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#zoom[aria-pressed=true]{background:var(--ink);color:#fff}
+#panel{flex:none;background:var(--paper);border-radius:28px 28px 0 0;padding:18px var(--pad) calc(16px + env(safe-area-inset-bottom));position:relative;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font:700 27px/1.1 "Balsamiq Sans",sans-serif}
+.price{flex:none;font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cols{display:flex;margin:8px 0 6px -6px}
+#cols button{width:48px;height:46px;display:grid;place-items:center}
+#cols i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #26284f2e}
+#cols [aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px;transform:scale(.86)}
+.fit b{font-weight:800}.fit output{font-weight:800}
+.tape{position:relative;height:56px;margin:6px 0 14px;border-radius:6px;background:#f7cf4b;overflow:hidden}
+.tape svg{position:absolute;inset:0;width:100%;height:100%}
+.tape input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.tape input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:56px;border-radius:4px;background:var(--ink);border:0}
+.tape input::-moz-range-thumb{width:12px;height:56px;border-radius:4px;background:var(--ink);border:0}
+.go{width:100%;min-height:56px;border-radius:18px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;padding:0 20px;transition:transform .12s,background .2s}
+.go:active{transform:scale(.985)}.go.ok{background:#2c6e52}
+dialog{border:0;padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:28px 28px 0 0;background:#fff;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#26284f80}
+.dh{display:flex;justify-content:space-between;align-items:center}h2{font:700 25px/1.1 "Balsamiq Sans",sans-serif}
+.x{width:44px;height:44px;font-size:26px;margin-right:-10px}
+.it{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #26284f24}
+.it .pic{width:60px;height:60px;border-radius:14px;display:grid;place-items:center}.it canvas{max-width:52px;max-height:52px}
+.it b{font-weight:800}.it p{font-size:14px;color:var(--soft)}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:22px}.qty b{min-width:18px;text-align:center}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:16px 0}
+.note{color:var(--soft);font-size:14px;text-align:center;margin-top:12px}
+.msg{background:#dfe9f3;border-radius:18px;padding:14px;color:#13202c;margin:14px 0}
+.msg small{display:block;font-size:14px;margin-bottom:8px;color:#3c5063}
+.msg div{background:#fff;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:15px;white-space:pre-line}
+@media(max-height:690px){h1{font-size:23px}.tape,.tape input{height:46px}.go{min-height:50px}#cols{margin-block:2px}}
+@media(min-width:900px){
+ #app{display:grid;grid-template:72px 1fr/1fr 440px}header{grid-column:1/-1;padding:0 48px}
+ #panel{align-self:center;margin-right:48px;border-radius:32px;padding:32px}h1{font-size:36px}#cols{margin-block:16px}.tape{margin-bottom:22px}#hint{bottom:34px}#zoom{bottom:48px;right:32px}
+ dialog{margin:auto;border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+ <header><span class="logo">Do'mboq</span><button id="lang" aria-label="Til / Язык">RU</button><button id="bag"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg><b hidden></b></button></header>
+ <div id="stage"><svg class="r" id="back" style="z-index:0"></svg><svg class="r" id="front" style="z-index:250"></svg><p id="hint"></p><canvas id="lens" hidden></canvas>
+  <button id="zoom" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg></button></div>
+ <section id="panel"><div class="row"><h1 id="nm" aria-live="polite"></h1><span class="price" id="pr"></span></div><div id="cols" role="group"></div>
+  <div class="row fit"><b id="fl"></b><output id="fo"></output></div><div class="tape"><svg id="tape" preserveAspectRatio="none"></svg><input id="cm" type="range" min="56" max="122" value="92"></div>
+  <button class="go" id="go"></button></section>
+</main>
+<dialog id="cart"></dialog><dialog id="done"></dialog>
+<script>
+/* Namuna: nom va narxlar o'ylab topilgan, buyurtma hech qayerga yuborilmaydi.
+   Rasmlar oq-kulrang holda saqlangan, rang kod bilan beriladi (tint). */
+const ITEMS=[{id:"sviter",uz:"Kosichka sviter",ru:"Свитер с косами",p:189000,c:0,w:1},{id:"kombinezon",uz:"Kombinezon",ru:"Комбинезон",p:219000,c:1,w:1.04},{id:"koylak",uz:"Burmali ko'ylak",ru:"Платье со сборкой",p:209000,c:3,w:1.04},{id:"nimcha",uz:"Qavilgan nimcha",ru:"Стёганый жилет",p:229000,c:2,w:.95},{id:"bodi",uz:"Yozgi bodi",ru:"Летний ромпер",p:149000,c:4,w:.95},{id:"qalpoq",uz:"Pomponli qalpoq",ru:"Шапка с помпоном",p:89000,c:0,w:.86}];
+const COLS=[["#e8a63c","Asal","Мёд"],["#86aede","Osmon","Небо"],["#8fae86","Yalpiz","Мята"],["#e07386","Qulupnay","Клубника"],["#a08fce","Binafsha","Фиалка"],["#f6f0e4","Sut","Молоко"]];
+const L={uz:{hint:"Halqani suring, aylanadi",lens:"Barmoqni kiyim ustida yuriting",h:"Bolaning bo'yi",size:"razmer",age:"yosh",mo:"oylik",cm:"sm",add:"Savatga solish",ok:"Savatga tushdi",cart:"Savatingiz",empty:"Savat bo'sh. Halqadan kiyim tanlang.",total:"Jami",send:"Buyurtma berish",sent:"Buyurtma yuborildi",bot:"Do'kon egasining telefoniga kelgan xabar",new:"Yangi buyurtma",note:"Bu namuna: buyurtma hech qayerga yuborilmaydi.",more:"Do'konga qaytish",sum:"so'm",close:"Yopish",bagl:"Savat",z:"Matosini lupada ko'rish"},
+ru:{hint:"Потяните кольцо, оно крутится",lens:"Ведите пальцем по вещи",h:"Рост ребёнка",size:"размер",age:"лет",mo:"мес.",cm:"см",add:"В корзину",ok:"Уже в корзине",cart:"Ваша корзина",empty:"Корзина пуста. Выберите вещь на кольце.",total:"Итого",send:"Заказать",sent:"Заказ отправлен",bot:"Сообщение на телефоне владельца",new:"Новый заказ",note:"Это образец: заказ никуда не отправляется.",more:"Вернуться в магазин",sum:"сум",close:"Закрыть",bagl:"Корзина",z:"Рассмотреть ткань"}};
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,N=ITEMS.length,TAU=Math.PI*2;
+let lang=new URLSearchParams(location.search).get("til")==="ru"?"ru":"uz",rot=0,vel=0,goal=null,cur=0,cart=[],lensOn=false,lp=null,W=0,H=0,ready=false,okT;
+const t=()=>L[lang],fmt=n=>n.toLocaleString("ru-RU").replace(/\u00a0/g," ")+" "+t().sum,mod=(a,b)=>((a%b)+b)%b;
+const mix=(h,k)=>"#"+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k+255*(1-k)).toString(16).padStart(2,"0")).join("");
+/* Rang berish: oq mato ustiga ko'paytirish */
+function tint(im,hex){const c=document.createElement("canvas");c.width=im.width;c.height=im.height;const g=c.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="multiply";g.fillStyle=hex;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="destination-in";g.drawImage(im,0,0);return c}
+function dye(o){if(!o.im)return;const d=tint(o.im,COLS[o.c][0]);o.cv.width=d.width;o.cv.height=d.height;o.cv.getContext("2d").drawImage(d,0,0)}
+const sizeOf=cm=>Math.min(122,56+6*Math.ceil((cm-56)/6));
+const ageOf=s=>({56:["0–2",1],62:["2–4",1],68:["4–6",1],74:["6–9",1],80:["9–12",1],86:["1–1,5"],92:["2"],98:["3"],104:["4"],110:["5"],116:["6"],122:["7"]})[s];
+/* Belanchak halqasi: yog'och gardishda ipga osilgan kiyimlar */
+let geo={};
+function layout(){const b=$("stage").getBoundingClientRect();W=b.width;H=b.height;const s=Math.min(H*.62,W*(W>600?.42:.6));geo={cx:W/2,cy:Math.max(26,H*.09),rx:Math.min(W*.39,s*1.05),ry:Math.max(13,H*.045),s};for(const o of ITEMS)if(o.im){const k=s*o.w/Math.max(o.im.width,o.im.height);o.bw=o.im.width*k;o.bh=o.im.height*k;o.cv.style.width=o.bw+"px";o.cv.style.height=o.bh+"px"}tape()}
+function frame(now){requestAnimationFrame(frame);if(!ready||!W)return;
+ if(!drag){if(goal!=null){let d=mod(goal-rot+Math.PI,TAU)-Math.PI;rot+=d*(calm?1:.13);if(Math.abs(d)<.001){rot=goal;goal=null}}else if(Math.abs(vel)>.004){rot+=vel;vel*=.95}else if(vel){vel=0;snap()}}
+ const {cx,cy,rx,ry,s}=geo,sway=calm?0:Math.sin(now/1400)*.02;let lines="",far="",best=-2,bi=0;
+ ITEMS.forEach((o,i)=>{const a=rot+i*TAU/N,x=Math.sin(a),z=Math.cos(a),k=.5+.5*(z+1)/2,hx=cx+x*rx,hy=cy+z*ry,len=H*(.04+.08*(z+1)/2)+(1-o.w)*s*.7;if(z>best){best=z;bi=i}
+  const sw=sway*(1+i%3)+Math.max(-.16,Math.min(.16,-lastV*1.6));o.x=hx;o.y=hy+len;o.k=k;
+  o.cv.style.transform=`translate(${hx-o.bw/2}px,${hy+len}px) rotate(${sw}rad) scale(${k}) perspective(900px) rotateY(${x*34}deg)`;o.cv.style.zIndex=Math.round(100+z*90);o.cv.style.opacity=.42+.58*Math.min(1,(z+1)/1.7);
+  const ln=`<path d="M${hx} ${hy}L${hx} ${hy+len+3}" stroke="#fff" stroke-width="${1+k}" opacity="${.5+.5*k}"/><circle cx="${hx}" cy="${hy}" r="${3+2.4*k}" fill="${COLS[o.c][0]}"/>`;z<0?far+=ln:lines+=ln});
+ lastV+=((drag?dv:vel)-lastV)*.15;dv*=.8;
+ $("back").innerHTML=`<path d="M${cx-rx} ${cy}A${rx} ${ry} 0 0 1 ${cx+rx} ${cy}" fill="none" stroke="#9c6d35" stroke-width="8"/>${far}`;
+ $("front").innerHTML=`<path d="M${cx-rx*.62} ${cy+ry*.78}L${cx} ${cy-H*.42}L${cx+rx*.62} ${cy+ry*.78}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M${cx-rx} ${cy}A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}" fill="none" stroke="#c08a4a" stroke-width="10"/><path d="M${cx-rx} ${cy-2}A${rx} ${ry} 0 0 0 ${cx+rx} ${cy-2}" fill="none" stroke="#dfb079" stroke-width="3"/>${lines}`;
+ if(bi!==cur){cur=bi;ui()}if(lensOn)lensDraw()}
+let drag=null,dv=0,lastV=0;
+const snap=()=>{goal=-Math.round(-rot/(TAU/N))*(TAU/N)};
+const st=$("stage");
+st.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;st.setPointerCapture(e.pointerId);drag={x:e.clientX,x0:e.clientX,r:rot,t:e.timeStamp};goal=null;vel=0;dv=0;if(lensOn)move(e)});
+function move(e){const b=st.getBoundingClientRect();lp={x:e.clientX-b.left,y:e.clientY-b.top}}
+st.addEventListener("pointermove",e=>{if(!drag)return;if(lensOn)return move(e);const d=(e.clientX-drag.x)/(geo.rx*1.25);drag.x=e.clientX;rot+=d;dv=d;$("hint").style.opacity=0});
+const up=e=>{if(!drag)return;const m=Math.abs(e.clientX-drag.x0),b=st.getBoundingClientRect();if(!lensOn){if(m<7){const x=e.clientX-b.left;let k=-1,m=1e9;ITEMS.forEach((o,i)=>{const d=Math.abs(o.x-x)-o.k*30;if(d<m){m=d;k=i}});if(k!==cur)goTo(k)}else{vel=Math.max(-.2,Math.min(.2,dv));if(Math.abs(vel)<.01){vel=0;snap()}}}drag=null};
+st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+const goTo=i=>{vel=0;goal=-i*TAU/N};
+/* Lupa */
+function lensDraw(){const o=ITEMS[cur],c=$("lens"),d=Math.min(devicePixelRatio||1,2),R=86;if(!lp)lp={x:geo.cx,y:o.y+o.bh*.42};if(c.width!==172*d)c.width=c.height=172*d;c.style.left=lp.x+"px";c.style.top=lp.y-(drag?70:0)+"px";const g=c.getContext("2d"),Z=3.1,k=o.cv.width/o.bw;g.setTransform(d,0,0,d,0,0);g.fillStyle=mix(COLS[o.c][0],.35);g.fillRect(0,0,172,172);const ix=(lp.x-(o.x-o.bw/2))*k,iy=(lp.y-o.y)*k,h=R/Z*k;g.drawImage(o.cv,ix-h,iy-h,2*h,2*h,0,0,172,172)}
+function setLens(v){lensOn=v;lp=null;$("lens").hidden=!v;$("zoom").setAttribute("aria-pressed",v);$("hint").textContent=v?t().lens:t().hint;$("hint").style.opacity=1}
+function tape(){const s=$("tape"),w=s.clientWidth||340,h=s.clientHeight||56;s.setAttribute("viewBox",`0 0 ${w} ${h}`);let o="";for(let c=56;c<=122;c++){const x=6+(c-56)/66*(w-12),b=c%10===0,m=c%5===0;o+=`<path d="M${x} 0V${b?20:m?14:8}" stroke="#26284f" stroke-width="${b?2:1.2}"/>`;if(b)o+=`<text x="${x}" y="${h-12}" text-anchor="middle" font-size="15" font-weight="800" fill="#26284f">${c}</text>`}s.innerHTML=o}
+function fitUi(){const cm=+$("cm").value,s=sizeOf(cm),a=ageOf(s),T=t();$("fl").textContent=`${T.h}: ${cm} ${T.cm}`;$("fo").textContent=`${s} ${T.size}, ${a[0]} ${a[1]?T.mo:T.age}`}
+function ui(){const T=t(),o=ITEMS[cur];document.documentElement.lang=lang;$("lang").textContent=lang==="uz"?"RU":"UZ";$("bag").setAttribute("aria-label",T.bagl);$("zoom").setAttribute("aria-label",T.z);$("cm").setAttribute("aria-label",T.h);
+ $("nm").textContent=o[lang];$("pr").textContent=fmt(o.p);$("cols").innerHTML=COLS.map((c,i)=>`<button data-c="${i}" aria-pressed="${i===o.c}" aria-label="${c[lang==="uz"?1:2]}"><i style="background:${c[0]}"></i></button>`).join("");
+ $("go").textContent=T.add;$("go").classList.remove("ok");$("hint").textContent=lensOn?T.lens:T.hint;document.documentElement.style.setProperty("--tone",mix(COLS[o.c][0],o.c===5?.9:.42));
+ const n=cart.reduce((a,c)=>a+c.n,0),b=$("bag").querySelector("b");b.hidden=!n;b.textContent=n;fitUi()}
+function cartUi(){const T=t(),c=$("cart"),sum=cart.reduce((a,i)=>a+i.o.p*i.n,0);c.innerHTML=`<div class="dh"><h2>${T.cart}</h2><button class="x" data-x aria-label="${T.close}">×</button></div>`+(cart.length?`<ul>${cart.map((i,k)=>`<li class="it"><span class="pic" data-pic="${k}" style="background:${mix(COLS[i.c][0],.3)}"></span><div><b>${i.o[lang]}</b><p>${COLS[i.c][lang==="uz"?1:2]}, ${i.s} ${T.size}<br>${fmt(i.o.p)}</p></div><div class="qty"><button data-m="${k}" aria-label="−1">−</button><b>${i.n}</b><button data-p="${k}" aria-label="+1">+</button></div></li>`).join("")}</ul><div class="sum"><span>${T.total}</span><span>${fmt(sum)}</span></div><button class="go" data-send>${T.send}</button><p class="note">${T.note}</p>`:`<p class="note" style="padding:26px 0">${T.empty}</p>`);
+ c.querySelectorAll("[data-pic]").forEach(e=>{const i=cart[e.dataset.pic];e.append(tint(i.o.im,COLS[i.c][0]))});if(!c.open)c.showModal()}
+function send(){const T=t(),sum=cart.reduce((a,i)=>a+i.o.p*i.n,0),m=[`🔔 ${T.new}`,...cart.map(i=>`🧸 ${i.o[lang]}, ${COLS[i.c][lang==="uz"?1:2]}, ${i.s} ${T.size} ×${i.n}`),`💰 ${T.total}: ${fmt(sum)}`].join("\n");$("cart").close();$("done").innerHTML=`<div class="dh"><h2>${T.sent}</h2><button class="x" data-x aria-label="${T.close}">×</button></div><div class="msg"><small>${T.bot}</small><div>${m}</div></div><button class="go" data-x>${T.more}</button><p class="note">${T.note}</p>`;$("done").showModal();cart=[];ui()}
+document.addEventListener("click",e=>{if(e.target.tagName==="DIALOG")return e.target.close();const b=e.target.closest("button");if(!b)return;const d=b.dataset,o=ITEMS[cur];
+ if(d.c){o.c=+d.c;dye(o);ui()}else if(b.id==="zoom")setLens(!lensOn);else if(b.id==="lang"){lang=lang==="uz"?"ru":"uz";ui()}else if(b.id==="bag")cartUi();
+ else if(b.id==="go"){const s=sizeOf(+$("cm").value),i=cart.find(i=>i.o===o&&i.c===o.c&&i.s===s);i?i.n++:cart.push({o,c:o.c,s,n:1});ui();$("go").textContent=t().ok;$("go").classList.add("ok");clearTimeout(okT);okT=setTimeout(ui,1400)}
+ else if("x" in d)b.closest("dialog").close();else if("send" in d)send();else if(d.p){cart[d.p].n++;cartUi();ui()}else if(d.m){if(--cart[d.m].n<1)cart.splice(d.m,1);cartUi();ui()}});
+$("cm").addEventListener("input",fitUi);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||document.querySelector("dialog[open]"))return;if(e.key==="ArrowRight")goTo(mod(cur+1,N));if(e.key==="ArrowLeft")goTo(mod(cur-1,N))});
+for(const o of ITEMS){o.cv=document.createElement("canvas");o.cv.className="g";$("stage").insertBefore(o.cv,$("front"))}
+ui();addEventListener("resize",layout);
+Promise.all(ITEMS.map(o=>new Promise(r=>{const i=new Image;i.onload=()=>{o.im=i;dye(o);r()};i.onerror=r;i.src="bolalar/"+o.id+".webp"}))).then(()=>{layout();ready=true;if(!calm){rot=-2.4;goal=0}});
+requestAnimationFrame(frame);window.Telegram?.WebApp?.expand?.();
+</script>
+</body>
+</html>

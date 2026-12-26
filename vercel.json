@@ -28,6 +28,22 @@
       "destination": "/shokolad.html"
     },
     {
+      "source": "/katalog",
+      "destination": "/katalog.html"
+    },
+    {
+      "source": "/pitsa",
+      "destination": "/pitsa.html"
+    },
+    {
+      "source": "/bolalar",
+      "destination": "/bolalar.html"
+    },
+    {
+      "source": "/butik",
+      "destination": "/butik.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

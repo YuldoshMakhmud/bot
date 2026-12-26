@@ -20,6 +20,10 @@
       "destination": "/ilgak.html"
     },
     {
+      "source": "/velosiped",
+      "destination": "/velosiped.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

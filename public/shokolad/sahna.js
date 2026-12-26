@@ -1,6 +1,7 @@
 /* Shokolad xonasi: xona rasmi, ustida jonli shokolad hovuzi (aks va to'lqinlar) va likopchada suzayotgan shokoladlar.
    Rasm (xona.webp) o'lchovi: ufq nuqtasi (.5, .51), xona 5 x 7.2 m, ko'z balandligi 1.33 m. */
 import {build, T, V, coatMat, clamp, smooth} from "./shokolad.js";
+import {shelves, UNIT} from "./javon.js";
 
 const FOCAL = .866, VPX = .5, VPY = .51, EYE = 1.33, WALL = 7.2, HALF = 2.5;
 const F = 4.1, RZ = 1.15, RX = 1.95, SMALL = .72, TOP = 3.6;
@@ -38,7 +39,7 @@ const POOL = {
     float a = smoothstep(0.,.10,vW.z+${WALL.toFixed(2)})*smoothstep(0.,.06,${HALF.toFixed(2)}-abs(vW.x)); gl_FragColor = vec4(c, a); }`
 };
 
-export async function room({canvas, photo, list, onIndex, onTap, still}) {
+export async function room({canvas, photo, list, brands, onIndex, onTap, onShelf, onPack, onSide, still}) {
   const N = list.length;
   const gl = new T.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: "high-performance"});
   gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1.12; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.autoClear = false;
@@ -66,7 +67,10 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
   const jetMat = coatMat({side: T.DoubleSide}), jetGeo = new T.CylinderGeometry(1, 1, 1, 28, 40, false).translate(0, .5, 0), jetPos = jetGeo.attributes.position.array.slice();
   const jet = new T.Mesh(jetGeo, jetMat); jet.visible = false; jet.castShadow = true; jet.frustumCulled = false; track.add(jet);
 
-  const items = [], C = h => new T.Color(h);
+  /* Orqa devordagi javonlar */
+  const wall = shelves(brands); scene.add(wall.root);
+
+  const items = [];
   async function add(i) {
     const b = build(list[i].shape), it = {b, i, yaw: 0, vyaw: 0, cut: 0, cutTo: 0, bob: i * 1.7, tilt: 0, vt: 0, wake: 0, pour: null, dive: 0};
     it.spin = new T.Group(); it.spin.add(b.root); track.add(it.spin); items[i] = it; dress(it, true);
@@ -92,7 +96,7 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
   }
 
   /* Holat */
-  let W = 1, H = 1, S = 1, hor = 300, horTo = 300, big = 1.3, pos = 0, vel = 0, target = 0, zoom = 0, zoomTo = 0, drag = null, frame = 0, last = 0, shown = 0, clock = 0, on = false, skip = 0, slow = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+  let W = 1, H = 1, S = 1, hor = 300, horTo = 300, big = 1.3, pos = 0, vel = 0, target = 0, zoom = 0, zoomTo = 0, drag = null, frame = 0, last = 0, shown = 0, clock = 0, on = false, slow = 0, side = -1, look = 0, lookTo = 0, unit = 0, box = null, room0 = null, dpr = Math.min(devicePixelRatio || 1, 2);
   const wrap = n => ((n % N) + N) % N;
   function fitGl() { gl.setPixelRatio(dpr); gl.setSize(W, H, false); mirror.setSize(Math.max(2, Math.round(W * dpr * .5)), Math.max(2, Math.round(H * dpr * .5))); }
   function size(panel, menu) {
@@ -101,9 +105,18 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
     big = clamp(.86 * W * F / (FOCAL * S) / 1.4, .9, 1.42); if (wide) big = clamp((floor - menu - 40) * F / (FOCAL * S) / 1.25, .8, 1.3);
     /* baland shokolad menyu ostida qolib ketmasin */
     big = Math.min(big, Math.max(.7, (floor - menu - 4) * F / (FOCAL * S) / 1.17));
-    horTo = clamp(floor - drop, H - S * (1 - VPY) - S * .3, VPY * S); if (!last) hor = horTo; wake();
+    horTo = clamp(floor - drop, H - S * (1 - VPY) - S * .3, VPY * S); if (!last) hor = horTo; frameUnit(floor, menu); wake();
   }
-  function view() { const x = (S - W) * VPX, off = VPY * S - hor; cam.setViewOffset(S, S, x, off, W, H); back.material.uniforms.uCrop.value.set(x / S, off / S, W / S, H / S); }
+  /* Javonga yaqinlashish: kamera joyida turadi, kesim kattalashadi. Shunda rasm va 3D ustma-ust qoladi */
+  const PPM = z => FOCAL * S / -z;
+  function frameUnit(floor, menu) { box = {top: menu + 10, bottom: floor + 14}; }
+  function view() {
+    const x0 = (S - W) * VPX, y0 = VPY * S - hor, e = look * look * (3 - 2 * look), m = PPM(UNIT.z + UNIT.d), bw = box ? box.bottom - box.top : H, k1 = Math.min(bw / ((UNIT.h + .02) * m), W * .95 / (UNIT.w * m)), k = Math.pow(k1, e);
+    const cx = VPX * S + unit * UNIT.x * m, cy = VPY * S - (UNIT.y + UNIT.h / 2 - EYE) * m, x1 = cx - W / 2 / k1, y1 = cy - (box ? (box.top + box.bottom) / 2 : H / 2) / k1, q = k1 > 1.001 ? (1 - 1 / k) / (1 - 1 / k1) : e;
+    const x = lerp(x0, x1, q), y = lerp(y0, y1, q), w = W / k, h = H / k; cam.setViewOffset(S, S, x, y, w, h); back.material.uniforms.uCrop.value.set(x / S, y / S, w / S, h / S); room0 = {x, y, k};
+  }
+  /* ekran nuqtasi -> javon va o'rin */
+  function hit(px, py) { const m = PPM(UNIT.z + .12), X = (px / room0.k + room0.x - VPX * S) / m, Y = EYE - (py / room0.k + room0.y - VPY * S) / m; for (const u of [0, 1]) { const lx = X - (u ? 1 : -1) * UNIT.x, ly = Y - UNIT.y; if (Math.abs(lx) < UNIT.w / 2 && ly > 0 && ly < UNIT.h) { const c = clamp(Math.round(lx / UNIT.col), -1, 1) + 1, r = UNIT.rows - 1 - clamp(Math.floor((ly - UNIT.foot) / UNIT.row), 0, UNIT.rows - 1); return {u, j: u * 12 + r * 3 + c}; } } return null; }
   function draw(now) {
     frame = 0; if (!on) return; const raw = now - (last || now - 16); if (!busyNow && !drag && raw < 30) { frame = requestAnimationFrame(draw); return; }
     const dt = clamp(raw / 1000, .001, .045); last = now; step1(dt, now); render();
@@ -117,10 +130,12 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
     if (!drag) { const f = (target - pos) * 34 - vel * 11; vel += f * dt; pos += vel * dt; if (Math.abs(target - pos) < .0005 && Math.abs(vel) < .003) { pos = target; vel = 0; } else busy = true; }
     if (still) { pos = drag ? pos : target; vel = 0; zoom = zoomTo; hor = horTo; }
     const ease = k => 1 - Math.exp(-dt * k); zoom += (zoomTo - zoom) * ease(5.5); if (Math.abs(zoomTo - zoom) > .001) busy = true; else zoom = zoomTo; hor += (horTo - hor) * ease(6.5); if (Math.abs(horTo - hor) > .3) busy = true; else hor = horTo;
+    look += (lookTo - look) * ease(4.6); if (Math.abs(lookTo - look) > .0008) busy = true; else look = lookTo; { const u = side < 0 ? unit : side ? 1 : -1; if (still) { look = lookTo; unit = u; } if (look < .02) unit = u; unit += (u - unit) * ease(6); if (Math.abs(u - unit) > .001) busy = true; else unit = u; }
     jet.visible = false; view();
+    for (const p of wall.packs) { if (!p) continue; p.pop += (p.to - p.pop) * ease(p.to ? 8 : 10); if (still) p.pop = p.to; if (Math.abs(p.to - p.pop) > .002) busy = true; else p.pop = p.to; const e = p.pop; p.o.position.set(p.home.x * (1 - .12 * e), p.home.y + .02 * e, p.home.z + .2 * e); p.o.rotation.set(p.rx * (1 - e), .32 * Math.sin(e * Math.PI) - .14 * e, 0); p.o.scale.setScalar(1 + .2 * e); }
     for (const it of items) {
       if (!it) continue; let k = it.i - pos; k = ((k + N / 2) % N + N) % N - N / 2;
-      const a = k / N * Math.PI * 2, near = Math.max(0, 1 - Math.abs(k)), nn = near * near * (3 - 2 * near), gone = zoom * (1 - nn), t = still ? 0 : clock + it.bob;
+      const a = k / N * Math.PI * 2, near = Math.max(0, 1 - Math.abs(k)), nn = near * near * (3 - 2 * near), gone = Math.max(zoom * (1 - nn), Math.min(1, look * 1.25)), t = still ? 0 : clock + it.bob;
       it.size = lerp(SMALL, big, nn); const x = Math.sin(a) * RX, z = Math.cos(a) * RZ;
       it.vt += ((-vel * .05 * Math.cos(a) - it.tilt) * 40 - it.vt * 3.6) * dt; it.tilt += it.vt * dt; if (still) it.tilt = 0;
       const speed = Math.abs(vel) * .5 * (1 - gone); it.wake += (Math.min(1, speed) - it.wake) * ease(speed > it.wake ? 9 : 1.6);
@@ -137,8 +152,8 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
     const n = wrap(Math.round(pos)); if (n !== shown) { shown = n; onIndex(n); } busyNow = busy;
   }
   function render() {
-    pool.visible = false; track.scale.y = -1; gl.shadowMap.autoUpdate = gl.shadowMap.needsUpdate = false; gl.setRenderTarget(mirror); gl.setClearColor(0, 0); gl.clear(); gl.render(scene, cam);
-    pool.visible = true; track.scale.y = 1; gl.shadowMap.needsUpdate = busyNow || !!drag; gl.setRenderTarget(null); gl.clear(); gl.render(screen, cam); gl.render(scene, cam);
+    pool.visible = false; track.scale.y = wall.root.scale.y = -1; gl.shadowMap.autoUpdate = gl.shadowMap.needsUpdate = false; gl.setRenderTarget(mirror); gl.setClearColor(0, 0); gl.clear(); gl.render(scene, cam);
+    pool.visible = true; track.scale.y = wall.root.scale.y = 1; gl.shadowMap.needsUpdate = busyNow || !!drag; gl.setRenderTarget(null); gl.clear(); gl.render(screen, cam); gl.render(scene, cam);
   }
   function wake() { busyNow = true; if (!frame && on && !document.hidden) { if (performance.now() - last > 200) last = last && performance.now() - 16; frame = requestAnimationFrame(draw); } }
   document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
@@ -148,27 +163,36 @@ export async function room({canvas, photo, list, onIndex, onTap, still}) {
 
   /* Kichik rasm: savat uchun */
   const cache = {}, mini = new T.PerspectiveCamera(24, 1, .1, 20); mini.position.set(0, 1.55, 3.9); mini.lookAt(0, .44, 0);
+  function snap(key, node) { const sc = new T.Scene(), l = new T.DirectionalLight("#ffeed6", 2.3); l.position.set(-4, 5, 4); sc.environment = scene.environment; sc.add(l, node); gl.setPixelRatio(1); gl.setSize(192, 192, false); gl.setRenderTarget(null); gl.setClearColor(0, 0); gl.clear(); gl.render(sc, mini);
+    const cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.getContext("2d").drawImage(canvas, 0, 0); return cache[key] = cv.toDataURL("image/png"); }
+  function packThumb(j) { const key = "b" + j; if (cache[key]) return cache[key]; const p = wall.packs[j]; if (!p) return ""; const g = new T.Group(), par = p.o.parent, keep = [p.o.position.clone(), p.o.rotation.clone(), p.o.scale.clone()]; g.add(p.o); p.o.position.set(0, 0, 0); p.o.rotation.set(0, -.3, 0); p.o.scale.setScalar(1); g.scale.setScalar(3.9); g.position.y = -.08; snap(key, g);
+    par.add(p.o); p.o.position.copy(keep[0]); p.o.rotation.copy(keep[1]); p.o.scale.copy(keep[2]); fitGl(); if (on) render(); return cache[key]; }
   function thumb(i, c) {
     const key = i + "-" + c; if (cache[key]) return cache[key]; const it = items[i]; if (!it) return "";
-    const old = list[i].c, keep = it.pour, r = it.b.root, par = r.parent, y = r.rotation.y, sc = new T.Scene(), l = new T.DirectionalLight("#ffeed6", 2.3); l.position.set(-4, 5, 4); sc.environment = scene.environment; sc.add(l, r); r.rotation.y = -.25; list[i].c = c; dress(it);
+    const old = list[i].c, keep = it.pour, r = it.b.root, par = r.parent, y = r.rotation.y; r.rotation.y = -.25; list[i].c = c; dress(it);
     const cuts = it.b.halves.map(h => [h.position.clone(), h.rotation.clone(), h.userData.cap.visible]); for (const h of it.b.halves) { h.position.set(0, 0, 0); h.rotation.set(0, 0, 0); h.userData.cap.visible = false; }
-    gl.setPixelRatio(1); gl.setSize(192, 192, false); gl.setRenderTarget(null); gl.setClearColor(0, 0); gl.clear(); gl.render(sc, mini);
-    const cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.getContext("2d").drawImage(canvas, 0, 0); cache[key] = cv.toDataURL("image/png");
+    snap(key, r);
     it.b.halves.forEach((h, q) => { h.position.copy(cuts[q][0]); h.rotation.copy(cuts[q][1]); h.userData.cap.visible = cuts[q][2]; });
     par.add(r); r.rotation.y = y; list[i].c = old; it.pour = null; it.b.puddle.scale.set(1, 1, 1); dress(it); fitGl(); if (on) render(); return cache[key];
   }
 
   /* Barmoq: surish yoki aylantirish */
   const el = canvas, wide = () => Math.min(W, 620) * .72;
-  el.addEventListener("pointerdown", e => { if (e.button) return; el.setPointerCapture(e.pointerId); const it = hero(); drag = {x: e.clientX, x0: e.clientX, y0: e.clientY, t: e.timeStamp, v: 0, turn: zoomTo > 0, it, from: pos}; if (it) it.vyaw = 0; vel = 0; wake(); });
+  el.addEventListener("pointerdown", e => { if (e.button) return; el.setPointerCapture(e.pointerId); const it = hero(); drag = {x: e.clientX, x0: e.clientX, y0: e.clientY, t: e.timeStamp, v: 0, turn: zoomTo > 0, shelf: side >= 0, it, from: pos}; if (it) it.vyaw = 0; vel = 0; wake(); });
   el.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dt = Math.max(1, e.timeStamp - drag.t); drag.x = e.clientX; drag.t = e.timeStamp; drag.v = lerp(drag.v, dx / dt, .5);
-    if (drag.turn) { if (drag.it && !drag.it.cutTo) { drag.it.yaw += dx * .0095; drag.it.vyaw = drag.v * 9.5; } } else { pos -= dx / wide(); vel = -drag.v * 1000 / wide(); } });
+    if (drag.shelf) return; if (drag.turn) { if (drag.it && !drag.it.cutTo) { drag.it.yaw += dx * .0095; drag.it.vyaw = drag.v * 9.5; } } else { pos -= dx / wide(); vel = -drag.v * 1000 / wide(); } });
+  /* old shokolad javonni to'sib turgan joy */
+  const heroAt = (x, y) => { const m = PPM(-F) * big; return Math.abs(x - W / 2) < .5 * m && y > hor + (EYE - 1.12 * big) * PPM(-F); };
   const end = e => { if (!drag) return; const d = drag, moved = Math.abs(e.clientX - d.x0) + Math.abs(e.clientY - d.y0); drag = null; if (e.timeStamp - d.t > 90) { vel = 0; if (d.it) d.it.vyaw = 0; }
-    if (!d.turn) { const c = Math.round(d.from); target = clamp(Math.round(pos + vel * .16), c - 2, c + 2); vel = clamp(vel, -7, 7); } if (moved < 7 && e.type === "pointerup") onTap(); wake(); };
+    const b = el.getBoundingClientRect(), at = moved < 9 && e.type === "pointerup" ? hit(e.clientX - b.left, e.clientY - b.top) : null;
+    if (d.shelf) { const dx = e.clientX - d.x0; if (at && at.u === side) onPack(at.j); else if (Math.abs(dx) > 45) onSide(dx < 0 ? 1 : 0); return wake(); }
+    if (!d.turn) { const c = Math.round(d.from); target = clamp(Math.round(pos + vel * .16), c - 2, c + 2); vel = clamp(vel, -7, 7); } if (moved < 7 && e.type === "pointerup") { if (!d.turn && at && !heroAt(e.clientX - b.left, e.clientY - b.top)) onShelf(at.u); else onTap(); } wake(); };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
-  let acc = 0, quiet = 0; el.addEventListener("wheel", e => { e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (e.timeStamp < quiet) return; acc += d; if (Math.abs(acc) > 40) { if (zoomTo) { hero().vyaw += Math.sign(acc) * 2; wake(); } else step(Math.sign(acc)); acc = 0; quiet = e.timeStamp + 380; } }, {passive: false});
+  let acc = 0, quiet = 0; el.addEventListener("wheel", e => { e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (e.timeStamp < quiet || side >= 0) return; acc += d; if (Math.abs(acc) > 40) { if (zoomTo) { hero().vyaw += Math.sign(acc) * 2; wake(); } else step(Math.sign(acc)); acc = 0; quiet = e.timeStamp + 380; } }, {passive: false});
 
-  return {add, paint, size, go, step, thumb, open() { on = true; wake(); }, detail(v) { zoomTo = v ? 1 : 0; target = Math.round(target); wake(); }, turn(a) { const it = hero(); if (it) { it.yaw = a; it.vyaw = 0; wake(); } }, cut(v) { const it = hero(); if (it && !it.pour) { it.cutTo = v ? 1 : 0; it.vyaw = 0; } wake(); return !!it?.cutTo; }, set start(n) { pos = target = n; shown = n; },
+  /* yozuvli tugmalar uchun: javon tepasining ekrandagi joyi */
+  const spots = () => { const m = PPM(UNIT.z + UNIT.d); return [-1, 1].map(s => ({x: W / 2 + s * UNIT.x * m, y: horTo - (UNIT.y + UNIT.h - EYE) * m, y1: horTo - (UNIT.y - EYE) * m})); };
+  return {spots, packThumb, shelf(u) { side = u; lookTo = u < 0 ? 0 : 1; if (u < 0) for (const p of wall.packs) if (p) p.to = 0; wake(); }, choose(j) { wall.packs.forEach((p, i) => { if (p) p.to = i === j ? 1 : 0; }); wake(); }, add, paint, size, go, step, thumb, open() { on = true; wake(); }, detail(v) { zoomTo = v ? 1 : 0; target = Math.round(target); wake(); }, turn(a) { const it = hero(); if (it) { it.yaw = a; it.vyaw = 0; wake(); } }, cut(v) { const it = hero(); if (it && !it.pour) { it.cutTo = v ? 1 : 0; it.vyaw = 0; } wake(); return !!it?.cutTo; }, set start(n) { pos = target = n; shown = n; },
     /* tekshirish uchun: vaqtni qo'lda yurgizish */
     test(sec) { on = false; cancelAnimationFrame(frame); frame = 0; let t = last || 1000; for (let i = 0; i < Math.max(1, sec * 60); i++) { t += 16.6; step1(1 / 60, t); } last = t; render(); return gl.info.render.triangles; }};
 }

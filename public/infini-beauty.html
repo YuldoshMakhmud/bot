@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/infini-beauty/logo.webp">
+<title>Infini Beauty, корейская косметика</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Пример онлайн-магазина: корейская косметика в розницу и оптом.">
+<meta property="og:title" content="Infini Beauty">
+<meta property="og:description" content="Пример вашего онлайн-магазина: розница, опт и цены в 7 валютах.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/infini-beauty/muqova.jpg">
+<meta name="theme-color" content="#a9ad8c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--satin:#a9ad8c;--pale:#dcdfcc;--forest:#2c3a26;--gold:#8a6420;--page:#f3f4ec;--ink:#20271c;--mute:#5d6553;--line:#d8dbc9}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:var(--page);color:var(--ink);font:16px/1.4 "Golos Text",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h2{font:400 30px/1.1 Forum,Georgia,serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Покупатель / Владелец */
+.mode{background:var(--forest);color:#dfe3d2;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.mode div{display:flex;background:#ffffff1a;border-radius:8px;padding:3px}
+.mode button{min-height:36px;padding:0 12px;border-radius:6px;font-weight:600}
+.mode [aria-pressed=true]{background:#fff;color:var(--forest)}
+.mode em{font-style:normal;background:#f0d48f;color:var(--forest);border-radius:9px;padding:0 6px;margin-left:5px}
+
+/* Шапка: атлас с логотипа */
+.top{background:linear-gradient(118deg,#969b78 0%,#b9bd9f 20%,#e6e8d8 31%,#b7bb9c 43%,#a3a786 62%,#dfe1cf 78%,#a9ad8c 92%);padding:18px 16px 16px;text-align:center}
+.top h1 img{width:148px;margin:0 auto;filter:drop-shadow(0 6px 14px #3b43294d)}
+.kind{display:grid;grid-template-columns:1fr 1fr;background:#fffffff2;border-radius:12px;padding:4px;margin-top:16px}
+.kind button{min-height:46px;border-radius:9px;font-weight:600}
+.kind [aria-pressed=true]{background:var(--forest);color:#fff}
+.tools{display:grid;grid-template-columns:1fr 104px;gap:8px;margin-top:8px}
+.find,.cur{display:flex;align-items:center;background:#fffffff2;border-radius:12px}
+.find{gap:8px;padding:0 12px}
+.find svg{width:20px;flex:none;color:var(--mute)}
+.find input{border:0;background:none;outline:0;height:48px;width:100%}
+.find:focus-within,.cur:focus-within{outline:3px solid var(--gold)}
+.find input::placeholder{color:var(--mute)}
+.cur select{width:100%;height:48px;border:0;background:none;outline:0;padding:0 8px;font-weight:600}
+
+.brands{display:flex;gap:22px;overflow-x:auto;padding:6px 16px 0;scrollbar-width:none;background:#fff}
+.brands button{flex:none;min-height:48px;font:400 20px/1 Forum,Georgia,serif;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.brands [aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.cats{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.brands::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:42px;padding:0 15px;border-radius:10px;background:var(--page);font-weight:500}
+.cats [aria-pressed=true]{background:var(--pale);font-weight:600}
+
+main{padding:20px 16px 130px}
+section{margin-bottom:34px}
+section>h2{margin-bottom:14px}
+.note{background:var(--pale);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:22px}
+
+.promo{display:grid;grid-template-columns:44% 1fr;background:#0d3b2b;color:#fff;border-radius:16px;overflow:hidden;width:100%;text-align:left}
+.promo img{height:100%;object-fit:cover}
+.promo div{padding:16px 14px}
+.promo b{display:block;font:400 25px/1.1 Forum,Georgia,serif}
+.promo span{display:block;font-size:14px;margin:6px 0 10px;color:#d3e0d5}
+.promo strong{font-size:22px;font-weight:700;white-space:nowrap}
+.promo s{display:block;font-size:14px;color:#b9cbbd}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px}
+.card{display:flex;flex-direction:column}
+.card>button:first-child{text-align:left;flex:1;display:flex;flex-direction:column}
+.pic{position:relative;display:block;width:100%}
+.pic img{border-radius:14px;aspect-ratio:397/447;object-fit:cover}
+.pic i{position:absolute;left:8px;top:8px;background:#fff;color:#8c2430;font-style:normal;font-weight:700;font-size:13px;border-radius:7px;padding:3px 7px}
+.br{display:block;font-size:13px;color:var(--gold);font-weight:600;margin-top:10px}
+.card h3{font-size:15px;font-weight:500;line-height:1.3;margin:2px 0 0}
+.pr{display:block;margin-top:auto;padding-top:7px;font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.pr s,.pr small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;white-space:normal}
+.step{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:10px;background:var(--forest);color:#fff;font-weight:600;margin-top:10px;white-space:nowrap}
+.step button{width:44px;height:44px;font-size:23px;line-height:1;flex:none}
+.add{display:grid;place-items:center;width:100%;min-height:44px;border-radius:10px;background:var(--pale);color:var(--forest);font-weight:600;margin-top:10px;text-decoration:none;text-align:center}
+.none{color:var(--mute);padding:36px 0;text-align:center}
+.foot{color:var(--mute);font-size:14px}
+.oem{background:#fff;border-radius:16px;padding:20px 18px}
+.oem p{margin:8px 0 16px;color:var(--mute)}
+
+.bar{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#f3f4ec00,var(--page) 34%)}
+.main{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;background:var(--forest);color:#fff;font-weight:600;font-size:17px;padding:8px 18px;text-decoration:none;text-align:center}
+.bar .main{justify-content:space-between;gap:12px}.bar .main span:last-child{white-space:nowrap}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--forest);color:var(--forest);font-weight:600;text-decoration:none;margin-top:10px;text-align:center}
+
+.head{display:flex;align-items:center;gap:6px;padding:12px 16px 4px 8px}
+.head button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.head svg{width:24px}
+.box{background:#fff;border-radius:16px;padding:4px 14px}
+.row{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;padding:14px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row img{border-radius:9px;grid-row:span 2}
+.row b{display:block;font-size:15px;font-weight:500;line-height:1.3}
+.row .r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row .step{margin:0;width:136px}.row span.s{font-weight:700;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-size:21px;font-weight:700;padding:18px 2px 24px}
+form label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+form input:not([type=radio]),form textarea{display:block;width:100%;min-height:50px;border:1.5px solid #a4aa94;border-radius:12px;background:#fff;padding:12px 14px;margin-top:6px;font-weight:400;font-size:16px}
+form textarea{min-height:76px;resize:vertical}
+fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+fieldset label{margin:0;position:relative}
+fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:grid;place-items:center;min-height:50px;border-radius:12px;border:1.5px solid #a4aa94;background:#fff}
+fieldset input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.hint{color:var(--mute);font-size:15px;margin:-6px 0 16px}
+.err{color:#8c2430;font-weight:600;font-size:15px;margin:-4px 0 14px}
+
+dialog{border:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#20271cb3}
+dialog .pic{max-width:min(300px,34dvh);margin:0 auto 6px}
+dialog .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--page);display:grid;place-items:center;z-index:1}
+dialog .x svg{width:20px}
+dialog h2{font-size:27px;margin-top:2px}
+dialog p{margin:8px 0;color:var(--mute)}
+dialog .pr{font-size:27px}dialog .pr s,dialog .pr small{font-size:15px}
+.fx{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;margin:12px 0;padding:12px 0;border-block:1px solid var(--line);font-size:14px;white-space:nowrap}
+dialog .step,dialog .add{height:54px;min-height:54px}dialog .step button{width:60px;height:54px}
+dialog .add{background:var(--forest);color:#fff}
+
+.done{padding-top:30px}
+.done>svg{width:64px;color:var(--forest);margin-bottom:12px}
+.done>p{margin:8px 0 20px}
+.tg{background:#cfdcc4;border-radius:16px;padding:14px;margin-bottom:20px}
+.tg h3{font-size:14px;font-weight:600;margin-bottom:8px}
+.tg pre{margin:0;background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font:inherit;font-size:15px;white-space:pre-wrap}
+
+/* Владелец */
+.sum{display:flex;gap:28px;margin:16px 0 20px}
+.sum b{display:block;font:400 34px/1.1 Forum,Georgia,serif}
+.sum span{color:var(--mute);font-size:14px}
+.ord{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.ord.new{box-shadow:0 0 0 2px var(--gold)}
+.ord .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ord h3{font-size:18px;font-weight:700}
+.ord h3 small{font-size:13px;font-weight:600;background:var(--pale);border-radius:6px;padding:2px 7px;margin-left:6px}
+.ord ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px solid var(--line);font-size:15px}
+.ord li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.ord li>:last-child{white-space:nowrap;flex:none}
+.ord p{font-size:15px}.ord .m{color:var(--mute);font-size:14px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.st button{min-height:44px;border-radius:10px;background:var(--page);font-weight:500;font-size:14px}
+.st [aria-pressed=true]{background:var(--forest);color:#fff}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="mode"><span>Пример магазина</span><div id="mode"></div></div>
+<div id="app"></div>
+<div class="bar" id="bar" hidden></div>
+<dialog id="sheet" aria-label="Товар"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar ----------
+   Tovar, rasm va chakana narxlar mijozning ochiq kanalidan olingan: t.me/InfiniBeautyDistribution (2026-12-26).
+   price: chegirmali narx, old: rasmiy narx, ikkalasi von (KRW). price 0 bo'lsa "Цена по запросу".
+   Ulgurji narx va minimal miqdor NAMUNAVIY: mijoz o'z shartini yuborganda OPT va OPT_MIN ni almashtiring.
+   Rasmlar: public/infini-beauty/<id>.webp */
+const TG = "infinibeauty06", WHATSAPP = "821065915040";
+const OPT = .85, OPT_MIN = 10;
+/* Kurs: kanaldagi 25-dekabr postidan (159 000 ₩ = 122.30 $ = 11 358 ₽ ...) */
+const CUR = {KRW: ["₩", 1, 1], USD: ["$", 122.3 / 159000, .1], RUB: ["₽", 11358 / 159000, 1], EUR: ["€", 114.5 / 159000, .1], KZT: ["₸", 63845 / 159000, 1], KGS: ["сом", 10417 / 159000, 1], UZS: ["сум", 1434930 / 159000, 10]};
+const CATS = [["set", "Наборы"], ["care", "Уход"], ["mask", "Маски и пилинг"], ["clean", "Очищение"], ["make", "Макияж"], ["sun", "Защита от солнца"], ["body", "Волосы и зубы"], ["health", "Витамины"], ["tech", "Аппараты"]];
+const ITEMS = [
+  {id: "losecsumma", cat: "set", brand: "SU:M37", name: "LosecSumma, набор 4 средства", price: 159000, old: 320000, text: "Многоступенчатый антивозрастной уход на основе ферментации."},
+  {id: "agerecovery", cat: "set", brand: "O HUI", name: "Age Recovery, набор 4 средства", price: 87000, old: 175000, text: "Набор антивозрастного ухода в подарочной коробке."},
+  {id: "ginsengset", cat: "set", brand: "Sulwhasoo", name: "Concentrated Ginseng Cream, набор", price: 202000, old: 270000, text: "Крем с концентрированным женьшенем и миниатюры линии."},
+  {id: "vitalcream", cat: "set", brand: "The Whoo", name: "Gongjinhyang Soo, два крема в наборе", price: 47000, old: 95000, text: "Увлажняющий крем Vital Hydrating Cream, набор Duo."},
+  {id: "fermentalift", cat: "set", brand: "SU:M37", name: "Fermentalift, набор 3 средства", price: 83000, old: 168000, text: "Набор ухода для упругости кожи."},
+  {id: "primeset", cat: "set", brand: "O HUI", name: "Prime Advancer De-aging, набор 2 средства", price: 74000, old: 150000, text: "Софтнер и эмульсия с миниатюрами линии."},
+  {id: "miracletoning", cat: "set", brand: "O HUI", name: "Miracle Toning Glow Serum, набор", price: 57000, old: 115000, text: "Сыворотка с ниацинамидом и производным витамина С для ровного тона."},
+  {id: "queens", cat: "set", brand: "Queen's Collagen", name: "Skincare, набор 3 средства", price: 134000, old: 268000, text: "Мист, ампула и крем, все средства полноразмерные."},
+  {id: "ceramide", cat: "care", brand: "O HUI", name: "Miracle Moisture Ceramide Cream, 100 мл", price: 52000, old: 105000, text: "Увлажняющий крем с комплексом из трёх видов керамидов."},
+  {id: "softener", cat: "care", brand: "O HUI", name: "Pink Barrier Skin Softener, 150 + 100 мл", price: 31000, old: 64000, text: "Увлажняющий и смягчающий тонер с керамидами, два флакона."},
+  {id: "geniture", cat: "care", brand: "O HUI", name: "The First Geniture Cream Intensive", price: 127000, old: 255000, text: "Крем из премиальной линии The First Geniture."},
+  {id: "eyecream", cat: "care", brand: "O HUI", name: "Prime Advancer Eye Cream, 25 мл", price: 67000, old: 135000, text: "Антивозрастной крем для кожи вокруг глаз."},
+  {id: "wrinkle", cat: "care", brand: "The Whoo", name: "Cheongidan Wrinkle Repair", price: 104000, old: 210000, text: "Средство для ухода за морщинами из линии Cheongidan."},
+  {id: "holitual", cat: "care", brand: "Holitual", name: "Hydro-Volume Booster, 80 мл", price: 29000, old: 50000, text: "Бустер из программы Pro Lifting & Firming."},
+  {id: "lipcerin", cat: "care", brand: "The Whoo", name: "Royal Essential Golden Lipcerin", price: 20000, old: 42000, text: "Питательный бальзам и маска для губ."},
+  {id: "moormask", cat: "mask", brand: "Alpen Moor 1618", name: "Маска для пор Moor Pore Pack 1+1", price: 59000, old: 270000, text: "Смываемая глиняная маска для пор и чёрных точек. Две упаковки по 9 саше."},
+  {id: "primera", cat: "mask", brand: "Primera", name: "Vita-Glutathione Ampoule Gel Mask", price: 36000, old: 49000, text: "Гидрогелевая маска с витамином С и глутатионом."},
+  {id: "collagenmask", cat: "mask", brand: "O HUI", name: "Age Recovery Collagen Wrapping Mask, набор", price: 32000, old: 65000, text: "Коллагеновая маска-плёнка, два тюбика и кисть."},
+  {id: "phapad", cat: "mask", brand: "CNP Rx", name: "PHA Peeling Pad", price: 22000, old: 45000, text: "Пилинг-пэды с PHA-кислотами для мягкого отшелушивания."},
+  {id: "whiteginseng", cat: "mask", brand: "Sulwhasoo", name: "White Ginseng Refining Mask, 120 мл", price: 53000, old: 72000, text: "Маска-эксфолиант с белым женьшенем."},
+  {id: "cleansingoil", cat: "clean", brand: "The Whoo", name: "Clarifying Cleansing Oil, 200 мл", price: 22000, old: 46000, text: "Гидрофильное масло, растворяет макияж и солнцезащитные средства."},
+  {id: "foam", cat: "clean", brand: "The Whoo", name: "Soo Hydrating Foam Cleanser, набор", price: 20000, old: 41000, text: "Увлажняющая пенка для умывания, большой и малый тюбик."},
+  {id: "magiccleanser", cat: "clean", brand: "Alpen Moor 1618", name: "Mineral Magic Cleanser, 120 мл", price: 26000, old: 52000, text: "Минеральная крем-пенка с альпийским торфом."},
+  {id: "enzyme", cat: "clean", brand: "Amorepacific", name: "Enzyme Peel Cleansing Powder, 55 г", price: 50000, old: 68000, text: "Энзимная пудра для умывания."},
+  {id: "blackcushion", cat: "make", brand: "HERA", name: "Black Cushion SPF34/PA++", price: 55000, old: 74000, text: "Стойкий тональный кушон с сатиновым финишем."},
+  {id: "cccushion", cat: "make", brand: "SU:M37", name: "Water-full CC Cushion SPF50+", price: 26000, old: 54000, text: "Увлажняющий CC-кушон, выравнивает тон."},
+  {id: "powder", cat: "make", brand: "The Whoo", name: "Luxury Luminous Powder", price: 34000, old: 70000, text: "Рассыпчатая пудра из линии Gongjinhyang Mi."},
+  {id: "liprouge", cat: "make", brand: "The Whoo", name: "Luxury Lip Rouge", price: 22000, old: 45000, text: "Помада в золотом футляре."},
+  {id: "bbcream", cat: "make", brand: "O HUI", name: "Ultimate Cover BB Cream SPF50+", price: 21000, old: 43000, text: "BB-крем с коллагеном и плотным покрытием."},
+  {id: "sunstick", cat: "sun", brand: "The Whoo", name: "UV Ultimate Red Sunstick SPF50+, набор", price: 59000, old: 120000, text: "Солнцезащитный стик SPF50+ PA++++."},
+  {id: "uvset", cat: "sun", brand: "O HUI", name: "Geniture Vitamin UV Defense, набор", price: 40000, old: 82000, text: "Солнцезащитный крем SPF50+ PA++++ с миниатюрами."},
+  {id: "suncc", cat: "sun", brand: "SU:M37", name: "Sun-away Cooling Sun CC SPF50+", price: 28000, old: 58000, text: "Охлаждающий CC-кушон с защитой от солнца."},
+  {id: "ch6", cat: "body", brand: "CH6", name: "Шампунь Greenol Herb, 1000 мл", price: 16000, old: 39000, text: "Профессиональный шампунь с ароматом амбры и ванили."},
+  {id: "median", cat: "body", brand: "Median", name: "Зубная паста, 4 × 100 г + 40 г", price: 22000, old: 30000, text: "Паста Dongui Boncho с восточными травами и солью."},
+  {id: "daily", cat: "health", brand: "Vital Garden", name: "Super Daily Essential-Pack", price: 35000, old: 72000, text: "Витамины в порционных пакетиках на каждый день."},
+  {id: "omega", cat: "health", brand: "Vital Garden", name: "Super Omega-3 DHA Plus", price: 74000, old: 150000, text: "Омега-3 от LG Household & Health Care."},
+  {id: "propolis", cat: "health", brand: "Vital Garden", name: "Wild Propolis Immune Gummy", price: 18000, old: 36500, text: "Жевательные пастилки с прополисом."},
+  {id: "nanopen", cat: "tech", brand: "Dr.Oaro", name: "Nanopen, аппарат для ухода", price: 0, old: 0, text: "Аппаратный уход за кожей, в комплекте ампулы."}
+];
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const by = Object.fromEntries(ITEMS.map(p => [p.id, p]));
+const BRANDS = [...new Set(ITEMS.map(p => p.brand))];
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("ib-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("ib-" + k, JSON.stringify(v)); } catch {} };
+const press = on => `aria-pressed="${on}"`;
+const word = n => n % 10 === 1 && n % 100 !== 11 ? "товар" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "товара" : "товаров";
+const money = (won, c = cur) => {
+  const [sign, rate, unit] = CUR[c], d = unit < 1 ? 1 : 0;
+  return (Math.round(won * rate / unit) * unit).toLocaleString("ru-RU", {minimumFractionDigits: d, maximumFractionDigits: d}) + "\u00a0" + sign;
+};
+const cost = (p, k = kind) => k === "opt" ? Math.round(p.price * OPT / 100) * 100 : p.price;
+const total = (c, k = kind) => Object.entries(c).reduce((t, [id, q]) => t + cost(by[id], k) * q, 0);
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {back: svg('<path d="M15 5l-7 7 7 7"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), find: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'), ok: svg('<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/>')};
+const tg = text => `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+const img = p => `<img src="/infini-beauty/${p.id}.webp" alt="" width="397" height="447">`;
+
+/* ---------- Holat: chakana va ulgurji savat alohida ---------- */
+const clean = c => Object.fromEntries(Object.entries(c || {}).filter(([id, n]) => by[id]?.price && n > 0));
+let kind = load("kind", "retail") === "opt" ? "opt" : "retail", cur = load("cur", "KRW"), carts = load("carts", {}), orders = load("orders", []);
+if (!CUR[cur]) cur = "KRW";
+carts = {retail: clean(carts.retail), opt: clean(carts.opt)};
+let cat = "", brand = "", q = "", way = "По Корее", homeY = 0, view = "";
+const cart = () => carts[kind];
+const NAME = {retail: "Розница", opt: "Опт"};
+const SAMPLE = [
+  {no: 102, at: "Вчера, 23:47", kind: "opt", items: {moormask: 20, ceramide: 10, phapad: 30}, name: "Салон красоты, Алматы", tel: "", way: "Другая страна", adr: "Казахстан, Алматы", note: "Нужен счёт", st: 0, demo: true},
+  {no: 101, at: "Вчера, 18:20", kind: "retail", items: {softener: 1, liprouge: 1}, name: "Анна", tel: "", way: "По Корее", adr: "Ансан", note: "", st: 2, demo: true}
+];
+let sampleSt = load("sample", [0, 2]);
+const allOrders = () => [...orders, ...SAMPLE.map((o, k) => ({...o, st: sampleSt[k]}))];
+const ST = ["Новый", "Собираем", "Отправлен"];
+
+/* ---------- Xaridor ---------- */
+const control = p => !p.price
+  ? `<a class="add" target="_blank" rel="noopener" href="${tg(`Здравствуйте! Сколько стоит ${p.brand} ${p.name}?`)}">Узнать цену</a>`
+  : cart()[p.id]
+  ? `<div class="step"><button data-sub="${p.id}" aria-label="Меньше: ${esc(p.name)}">−</button><span>${cart()[p.id]} шт</span><button data-add="${p.id}" aria-label="Больше: ${esc(p.name)}">+</button></div>`
+  : `<button class="add" data-add="${p.id}" aria-label="В корзину: ${esc(p.name)}">${kind === "opt" ? `В корзину ${OPT_MIN} шт` : "В корзину"}</button>`;
+const price = p => !p.price ? `<span class="pr">По запросу</span>`
+  : kind === "opt" ? `<span class="pr">${money(cost(p))}<small>розница ${money(p.price)}</small></span>`
+  : `<span class="pr">${money(p.price)}<s>${money(p.old)}</s></span>`;
+const pic = p => `<span class="pic">${img(p)}${p.price && kind === "retail" ? `<i>−${Math.round(100 - p.price / p.old * 100)}%</i>` : ""}</span>`;
+const card = p => `<div class="card"><button data-open="${p.id}">${pic(p)}<span class="br">${p.brand}</span><h3>${p.name}</h3>${price(p)}</button><div data-c="${p.id}">${control(p)}</div></div>`;
+const promo = () => { const p = by.moormask; return `<section><button class="promo" data-open="moormask">${img(p)}<div><b>Маска для пор 1+1</b><span>Alpen Moor 1618, две упаковки по 9 саше</span><strong>${money(cost(p))}</strong>${kind === "opt" ? "" : `<s>${money(p.old)}</s>`}</div></button></section>`; };
+const oem = () => `<section class="oem"><h2>Косметика под вашим брендом</h2><p>OEM/ODM: поможем с разработкой и производством в Корее.</p><a class="alt" target="_blank" rel="noopener" href="${tg("Здравствуйте! Хочу обсудить производство косметики под своим брендом (OEM/ODM).")}">Обсудить проект</a></section>`;
+function listing() {
+  const norm = s => s.toLowerCase().replace(/ё/g, "е").replace(/[:.\s]/g, ""), s = norm(q);
+  const hit = ITEMS.filter(p => (!cat || p.cat === cat) && (!brand || p.brand === brand) && (!s || norm(p.brand + p.name + p.text).includes(s)));
+  const all = !cat && !brand && !s;
+  const opt = kind === "opt" ? `<p class="note">Опт от ${OPT_MIN} шт каждого товара. Оптовые цены в примере условные: розница минус ${Math.round(100 - OPT * 100)}%.</p>` : "";
+  if (!hit.length) return `<p class="none">Ничего не нашли. Попробуйте другое слово, раздел или бренд.</p>`;
+  return opt + (all ? promo() : "") + CATS.map(([id, n]) => {
+    const l = hit.filter(p => p.cat === id);
+    return l.length ? `<section><h2>${n}</h2><div class="grid">${l.map(card).join("")}</div></section>` : "";
+  }).join("") + (all ? oem() : "") + `<p class="foot">Это пример магазина. Товары, фото и розничные цены взяты из вашего Telegram-канала. Другие валюты считаются от воны по курсу из публикации 25 декабря.</p>`;
+}
+const chips = () => [["", "Все"], ...CATS].map(([id, n]) => `<button data-cat="${id}" ${press(cat === id)}>${n}</button>`).join("");
+const brands = () => ["", ...BRANDS].map(b => `<button data-brand="${esc(b)}" ${press(brand === b)}>${b || "Все бренды"}</button>`).join("");
+const kinds = () => ["retail", "opt"].map(k => `<button data-kind="${k}" ${press(kind === k)}>${NAME[k]}</button>`).join("");
+const home = () => `<header class="top"><h1><img src="/infini-beauty/logo.webp" alt="Infini Beauty, корейская косметика" width="420" height="420"></h1>
+  <div class="kind" id="kind" role="group" aria-label="Тип цен">${kinds()}</div>
+  <div class="tools"><label class="find">${I.find}<input id="q" type="search" placeholder="Крем, O HUI…" aria-label="Поиск товара" value="${esc(q)}" autocomplete="off"></label>
+  <div class="cur"><select id="cur" aria-label="Валюта">${Object.entries(CUR).map(([k, [s]]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${k} ${s}</option>`).join("")}</select></div></div></header>
+  <nav class="brands" id="brands" aria-label="Бренды">${brands()}</nav><nav class="cats" id="cats" aria-label="Разделы">${chips()}</nav><main id="list">${listing()}</main>`;
+
+const rows = () => Object.entries(cart()).map(([id, n]) => { const p = by[id]; return `<div class="row">${img(p)}<b>${p.brand} ${p.name}</b><div class="r"><span class="s">${money(cost(p) * n)}</span>${control(p)}</div></div>`; }).join("");
+const head = t => `<div class="head"><button data-go="" aria-label="Назад в магазин">${I.back}</button><h2>${t}</h2></div>`;
+const wayHint = () => way !== "По Корее" ? "Отправляем по всему миру. Стоимость доставки подтвердит менеджер." : new Date() < new Date("2027-01-01T00:00+09:00") ? "До 31 декабря доставка по Корее бесплатная." : "Стоимость доставки подтвердит менеджер.";
+const checkout = () => !Object.keys(cart()).length
+  ? `${head("Корзина")}<main><p class="none">Корзина пока пустая.</p><button class="main" data-go="">Перейти к товарам</button></main>`
+  : `${head(kind === "opt" ? "Оптовый заказ" : "Корзина")}<main><div class="box" id="rows">${rows()}</div><div class="tot"><span>Итого</span><span id="tot">${money(total(cart()))}</span></div>
+  <form id="form" novalidate>
+  <label>${kind === "opt" ? "Имя или компания" : "Ваше имя"}<input name="name" autocomplete="name" maxlength="60"></label>
+  <label>Телефон или ник в Telegram<input name="tel" autocomplete="tel" maxlength="40"></label>
+  <fieldset><legend>Доставка</legend>${["По Корее", "Другая страна"].map(w => `<label><input type="radio" name="way" value="${w}" ${way === w ? "checked" : ""}><span>${w}</span></label>`).join("")}</fieldset>
+  <p class="hint" id="wayhint">${wayHint()}</p>
+  <label><span id="adrl">${way === "По Корее" ? "Город и адрес" : "Страна и город"}</span><input name="adr" maxlength="160"></label>
+  <label>Комментарий, если нужен<textarea name="note" maxlength="300"></textarea></label>
+  <p class="err" id="err" role="alert" hidden></p><button class="main">Оформить заказ</button></form></main>`;
+
+const message = o => `Новый заказ №${o.no}, ${NAME[o.kind].toLowerCase()}\n\n${Object.entries(o.items).map(([id, n]) => `${by[id].brand} ${by[id].name}\n${n} шт, ${money(cost(by[id], o.kind) * n, o.cur)}`).join("\n\n")}\n\nИтого: ${money(total(o.items, o.kind), o.cur)}\n${o.way}: ${o.adr}\n${o.name}, ${o.tel}${o.note ? "\n" + o.note : ""}`;
+const done = () => {
+  const o = orders[0];
+  if (!o) return checkout();
+  return `<main class="done">${I.ok}<h2>Заказ №${o.no} принят</h2><p>${esc(o.name)}, менеджер свяжется с вами: ${esc(o.tel)}.</p>
+  <div class="tg"><h3>Такое сообщение бот пришлёт владельцу</h3><pre>${esc(message(o))}</pre></div>
+  <button class="main" data-go="owner">Посмотреть глазами владельца</button>
+  <a class="alt" target="_blank" rel="noopener" href="${tg("Пробный заказ из примера магазина\n\n" + message(o))}">Отправить заказ в Telegram</a>
+  <a class="alt" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Пробный заказ из примера магазина\n\n" + message(o))}">Отправить заказ в WhatsApp</a>
+  <button class="alt" data-go="">Вернуться в магазин</button></main>`;
+};
+
+/* ---------- Egasi ---------- */
+const owner = () => {
+  const l = allOrders();
+  return `<main><h2>Заказы магазина</h2><div class="sum"><div><b>${l.filter(o => !o.st).length}</b><span>новых</span></div><div><b>${money(l.reduce((t, o) => t + total(o.items, o.kind), 0), "KRW")}</b><span>сумма, заказов: ${l.length}</span></div></div>
+  ${l.map(o => `<article class="ord${o.st ? "" : " new"}"><div class="r"><h3>№${o.no}<small>${NAME[o.kind]}</small></h3><span class="m">${esc(o.at)}${o.demo ? ", образец" : ""}</span></div>
+  <ul>${Object.entries(o.items).map(([id, n]) => `<li><span>${by[id].brand} ${by[id].name}, ${n} шт</span><span>${money(cost(by[id], o.kind) * n, "KRW")}</span></li>`).join("")}<li><b>Итого</b><b>${money(total(o.items, o.kind), "KRW")}</b></li></ul>
+  <p>${esc(o.name)}${o.tel ? ", " + esc(o.tel) : ""}</p><p>${o.way}: ${esc(o.adr)}</p>${o.note ? `<p class="m">${esc(o.note)}</p>` : ""}
+  <div class="st" role="group" aria-label="Статус заказа ${o.no}">${ST.map((s, k) => `<button data-st="${o.no}-${k}" ${press(o.st === k)}>${s}</button>`).join("")}</div></article>`).join("")}
+  <p class="foot">В этом примере заказы хранятся только на вашем телефоне. В готовом магазине здесь будут заказы всех покупателей.</p></main>`;
+};
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function mode() {
+  const n = allOrders().filter(o => !o.st).length, own = view === "owner";
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>Покупатель</button><button data-go="owner" ${press(own)}>Владелец${n ? `<em>${n}</em>` : ""}</button>`;
+}
+function bar() {
+  const n = Object.keys(cart()).length;
+  $("bar").hidden = view !== "home" || !n;
+  $("bar").innerHTML = `<button class="main" data-go="cart"><span>${kind === "opt" ? "Опт" : "Корзина"}, ${n} ${word(n)}</span><span>${money(total(cart()))}</span></button>`;
+}
+function sheet(p) {
+  const fx = p.price ? `<ul class="fx">${Object.keys(CUR).filter(c => c !== cur).map(c => `<li>${money(cost(p), c)}</li>`).join("")}</ul>` : "";
+  $("sheet").innerHTML = `<button class="x" data-close aria-label="Закрыть">${I.x}</button>${pic(p)}<span class="br">${p.brand}</span><h2>${p.name}</h2><p>${p.text}</p>${price(p)}${fx}<div data-c="${p.id}">${control(p)}</div>`;
+  if (!$("sheet").open) $("sheet").showModal();
+}
+function route() {
+  const h = location.hash.slice(1), p = h.startsWith("t-") && by[h.slice(2)];
+  const next = {cart: "cart", done: "done", owner: "owner"}[h] || "home";
+  if (!p && $("sheet").open) $("sheet").close();
+  if (next !== view || next !== "home") {
+    view = next;
+    $("app").innerHTML = {home, cart: checkout, done, owner}[view]();
+    scrollTo(0, view === "home" ? homeY : 0);
+  } else if (!p) scrollTo(0, homeY);
+  mode(); bar();
+  if (p) sheet(p);
+}
+function change(id, dir) {
+  const c = cart(), min = kind === "opt" ? OPT_MIN : 1;
+  let n = (c[id] || 0) + dir;
+  if (n < min) n = dir > 0 ? min : 0;
+  if (n) c[id] = Math.min(n, 999); else delete c[id];
+  save("carts", carts);
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(e => {
+    const had = e.contains(document.activeElement); e.innerHTML = control(by[id]);
+    if (had) e.querySelector("[data-add]").focus({preventScroll: true});
+  });
+  if (view === "cart") {
+    if (Object.keys(c).length) { $("rows").innerHTML = rows(); $("tot").textContent = money(total(c)); $("rows").querySelector(`[data-${dir > 0 ? "add" : "sub"}="${id}"]`)?.focus({preventScroll: true}); }
+    else $("app").innerHTML = checkout();
+  }
+  bar();
+}
+/* Filtr o'zgarganda ro'yxat boshiga qaytadi */
+function refilter(nav) {
+  $("cats").innerHTML = chips(); $("brands").innerHTML = brands(); $("list").innerHTML = listing();
+  const y = $("list").offsetTop - $("cats").offsetHeight; if (scrollY > y) scrollTo(0, y);
+  const on = $(nav).querySelector("[aria-pressed=true]"); $(nav).scrollTo({left: on.offsetLeft - 16}); on.focus({preventScroll: true});
+}
+addEventListener("scroll", () => { if (view === "home" && !$("sheet").open) homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (e.target === $("sheet")) return go("");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.add) change(d.add, 1);
+  else if (d.sub) change(d.sub, -1);
+  else if (d.open) go("t-" + d.open);
+  else if ("close" in d) go("");
+  else if ("go" in d) go(d.go);
+  else if (d.kind) {
+    kind = d.kind; save("kind", kind);
+    $("kind").innerHTML = kinds(); $("list").innerHTML = listing(); bar();
+    $("kind").querySelector("[aria-pressed=true]").focus({preventScroll: true});
+  }
+  else if ("cat" in d) { cat = d.cat; if (cat && brand && !ITEMS.some(p => p.cat === cat && p.brand === brand)) brand = ""; refilter("cats"); }
+  else if ("brand" in d) { brand = d.brand; if (cat && brand && !ITEMS.some(p => p.cat === cat && p.brand === brand)) cat = ""; refilter("brands"); }
+  else if (d.st) {
+    const [no, k] = d.st.split("-").map(Number), o = orders.find(x => x.no === no);
+    if (o) { o.st = k; save("orders", orders); } else { sampleSt[SAMPLE.findIndex(x => x.no === no)] = k; save("sample", sampleSt); }
+    $("app").innerHTML = owner(); mode(); document.querySelector(`[data-st="${d.st}"]`).focus({preventScroll: true});
+  }
+});
+document.addEventListener("input", e => {
+  if (view === "cart") $("err").hidden = true;
+  if (e.target.id === "q") { q = e.target.value; if (q && (cat || brand)) { cat = brand = ""; $("cats").innerHTML = chips(); $("brands").innerHTML = brands(); $("brands").scrollTo(0, 0); $("cats").scrollTo(0, 0); } $("list").innerHTML = listing(); }
+  if (e.target.id === "cur") { cur = e.target.value; save("cur", cur); $("list").innerHTML = listing(); bar(); }
+  if (e.target.name === "way") { way = e.target.value; $("wayhint").textContent = wayHint(); $("adrl").textContent = way === "По Корее" ? "Город и адрес" : "Страна и город"; }
+});
+$("sheet").addEventListener("cancel", e => { e.preventDefault(); go(""); });
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()]));
+  const bad = !v.name ? ["name", "Напишите имя."] : v.tel.length < 4 ? ["tel", "Напишите телефон или ник в Telegram, чтобы менеджер мог ответить."] : !v.adr ? ["adr", "Напишите, куда доставить заказ."] : null;
+  if (bad) { $("err").textContent = bad[1]; $("err").hidden = false; f.elements[bad[0]].focus(); return; }
+  const at = "Сегодня, " + new Date().toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"});
+  orders.unshift({no: 103 + orders.length, at, kind, cur, items: cart(), ...v, st: 0});
+  save("orders", orders); carts[kind] = {}; save("carts", carts);
+  history.replaceState(null, "", "#done"); route();
+});
+route();
+</script>
+</body>
+</html>

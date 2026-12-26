@@ -14,6 +14,9 @@ Mijozlarga ko'rsatiladigan landing page: `/sohalar` (`public/sohalar.html`, rasm
 Mijoz uchun namuna do'kon: `/halal-market` (`public/halal-market.html`, rasmlar `public/halal-market/`), Halal Market Люблино (Moskva), rus tilida,
 asosiy do'kon va bazadan mustaqil. Tovarlar fayl boshidagi `ITEMS` da, buyurtmalar faqat brauzerda saqlanadi.
 
+Mijoz uchun namuna do'kon: `/infini-beauty` (`public/infini-beauty.html`, rasmlar `public/infini-beauty/`), Infini Beauty (Koreya kosmetikasi), rus tilida,
+mustaqil. Tovar, rasm va chakana narxlar mijozning Telegram kanalidan, ulgurji narx namunaviy (`OPT`, `OPT_MIN`), 7 valyuta kursi `CUR` da.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

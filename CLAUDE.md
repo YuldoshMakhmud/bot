@@ -26,6 +26,10 @@ Velosiped do'koni namunasi (faqat UI): `/velosiped` (`public/velosiped.html`, fa
 Xona rasm (`xona.webp`), 6 ta velosiped esa kod bilan chizilgan 3D (`velosiped.js` modellar, `sahna.js` xona va surish). Model, rang, narxlar html dagi `LIST` da (namunaviy).
 `three.js` three 0.188 ning kerakli qismi, qo'lda tahrirlanmaydi.
 
+Shokolad do'koni namunasi (faqat UI): `/shokolad` (`public/shokolad.html`, fayllari `public/shokolad/`), Kakaoxona, o'zbek/rus tili, bazadan mustaqil, buyurtma yuborilmaydi.
+Xona rasm (`xona.webp`), 7 xil shokolad kod bilan chizilgan 3D (`shokolad.js` modellar va kesimlar, `sahna.js` xona, shokolad hovuzi, quyish). Nom, narx, shokolad turlari html dagi `LIST` va `C` da (namunaviy).
+Bu yerdagi `three.js` ham 0.188, lekin velosipednikidan boshqa to'plam, almashtirmang.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

@@ -1,4 +1,4 @@
-import { HttpError, check, db, handle, json, readJson, requireAdmin, str } from '../_lib.js'
+import { HttpError, check, db, handle, json, readJson, requireAdmin, shopOf, str } from '../_lib.js'
 
 type Body = {
   id?: number
@@ -27,25 +27,25 @@ function clean(b: Body) {
 
 export const GET = handle(async (req) => {
   requireAdmin(req)
-  return json({ banners: check(await db.from('shop_banners').select('*').order('sort').order('id', { ascending: false })) })
+  return json({ banners: check(await db.from(shopOf(req).banners).select('*').order('sort').order('id', { ascending: false })) })
 })
 
 export const POST = handle(async (req) => {
   requireAdmin(req)
-  return json({ banner: check(await db.from('shop_banners').insert(clean(await readJson<Body>(req))).select().single()) })
+  return json({ banner: check(await db.from(shopOf(req).banners).insert(clean(await readJson<Body>(req))).select().single()) })
 })
 
 export const PUT = handle(async (req) => {
   requireAdmin(req)
   const body = await readJson<Body>(req)
   if (!body.id) throw new HttpError(400, 'missing_id')
-  return json({ banner: check(await db.from('shop_banners').update(clean(body)).eq('id', body.id).select().single()) })
+  return json({ banner: check(await db.from(shopOf(req).banners).update(clean(body)).eq('id', body.id).select().single()) })
 })
 
 export const DELETE = handle(async (req) => {
   requireAdmin(req)
   const id = Number(new URL(req.url).searchParams.get('id'))
   if (!id) throw new HttpError(400, 'missing_id')
-  check(await db.from('shop_banners').delete().eq('id', id))
+  check(await db.from(shopOf(req).banners).delete().eq('id', id))
   return json({ ok: true })
 })

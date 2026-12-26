@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api, resizeImage } from '../api.ts'
+import { api, isIlgak, resizeImage } from '../api.ts'
 import { Thumb } from '../components.tsx'
 import { pick } from '../i18n.ts'
 import { useNav } from '../nav.ts'
@@ -11,6 +11,7 @@ const EMPTY: Partial<Product> = {
   name_uz: '', name_ru: '', description_uz: '', description_ru: '',
   price: null, price_kr: null, image_url: null, in_stock: true, category_id: null,
   is_top: false, is_new: true, old_price: null, old_price_kr: null,
+  ...(isIlgak && { color_uz: '', color_ru: '', sizes: 'S,M,L,XL' }),
 }
 
 export default function ProductForm({ product, onSaved }: { product?: Product; onSaved: () => void }) {
@@ -25,7 +26,7 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
     if (!file) return
     setUploading(true)
     try {
-      const { url } = await api.admin.upload(await resizeImage(file))
+      const { url } = await api.admin.upload(await resizeImage(file, 1200, isIlgak))
       set('image_url', url)
     } catch {
       toast(t.error)
@@ -80,6 +81,14 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
         </div>
         <label>{t.nameUz}<input value={p.name_uz} onChange={(e) => set('name_uz', e.target.value)} /></label>
         <label>{t.nameRu}<input value={p.name_ru} onChange={(e) => set('name_ru', e.target.value)} /></label>
+        {isIlgak && (
+          <>
+            <p className="muted small">{t.cutoutHint}</p>
+            <label>{t.colorUz}<input value={p.color_uz ?? ''} onChange={(e) => set('color_uz', e.target.value)} /></label>
+            <label>{t.colorRu}<input value={p.color_ru ?? ''} onChange={(e) => set('color_ru', e.target.value)} /></label>
+            <label>{t.sizes}<input value={p.sizes ?? ''} placeholder="S,M,L,XL" onChange={(e) => set('sizes', e.target.value)} /></label>
+          </>
+        )}
         <div className="price-pair">
           <label>🇺🇿 {t.priceUz}<input type="number" inputMode="numeric" min={0} value={p.price ?? ''} onChange={(e) => set('price', priceInput(e.target.value))} /></label>
           <label>🇰🇷 {t.priceKr}<input type="number" inputMode="numeric" min={0} value={p.price_kr ?? ''} onChange={(e) => set('price_kr', priceInput(e.target.value))} /></label>

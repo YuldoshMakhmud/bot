@@ -9,6 +9,33 @@ export const db = createClient(
   { auth: { persistSession: false } },
 )
 
+// Bitta server ikkita do'konga xizmat qiladi, lekin har birining jadvallari alohida.
+// So'rovda ?shop=ilgak bo'lsa kiyim do'koni (/ilgak), bo'lmasa asosiy mini app.
+export type Shop = {
+  id: 'main' | 'ilgak'
+  label: string // admin xabarlarida qaysi do'kon ekani
+  products: string
+  categories: string
+  orders: string
+  banners: string
+  settings: string
+}
+
+const SHOPS: Record<Shop['id'], Shop> = {
+  main: {
+    id: 'main', label: '', products: 'shop_products', categories: 'shop_categories',
+    orders: 'shop_orders', banners: 'shop_banners', settings: 'shop_settings',
+  },
+  ilgak: {
+    id: 'ilgak', label: 'ILGAK/06', products: 'ilgak_products', categories: 'ilgak_categories',
+    orders: 'ilgak_orders', banners: 'ilgak_banners', settings: 'ilgak_settings',
+  },
+}
+
+export function shopOf(req: Request): Shop {
+  return new URL(req.url).searchParams.get('shop') === 'ilgak' ? SHOPS.ilgak : SHOPS.main
+}
+
 export type TgUser = {
   id: number
   first_name: string
@@ -125,8 +152,8 @@ export function priceIn(p: { price: number | null; price_kr: number | null }, c:
   return c === 'kr' ? p.price_kr : p.price
 }
 
-export async function getPayments(): Promise<Record<Country, PaymentSettings>> {
-  const { data, error } = await db.from('shop_settings').select('key,value').in('key', ['payment_uz', 'payment_kr'])
+export async function getPayments(shop: Shop): Promise<Record<Country, PaymentSettings>> {
+  const { data, error } = await db.from(shop.settings).select('key,value').in('key', ['payment_uz', 'payment_kr'])
   if (error) throw new Error(error.message)
   const get = (k: string) => ({ ...EMPTY_PAYMENT, ...((data?.find((r) => r.key === k)?.value as Partial<PaymentSettings>) ?? {}) })
   return { uz: get('payment_uz'), kr: get('payment_kr') }
@@ -188,8 +215,13 @@ export function check<R = any>(res: { data: unknown; error: { message: string } 
   return res.data as R
 }
 
+/** "S, M, L" -> ['S', 'M', 'L'] */
+export function sizeList(v: string | undefined): string[] {
+  return (v ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+}
+
 export type OrderRow = { id: number; tg_user_id: number; status: string; total: number; receipt_path: string | null; country: string }
-export type ProductRow = { id: number; name_uz: string; name_ru: string; price: number | null; price_kr: number | null; in_stock: boolean }
+export type ProductRow = { id: number; name_uz: string; name_ru: string; price: number | null; price_kr: number | null; in_stock: boolean; sizes?: string }
 
 export const STATUSES = ['new', 'confirmed', 'delivering', 'done', 'cancelled'] as const
 export type Status = (typeof STATUSES)[number]

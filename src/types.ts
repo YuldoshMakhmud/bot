@@ -28,6 +28,10 @@ export type Product = {
   is_new?: boolean // 🆕 Yangi
   old_price?: number | null // chegirmadan oldingi narx (so'm)
   old_price_kr?: number | null // chegirmadan oldingi narx (won)
+  // Faqat kiyim do'konida (/ilgak)
+  color_uz?: string
+  color_ru?: string
+  sizes?: string // vergul bilan: S,M,L,XL
 }
 
 export type OrderStatus = 'new' | 'confirmed' | 'delivering' | 'done' | 'cancelled'

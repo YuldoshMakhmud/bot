@@ -36,8 +36,10 @@ svg{display:block;width:22px;height:22px;flex:none}
 .back{position:absolute;left:0;height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .size .back{opacity:1;visibility:visible}
 .size .logo{transform:translateX(var(--shift,90px))}
-.top nav{margin-left:auto;display:flex;align-items:center;gap:4px}
-.lang{height:44px;min-width:40px;font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.top nav{margin-left:auto;display:flex;align-items:center}
+.tool{width:40px;height:44px;display:grid;place-items:center;transition:opacity .25s,visibility .25s}
+.tool.flag{font-size:19px}
+.size .tool{opacity:0;visibility:hidden}
 .bag{position:relative;width:44px;height:44px;display:grid;place-items:center;margin-right:-8px}
 .bag svg{width:25px;height:25px}
 .bag b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;border-radius:10px;padding:0 5px;background:var(--ink);color:#fff;font-size:11px;line-height:19px;text-align:center;transition:background .2s}
@@ -54,6 +56,8 @@ svg{display:block;width:22px;height:22px;flex:none}
 .cats [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
 .cats button:focus-visible{outline-offset:-3px}
 .colors{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -6px}
+.colors.many{display:flex;gap:4px;margin:0 calc(var(--pad)*-1);padding:0 calc(var(--pad) - 6px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.colors.many button{flex:0 0 60px}
 .colors button{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mute);padding:2px 0 4px}
 .colors i{width:44px;height:44px;border-radius:50%;background:#fff center no-repeat;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
 .colors [aria-pressed=true]{color:var(--ink);font-weight:600}
@@ -75,6 +79,9 @@ svg{display:block;width:22px;height:22px;flex:none}
 .size .dots{opacity:0}
 h1{font:800 37px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase}
 .price{font-weight:600;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+.price s,.row s{font-weight:400;color:var(--mute);margin-left:6px}
+.price em,.row em{font-style:normal;color:var(--hot);margin-left:6px}
+.price i,.row i{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--hot);margin-right:8px}
 .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:48px;margin:12px 0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .size .sizes{opacity:1;visibility:visible;transition-delay:.12s}
 .sizes button{border:1px solid #c9cac7;border-radius:8px;font-weight:600;transition:background .18s,color .18s}
@@ -94,6 +101,12 @@ h1{font:800 37px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform
 @media (max-height:700px){.foot{display:none}.panel{padding-bottom:4px}.top{height:52px}h1{font-size:33px}}
 .fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0;transform-origin:0 0}
 
+/* Bo'sh yoki xato holat */
+.state{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:14px;padding:0 var(--pad);text-align:center;color:var(--mute)}
+.state button{min-height:46px;padding:0 24px;border-radius:23px;background:var(--ink);color:#fff;font-weight:600}
+.bare .panel{visibility:hidden}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));margin:0;padding:12px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;text-align:center}
+
 /* Savat */
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;background:var(--page);color:inherit;border-radius:20px 20px 0 0;overscroll-behavior:contain}
 dialog::backdrop{background:#11121480}
@@ -109,9 +122,41 @@ h2{font:800 32px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform
 .qty button{width:42px;height:42px;font-size:20px}
 .qty b{min-width:18px;text-align:center;font-weight:600}
 .sheet .go{padding:0 14px}
+.sheet .go:disabled{background:#dfe0dd;color:#595c60;cursor:default}
 .sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:16px 0;font-variant-numeric:tabular-nums}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
-input{display:block;width:100%;height:50px;margin-top:5px;border:1px solid #b9bab7;border-radius:10px;background:#fff;padding:0 14px;font-size:16px}
+input,select{display:block;width:100%;height:50px;margin-top:5px;border:1px solid #b9bab7;border-radius:10px;background:#fff;color:inherit;padding:0 14px;font:16px Onest,system-ui,sans-serif}
+.sheet h3{font-size:16px;font-weight:600;margin:20px 0 10px}
+.pay{background:var(--ink);color:#fff;border-radius:14px;padding:16px}
+.pay div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.pay p{font:20px/1.3 "JetBrains Mono",monospace;margin:14px 0 10px;overflow-wrap:anywhere}
+.pay button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#ffffff1f;font-weight:600}
+.pay svg{width:18px;height:18px}
+.sheet .left{text-align:left}
+.receipt{display:flex;align-items:center;gap:14px;border:1px dashed #9b9d9a;border-radius:12px;padding:12px;margin:12px 0;cursor:pointer}
+.receipt img,.receipt .ph{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#ecedea;display:grid;place-items:center;flex:none}
+.receipt b{display:block;font-weight:600}
+.receipt span span{color:var(--mute);font-weight:400}
+.receipt input{position:absolute;opacity:0;width:1px;height:1px}
+.receipt:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.chips{display:flex;gap:8px;margin:12px 0}
+.chips button,.seg button{min-height:44px;padding:0 14px;border:1px solid #c9cac7;border-radius:8px;font-weight:600}
+.chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hit{width:100%;text-align:left;grid-template-columns:66px 1fr}
+.found{color:var(--mute);font-size:14px;margin-top:12px}
+.who{display:flex;align-items:center;gap:14px;padding:10px 0 4px}
+.who img,.who .ph{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:600}
+.who span{display:block;color:var(--mute);font-size:14px}
+.order{padding:14px 0;border-bottom:1px solid var(--line)}
+.order div{display:flex;justify-content:space-between;gap:12px}
+.order p,.order time{color:var(--mute);font-size:14px}
+.order b{font-weight:600}
+.st{color:var(--hot);font-weight:600}.st.done{color:var(--ok)}.st.cancelled{color:var(--mute)}
+.ads{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px calc(var(--pad)*-1) 0;padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.ads button{position:relative;flex:0 0 100%;aspect-ratio:2;border-radius:14px;overflow:hidden;scroll-snap-align:start;background:#e4e5e2}
+.ads img{width:100%;height:100%;object-fit:cover;display:block}
+.ads span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;text-align:left;color:#fff;font-weight:600;background:linear-gradient(#0000,#000000a8)}
 [aria-invalid=true]{border-color:#b3261e}
 .err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:8px}
 .note{color:var(--mute);font-size:14px;margin:12px 0 0;text-align:center}
@@ -127,11 +172,15 @@ a.go{display:grid;place-items:center;text-decoration:none}
   <header class="top">
     <button class="back" id="back"></button>
     <div class="logo" id="logo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8a3 3 0 1 1 3 3v3L3 21.5h22L14 14"/></svg>ILGAK/06</div>
-    <nav><button class="lang" id="lang"></button><button class="bag" id="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button></nav>
+    <nav><button class="tool flag" id="flag"></button>
+      <button class="tool" id="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="tool" id="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg></button>
+      <button class="bag" id="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button></nav>
   </header>
   <div class="stage" id="stage">
     <svg class="rail" aria-hidden="true" fill="none"><path id="r1" stroke="#8d9094" stroke-width="5"/><path id="r2" stroke="#f3f3f1" stroke-width="2.4"/></svg>
     <div class="info" id="info"><div class="cats" id="cats"></div><div class="colors" id="colors"></div><div class="tag"><span id="t-drop"></span><span id="t-series"></span></div></div>
+    <div class="state" id="state" hidden></div>
   </div>
   <div class="panel">
     <div class="name" aria-live="polite"><div class="dots" id="dots" aria-hidden="true"></div><h1 id="title"></h1><p class="price" id="price"></p></div>
@@ -144,163 +193,196 @@ a.go{display:grid;place-items:center;text-decoration:none}
 <dialog id="dlg" aria-labelledby="dlg-h"><div class="sheet" id="sheet"></div></dialog>
 
 <script>
-/* ============ SHU YERNI O'ZGARTIRING ============
-   Rasm nomi: public/ilgak/<kategoriya>-<rang>.webp, foni shaffof.
-   CATS: price narx (so'm), own ayrim rangning o'z narxi, colors ranglar tartibi (6 ta),
-   w va h rasm o'lchami, hook ilgich ilmog'ining tepadan masofasi (px), zoom va at rang doirachasidagi kesim.
-   TG: buyurtma boradigan Telegram username (@ belgisisiz). */
-const TG = "Lifetime06";
-const LETTERS = ["S", "M", "L", "XL"];
-const COLORS = {
-  kobalt: {uz: "Kobalt", ru: "Кобальт"}, zumrad: {uz: "Zumrad", ru: "Изумруд"}, kulrang: {uz: "Kulrang", ru: "Пепел"},
-  sut: {uz: "Sutrang", ru: "Сливки"}, vino: {uz: "Vino", ru: "Вино"}, qora: {uz: "Qora", ru: "Уголь"},
-  oq: {uz: "Oq", ru: "Снег"}, osmon: {uz: "Havorang", ru: "Небо"}, pushti: {uz: "Pushti", ru: "Роза"},
-  xaki: {uz: "Xaki", ru: "Хаки"}, qum: {uz: "Qumrang", ru: "Песок"}, navy: {uz: "Indigo", ru: "Индиго"}, jigar: {uz: "Kakao", ru: "Какао"}
-};
-const CATS = [
-  {id: "xudi", uz: "Xudi", ru: "Худи", price: 390000, own: {kobalt: 420000}, colors: ["kobalt", "zumrad", "kulrang", "sut", "vino", "qora"], sizes: LETTERS,
-   w: 726, h: 978, hook: 25, zoom: 225, at: 24, cloth: {uz: "Futer mato", ru: "Футер"}, fit: {uz: "Erkin bichim / Qalin paxta", ru: "Свободный крой / Плотный хлопок"}},
-  {id: "futbolka", uz: "Futbolka", ru: "Футболка", price: 150000, colors: ["oq", "qora", "osmon", "pushti", "xaki", "kobalt"], sizes: LETTERS,
-   w: 749, h: 992, hook: 18, zoom: 250, at: 26, cloth: {uz: "Paxta", ru: "Хлопок"}, fit: {uz: "Erkin bichim / Yumshoq paxta", ru: "Свободный крой / Мягкий хлопок"}},
-  {id: "rubashka", uz: "Rubashka", ru: "Рубашка", price: 260000, colors: ["osmon", "oq", "kobalt", "qum", "pushti", "qora"], sizes: LETTERS,
-   w: 695, h: 1001, hook: 18, zoom: 225, at: 22, cloth: {uz: "Oksford mato", ru: "Оксфорд"}, fit: {uz: "To'g'ri bichim / Paxta oksford", ru: "Прямой крой / Хлопок оксфорд"}},
-  {id: "kurtka", uz: "Kurtka", ru: "Куртка", price: 650000, colors: ["xaki", "qora", "navy", "vino", "qum", "zumrad"], sizes: LETTERS,
-   w: 704, h: 998, hook: 18, zoom: 225, at: 24, cloth: {uz: "Neylon", ru: "Нейлон"}, fit: {uz: "Bomber / Molniyali", ru: "Бомбер / На молнии"}},
-  {id: "sviter", uz: "Sviter", ru: "Свитер", price: 340000, colors: ["sut", "vino", "navy", "jigar", "zumrad", "kulrang"], sizes: LETTERS,
-   w: 700, h: 985, hook: 18, zoom: 225, at: 25, cloth: {uz: "Trikotaj", ru: "Вязаный трикотаж"}, fit: {uz: "Erkin bichim / To'qilgan naqsh", ru: "Свободный крой / Узор «косы»"}},
-  {id: "shim", uz: "Shim", ru: "Брюки", price: 290000, colors: ["qum", "qora", "xaki", "navy", "kulrang", "jigar"], sizes: ["30", "32", "34", "36"],
-   w: 576, h: 1315, hook: 18, zoom: 215, at: 19, cloth: {uz: "Paxta tvil", ru: "Хлопковый твил"}, fit: {uz: "To'g'ri bichim / Yon cho'ntaklar", ru: "Прямой крой / Боковые карманы"}},
-  {id: "koylak", uz: "Ko'ylak", ru: "Платье", price: 380000, colors: ["pushti", "zumrad", "vino", "osmon", "qora", "sut"], sizes: LETTERS,
-   w: 657, h: 1326, hook: 18, zoom: 250, at: 19, cloth: {uz: "Yengil mato", ru: "Лёгкая ткань"}, fit: {uz: "Midi uzunlik / Belida burma", ru: "Длина миди / Сборка на талии"}}
-];
-/* Har bir tovar: kategoriya + rang */
-const ITEMS = CATS.flatMap(c => c.colors.map(k => ({id: `${c.id}-${k}`, cat: c, price: c.own?.[k] ?? c.price, uz: COLORS[k].uz, ru: COLORS[k].ru})));
-
+/* ILGAK/06 kiyim do'koni. Asosiy mini appdan mustaqil: tovar, narx, buyurtma, to'lov kartasi va bannerlar
+   /ilgak/admin panelidan boshqariladi (jadvallar: ilgak_*, supabase/ilgak.sql).
+   Server umumiy: /api/... ?shop=ilgak. */
 const TEXT = {
-  uz: {other: "RU", otherName: "Русский язык", sum: "so'm", drop: "06-to'plam", series: "6 rang", cats: "Kategoriyalar", choose: "O'lchamni tanlash", swipe: "Suring", pick: "O'lchamni tanlang", add: "Savatga qo'shish", adding: "Qo'shilmoqda…", added: "Savatga qo'shildi", back: "Orqaga", bag: "Savat", empty: "Savat hozircha bo'sh. Rangni tanlab, o'lchamini belgilang.", toShop: "Kiyimlarni ko'rish", size: "O'lcham", total: "Jami", name: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", order: "Buyurtmani Telegramda yuborish", needName: "Ismingizni yozing.", needPhone: "Telefon raqamini to'liq yozing, masalan +998 90 123 45 67.", needAddr: "Yetkazish manzilini yozing.", how: "Telegram ochiladi va buyurtma matni tayyor turadi. Yuborish tugmasini bosing.", ready: "Oxirgi qadam", readyText: "Telegramda tayyor xabarni yuboring, shundan keyin buyurtma do'konga yetib boradi.", again: "Telegramni qayta ochish", close: "Yopish", prev: "Oldingi rang", next: "Keyingi rang", hello: "Assalomu alaykum! Buyurtma:", less: "Kamaytirish", more: "Ko'paytirish"},
-  ru: {other: "UZ", otherName: "O'zbek tili", sum: "сум", drop: "Дроп 06", series: "6 цветов", cats: "Категории", choose: "Выбрать размер", swipe: "Листайте", pick: "Выберите размер", add: "В корзину", adding: "Добавляем…", added: "Добавлено в корзину", back: "Назад", bag: "Корзина", empty: "В корзине пока пусто. Выберите цвет и размер.", toShop: "Смотреть одежду", size: "Размер", total: "Итого", name: "Ваше имя", phone: "Ваш телефон", addr: "Адрес доставки", order: "Отправить заказ в Telegram", needName: "Напишите имя.", needPhone: "Напишите телефон полностью, например +998 90 123 45 67.", needAddr: "Напишите адрес доставки.", how: "Откроется Telegram с готовым текстом заказа. Нажмите «Отправить».", ready: "Последний шаг", readyText: "Отправьте готовое сообщение в Telegram, после этого заказ дойдёт до магазина.", again: "Открыть Telegram ещё раз", close: "Закрыть", prev: "Предыдущий цвет", next: "Следующий цвет", hello: "Здравствуйте! Заказ:", less: "Меньше", more: "Больше"}
+  uz: {sum: "so'm", drop: "06-to'plam", colors: "rang", choose: "O'lchamni tanlash", look: "Batafsil", swipe: "Suring", pick: "O'lchamni tanlang", add: "Savatga qo'shish", adding: "Qo'shilmoqda…", added: "Savatga qo'shildi", back: "Orqaga", bag: "Savat", empty: "Savat hozircha bo'sh. Rangni tanlab, o'lchamini belgilang.", toShop: "Kiyimlarni ko'rish", size: "O'lcham", total: "Jami", name: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", note: "Izoh (ixtiyoriy)", delivery: "Yetkazish", order: "Buyurtmani tasdiqlash", sending: "Yuborilmoqda…", needName: "Ismingizni yozing.", needPhone: "Telefon raqamini to'liq yozing.", needAddr: "Yetkazish manzilini yozing.", needReceipt: "Avval to'lov chekini yuklang.", inTg: "Buyurtma berish uchun do'konni Telegram bot orqali oching.", done: "Buyurtma qabul qilindi", doneText: "Tez orada siz bilan bog'lanamiz. Holatini profilda kuzatishingiz mumkin.", mine: "Mening buyurtmalarim", noOrders: "Hali buyurtma yo'q.", close: "Yopish", prev: "Oldingi rang", next: "Keyingi rang", less: "Kamaytirish", more: "Ko'paytirish", cats: "Kategoriyalar", other: "Boshqa", card: "To'lov kartasi", account: "To'lov hisobi", payNote: "Jami summani shu kartaga o'tkazing va to'lov chekini (skrinshot) yuklang.", copy: "Nusxalash", copied: "Karta raqami nusxalandi", receipt: "To'lov cheki", up: "Chekni yuklash", swap: "Chekni almashtirish", find: "Qidirish", findIn: "Nomi yoki rangi", top: "Top", isNew: "Yangi", sale: "Chegirma", sort: "Saralash", sorts: ["Odatiy tartib", "Avval arzonlari", "Avval qimmatlari", "Eng katta chegirma"], found: "Topildi", none: "Hech narsa topilmadi.", me: "Profil", guest: "Mehmon", lang: "Til", country: "Davlat", uzb: "O'zbekiston", kor: "Koreya", noItems: "Bu davlat uchun hozircha kiyim yo'q.", loading: "Yuklanmoqda…", error: "Xatolik yuz berdi. Internetni tekshirib, qayta urinib ko'ring.", gone: "Bu kiyim sotuvda qolmagan. Savatni tekshiring.", retry: "Qayta urinish", other2: "Boshqa davlatga o'tish", st: {new: "Yangi", confirmed: "Tasdiqlandi", delivering: "Yetkazilmoqda", done: "Yetkazildi", cancelled: "Bekor qilindi"}},
+  ru: {sum: "сум", drop: "Дроп 06", colors: "цв.", choose: "Выбрать размер", look: "Подробнее", swipe: "Листайте", pick: "Выберите размер", add: "В корзину", adding: "Добавляем…", added: "Добавлено в корзину", back: "Назад", bag: "Корзина", empty: "В корзине пока пусто. Выберите цвет и размер.", toShop: "Смотреть одежду", size: "Размер", total: "Итого", name: "Ваше имя", phone: "Ваш телефон", addr: "Адрес доставки", note: "Комментарий (необязательно)", delivery: "Доставка", order: "Подтвердить заказ", sending: "Отправляем…", needName: "Напишите имя.", needPhone: "Напишите телефон полностью.", needAddr: "Напишите адрес доставки.", needReceipt: "Сначала загрузите чек об оплате.", inTg: "Чтобы оформить заказ, откройте магазин через Telegram-бота.", done: "Заказ принят", doneText: "Мы скоро свяжемся с вами. Статус можно смотреть в профиле.", mine: "Мои заказы", noOrders: "Заказов пока нет.", close: "Закрыть", prev: "Предыдущий цвет", next: "Следующий цвет", less: "Меньше", more: "Больше", cats: "Категории", other: "Другое", card: "Карта для оплаты", account: "Счёт для оплаты", payNote: "Переведите итоговую сумму на эту карту и загрузите чек (скриншот) об оплате.", copy: "Копировать", copied: "Номер карты скопирован", receipt: "Чек об оплате", up: "Загрузить чек", swap: "Заменить чек", find: "Поиск", findIn: "Название или цвет", top: "Топ", isNew: "Новинка", sale: "Скидка", sort: "Сортировка", sorts: ["Обычный порядок", "Сначала дешёвые", "Сначала дорогие", "Самая большая скидка"], found: "Найдено", none: "Ничего не найдено.", me: "Профиль", guest: "Гость", lang: "Язык", country: "Страна", uzb: "Узбекистан", kor: "Корея", noItems: "Для этой страны одежды пока нет.", loading: "Загружаем…", error: "Произошла ошибка. Проверьте интернет и попробуйте ещё раз.", gone: "Этой вещи уже нет в продаже. Проверьте корзину.", retry: "Повторить", other2: "Сменить страну", st: {new: "Новый", confirmed: "Подтверждён", delivering: "В доставке", done: "Доставлен", cancelled: "Отменён"}}
 };
+const FLAG = {uz: "🇺🇿", kr: "🇰🇷"};
 
 /* ---------- Yordamchilar ---------- */
-const $ = id => document.getElementById(id), N = 6;
+const $ = id => document.getElementById(id);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem("ilgak-" + k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem("ilgak-" + k, JSON.stringify(v)); } catch {} };
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = {l: svg("M20 12H4m5-5l-5 5 5 5"), r: svg("M4 12h16m-5-5l5 5-5 5"), plus: svg("M12 5v14M5 12h14"), ok: svg("M5 12.5l4.5 4.5L19 7.5"), x: svg("M6 6l12 12M18 6L6 18")};
-const src = p => `/ilgak/${p.id}.webp`;
-const mod = n => ((n % N) + N) % N, lerp = (a, b, t) => a + (b - a) * t;
+const I = {l: svg("M20 12H4m5-5l-5 5 5 5"), r: svg("M4 12h16m-5-5l5 5-5 5"), plus: svg("M12 5v14M5 12h14"), ok: svg("M5 12.5l4.5 4.5L19 7.5"), x: svg("M6 6l12 12M18 6L6 18"), copy: svg("M9 9h11v11H9zM15 9V4H4v11h5"), up: svg("M12 16V5m-4.5 4.5L12 5l4.5 4.5M5 19h14")};
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const press = on => `aria-pressed="${!!on}"`;
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const wa = () => window.Telegram?.WebApp;
-const buzz = (kind = "tap") => { try { const h = wa()?.HapticFeedback; kind === "ok" ? h?.notificationOccurred("success") : h?.selectionChanged(); } catch {} };
+const user = () => wa()?.initDataUnsafe?.user;
+const inside = () => !!(wa()?.initData || window.ILGAK_DEMO);
+const buzz = (kind = "tap") => { try { const h = wa()?.HapticFeedback; kind === "tap" ? h?.selectionChanged() : h?.notificationOccurred(kind); } catch {} };
+let toastTimer;
+function toast(text) {
+  document.querySelector(".toast")?.remove();
+  const p = document.createElement("p");
+  p.className = "toast"; p.setAttribute("role", "status"); p.textContent = text;
+  ($("dlg").open ? $("dlg") : document.body).append(p);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => p.remove(), 2600);
+}
+async function api(path, data) {
+  if (window.ILGAK_DEMO) return window.ILGAK_DEMO(path, data);
+  const r = await fetch(`/api/${path}?shop=ilgak`, {method: data ? "POST" : "GET", body: data && JSON.stringify(data),
+    headers: {"content-type": "application/json", authorization: "tma " + (wa()?.initData || "")}});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "HTTP " + r.status);
+  return d;
+}
 
-let lang = load("lang", "") || (/^ru/i.test(navigator.language) ? "ru" : "uz"), t = TEXT[lang] || TEXT.uz;
-let view = "", size = "", busy = false;
-let cart = load("cart", []);
-cart = Array.isArray(cart) ? cart.filter(c => ITEMS.some(p => p.id === c.id && p.cat.sizes.includes(c.size)) && c.n > 0) : [];
-const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + t.sum;
-const full = p => lang === "uz" ? `${p.uz} ${p.cat.uz.toLowerCase()}` : `${p.cat.ru} ${p.ru}`;
-let cat = CATS[0];
+/* ---------- Holat ---------- */
+let lang = load("lang", ""), country = load("country", "");
+const guess = () => String(user()?.language_code || navigator.language || "").toLowerCase();
+if (!TEXT[lang]) lang = guess().startsWith("ru") ? "ru" : "uz";
+if (!FLAG[country]) country = guess().startsWith("ko") ? "kr" : "uz";
+let t = TEXT[lang], view = "", size = "", busy = false, state = "loading";
+let raw = null, CATS = [], ITEMS = [], cat = null, N = 0;
+let cart = load("bag", []);
+cart = Array.isArray(cart) ? cart.filter(c => Number.isInteger(c?.id) && typeof c.size === "string" && c.n > 0) : [];
+let pay = null, orders = null, receipt = "", typed = {};
+
+const money = (n, c = country) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + (c === "kr" ? "₩" : t.sum);
+const nm = (o, f = "name") => o[`${f}_${lang}`] || o[`${f}_uz`] || "";
 const list = () => ITEMS.filter(p => p.cat === cat);
 const item = id => ITEMS.find(p => p.id === id);
-const total = () => cart.reduce((s, c) => s + item(c.id).price * c.n, 0);
+const off = p => p.was ? Math.max(1, Math.round((1 - p.now / p.was) * 100)) : 0;
+const lines = () => cart.map(c => ({c, p: item(c.id)})).filter(l => l.p && (l.p.sizes.length ? l.p.sizes.includes(l.c.size) : !l.c.size));
+const total = () => lines().reduce((s, l) => s + l.p.now * l.c.n, 0);
+const tagged = p => (p.is_top ? `<i>${t.top}</i>` : p.is_new ? `<i>${t.isNew}</i>` : "") + money(p.now) + (p.was ? `<s>${money(p.was)}</s><em>−${off(p)}%</em>` : "");
+
+/* Katalogdan tanlangan davlatda sotiladigan kiyimlarni yig'adi */
+function build() {
+  const kr = country === "kr";
+  const cats = [...(raw?.categories || []), {id: null, name_uz: TEXT.uz.other, name_ru: TEXT.ru.other}];
+  ITEMS = (raw?.products || []).flatMap(p => {
+    const now = kr ? p.price_kr : p.price, old = kr ? p.old_price_kr : p.old_price;
+    if (now == null) return [];
+    return [{...p, now, was: old > now ? old : null, cat: cats.find(c => c.id === p.category_id) || cats.at(-1), img: p.image_url || "", sizes: String(p.sizes || "").split(",").map(s => s.trim()).filter(Boolean)}];
+  });
+  CATS = cats.filter(c => ITEMS.some(p => p.cat === c));
+}
+/* Rasm manzili: demo sahifada nisbiy yo'l ishlatiladi */
+const src = p => window.ILGAK_DEMO ? p.img.replace(/^\//, "") : p.img;
+const bg = p => `background-image:url(&quot;${esc(encodeURI(decodeURI(src(p))))}&quot;)`;
 
 /* ---------- Ilgich: surish, tebranish, kattalashish ---------- */
-let AR = 1, hook = 0;
 const stage = $("stage");
-const nodes = Array.from({length: N}, () => {
-  const el = document.createElement("div");
-  el.className = "item";
-  el.innerHTML = '<img alt="" draggable="false">';
-  stage.insertBefore(el, $("info"));
-  return {el, a: 0, va: 0};
-});
-let W = 0, H = 0, infoH = 0, small = 0, big = 0;
-let pos = 0, vel = 0, target = 0, zoom = 0, vz = 0, fade = 1, fadeTo = 1, drag = null, frame = 0, last = 0;
+let nodes = [], hook = .018;
+let W = 0, H = 0, infoH = 0, wide = 0;
+let pos = 0, vel = 0, target = 0, zoom = 0, vz = 0, fade = 1, fadeTo = 1, drag = null, frame = 0, last = 0, shown = 0;
+/* 5 tadan kam kiyim aylanmaydi, chetida to'xtaydi */
+const loop = () => N > 4;
+const mod = n => N ? loop() ? ((n % N) + N) % N : clamp(n, 0, N - 1) : 0;
+const fit = n => loop() ? n : clamp(n, 0, Math.max(0, N - 1));
+const gapNow = z => lerp(Math.min(W * .43, wide * .96), W * .66, z);
 
 function measure() {
-  W = stage.clientWidth; H = stage.clientHeight; infoH = $("info").offsetHeight;
-  small = Math.max(120, Math.min(H + 58 - infoH - 50, W * .56 / AR));
-  big = Math.max(150, Math.min(H - 34, W * .74 / AR));
-  for (const n of nodes) { n.el.style.width = Math.max(small, big) * AR + "px"; n.el.style.height = Math.max(small, big) + "px"; }
+  W = stage.clientWidth; H = stage.clientHeight; infoH = $("info").offsetHeight; wide = 0;
+  for (const n of nodes) {
+    const im = n.el.firstChild, ar = im.naturalWidth ? im.naturalWidth / im.naturalHeight : .74;
+    n.small = Math.max(110, Math.min(H + 58 - infoH - 50, W * .56 / ar));
+    n.big = Math.max(150, Math.min(H - 34, W * .74 / ar));
+    n.top = Math.max(n.small, n.big); n.w = n.top * ar;
+    n.el.style.width = n.w + "px"; n.el.style.height = n.top + "px";
+    wide = Math.max(wide, n.small * ar);
+  }
   $("app").style.setProperty("--shift", (W - 40 - $("logo").offsetWidth) / 2 + "px");
   wake();
 }
 function draw() {
-  const top = Math.max(small, big), h = lerp(small, big, zoom), y0 = lerp(infoH + 12, 16, zoom), sag = lerp(15, 0, zoom);
-  const gap = lerp(Math.min(W * .43, small * AR * .96), W * .66, zoom), c = W / 2;
+  const y0 = lerp(infoH + 12, 16, zoom), sag = lerp(15, 0, zoom), gap = gapNow(zoom), c = W / 2;
   const d = `M-20 ${y0}Q${c} ${y0 + sag * 2} ${W + 20} ${y0}`;
   $("r1").setAttribute("d", d); $("r2").setAttribute("d", d);
   nodes.forEach((n, i) => {
-    let k = mod(i - pos); if (k > N / 2) k -= N;
-    const far = Math.min(Math.abs(k), 1), s = h / top * (1 - .24 * far), x = c + k * gap;
+    let k = i - pos;
+    if (loop()) { k = ((k % N) + N) % N; if (k > N / 2) k -= N; }
+    const far = Math.min(Math.abs(k), 1), s = lerp(n.small, n.big, zoom) / n.top * (1 - .24 * far), x = c + k * gap;
     const y = y0 + sag * (1 - ((x - c) / (c + 20)) ** 2);
-    const o = fade * (1 - zoom * far) * Math.max(0, Math.min(1, (2.8 - Math.abs(k)) * 3));
+    const o = fade * (1 - zoom * far) * clamp((2.8 - Math.abs(k)) * 3, 0, 1);
     n.el.style.visibility = o < .01 ? "hidden" : "visible";
     n.el.style.opacity = o;
     n.el.style.setProperty("--shade", Math.max(0, 1 - Math.abs(n.a) / 7));
     n.el.style.zIndex = Math.abs(k) < .5 ? 2 : 1;
-    n.el.style.transform = `translate(${x - top * AR * .494}px,${y - top * hook}px) rotate(${n.a}deg) scale(${s})`;
+    n.el.style.transform = `translate(${x - n.w * .494}px,${y - n.top * hook}px) rotate(${n.a}deg) scale(${s})`;
   });
 }
 function step(now) {
-  const total = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const dtAll = Math.min(.05, (now - last) / 1000 || .016); last = now;
   const zt = view === "size" ? 1 : 0;
   if (calm.matches) { if (!drag) pos = target; vel = 0; zoom = zt; vz = 0; fade = fadeTo; }
-  else for (let left = total; left > 0; left -= .008) {
+  else for (let left = dtAll; left > 0; left -= .008) {
     const dt = Math.min(.008, left);
     if (!drag) { vel += ((target - pos) * 150 - vel * 21) * dt; pos += vel * dt; }
     vz += ((zt - zoom) * 170 - vz * 25) * dt; zoom += vz * dt;
     fade += (fadeTo - fade) * Math.min(1, dt * 16);
     nodes.forEach((n, i) => {
-      const lean = Math.max(-13, Math.min(13, vel * 3.2));
-      n.va += ((lean - n.a) * (95 + i * 7) - n.va * 6.5) * dt; n.a += n.va * dt;
+      const lean = clamp(vel * 3.2, -13, 13);
+      n.va += ((lean - n.a) * (95 + i % 6 * 7) - n.va * 6.5) * dt; n.a += n.va * dt;
     });
   }
-  if (drag) vel *= Math.exp(-total * 9);
-  const now2 = mod(Math.round(pos));
-  if (now2 !== shown && fadeTo && Math.abs(vel) < 14) { shown = now2; label(); buzz(); }
+  if (drag) vel *= Math.exp(-dtAll * 9);
+  const at = mod(Math.round(pos));
+  if (at !== shown && fadeTo && N) { shown = at; if (!fits()) size = ""; label(); button(); buzz(); }
   draw();
   const moving = drag || Math.abs(target - pos) > .0005 || Math.abs(vel) > .002 || Math.abs(zt - zoom) > .0005 || Math.abs(fadeTo - fade) > .004 || nodes.some(n => Math.abs(n.a) > .02 || Math.abs(n.va) > .1);
   if (moving) frame = requestAnimationFrame(step);
   else { pos = target; zoom = zt; fade = fadeTo; draw(); frame = 0; }
 }
-let shown = 0;
 const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
-const move = by => { if (!busy) { target = Math.round(target) + by; wake(); } };
+const move = by => { if (!busy) { target = fit(Math.round(target) + by); wake(); } };
+const goTo = i => { let k = i - target; if (loop()) { k = mod(k); if (k > N / 2) k -= N; } move(k); };
+const cur = () => list()[shown];
+const fits = () => !size || cur()?.sizes.includes(size);
 
-/* Kategoriya almashganda eski kiyimlar yo'qoladi, yangilari ilgichda sirg'alib keladi */
-function hang() {
-  AR = cat.w / cat.h; hook = cat.hook / cat.h;
+/* Tanlangan kategoriya kiyimlarini ilgichga osadi */
+function hang(at = 0) {
+  const all = cat ? list() : [];
+  N = all.length; hook = cat?.look?.hook ?? .018;
   stage.style.setProperty("--hook", hook * 100 + "%");
-  list().forEach((p, i) => { nodes[i].el.firstChild.src = src(p); });
+  while (nodes.length > N) nodes.pop().el.remove();
+  while (nodes.length < N) {
+    const el = document.createElement("div");
+    el.className = "item"; el.innerHTML = '<img alt="" draggable="false">';
+    el.firstChild.onload = () => { el.hidden = false; measure(); };
+    el.firstChild.onerror = () => { el.hidden = true; };
+    stage.insertBefore(el, $("info"));
+    nodes.push({el, a: 0, va: 0, small: 0, big: 0, top: 1, w: 1});
+  }
+  all.forEach((p, i) => { const im = nodes[i].el.firstChild; if (im.getAttribute("src") !== src(p)) im.src = src(p); });
+  target = shown = clamp(at, 0, Math.max(0, N - 1)); pos = target; vel = 0;
+  colors(); label(); button(); measure();
 }
-const ready = c => Promise.all([0, 1, N - 1].map(i => { const im = new Image(); im.src = `/ilgak/${c.id}-${c.colors[i]}.webp`; return im.decode().catch(() => {}); }));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ready = (c, at = 0) => Promise.race([wait(2500), Promise.all(ITEMS.filter(p => p.cat === c).filter((p, i, a) => [at - 1, at, at + 1, a.length - 1].includes(i)).map(p => { const im = new Image(); im.src = src(p); return im.decode().catch(() => {}); }))]);
 let turn = 0;
-async function setCat(c) {
-  if (busy || c === cat && fadeTo) return;
+/* Kategoriya almashganda eski kiyimlar yo'qoladi, yangilari ilgichda sirg'alib keladi */
+async function setCat(c, at = 0) {
+  if (busy || !c) return;
+  if (c === cat && fadeTo) return goTo(at);
   const me = ++turn;
-  cat = c; fadeTo = 0; tabs(); buzz(); wake();
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  await Promise.all([wait(calm.matches ? 0 : 170), Promise.race([ready(c), wait(2500)])]);
+  cat = c; fadeTo = 0; drag = null; tabs(); buzz(); wake();
+  await Promise.all([wait(calm.matches ? 0 : 170), ready(c, at)]);
   if (me !== turn) return;
-  drag = null; target = 0; pos = calm.matches ? 0 : 1.6; vel = 0; shown = 0; size = "";
-  hang(); fadeTo = 1; colors(); label(); button(); measure();
+  size = ""; hang(at);
+  if (!calm.matches) pos = at + (loop() ? 1.6 : .7);
+  fadeTo = 1; wake();
 }
-const goTo = i => { let k = mod(i - target); if (k > N / 2) k -= N; move(k); };
 
 stage.addEventListener("pointerdown", e => {
-  if (e.target.closest("button,.cats") || busy || !fadeTo || !e.isPrimary || e.button) return;
+  if (e.target.closest("button,.cats,.many") || busy || !fadeTo || !N || !e.isPrimary || e.button) return;
   drag = {id: e.pointerId, x: e.clientX, x0: e.clientX, p: pos, start: Math.round(target), time: e.timeStamp, far: 0};
   stage.setPointerCapture(e.pointerId); wake();
 });
 stage.addEventListener("pointermove", e => {
   if (e.pointerId !== drag?.id) return;
-  const gap = W * (view === "size" ? .66 : .43), dt = Math.max(1, e.timeStamp - drag.time) / 1000;
-  const v = -(e.clientX - drag.x) / gap / dt;
-  vel = lerp(vel, Math.max(-9, Math.min(9, v)), .5);
+  const gap = gapNow(view === "size" ? 1 : 0), dt = Math.max(1, e.timeStamp - drag.time) / 1000;
+  vel = lerp(vel, clamp(-(e.clientX - drag.x) / gap / dt, -9, 9), .5);
   drag.x = e.clientX; drag.time = e.timeStamp; drag.far = Math.max(drag.far, Math.abs(e.clientX - drag.x0));
   pos = drag.p - (e.clientX - drag.x0) / gap;
+  if (!loop()) { const edge = fit(pos); pos = edge + (pos - edge) * .3; }
 });
 const drop = e => {
   if (e.pointerId !== drag?.id) return;
@@ -312,7 +394,7 @@ const drop = e => {
   } else {
     let to = Math.round(pos + vel * .16);
     if (to === g.start && g.far > 34) to += g.x < g.x0 ? 1 : -1;
-    target = Math.max(g.start - 2, Math.min(g.start + 2, to));
+    target = fit(clamp(to, g.start - 2, g.start + 2));
   }
   wake();
 };
@@ -323,58 +405,83 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") move(-1); else if (e.key === "ArrowRight") move(1); else if (e.key === "Escape" && view) back();
 });
 
-/* ---------- Matnlar ---------- */
+/* ---------- Bosh ekran matnlari ---------- */
 function label() {
-  const p = list()[shown];
-  $("title").textContent = full(p); $("price").textContent = money(p.price);
+  const p = cur();
+  $("title").textContent = p ? nm(p) : ""; $("price").innerHTML = p ? tagged(p) : "";
   [...$("colors").children].forEach((b, i) => b.setAttribute("aria-pressed", i === shown));
+  if (N > 6) { const b = $("colors").children[shown]; if (b) $("colors").scrollTo({left: b.offsetLeft - ($("colors").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth"}); }
   [...$("dots").children].forEach((b, i) => b.classList.toggle("on", i === shown));
+  const key = p ? p.sizes.join() : "";
+  if ($("sizes").dataset.key !== key) { $("sizes").dataset.key = key; $("sizes").innerHTML = p ? p.sizes.map(s => `<button>${esc(s)}</button>`).join("") : ""; $("sizes").style.gridTemplateColumns = `repeat(${Math.max(4, p?.sizes.length || 0)},1fr)`; }
+  $("t-range").textContent = p?.sizes.length ? p.sizes[0] + (p.sizes.length > 1 ? "–" + p.sizes.at(-1) : "") : "";
 }
 function button() {
-  const g = $("go");
+  const g = $("go"), p = cur(), ok = size || !p?.sizes.length;
   g.classList.remove("done");
-  g.setAttribute("aria-disabled", view === "size" && !size);
-  g.innerHTML = view !== "size" ? t.choose + I.r : size ? t.add + I.plus : t.pick;
-  $("hint").innerHTML = view === "size" ? cat.fit[lang] : `<button data-by="-1" aria-label="${t.prev}">${I.l}</button>${t.swipe}<button data-by="1" aria-label="${t.next}">${I.r}</button>`;
+  g.setAttribute("aria-disabled", view === "size" && !ok);
+  g.innerHTML = view !== "size" ? (p?.sizes.length === 0 ? t.look : t.choose) + I.r : ok ? t.add + I.plus : t.pick;
+  $("hint").innerHTML = view === "size" ? esc(p ? nm(p, "description") : "") : `<button data-by="-1" aria-label="${t.prev}">${I.l}</button>${t.swipe}<button data-by="1" aria-label="${t.next}">${I.r}</button>`;
   [...$("sizes").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === size));
 }
 function count() {
-  const n = cart.reduce((s, c) => s + c.n, 0);
+  const n = lines().reduce((s, l) => s + l.c.n, 0);
   $("count").textContent = n; $("count").classList.toggle("on", n > 0);
   $("bag").setAttribute("aria-label", `${t.bag}: ${n}`);
 }
 function tabs() {
-  if (!$("cats").children.length) $("cats").innerHTML = "<button></button>".repeat(CATS.length);
-  [...$("cats").children].forEach((b, i) => {
-    b.textContent = CATS[i][lang]; b.setAttribute("aria-pressed", CATS[i] === cat);
-    if (CATS[i] === cat) $("cats").scrollTo({left: b.offsetLeft - ($("cats").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth"});
-  });
+  $("cats").innerHTML = CATS.map(c => `<button ${press(c === cat)}>${esc(nm(c))}</button>`).join("");
+  const b = $("cats").children[CATS.indexOf(cat)];
+  if (b) $("cats").scrollTo({left: b.offsetLeft - ($("cats").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth"});
 }
 function colors() {
-  $("colors").innerHTML = list().map((p, i) => `<button data-i="${i}"><i style="background-image:url(${src(p)});background-size:${cat.zoom}%;background-position:center ${cat.at}%"></i>${p[lang]}</button>`).join("");
-  $("sizes").innerHTML = cat.sizes.map(s => `<button>${s}</button>`).join("");
-  $("t-cloth").textContent = cat.cloth[lang]; $("t-range").textContent = cat.sizes[0] + "–" + cat.sizes.at(-1);
-}
-function texts() {
-  t = TEXT[lang]; document.documentElement.lang = lang;
-  $("lang").textContent = t.other; $("lang").setAttribute("aria-label", t.otherName);
-  $("back").innerHTML = I.l + t.back;
-  $("cats").setAttribute("aria-label", t.cats);
-  $("t-drop").textContent = t.drop; $("t-series").textContent = t.series;
-  $("sizes").setAttribute("aria-label", t.size);
-  tabs(); colors();
+  const k = cat?.look || {};
+  $("colors").classList.toggle("many", N > 6);
+  $("colors").innerHTML = list().map((p, i) => `<button data-i="${i}"><i style="${p.img ? bg(p) : ""};background-size:${+k.zoom || 225}%;background-position:center ${+(k.at ?? 24)}%"></i>${esc(nm(p, "color") || nm(p))}</button>`).join("");
   $("dots").innerHTML = "<i></i>".repeat(N);
-  label(); button(); count();
+  $("t-series").textContent = N ? `${N} ${t.colors}` : ""; $("t-cloth").textContent = cat ? nm(cat) : "";
 }
+function status() {
+  const bad = state !== "ready" || !CATS.length;
+  $("app").classList.toggle("bare", bad); $("state").hidden = !bad;
+  $("state").innerHTML = !bad ? "" : state === "loading" ? t.loading : state === "error" ? `${t.error}<button data-do="retry">${t.retry}</button>` : `${t.noItems}<button data-do="swap">${t.other2}</button>`;
+}
+/* Til, davlat yoki katalog o'zgarganda hammasini qayta chizadi, tanlov joyida qoladi */
+function refresh() {
+  t = TEXT[lang]; document.documentElement.lang = lang;
+  const was = cat?.id, had = cur()?.id;
+  build();
+  cat = CATS.find(c => c.id === was) || CATS[0] || null;
+  $("flag").textContent = FLAG[country]; $("flag").setAttribute("aria-label", `${t.country}: ${country === "kr" ? t.kor : t.uzb}`);
+  $("find").setAttribute("aria-label", t.find); $("me").setAttribute("aria-label", t.me);
+  $("back").innerHTML = I.l + t.back; $("t-drop").textContent = t.drop;
+  $("cats").setAttribute("aria-label", t.cats); $("sizes").setAttribute("aria-label", t.size);
+  turn++; fadeTo = 1;
+  tabs(); hang(Math.max(0, list().findIndex(p => p.id === had)));
+  if (!fits()) { size = ""; button(); }
+  count(); status();
+}
+async function catalog() {
+  if (!raw) { state = "loading"; status(); }
+  try {
+    const d = await api("catalog"), same = JSON.stringify(d) === JSON.stringify(raw);
+    raw = d; state = "ready"; save("catalog", d);
+    if (!same || !CATS.length) refresh(); else status();
+  } catch { if (!raw) { state = "error"; status(); } }
+}
+function setCountry(c) { if (busy) return; country = c; save("country", c); buzz(); refresh(); }
 
 /* ---------- Ekranlar: telefonning "orqaga" tugmasi ham ishlaydi ---------- */
+const SHEETS = {bag: bagSheet, find: findSheet, me: meSheet};
+let after = null;
 function show(v) {
   view = v;
   $("app").classList.toggle("size", v === "size");
-  if (v !== "size" && v !== "bag") size = "";
-  if (v === "bag") { sheet(); if (!$("dlg").open) $("dlg").showModal(); } else if ($("dlg").open) $("dlg").close();
+  if (v !== "size") size = "";
+  if (SHEETS[v]) { SHEETS[v](); $("sheet").scrollTop = 0; if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; } else if ($("dlg").open) $("dlg").close();
   try { wa()?.BackButton?.[v ? "show" : "hide"](); } catch {}
   button(); wake();
+  if (!v && after) { const f = after; after = null; f(); }
 }
 const open = v => { history.pushState({v}, ""); show(v); };
 const back = () => { if (view && !busy) history.back(); };
@@ -382,26 +489,25 @@ addEventListener("popstate", e => show(e.state?.v || ""));
 history.replaceState({v: ""}, "");
 
 $("back").onclick = back;
-$("bag").onclick = () => { if (!busy) open("bag"); };
-$("lang").onclick = () => { if (busy) return; lang = lang === "uz" ? "ru" : "uz"; save("lang", lang); texts(); measure(); };
-$("cats").onclick = e => { const i = [...$("cats").children].indexOf(e.target.closest("button")); if (i >= 0) setCat(CATS[i]); };
-$("cats").addEventListener("pointerover", e => { const i = [...$("cats").children].indexOf(e.target); if (i >= 0) ready(CATS[i]); });
+for (const v of ["bag", "find", "me"]) $(v).onclick = () => { if (!busy && state === "ready") open(v); };
+$("flag").onclick = () => { setCountry(country === "uz" ? "kr" : "uz"); toast(`${FLAG[country]} ${country === "kr" ? t.kor : t.uzb}`); };
+$("state").onclick = e => { const d = e.target.dataset.do; if (d === "retry") catalog(); else if (d === "swap") setCountry(country === "uz" ? "kr" : "uz"); };
+$("cats").onclick = e => { const i = [...$("cats").children].indexOf(e.target.closest("button")); if (i >= 0 && CATS[i] !== cat) setCat(CATS[i]); };
 $("colors").onclick = e => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.i); };
 $("hint").onclick = e => { const b = e.target.closest("button"); if (b) move(+b.dataset.by); };
 $("sizes").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { size = b.textContent; buzz(); button(); } };
-$("go").onclick = () => { if (busy || !fadeTo) return; if (view !== "size") open("size"); else if (size) add(); };
+$("go").onclick = () => { if (busy || !fadeTo || !cur()) return; if (view !== "size") open("size"); else if (size || !cur().sizes.length) add(); };
 
 async function add() {
   busy = true;
+  target = Math.round(target); pos = target;
   const i = mod(target), p = list()[i], s = size, g = $("go");
-  pos = target = Math.round(target);
   g.textContent = t.adding;
   if (!calm.matches) {
     const from = nodes[i].el.getBoundingClientRect(), to = $("bag").getBoundingClientRect(), f = new Image();
     f.src = src(p); f.className = "fly"; f.style.width = from.width + "px"; f.alt = "";
     document.body.append(f);
-    const at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`;
-    const ex = to.left + 12, ey = to.top + 10;
+    const at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`, ex = to.left + 12, ey = to.top + 10;
     try {
       await f.animate([
         {transform: at(from.left, from.top, 1), opacity: 1},
@@ -413,54 +519,164 @@ async function add() {
     $("count").animate([{transform: "scale(1)"}, {transform: "scale(1.45)"}, {transform: "scale(1)"}], {duration: 320});
   }
   const same = cart.find(c => c.id === p.id && c.size === s);
-  same ? same.n++ : cart.push({id: p.id, size: s, n: 1});
-  save("cart", cart); count(); buzz("ok");
+  same ? same.n = Math.min(99, same.n + 1) : cart.push({id: p.id, size: s, n: 1});
+  save("bag", cart); count(); buzz("success");
   g.classList.add("done"); g.innerHTML = t.added + I.ok;
-  await new Promise(r => setTimeout(r, 1000));
+  await wait(1000);
   busy = false;
   if (view === "size") back();
 }
 
-/* ---------- Savat va buyurtma ---------- */
+/* ---------- Savat, to'lov va buyurtma ---------- */
 const head = h => `<header><h2 id="dlg-h">${h}</h2><button data-x aria-label="${t.close}">${I.x}</button></header>`;
-function sheet() {
-  const me = {...load("me", {}), ...typed};
-  $("sheet").innerHTML = head(t.bag) + (!cart.length ? `<p class="empty">${t.empty}</p><button class="go" data-x>${t.toShop}</button>` : `
-  <ul>${cart.map((c, i) => { const p = item(c.id); return `<li class="row"><img src="${src(p)}" alt=""><div><strong>${full(p)}</strong><span>${t.size} ${c.size}<br>${money(p.price * c.n)}</span></div><div class="qty"><button data-q="-1" data-n="${i}" aria-label="${t.less}">−</button><b>${c.n}</b><button data-q="1" data-n="${i}" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul>
+const pic = p => p.img ? `<img src="${esc(src(p))}" alt="">` : "<span></span>";
+const card = n => { const d = n.replace(/\D/g, ""); return d.length === 16 && d === n.replace(/\s/g, "") ? d.replace(/(.{4})(?=.)/g, "$1 ") : n; };
+async function getPay() {
+  const old = JSON.stringify(pay);
+  try { pay = (await api("settings")).payments; } catch { pay ??= {}; }
+  if (view !== "bag" || !$("form") || busy || JSON.stringify(pay) === old) return;
+  const on = document.activeElement?.name, y = $("dlg").scrollTop;
+  bagSheet(); $("dlg").scrollTop = y;
+  if (on) $("form").elements[on]?.focus({preventScroll: true});
+}
+function bagSheet() {
+  const all = lines();
+  if (!all.length) { $("sheet").innerHTML = head(t.bag) + `<p class="empty">${t.empty}</p><button class="go" data-x>${t.toShop}</button>`; return; }
+  if (!pay) getPay();
+  const u = user(), me = {name: [u?.first_name, u?.last_name].filter(Boolean).join(" "), phone: country === "kr" ? "+82 " : "+998 ", ...load("me", {}), ...typed}, k = pay?.[country];
+  $("sheet").innerHTML = head(t.bag) + `
+  <ul>${all.map(({c, p}) => { const n = cart.indexOf(c); return `<li class="row">${pic(p)}<div><strong>${esc(nm(p))}</strong><span>${c.size ? `${t.size} ${esc(c.size)}<br>` : ""}${money(p.now * c.n)}${p.was ? `<s>${money(p.was * c.n)}</s>` : ""}</span></div><div class="qty"><button data-q="-1" data-n="${n}" aria-label="${t.less}">−</button><b>${c.n}</b><button data-q="1" data-n="${n}" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul>
   <p class="sum"><span>${t.total}</span><span>${money(total())}</span></p>
   <form id="form" novalidate>
-    <label>${t.name}<input name="name" autocomplete="name" maxlength="60" value="${esc(me.name || "")}"></label>
-    <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="24" value="${esc(me.phone || "")}"></label>
-    <label>${t.addr}<input name="addr" autocomplete="street-address" maxlength="160" value="${esc(me.addr || "")}"></label>
+    <label>${t.name}<input name="name" autocomplete="name" maxlength="100" value="${esc(me.name)}"></label>
+    <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" value="${esc(me.phone)}"></label>
+    <label>${t.addr}<input name="address" autocomplete="street-address" maxlength="300" value="${esc(me.address)}"></label>
+    <label>${t.note}<input name="comment" maxlength="500" value="${esc(typed.comment)}"></label>
+    ${k?.card_number ? `<h3>${FLAG[country]} ${country === "kr" ? t.account : t.card}</h3>
+    <div class="pay"><div><span>${esc(k.card_type)}</span><button type="button" data-copy>${I.copy}${t.copy}</button></div><p>${esc(card(k.card_number))}</p><div>${esc(k.card_holder)}</div></div>
+    <p class="note left">${t.payNote}</p>
+    <label class="receipt">${receipt ? `<img src="${receipt}" alt="">` : `<span class="ph">${I.up}</span>`}<span><b>${t.receipt}</b><span>${receipt ? t.swap : t.up}</span></span><input type="file" accept="image/*" id="file"></label>` : ""}
     <p class="err" id="err" role="alert"></p>
-    <button class="go">${t.order}</button><p class="note">${t.how}</p>
-  </form>`);
+    <button class="go" id="send" ${pay ? "" : "disabled"}>${pay ? t.order : t.loading}</button>
+    ${inside() ? "" : `<p class="note">${t.inTg}</p>`}
+  </form>`;
 }
-let typed = {};
-$("sheet").addEventListener("input", e => { typed[e.target.name] = e.target.value; e.target.removeAttribute("aria-invalid"); $("err").textContent = ""; });
-$("sheet").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if ("x" in b.dataset) return back();
-  if (b.dataset.q) {
-    const i = +b.dataset.n, c = cart[i]; c.n += +b.dataset.q;
-    if (c.n < 1) cart.splice(i, 1);
-    save("cart", cart); count(); buzz(); sheet();
-    ($("sheet").querySelector(`[data-n="${i}"][data-q="${b.dataset.q}"]`) || $("sheet").querySelector("button")).focus();
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(im.src); ok(c.toDataURL("image/jpeg", .85));
+    };
+    im.onerror = no; im.src = URL.createObjectURL(file);
+  });
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0";
+    $("sheet").append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok;
   }
+}
+const fail = (text, name) => { buzz("error"); if (!$("err")) return toast(text); $("err").textContent = text; const f = name && $("form").elements[name]; if (f) { f.setAttribute("aria-invalid", true); f.focus(); } else $("err").scrollIntoView({block: "center"}); };
+async function send(form) {
+  if (busy) return;
+  const v = Object.fromEntries(["name", "phone", "address", "comment"].map(k => [k, form.elements[k].value.trim()]));
+  if (!v.name) return fail(t.needName, "name");
+  if (v.phone.replace(/\D/g, "").length < 9) return fail(t.needPhone, "phone");
+  if (!v.address) return fail(t.needAddr, "address");
+  if (pay?.[country]?.card_number && !receipt) return fail(t.needReceipt);
+  if (!inside()) return fail(t.inTg);
+  save("me", {name: v.name, phone: v.phone, address: v.address});
+  busy = true; $("send").disabled = true; $("send").textContent = t.sending;
+  try {
+    const {order} = await api("orders", {items: lines().map(({c}) => ({id: c.id, size: c.size, qty: c.n})), ...v, country, receipt: receipt || undefined});
+    const sent = lines().map(l => l.c);
+    cart = cart.filter(c => !sent.includes(c)); save("bag", cart); typed = {}; receipt = ""; orders = null; count(); buzz("success");
+    if (view !== "bag") return toast(`${t.done} #${order.id}`);
+    $("sheet").innerHTML = head(`${t.done} #${esc(order.id)}`) + `<p class="empty">${t.doneText}</p><button class="go" data-me>${t.mine}</button><button class="ghost" data-x>${t.close}</button>`;
+    $("dlg").scrollTop = 0;
+  } catch (e) {
+    $("send").disabled = false; $("send").textContent = t.order;
+    if (e.message === "receipt_required") { busy = false; await getPay(); fail(t.needReceipt); }
+    else if (["out_of_stock", "invalid_size", "empty_cart"].includes(e.message)) { busy = false; await catalog(); bagSheet(); fail(t.gone); }
+    else fail(t.error);
+  } finally { busy = false; }
+}
+
+/* ---------- Qidiruv: Top / Yangi / Chegirma, saralash, bannerlar ---------- */
+let q = "", tag = "", sort = 0;
+const TAGS = {top: p => p.is_top, isNew: p => p.is_new, sale: p => p.was};
+function findSheet() {
+  const ads = (raw?.banners || []).filter(b => !b.country || b.country === country);
+  const used = Object.keys(TAGS).filter(k => ITEMS.some(TAGS[k]));
+  if (!used.includes(tag)) tag = "";
+  $("sheet").innerHTML = head(t.find) + `
+  <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t.findIn}" aria-label="${t.find}" value="${esc(q)}">
+  ${ads.length ? `<div class="ads">${ads.map(b => `<button data-ad="${esc(b.category_id ?? "")}"><img src="${esc(b.image_url)}" alt="">${nm(b, "title") ? `<span>${esc(nm(b, "title"))}</span>` : ""}</button>`).join("")}</div>` : ""}
+  ${used.length ? `<div class="chips">${used.map(k => `<button data-tag="${k}" ${press(k === tag)}>${t[k]}</button>`).join("")}</div>` : ""}
+  <select id="sort" aria-label="${t.sort}">${t.sorts.map((s, i) => `<option value="${i}" ${i === sort ? "selected" : ""}>${s}</option>`).join("")}</select>
+  <div id="hits"></div>`;
+  hits();
+}
+function hits() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const all = ITEMS.filter(p => (!tag || TAGS[tag](p)) && words.every(w => [p.name_uz, p.name_ru, p.color_uz, p.color_ru, p.description_uz, p.description_ru, p.cat.name_uz, p.cat.name_ru].join(" ").toLowerCase().includes(w)));
+  if (sort) all.sort([null, (a, b) => a.now - b.now, (a, b) => b.now - a.now, (a, b) => off(b) - off(a)][sort]);
+  $("hits").innerHTML = `<p class="found" role="status">${all.length ? `${t.found}: ${all.length}` : t.none}</p>` + all.map(p => `<button class="row hit" data-id="${p.id}">${pic(p)}<div><strong>${esc(nm(p))}</strong><span>${tagged(p)}</span></div></button>`).join("");
+}
+
+/* ---------- Profil: til, davlat, buyurtmalar ---------- */
+async function getOrders() {
+  try { orders = (await api("orders")).orders; } catch { orders = "error"; }
+  if (view === "me") meSheet();
+}
+function meSheet() {
+  const u = user(), name = [u?.first_name, u?.last_name].filter(Boolean).join(" ") || t.guest;
+  const list = !inside() ? `<p class="empty">${t.inTg}</p>` : !orders ? `<p class="empty">${t.loading}</p>` : orders === "error" ? `<p class="empty">${t.error}</p><button class="go" data-again>${t.retry}</button>` : !orders.length ? `<p class="empty">${t.noOrders}</p>` :
+    orders.map(o => `<div class="order"><div><b>${FLAG[o.country] || ""} #${esc(o.id)}</b><span class="st ${esc(o.status)}">${esc(t.st[o.status] || o.status)}</span></div><time>${new Date(o.created_at).toLocaleString("ru-RU", {dateStyle: "short", timeStyle: "short"})}</time>${(o.items || []).map(i => `<p>${esc(nm(i))} × ${esc(i.qty)}</p>`).join("")}<div><span>${t.total}</span><b>${money(o.total, o.country)}</b></div></div>`).join("");
+  $("sheet").innerHTML = head(t.me) + `
+  <div class="who">${u?.photo_url ? `<img src="${esc(u.photo_url)}" alt="">` : `<span class="ph">${esc(name.charAt(0))}</span>`}<div><b>${esc(name)}</b>${u?.username ? `<span>@${esc(u.username)}</span>` : ""}</div></div>
+  <h3>${t.country}</h3><div class="seg">${["uz", "kr"].map(c => `<button data-c="${c}" ${press(c === country)}>${FLAG[c]} ${c === "kr" ? t.kor : t.uzb}</button>`).join("")}</div>
+  <h3>${t.lang}</h3><div class="seg"><button data-l="uz" ${press(lang === "uz")}>O'zbekcha</button><button data-l="ru" ${press(lang === "ru")}>Русский</button></div>
+  <h3>${t.mine}</h3>${list}`;
+}
+
+$("sheet").addEventListener("input", e => {
+  const f = e.target;
+  if (f.id === "q") { q = f.value; return hits(); }
+  if (f.id === "sort") { sort = +f.value; return hits(); }
+  if (f.type === "file") return;
+  typed[f.name] = f.value; f.removeAttribute("aria-invalid"); $("err").textContent = "";
 });
-$("sheet").addEventListener("submit", e => {
-  e.preventDefault();
-  const v = Object.fromEntries([...new FormData(e.target)].map(([k, x]) => [k, x.trim()]));
-  const bad = !v.name ? ["name", t.needName] : v.phone.replace(/\D/g, "").length < 9 ? ["phone", t.needPhone] : !v.addr ? ["addr", t.needAddr] : null;
-  if (bad) { const f = e.target.elements[bad[0]]; $("err").textContent = bad[1]; f.setAttribute("aria-invalid", true); f.focus(); return; }
-  save("me", v);
-  const text = [t.hello, ...cart.map(c => `• ${full(item(c.id))}, ${c.size}, ${c.n} x ${money(item(c.id).price)}`), `${t.total}: ${money(total())}`, "", `${t.name}: ${v.name}`, `${t.phone}: ${v.phone}`, `${t.addr}: ${v.addr}`].join("\n");
-  const url = `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
-  cart = []; typed = {}; save("cart", cart); count(); buzz("ok");
-  $("sheet").innerHTML = head(t.ready) + `<p class="empty">${t.readyText}</p><a class="go" id="tg" target="_blank" rel="noopener" href="${esc(url)}">${t.again}</a><button class="ghost" data-x>${t.close}</button>`;
-  $("tg").onclick = ev => { if (wa()?.initData) { ev.preventDefault(); wa().openTelegramLink(url); } };
-  $("tg").click();
+$("sheet").addEventListener("change", async e => {
+  if (e.target.id !== "file" || !e.target.files[0]) return;
+  try { receipt = await shrink(e.target.files[0]); buzz(); if (view === "bag") { const y = $("dlg").scrollTop; bagSheet(); $("dlg").scrollTop = y; $("file")?.focus({preventScroll: true}); } } catch { fail(t.error); }
 });
+$("sheet").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || busy) return;
+  const d = b.dataset;
+  if ("x" in d) back();
+  else if (d.q) {
+    const n = +d.n, c = cart[n]; c.n = Math.min(99, c.n + +d.q);
+    if (c.n < 1) cart.splice(n, 1);
+    save("bag", cart); count(); buzz();
+    const y = $("dlg").scrollTop; bagSheet(); $("dlg").scrollTop = y;
+    ($("sheet").querySelector(`[data-n="${n}"][data-q="${d.q}"]`) || $("sheet").querySelector("button")).focus({preventScroll: true});
+  }
+  else if ("copy" in d) { if (await copy(pay[country].card_number.replace(/\D/g, ""))) { buzz(); toast(t.copied); } }
+  else if ("me" in d) { history.replaceState({v: "me"}, ""); orders = null; getOrders(); show("me"); }
+  else if ("again" in d) { orders = null; meSheet(); getOrders(); }
+  else if (d.c) { setCountry(d.c); meSheet(); }
+  else if (d.l) { lang = d.l; save("lang", lang); buzz(); refresh(); meSheet(); }
+  else if (d.tag) { tag = tag === d.tag ? "" : d.tag; [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x.dataset.tag === tag)); hits(); }
+  else if (d.id) { const p = item(+d.id); after = () => setCat(p.cat, ITEMS.filter(x => x.cat === p.cat).indexOf(p)); back(); }
+  else if (d.ad) { const c = CATS.find(x => x.id === +d.ad); if (c) { after = () => { if (c !== cat) setCat(c); }; back(); } }
+});
+$("sheet").addEventListener("submit", e => { e.preventDefault(); send(e.target); });
+$("me").addEventListener("click", () => { if (inside() && view === "me") getOrders(); });
+$("bag").addEventListener("click", () => { if (view === "bag" && pay) getPay(); });
 $("dlg").addEventListener("cancel", e => { e.preventDefault(); back(); });
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) back(); });
 
@@ -468,12 +684,16 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) back(); });
 function telegram() {
   const w = wa(); if (!w?.initData) return;
   try { w.ready(); w.expand(); w.setHeaderColor?.("#f8f8f6"); w.setBackgroundColor?.("#f8f8f6"); w.disableVerticalSwipes?.(); w.BackButton?.onClick(back); } catch {}
+  const l = load("lang", ""), c = load("country", "");
+  if (!l || !c) { if (!l) lang = guess().startsWith("ru") ? "ru" : "uz"; if (!c) country = guess().startsWith("ko") ? "kr" : "uz"; refresh(); }
 }
-wa() ? telegram() : $("tgsdk").addEventListener("load", telegram);
+wa() ? telegram() : $("tgsdk")?.addEventListener("load", telegram);
 
-if (!TEXT[lang]) lang = "uz";
-hang();
-texts();
+/* Oldingi katalog darrov ko'rinadi, yangisi orqa fonda keladi */
+raw = load("catalog", null);
+if (raw) state = "ready";
+refresh();
+catalog();
 new ResizeObserver(measure).observe(stage);
 document.fonts?.ready.then(measure);
 </script>

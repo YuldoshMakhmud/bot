@@ -1,4 +1,4 @@
-import { asCountry, check, db, handle, json, readJson, requireAdmin, str, type PaymentSettings } from '../_lib.js'
+import { asCountry, check, db, handle, json, readJson, requireAdmin, shopOf, str, type PaymentSettings } from '../_lib.js'
 
 // Admin bir davlatning to'lov kartasini o'zgartiradi.
 export const PUT = handle(async (req) => {
@@ -11,7 +11,7 @@ export const PUT = handle(async (req) => {
     card_holder: str(body.payment?.card_holder, 80),
   }
   check(
-    await db.from('shop_settings')
+    await db.from(shopOf(req).settings)
       .upsert({ key: `payment_${country}`, value: payment, updated_at: new Date().toISOString() })
       .select().single(),
   )

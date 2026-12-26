@@ -24,7 +24,7 @@ export async function tgApi(method: string, body: unknown) {
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
 
-// Telegram bot webhook: /start va /admin buyruqlari.
+// Telegram bot webhook: /start, /kiyim va /admin buyruqlari.
 export const POST = handle(async (req) => {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
   const update = (await req.json()) as Update
@@ -39,11 +39,23 @@ export const POST = handle(async (req) => {
       await tgApi('sendMessage', {
         chat_id: msg.chat.id,
         text: ru ? '⚙️ Админ-панель' : '⚙️ Admin panel',
-        reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть админ-панель' : 'Admin panelni ochish', web_app: { url: `${url}/admin` } }]] },
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: ru ? 'Открыть админ-панель' : 'Admin panelni ochish', web_app: { url: `${url}/admin` } }],
+            [{ text: ru ? '👕 Админ: магазин одежды' : "👕 Kiyim do'koni admini", web_app: { url: `${url}/ilgak/admin` } }],
+          ],
+        },
       })
     } else {
       await tgApi('sendMessage', { chat_id: msg.chat.id, text: ru ? 'Эта команда только для админов.' : "Bu buyruq faqat adminlar uchun." })
     }
+  } else if (cmd === '/kiyim') {
+    // Alohida kiyim do'koni (asosiy do'kondan mustaqil)
+    await tgApi('sendMessage', {
+      chat_id: msg.chat.id,
+      text: ru ? '👕 Магазин одежды ILGAK/06' : "👕 ILGAK/06 kiyim do'koni",
+      reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/ilgak` } }]] },
+    })
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {
       chat_id: msg.chat.id,

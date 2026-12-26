@@ -63,6 +63,9 @@ section>h2{margin-bottom:12px}
 .card{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column}
 .card>button:first-child{text-align:left;flex:1;display:flex;flex-direction:column}
 .card img{padding:6px;aspect-ratio:1}
+.card img.ph{padding:0;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.row img.ph{aspect-ratio:1;object-fit:cover;border-radius:10px}
+dialog img.ph{border-radius:16px;margin-bottom:14px}
 .card h3{font-size:15px;font-weight:600;line-height:1.25;margin-top:4px}
 .pr{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto;padding-top:6px;white-space:nowrap}
 .pr small{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
@@ -92,13 +95,15 @@ fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1
 fieldset label{margin:0;position:relative}
 fieldset input{position:absolute;opacity:0;inset:0}
 fieldset span{display:grid;place-items:center;min-height:50px;border-radius:14px;border:1.5px solid #a9b8ad;background:#fff}
+fieldset input:disabled+span{background:none;border-style:dashed;color:var(--mute)}
+.hint{color:var(--mute);font-size:15px;margin:-6px 0 16px}
 fieldset input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
 fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .err{color:#a3142b;font-weight:600;font-size:14px;margin:-6px 0 14px}
 
 dialog{border:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);max-height:92dvh}
 dialog::backdrop{background:#071c13b8}
-dialog img{max-width:270px;margin:0 auto}
+dialog img{max-width:min(270px,38dvh);margin:0 auto}
 dialog .x{float:right;width:44px;height:44px;border-radius:50%;background:var(--page);display:grid;place-items:center;position:relative;z-index:1}
 dialog .x svg{width:20px}
 dialog p{margin:8px 0;color:var(--mute)}
@@ -139,8 +144,17 @@ dialog .add{background:var(--green);color:#fff;font-weight:800}
 /* ---------- Sozlamalar: haqiqiy tovarlar kelganda faqat shu qismni almashtiring ----------
    Rasmlar: public/halal-market/<img>.webp (oq fon, kvadrat). step: qancha qo'shiladi (kg uchun 0.5). */
 const WHATSAPP = "79777828754";
-const CATS = [["meat", "Мясо"], ["kg", "Из Кыргызстана"], ["fresh", "Овощи и фрукты"], ["food", "Продукты"]];
+const DELIVERY_FROM = 5000; /* yetkazib berish shu summadan */
+const CATS = [["shelf", "С нашей полки"], ["meat", "Мясо"], ["kg", "Из Кыргызстана"], ["fresh", "Овощи и фрукты"], ["food", "Продукты"]];
 const ITEMS = [
+  /* Mijoz yuborgan haqiqiy tovarlar: rasm 4:5, photo: true */
+  {id: "sumolok", cat: "shelf", photo: true, name: "Накта Сүмөлөк", price: 450, unit: "1000 г", step: 1, text: "Сүмөлөк в стеклянной банке."},
+  {id: "lazza", cat: "shelf", photo: true, name: "Лазза жгучая Eco Daam", price: 455, unit: "банка", step: 1, text: "Острая закуска с томатами, перцем и чесноком."},
+  {id: "rola", cat: "shelf", photo: true, name: "Жайма ROLA, сочни для бешбармака", price: 140, unit: "пачка", step: 1, text: "Яичные сочни для бешбармака."},
+  {id: "jupka", cat: "shelf", photo: true, name: "Жупка Эл Азык, тесто для дапанджи", price: 160, unit: "450 г", step: 1, text: "Макаронные изделия, на упаковке знак «Халал»."},
+  {id: "gulchatay", cat: "shelf", photo: true, name: "Жайма Эл Азык, тесто для гулчатай", price: 160, unit: "450 г", step: 1, text: "Макаронные изделия, на упаковке знак «Халал»."},
+  {id: "fusetea", cat: "shelf", photo: true, name: "Fuse Tea манго и ромашка", price: 190, unit: "бутылка", step: 1, text: "Холодный чай со вкусом манго и ромашки."},
+  /* Namunaviy tovarlar */
   {id: "beef", cat: "meat", name: "Говядина для плова", price: 690, unit: "кг", step: .5, text: "Мякоть, нарезана кубиками."},
   {id: "lamb", cat: "meat", name: "Баранина на кости", price: 850, unit: "кг", step: .5, text: "Рёбрышки на кости для шурпы или жарки."},
   {id: "mince", cat: "meat", name: "Фарш говяжий", price: 590, unit: "кг", step: .5, text: "Для мантов, самсы и котлет."},
@@ -182,7 +196,7 @@ const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 const num = n => String(n).replace(".", ",");
 const qty = (p, q) => p.unit === "кг" ? `${num(q)} кг` : p.unit === "шт" ? `${q} шт` : `${q} × ${p.unit}`;
 const word = n => n % 10 === 1 && n % 100 !== 11 ? "товар" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "товара" : "товаров";
-const img = p => `<img src="/halal-market/${p.id}.webp" alt="" width="440" height="440">`;
+const img = p => `<img src="/halal-market/${p.id}.webp" alt="" ${p.photo ? `class="ph" width="640" height="800"` : `width="440" height="440"`}>`;
 const total = c => Object.entries(c).reduce((t, [id, q]) => t + by[id].price * q, 0);
 const press = on => `aria-pressed="${on}"`;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem("hm-" + k)) ?? d; } catch { return d; } };
@@ -195,7 +209,7 @@ let cart = load("cart", {}), orders = load("orders", []), cat = "", q = "", way 
 cart = Object.fromEntries(Object.entries(cart).filter(([id, n]) => by[id] && n > 0));
 const SAMPLE = [
   {no: 102, at: "Вчера, 23:47", items: {beef: 1.5, rice: 2, onion: 1}, name: "Айгуль", tel: "", way: "Самовывоз", adr: "", note: "Заберу утром", st: 0, demo: true},
-  {no: 101, at: "Вчера, 18:20", items: {lepeshka: 4, honey: 1, kurut: 2}, name: "Бакыт", tel: "", way: "Доставка", adr: "Люблино", note: "", st: 2, demo: true}
+  {no: 101, at: "Вчера, 18:20", items: {lamb: 3, beef: 3, honey: 1}, name: "Бакыт", tel: "", way: "Доставка", adr: "Люблино", note: "", st: 2, demo: true}
 ];
 let sampleSt = load("sample", [0, 2]);
 const allOrders = () => [...orders, ...SAMPLE.map((o, k) => ({...o, st: sampleSt[k]}))];
@@ -212,22 +226,26 @@ function listing() {
   const s = q.trim().toLowerCase().replace(/ё/g, "е");
   const hit = ITEMS.filter(p => (!cat || p.cat === cat) && (!s || p.name.toLowerCase().replace(/ё/g, "е").includes(s)));
   if (!hit.length) return `<p class="none">Ничего не нашли. Попробуйте другое слово.</p>`;
-  return (!cat && !s ? setCard() : "") + CATS.map(([id, n]) => {
+  return CATS.map(([id, n]) => {
     const l = hit.filter(p => p.cat === id);
-    return l.length ? `<section><h2>${n}</h2><div class="grid">${l.map(card).join("")}</div></section>` : "";
-  }).join("") + `<p class="foot">Это пример. Товары, фото и цены условные, мы заменим их на ваши.</p>`;
+    return l.length ? `<section><h2>${n}</h2><div class="grid">${l.map(card).join("")}</div></section>${id === "shelf" && !cat && !s ? setCard() : ""}` : "";
+  }).join("") + `<p class="foot">Это пример. В разделе «С нашей полки» ваши товары, остальные добавлены для примера, цены у них условные.</p>`;
 }
 const chips = () => [["", "Все"], ...CATS].map(([id, n]) => `<button data-cat="${id}" ${press(cat === id)}>${n}</button>`).join("");
 const home = () => `<header class="top"><h1><img src="/halal-market/logo.webp" alt="Halal Market Люблино" width="640" height="640"></h1>
   <label class="find">${I.find}<input id="q" type="search" placeholder="Мясо, курут, рис…" aria-label="Поиск товара" value="${esc(q)}" autocomplete="off"></label></header>
   <nav class="cats" id="cats" aria-label="Разделы">${chips()}</nav><main id="list">${listing()}</main>`;
 
+const ways = () => {
+  const need = DELIVERY_FROM - total(cart); if (need > 0) way = "Самовывоз";
+  return `<fieldset>${["Самовывоз", "Доставка"].map(w => `<label><input type="radio" name="way" value="${w}" ${way === w ? "checked" : ""} ${w === "Доставка" && need > 0 ? "disabled" : ""}><span>${w}</span></label>`).join("")}</fieldset><p class="hint">${need > 0 ? `Доставка от ${rub(DELIVERY_FROM)}. Добавьте ещё на ${rub(need)}.` : `Доставка доступна, заказ от ${rub(DELIVERY_FROM)}.`}</p>`;
+};
 const rows = () => Object.entries(cart).map(([id, n]) => `<div class="row">${img(by[id])}<div><b>${by[id].name}</b><span class="s">${rub(by[id].price * n)}</span></div>${control(by[id])}</div>`).join("");
 const head = t => `<div class="head"><button data-go="" aria-label="Назад в магазин">${I.back}</button><h2>${t}</h2></div>`;
 const checkout = () => !Object.keys(cart).length
   ? `${head("Корзина")}<main><p class="none">Корзина пока пустая.</p><button class="main" data-go="">Перейти к товарам</button></main>`
   : `${head("Корзина")}<main><div class="box" id="rows">${rows()}</div><div class="tot"><span>Итого</span><span id="tot">${rub(total(cart))}</span></div>
-  <form id="form" novalidate><fieldset>${["Самовывоз", "Доставка"].map(w => `<label><input type="radio" name="way" value="${w}" ${way === w ? "checked" : ""}><span>${w}</span></label>`).join("")}</fieldset>
+  <form id="form" novalidate><div id="ways">${ways()}</div>
   <label>Ваше имя<input name="name" autocomplete="name" maxlength="60"></label>
   <label>Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="24"></label>
   <label id="adr" ${way === "Доставка" ? "" : "hidden"}>Адрес доставки<input name="adr" autocomplete="street-address" maxlength="160"></label>
@@ -292,7 +310,7 @@ function change(id, dir) {
     if (had) e.querySelector("[data-add]").focus({preventScroll: true});
   });
   if (view === "cart") {
-    if (Object.keys(cart).length) { $("rows").innerHTML = rows(); $("tot").textContent = rub(total(cart)); }
+    if (Object.keys(cart).length) { $("rows").innerHTML = rows(); $("tot").textContent = rub(total(cart)); $("ways").innerHTML = ways(); $("adr").hidden = way !== "Доставка"; }
     else $("app").innerHTML = checkout();
   }
   bar();

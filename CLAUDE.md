@@ -17,9 +17,9 @@ asosiy do'kon va bazadan mustaqil. Tovarlar fayl boshidagi `ITEMS` da, buyurtmal
 Mijoz uchun namuna do'kon: `/infini-beauty` (`public/infini-beauty.html`, rasmlar `public/infini-beauty/`), Infini Beauty (Koreya kosmetikasi), rus tilida,
 mustaqil. Tovar, rasm va chakana narxlar mijozning Telegram kanalidan, ulgurji narx namunaviy (`OPT`, `OPT_MIN`), 7 valyuta kursi `CUR` da.
 
-Namuna do'kon: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06 xudilar do'koni, Instagram reeldagi g'oya bo'yicha
-(ilgichdagi ranglarni surib tanlash), o'zbek/rus tili, asosiy mini app va bazadan mustaqil. Tovarlar fayldagi `ITEMS` da,
-buyurtma `TG` dagi username'ga tayyor Telegram xabari bo'lib boradi.
+Namuna do'kon: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06 kiyim do'koni (7 kategoriya x 6 rang), Instagram reeldagi g'oya bo'yicha
+(ilgichdagi ranglarni surib tanlash), o'zbek/rus tili, asosiy mini app va bazadan mustaqil. Kategoriyalar fayldagi `CATS` da,
+ranglar `COLORS` da, rasm nomi `<kategoriya>-<rang>.webp`; buyurtma `TG` dagi username'ga tayyor Telegram xabari bo'lib boradi.
 
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)

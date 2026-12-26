@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/ilgak/kobalt.webp">
-<title>ILGAK/06, xudilar do'koni</title>
+<link rel="icon" href="/ilgak/xudi-kobalt.webp">
+<title>ILGAK/06, kiyim do'koni</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Olti rang, bitta ilgich. Suring, solishtiring, o'lchamni tanlang.">
+<meta name="description" content="Xudi, futbolka, kurtka va boshqa kiyimlar. Suring, solishtiring, o'lchamni tanlang.">
 <meta property="og:title" content="ILGAK/06">
-<meta property="og:description" content="Olti rang, bitta ilgich. Suring, solishtiring, o'lchamni tanlang.">
+<meta property="og:description" content="Xudi, futbolka, kurtka va boshqa kiyimlar. Suring, solishtiring, o'lchamni tanlang.">
 <meta property="og:image" content="https://bot-orpin-nine.vercel.app/ilgak/muqova.jpg">
 <meta name="theme-color" content="#f8f8f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,18 +46,23 @@ svg{display:block;width:22px;height:22px;flex:none}
 /* Ranglar va ilgich */
 .stage{position:relative;flex:1;min-height:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
-.info{position:absolute;z-index:4;inset:0 var(--pad) auto;padding-top:12px;transition:opacity .25s,visibility .25s,transform .4s}
+.info{position:absolute;z-index:4;inset:0 var(--pad) auto;transition:opacity .25s,visibility .25s,transform .4s}
 .size .info{opacity:0;visibility:hidden;transform:translateY(-14px)}
+.cats{display:flex;gap:22px;margin:0 calc(var(--pad)*-1) 8px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;cursor:default}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:46px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent}
+.cats [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
+.cats button:focus-visible{outline-offset:-3px}
 .colors{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -6px}
 .colors button{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mute);padding:2px 0 4px}
-.colors i{width:44px;height:44px;border-radius:50%;background:#fff center 24%/225% no-repeat;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
+.colors i{width:44px;height:44px;border-radius:50%;background:#fff center no-repeat;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
 .colors [aria-pressed=true]{color:var(--ink);font-weight:600}
 .colors [aria-pressed=true] i{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--hot)}
 .tag{display:flex;justify-content:space-between;gap:12px;font:11px/1.4 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute)}
 .info .tag{margin-top:12px}
 .rail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.item{position:absolute;left:0;top:0;transform-origin:49.5% 2.6%;will-change:transform;pointer-events:none}
-.item img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.item{position:absolute;left:0;top:0;transform-origin:49.4% var(--hook,2%);will-change:transform;pointer-events:none}
+.item img{display:block;width:100%;height:100%;-webkit-user-drag:none}
 .item::after{content:"";position:absolute;left:12%;right:12%;bottom:-7%;height:6%;background:radial-gradient(closest-side,#0000002b,#0000);opacity:var(--shade,1)}
 
 /* Nom, narx, tugmalar */
@@ -85,6 +90,7 @@ h1{font:800 37px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform
 .foot div:last-child{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;letter-spacing:-.05em;font-size:17px}
 .bars{width:92px;height:18px;background:repeating-linear-gradient(90deg,#111 0 2px,#0000 2px 3px,#111 3px 4px,#0000 4px 7px,#111 7px 10px,#0000 10px 11px,#111 11px 12px,#0000 12px 14px)}
 @media (max-width:350px){.colors button{font-size:11px}.colors i{width:38px;height:38px}}
+@media (max-height:760px){.info .tag{display:none}.cats{margin-bottom:4px}.cats button{height:42px}}
 @media (max-height:700px){.foot{display:none}.panel{padding-bottom:4px}.top{height:52px}h1{font-size:33px}}
 .fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0;transform-origin:0 0}
 
@@ -96,7 +102,7 @@ dialog::backdrop{background:#11121480}
 .sheet header button{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
 h2{font:800 32px/1 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase}
 .row{display:grid;grid-template-columns:66px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);list-style:none}
-.row img{width:66px;height:auto;display:block}
+.row img{width:66px;height:88px;object-fit:contain;display:block}
 .row strong{display:block;font-weight:600}
 .row span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .qty{display:flex;align-items:center;border:1px solid #c9cac7;border-radius:22px}
@@ -125,39 +131,58 @@ a.go{display:grid;place-items:center;text-decoration:none}
   </header>
   <div class="stage" id="stage">
     <svg class="rail" aria-hidden="true" fill="none"><path id="r1" stroke="#8d9094" stroke-width="5"/><path id="r2" stroke="#f3f3f1" stroke-width="2.4"/></svg>
-    <div class="info" id="info"><div class="colors" id="colors"></div><div class="tag"><span id="t-drop"></span><span id="t-series"></span></div></div>
+    <div class="info" id="info"><div class="cats" id="cats"></div><div class="colors" id="colors"></div><div class="tag"><span id="t-drop"></span><span id="t-series"></span></div></div>
   </div>
   <div class="panel">
     <div class="name" aria-live="polite"><div class="dots" id="dots" aria-hidden="true"></div><h1 id="title"></h1><p class="price" id="price"></p></div>
     <div class="sizes" id="sizes" role="group"></div>
     <button class="go" id="go"></button>
     <div class="hint" id="hint"></div>
-    <div class="foot"><div class="tag"><span id="t-cloth"></span><span>470 g/m²</span></div><div>ILGAK/06<span class="bars"></span></div></div>
+    <div class="foot"><div class="tag"><span id="t-cloth"></span><span id="t-range"></span></div><div>ILGAK/06<span class="bars"></span></div></div>
   </div>
 </div>
 <dialog id="dlg" aria-labelledby="dlg-h"><div class="sheet" id="sheet"></div></dialog>
 
 <script>
 /* ============ SHU YERNI O'ZGARTIRING ============
-   Tovar qo'shish: rasmni public/ilgak/<id>.webp ga qo'ying va pastga bitta qator yozing.
-   Narx so'mda. TG: buyurtma boradigan Telegram username (@ belgisisiz). */
+   Rasm nomi: public/ilgak/<kategoriya>-<rang>.webp, foni shaffof.
+   CATS: price narx (so'm), own ayrim rangning o'z narxi, colors ranglar tartibi (6 ta),
+   w va h rasm o'lchami, hook ilgich ilmog'ining tepadan masofasi (px), zoom va at rang doirachasidagi kesim.
+   TG: buyurtma boradigan Telegram username (@ belgisisiz). */
 const TG = "Lifetime06";
-const SIZES = ["S", "M", "L", "XL"];
-const ITEMS = [
-  {id: "kobalt",  price: 420000, uz: "Kobalt",  ru: "Кобальт"},
-  {id: "zumrad",  price: 390000, uz: "Zumrad",  ru: "Изумруд"},
-  {id: "kulrang", price: 390000, uz: "Kulrang", ru: "Серый"},
-  {id: "sut",     price: 390000, uz: "Sutrang", ru: "Молоко"},
-  {id: "vino",    price: 390000, uz: "Vino",    ru: "Винный"},
-  {id: "qora",    price: 390000, uz: "Qora",    ru: "Чёрный"}
+const LETTERS = ["S", "M", "L", "XL"];
+const COLORS = {
+  kobalt: {uz: "Kobalt", ru: "Кобальт"}, zumrad: {uz: "Zumrad", ru: "Изумруд"}, kulrang: {uz: "Kulrang", ru: "Пепел"},
+  sut: {uz: "Sutrang", ru: "Сливки"}, vino: {uz: "Vino", ru: "Вино"}, qora: {uz: "Qora", ru: "Уголь"},
+  oq: {uz: "Oq", ru: "Снег"}, osmon: {uz: "Havorang", ru: "Небо"}, pushti: {uz: "Pushti", ru: "Роза"},
+  xaki: {uz: "Xaki", ru: "Хаки"}, qum: {uz: "Qumrang", ru: "Песок"}, navy: {uz: "Indigo", ru: "Индиго"}, jigar: {uz: "Kakao", ru: "Какао"}
+};
+const CATS = [
+  {id: "xudi", uz: "Xudi", ru: "Худи", price: 390000, own: {kobalt: 420000}, colors: ["kobalt", "zumrad", "kulrang", "sut", "vino", "qora"], sizes: LETTERS,
+   w: 726, h: 978, hook: 25, zoom: 225, at: 24, cloth: {uz: "Futer mato", ru: "Футер"}, fit: {uz: "Erkin bichim / Qalin paxta", ru: "Свободный крой / Плотный хлопок"}},
+  {id: "futbolka", uz: "Futbolka", ru: "Футболка", price: 150000, colors: ["oq", "qora", "osmon", "pushti", "xaki", "kobalt"], sizes: LETTERS,
+   w: 749, h: 992, hook: 18, zoom: 250, at: 26, cloth: {uz: "Paxta", ru: "Хлопок"}, fit: {uz: "Erkin bichim / Yumshoq paxta", ru: "Свободный крой / Мягкий хлопок"}},
+  {id: "rubashka", uz: "Rubashka", ru: "Рубашка", price: 260000, colors: ["osmon", "oq", "kobalt", "qum", "pushti", "qora"], sizes: LETTERS,
+   w: 695, h: 1001, hook: 18, zoom: 225, at: 22, cloth: {uz: "Oksford mato", ru: "Оксфорд"}, fit: {uz: "To'g'ri bichim / Paxta oksford", ru: "Прямой крой / Хлопок оксфорд"}},
+  {id: "kurtka", uz: "Kurtka", ru: "Куртка", price: 650000, colors: ["xaki", "qora", "navy", "vino", "qum", "zumrad"], sizes: LETTERS,
+   w: 704, h: 998, hook: 18, zoom: 225, at: 24, cloth: {uz: "Neylon", ru: "Нейлон"}, fit: {uz: "Bomber / Molniyali", ru: "Бомбер / На молнии"}},
+  {id: "sviter", uz: "Sviter", ru: "Свитер", price: 340000, colors: ["sut", "vino", "navy", "jigar", "zumrad", "kulrang"], sizes: LETTERS,
+   w: 700, h: 985, hook: 18, zoom: 225, at: 25, cloth: {uz: "Trikotaj", ru: "Вязаный трикотаж"}, fit: {uz: "Erkin bichim / To'qilgan naqsh", ru: "Свободный крой / Узор «косы»"}},
+  {id: "shim", uz: "Shim", ru: "Брюки", price: 290000, colors: ["qum", "qora", "xaki", "navy", "kulrang", "jigar"], sizes: ["30", "32", "34", "36"],
+   w: 576, h: 1315, hook: 18, zoom: 215, at: 19, cloth: {uz: "Paxta tvil", ru: "Хлопковый твил"}, fit: {uz: "To'g'ri bichim / Yon cho'ntaklar", ru: "Прямой крой / Боковые карманы"}},
+  {id: "koylak", uz: "Ko'ylak", ru: "Платье", price: 380000, colors: ["pushti", "zumrad", "vino", "osmon", "qora", "sut"], sizes: LETTERS,
+   w: 657, h: 1326, hook: 18, zoom: 250, at: 19, cloth: {uz: "Yengil mato", ru: "Лёгкая ткань"}, fit: {uz: "Midi uzunlik / Belida burma", ru: "Длина миди / Сборка на талии"}}
 ];
+/* Har bir tovar: kategoriya + rang */
+const ITEMS = CATS.flatMap(c => c.colors.map(k => ({id: `${c.id}-${k}`, cat: c, price: c.own?.[k] ?? c.price, uz: COLORS[k].uz, ru: COLORS[k].ru})));
+
 const TEXT = {
-  uz: {other: "RU", otherName: "Русский язык", hoodie: "xudi", sum: "so'm", drop: "06-to'plam", series: "Qalin seriya", cloth: "Futer mato", choose: "O'lchamni tanlash", swipe: "Suring", pick: "O'lchamni tanlang", add: "Savatga qo'shish", adding: "Qo'shilmoqda…", added: "Savatga qo'shildi", fit: "Erkin bichim / Qalin paxta", back: "Orqaga", bag: "Savat", empty: "Savat hozircha bo'sh. Rangni tanlab, o'lchamini belgilang.", toShop: "Xudilarni ko'rish", size: "O'lcham", total: "Jami", name: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", order: "Buyurtmani Telegramda yuborish", needName: "Ismingizni yozing.", needPhone: "Telefon raqamini to'liq yozing, masalan +998 90 123 45 67.", needAddr: "Yetkazish manzilini yozing.", how: "Telegram ochiladi va buyurtma matni tayyor turadi. Yuborish tugmasini bosing.", ready: "Oxirgi qadam", readyText: "Telegramda tayyor xabarni yuboring, shundan keyin buyurtma do'konga yetib boradi.", again: "Telegramni qayta ochish", close: "Yopish", prev: "Oldingi rang", next: "Keyingi rang", hello: "Assalomu alaykum! Buyurtma:", less: "Kamaytirish", more: "Ko'paytirish"},
-  ru: {other: "UZ", otherName: "O'zbek tili", hoodie: "худи", sum: "сум", drop: "Дроп 06", series: "Плотная серия", cloth: "Футер", choose: "Выбрать размер", swipe: "Листайте", pick: "Выберите размер", add: "В корзину", adding: "Добавляем…", added: "Добавлено в корзину", fit: "Свободный крой / Плотный хлопок", back: "Назад", bag: "Корзина", empty: "В корзине пока пусто. Выберите цвет и размер.", toShop: "Смотреть худи", size: "Размер", total: "Итого", name: "Ваше имя", phone: "Ваш телефон", addr: "Адрес доставки", order: "Отправить заказ в Telegram", needName: "Напишите имя.", needPhone: "Напишите телефон полностью, например +998 90 123 45 67.", needAddr: "Напишите адрес доставки.", how: "Откроется Telegram с готовым текстом заказа. Нажмите «Отправить».", ready: "Последний шаг", readyText: "Отправьте готовое сообщение в Telegram, после этого заказ дойдёт до магазина.", again: "Открыть Telegram ещё раз", close: "Закрыть", prev: "Предыдущий цвет", next: "Следующий цвет", hello: "Здравствуйте! Заказ:", less: "Меньше", more: "Больше"}
+  uz: {other: "RU", otherName: "Русский язык", sum: "so'm", drop: "06-to'plam", series: "6 rang", cats: "Kategoriyalar", choose: "O'lchamni tanlash", swipe: "Suring", pick: "O'lchamni tanlang", add: "Savatga qo'shish", adding: "Qo'shilmoqda…", added: "Savatga qo'shildi", back: "Orqaga", bag: "Savat", empty: "Savat hozircha bo'sh. Rangni tanlab, o'lchamini belgilang.", toShop: "Kiyimlarni ko'rish", size: "O'lcham", total: "Jami", name: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", order: "Buyurtmani Telegramda yuborish", needName: "Ismingizni yozing.", needPhone: "Telefon raqamini to'liq yozing, masalan +998 90 123 45 67.", needAddr: "Yetkazish manzilini yozing.", how: "Telegram ochiladi va buyurtma matni tayyor turadi. Yuborish tugmasini bosing.", ready: "Oxirgi qadam", readyText: "Telegramda tayyor xabarni yuboring, shundan keyin buyurtma do'konga yetib boradi.", again: "Telegramni qayta ochish", close: "Yopish", prev: "Oldingi rang", next: "Keyingi rang", hello: "Assalomu alaykum! Buyurtma:", less: "Kamaytirish", more: "Ko'paytirish"},
+  ru: {other: "UZ", otherName: "O'zbek tili", sum: "сум", drop: "Дроп 06", series: "6 цветов", cats: "Категории", choose: "Выбрать размер", swipe: "Листайте", pick: "Выберите размер", add: "В корзину", adding: "Добавляем…", added: "Добавлено в корзину", back: "Назад", bag: "Корзина", empty: "В корзине пока пусто. Выберите цвет и размер.", toShop: "Смотреть одежду", size: "Размер", total: "Итого", name: "Ваше имя", phone: "Ваш телефон", addr: "Адрес доставки", order: "Отправить заказ в Telegram", needName: "Напишите имя.", needPhone: "Напишите телефон полностью, например +998 90 123 45 67.", needAddr: "Напишите адрес доставки.", how: "Откроется Telegram с готовым текстом заказа. Нажмите «Отправить».", ready: "Последний шаг", readyText: "Отправьте готовое сообщение в Telegram, после этого заказ дойдёт до магазина.", again: "Открыть Telegram ещё раз", close: "Закрыть", prev: "Предыдущий цвет", next: "Следующий цвет", hello: "Здравствуйте! Заказ:", less: "Меньше", more: "Больше"}
 };
 
 /* ---------- Yordamchilar ---------- */
-const $ = id => document.getElementById(id), N = ITEMS.length;
+const $ = id => document.getElementById(id), N = 6;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem("ilgak-" + k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem("ilgak-" + k, JSON.stringify(v)); } catch {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -172,29 +197,32 @@ const buzz = (kind = "tap") => { try { const h = wa()?.HapticFeedback; kind === 
 let lang = load("lang", "") || (/^ru/i.test(navigator.language) ? "ru" : "uz"), t = TEXT[lang] || TEXT.uz;
 let view = "", size = "", busy = false;
 let cart = load("cart", []);
-cart = Array.isArray(cart) ? cart.filter(c => ITEMS.some(p => p.id === c.id) && SIZES.includes(c.size) && c.n > 0) : [];
+cart = Array.isArray(cart) ? cart.filter(c => ITEMS.some(p => p.id === c.id && p.cat.sizes.includes(c.size)) && c.n > 0) : [];
 const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + t.sum;
-const full = p => `${p[lang]} ${t.hoodie}`;
+const full = p => lang === "uz" ? `${p.uz} ${p.cat.uz.toLowerCase()}` : `${p.cat.ru} ${p.ru}`;
+let cat = CATS[0];
+const list = () => ITEMS.filter(p => p.cat === cat);
 const item = id => ITEMS.find(p => p.id === id);
 const total = () => cart.reduce((s, c) => s + item(c.id).price * c.n, 0);
 
 /* ---------- Ilgich: surish, tebranish, kattalashish ---------- */
-const AR = 726 / 978, stage = $("stage");
-const nodes = ITEMS.map(p => {
+let AR = 1, hook = 0;
+const stage = $("stage");
+const nodes = Array.from({length: N}, () => {
   const el = document.createElement("div");
   el.className = "item";
-  el.innerHTML = `<img src="${src(p)}" alt="" width="726" height="978" draggable="false">`;
+  el.innerHTML = '<img alt="" draggable="false">';
   stage.insertBefore(el, $("info"));
   return {el, a: 0, va: 0};
 });
 let W = 0, H = 0, infoH = 0, small = 0, big = 0;
-let pos = 0, vel = 0, target = 0, zoom = 0, vz = 0, drag = null, frame = 0, last = 0;
+let pos = 0, vel = 0, target = 0, zoom = 0, vz = 0, fade = 1, fadeTo = 1, drag = null, frame = 0, last = 0;
 
 function measure() {
   W = stage.clientWidth; H = stage.clientHeight; infoH = $("info").offsetHeight;
   small = Math.max(120, Math.min(H + 58 - infoH - 50, W * .56 / AR));
   big = Math.max(150, Math.min(H - 34, W * .74 / AR));
-  for (const n of nodes) n.el.style.width = Math.max(small, big) * AR + "px";
+  for (const n of nodes) { n.el.style.width = Math.max(small, big) * AR + "px"; n.el.style.height = Math.max(small, big) + "px"; }
   $("app").style.setProperty("--shift", (W - 40 - $("logo").offsetWidth) / 2 + "px");
   wake();
 }
@@ -207,22 +235,23 @@ function draw() {
     let k = mod(i - pos); if (k > N / 2) k -= N;
     const far = Math.min(Math.abs(k), 1), s = h / top * (1 - .24 * far), x = c + k * gap;
     const y = y0 + sag * (1 - ((x - c) / (c + 20)) ** 2);
-    const o = (1 - zoom * far) * Math.max(0, Math.min(1, (2.8 - Math.abs(k)) * 3));
+    const o = fade * (1 - zoom * far) * Math.max(0, Math.min(1, (2.8 - Math.abs(k)) * 3));
     n.el.style.visibility = o < .01 ? "hidden" : "visible";
     n.el.style.opacity = o;
     n.el.style.setProperty("--shade", Math.max(0, 1 - Math.abs(n.a) / 7));
     n.el.style.zIndex = Math.abs(k) < .5 ? 2 : 1;
-    n.el.style.transform = `translate(${x - top * AR * .495}px,${y - top * .026}px) rotate(${n.a}deg) scale(${s})`;
+    n.el.style.transform = `translate(${x - top * AR * .494}px,${y - top * hook}px) rotate(${n.a}deg) scale(${s})`;
   });
 }
 function step(now) {
   const total = Math.min(.05, (now - last) / 1000 || .016); last = now;
   const zt = view === "size" ? 1 : 0;
-  if (calm.matches) { if (!drag) pos = target; vel = 0; zoom = zt; vz = 0; }
+  if (calm.matches) { if (!drag) pos = target; vel = 0; zoom = zt; vz = 0; fade = fadeTo; }
   else for (let left = total; left > 0; left -= .008) {
     const dt = Math.min(.008, left);
     if (!drag) { vel += ((target - pos) * 150 - vel * 21) * dt; pos += vel * dt; }
     vz += ((zt - zoom) * 170 - vz * 25) * dt; zoom += vz * dt;
+    fade += (fadeTo - fade) * Math.min(1, dt * 16);
     nodes.forEach((n, i) => {
       const lean = Math.max(-13, Math.min(13, vel * 3.2));
       n.va += ((lean - n.a) * (95 + i * 7) - n.va * 6.5) * dt; n.a += n.va * dt;
@@ -230,19 +259,38 @@ function step(now) {
   }
   if (drag) vel *= Math.exp(-total * 9);
   const now2 = mod(Math.round(pos));
-  if (now2 !== shown) { shown = now2; label(); buzz(); }
+  if (now2 !== shown && fadeTo && Math.abs(vel) < 14) { shown = now2; label(); buzz(); }
   draw();
-  const moving = drag || Math.abs(target - pos) > .0005 || Math.abs(vel) > .002 || Math.abs(zt - zoom) > .0005 || nodes.some(n => Math.abs(n.a) > .02 || Math.abs(n.va) > .1);
+  const moving = drag || Math.abs(target - pos) > .0005 || Math.abs(vel) > .002 || Math.abs(zt - zoom) > .0005 || Math.abs(fadeTo - fade) > .004 || nodes.some(n => Math.abs(n.a) > .02 || Math.abs(n.va) > .1);
   if (moving) frame = requestAnimationFrame(step);
-  else { pos = target; zoom = zt; draw(); frame = 0; }
+  else { pos = target; zoom = zt; fade = fadeTo; draw(); frame = 0; }
 }
 let shown = 0;
 const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
 const move = by => { if (!busy) { target = Math.round(target) + by; wake(); } };
+
+/* Kategoriya almashganda eski kiyimlar yo'qoladi, yangilari ilgichda sirg'alib keladi */
+function hang() {
+  AR = cat.w / cat.h; hook = cat.hook / cat.h;
+  stage.style.setProperty("--hook", hook * 100 + "%");
+  list().forEach((p, i) => { nodes[i].el.firstChild.src = src(p); });
+}
+const ready = c => Promise.all([0, 1, N - 1].map(i => { const im = new Image(); im.src = `/ilgak/${c.id}-${c.colors[i]}.webp`; return im.decode().catch(() => {}); }));
+let turn = 0;
+async function setCat(c) {
+  if (busy || c === cat && fadeTo) return;
+  const me = ++turn;
+  cat = c; fadeTo = 0; tabs(); buzz(); wake();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  await Promise.all([wait(calm.matches ? 0 : 170), Promise.race([ready(c), wait(2500)])]);
+  if (me !== turn) return;
+  drag = null; target = 0; pos = calm.matches ? 0 : 1.6; vel = 0; shown = 0; size = "";
+  hang(); fadeTo = 1; colors(); label(); button(); measure();
+}
 const goTo = i => { let k = mod(i - target); if (k > N / 2) k -= N; move(k); };
 
 stage.addEventListener("pointerdown", e => {
-  if (e.target.closest("button") || busy || !e.isPrimary || e.button) return;
+  if (e.target.closest("button,.cats") || busy || !fadeTo || !e.isPrimary || e.button) return;
   drag = {id: e.pointerId, x: e.clientX, x0: e.clientX, p: pos, start: Math.round(target), time: e.timeStamp, far: 0};
   stage.setPointerCapture(e.pointerId); wake();
 });
@@ -277,7 +325,7 @@ addEventListener("keydown", e => {
 
 /* ---------- Matnlar ---------- */
 function label() {
-  const p = ITEMS[shown];
+  const p = list()[shown];
   $("title").textContent = full(p); $("price").textContent = money(p.price);
   [...$("colors").children].forEach((b, i) => b.setAttribute("aria-pressed", i === shown));
   [...$("dots").children].forEach((b, i) => b.classList.toggle("on", i === shown));
@@ -287,7 +335,7 @@ function button() {
   g.classList.remove("done");
   g.setAttribute("aria-disabled", view === "size" && !size);
   g.innerHTML = view !== "size" ? t.choose + I.r : size ? t.add + I.plus : t.pick;
-  $("hint").innerHTML = view === "size" ? t.fit : `<button data-by="-1" aria-label="${t.prev}">${I.l}</button>${t.swipe}<button data-by="1" aria-label="${t.next}">${I.r}</button>`;
+  $("hint").innerHTML = view === "size" ? cat.fit[lang] : `<button data-by="-1" aria-label="${t.prev}">${I.l}</button>${t.swipe}<button data-by="1" aria-label="${t.next}">${I.r}</button>`;
   [...$("sizes").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === size));
 }
 function count() {
@@ -295,17 +343,29 @@ function count() {
   $("count").textContent = n; $("count").classList.toggle("on", n > 0);
   $("bag").setAttribute("aria-label", `${t.bag}: ${n}`);
 }
+function tabs() {
+  if (!$("cats").children.length) $("cats").innerHTML = "<button></button>".repeat(CATS.length);
+  [...$("cats").children].forEach((b, i) => {
+    b.textContent = CATS[i][lang]; b.setAttribute("aria-pressed", CATS[i] === cat);
+    if (CATS[i] === cat) $("cats").scrollTo({left: b.offsetLeft - ($("cats").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth"});
+  });
+}
+function colors() {
+  $("colors").innerHTML = list().map((p, i) => `<button data-i="${i}"><i style="background-image:url(${src(p)});background-size:${cat.zoom}%;background-position:center ${cat.at}%"></i>${p[lang]}</button>`).join("");
+  $("sizes").innerHTML = cat.sizes.map(s => `<button>${s}</button>`).join("");
+  $("t-cloth").textContent = cat.cloth[lang]; $("t-range").textContent = cat.sizes[0] + "–" + cat.sizes.at(-1);
+}
 function texts() {
   t = TEXT[lang]; document.documentElement.lang = lang;
   $("lang").textContent = t.other; $("lang").setAttribute("aria-label", t.otherName);
   $("back").innerHTML = I.l + t.back;
-  $("t-drop").textContent = t.drop; $("t-series").textContent = t.series; $("t-cloth").textContent = t.cloth;
+  $("cats").setAttribute("aria-label", t.cats);
+  $("t-drop").textContent = t.drop; $("t-series").textContent = t.series;
   $("sizes").setAttribute("aria-label", t.size);
-  $("colors").innerHTML = ITEMS.map((p, i) => `<button data-i="${i}"><i style="background-image:url(${src(p)})"></i>${p[lang]}</button>`).join("");
+  tabs(); colors();
   $("dots").innerHTML = "<i></i>".repeat(N);
   label(); button(); count();
 }
-$("sizes").innerHTML = SIZES.map(s => `<button>${s}</button>`).join("");
 
 /* ---------- Ekranlar: telefonning "orqaga" tugmasi ham ishlaydi ---------- */
 function show(v) {
@@ -324,14 +384,16 @@ history.replaceState({v: ""}, "");
 $("back").onclick = back;
 $("bag").onclick = () => { if (!busy) open("bag"); };
 $("lang").onclick = () => { if (busy) return; lang = lang === "uz" ? "ru" : "uz"; save("lang", lang); texts(); measure(); };
+$("cats").onclick = e => { const i = [...$("cats").children].indexOf(e.target.closest("button")); if (i >= 0) setCat(CATS[i]); };
+$("cats").addEventListener("pointerover", e => { const i = [...$("cats").children].indexOf(e.target); if (i >= 0) ready(CATS[i]); });
 $("colors").onclick = e => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.i); };
 $("hint").onclick = e => { const b = e.target.closest("button"); if (b) move(+b.dataset.by); };
 $("sizes").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { size = b.textContent; buzz(); button(); } };
-$("go").onclick = () => { if (busy) return; if (view !== "size") open("size"); else if (size) add(); };
+$("go").onclick = () => { if (busy || !fadeTo) return; if (view !== "size") open("size"); else if (size) add(); };
 
 async function add() {
   busy = true;
-  const i = mod(target), p = ITEMS[i], s = size, g = $("go");
+  const i = mod(target), p = list()[i], s = size, g = $("go");
   pos = target = Math.round(target);
   g.textContent = t.adding;
   if (!calm.matches) {
@@ -364,7 +426,7 @@ const head = h => `<header><h2 id="dlg-h">${h}</h2><button data-x aria-label="${
 function sheet() {
   const me = {...load("me", {}), ...typed};
   $("sheet").innerHTML = head(t.bag) + (!cart.length ? `<p class="empty">${t.empty}</p><button class="go" data-x>${t.toShop}</button>` : `
-  <ul>${cart.map((c, i) => { const p = item(c.id); return `<li class="row"><img src="${src(p)}" alt="" width="726" height="978"><div><strong>${full(p)}</strong><span>${t.size} ${c.size}<br>${money(p.price * c.n)}</span></div><div class="qty"><button data-q="-1" data-n="${i}" aria-label="${t.less}">−</button><b>${c.n}</b><button data-q="1" data-n="${i}" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul>
+  <ul>${cart.map((c, i) => { const p = item(c.id); return `<li class="row"><img src="${src(p)}" alt=""><div><strong>${full(p)}</strong><span>${t.size} ${c.size}<br>${money(p.price * c.n)}</span></div><div class="qty"><button data-q="-1" data-n="${i}" aria-label="${t.less}">−</button><b>${c.n}</b><button data-q="1" data-n="${i}" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul>
   <p class="sum"><span>${t.total}</span><span>${money(total())}</span></p>
   <form id="form" novalidate>
     <label>${t.name}<input name="name" autocomplete="name" maxlength="60" value="${esc(me.name || "")}"></label>
@@ -410,6 +472,7 @@ function telegram() {
 wa() ? telegram() : $("tgsdk").addEventListener("load", telegram);
 
 if (!TEXT[lang]) lang = "uz";
+hang();
 texts();
 new ResizeObserver(measure).observe(stage);
 document.fonts?.ready.then(measure);

@@ -52,6 +52,11 @@ if (import.meta.env.VITE_DEMO) {
     P(5, 3, 'Kepka Sport', 'Кепка Sport', 89000, art('#f2f2f4', '#e5484d', cap), '', ''),
     P(6, 3, 'Soat Smart', 'Часы Smart', null, art('#f2f2f4', '#121212', watch), "Qadam, yurak urishi va uyqu nazorati. Faqat Koreyada.", 'Шаги, пульс и контроль сна. Только в Корее.', 79000),
   ]
+  // Top / Yangi / Chegirma belgilari namunasi
+  Object.assign(products[0], { is_top: true, old_price: 559000, old_price_kr: 58000 })
+  Object.assign(products[1], { is_top: true })
+  Object.assign(products[2], { is_new: true, old_price: 159000 })
+  Object.assign(products[5], { is_new: true })
   type Order = Record<string, unknown> & { id: number; status: string }
   const orders: Order[] = [
     {

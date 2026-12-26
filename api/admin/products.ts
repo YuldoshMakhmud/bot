@@ -11,6 +11,10 @@ type Body = {
   price_kr?: number | null
   image_url?: string | null
   in_stock?: boolean
+  is_top?: boolean
+  is_new?: boolean
+  old_price?: number | null
+  old_price_kr?: number | null
 }
 
 /** Bo'sh yoki noto'g'ri narx = shu davlatda sotilmaydi. */
@@ -31,7 +35,14 @@ function clean(b: Body) {
     price_kr: optPrice(b.price_kr),
     image_url: str(b.image_url, 1000) || null,
     in_stock: b.in_stock !== false,
+    is_top: b.is_top === true,
+    is_new: b.is_new === true,
+    old_price: optPrice(b.old_price),
+    old_price_kr: optPrice(b.old_price_kr),
   }
+  // Eski narx hozirgidan katta bo'lsagina chegirma hisoblanadi
+  if (row.old_price !== null && (row.price === null || row.old_price <= row.price)) row.old_price = null
+  if (row.old_price_kr !== null && (row.price_kr === null || row.old_price_kr <= row.price_kr)) row.old_price_kr = null
   // Kamida bitta davlatda narx bo'lishi kerak
   if (!row.name_uz || !row.name_ru || (row.price === null && row.price_kr === null)) throw new HttpError(400, 'invalid_product')
   return row

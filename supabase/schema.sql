@@ -84,3 +84,10 @@ create table if not exists shop_banners (
   created_at timestamptz not null default now()
 );
 alter table shop_banners enable row level security;
+
+-- Top / Yangi belgilari va chegirma (eski narx hozirgidan katta bo'lsa chegirma ko'rinadi)
+alter table shop_products
+  add column if not exists is_top boolean not null default false,
+  add column if not exists is_new boolean not null default false,
+  add column if not exists old_price bigint,
+  add column if not exists old_price_kr bigint;

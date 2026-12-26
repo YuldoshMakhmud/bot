@@ -24,6 +24,8 @@ type Store = {
   setCountry: (c: Country) => void
   /** Mahsulotning tanlangan davlatdagi narxi (null = sotilmaydi) */
   priceOf: (p: Product) => number | null
+  /** Chegirma bo'lsa eski narx, aks holda null */
+  oldPriceOf: (p: Product) => number | null
   /** Narxni tanlangan davlat valyutasida yozadi */
   money: (n: number) => string
   /** Tanlangan davlatda sotiladigan mahsulotlar */
@@ -91,6 +93,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(() => {
     const priceOf = (p: Product) => (country === 'kr' ? p.price_kr : p.price)
+    const oldPriceOf = (p: Product) => {
+      const now = priceOf(p)
+      const old = (country === 'kr' ? p.old_price_kr : p.old_price) ?? null
+      return now !== null && old !== null && old > now ? old : null
+    }
     const available = products.filter((p) => priceOf(p) !== null)
     // Savatda faqat tanlangan davlatda sotiladigan mahsulotlar hisoblanadi.
     const known = new Set(available.map((p) => p.id))
@@ -104,6 +111,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setCountryState(c)
       },
       priceOf,
+      oldPriceOf,
       money: (n) => formatPrice(n, lang, country),
       available,
       lang,

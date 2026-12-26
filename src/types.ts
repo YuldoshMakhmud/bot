@@ -24,6 +24,10 @@ export type Product = {
   price_kr: number | null // Koreya, won
   image_url: string | null
   in_stock: boolean
+  is_top?: boolean // 🔥 Top
+  is_new?: boolean // 🆕 Yangi
+  old_price?: number | null // chegirmadan oldingi narx (so'm)
+  old_price_kr?: number | null // chegirmadan oldingi narx (won)
 }
 
 export type OrderStatus = 'new' | 'confirmed' | 'delivering' | 'done' | 'cancelled'

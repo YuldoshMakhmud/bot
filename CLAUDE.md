@@ -5,7 +5,7 @@ Sayt (Vercel, production): https://bot-orpin-nine.vercel.app (Vercel GitHub repo
 Telegram'dagi onlayn do'kon: katalog, qidiruv, savat, buyurtma (adminga bot orqali xabar),
 profil (buyurtmalar tarixi), o'zbek/rus tili. Tepada davlat tanlash (O'zbekiston `price` so'm / Koreya `price_kr` won):
 narx null bo'lsa mahsulot o'sha davlatda ko'rinmaydi; to'lov kartalari `shop_settings` da `payment_uz` / `payment_kr`. Checkout'da tanlangan davlat to'lov kartasi (admin paneldagi "To'lov" bo'limidan
-o'zgaradi) va to'lov cheki yuklash (yopiq `shop-receipts` bucket, adminga botda rasm bo'lib keladi). Bosh sahifa bannerlari `shop_banners` (admin "Bannerlar" bo'limi, davlat va kategoriya bo'yicha). Admin panel do'kondan alohida: `/admin` sahifasi,
+o'zgaradi) va to'lov cheki yuklash (yopiq `shop-receipts` bucket, adminga botda rasm bo'lib keladi). Mahsulot belgilari: `is_top`, `is_new`, chegirma `old_price` / `old_price_kr` (hozirgi narxdan katta bo'lsa -% ko'rinadi); bosh sahifada Top/Yangi/Chegirma javonlari, filtr va saralash. Bosh sahifa bannerlari `shop_banners` (admin "Bannerlar" bo'limi, davlat va kategoriya bo'yicha). Admin panel do'kondan alohida: `/admin` sahifasi,
 botdagi `/admin` buyrug'i orqali faqat `ADMIN_IDS` ga ochiladi. Bot webhook: `api/bot.ts`, bir martalik sozlash: `/api/setup`.
 
 Mijozlarga ko'rsatiladigan landing page: `/sohalar` (`public/sohalar.html`, rasmlar `public/sohalar/`), do'kondan mustaqil, bitta HTML fayl.

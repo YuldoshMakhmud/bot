@@ -10,6 +10,7 @@ import type { Product } from '../types.ts'
 const EMPTY: Partial<Product> = {
   name_uz: '', name_ru: '', description_uz: '', description_ru: '',
   price: null, price_kr: null, image_url: null, in_stock: true, category_id: null,
+  is_top: false, is_new: true, old_price: null, old_price_kr: null,
 }
 
 export default function ProductForm({ product, onSaved }: { product?: Product; onSaved: () => void }) {
@@ -84,6 +85,11 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
           <label>🇰🇷 {t.priceKr}<input type="number" inputMode="numeric" min={0} value={p.price_kr ?? ''} onChange={(e) => set('price_kr', priceInput(e.target.value))} /></label>
           <span className={hasPrice ? 'muted small' : 'small warn'}>{hasPrice ? t.priceHint : t.needPrice}</span>
         </div>
+        <div className="price-pair">
+          <label>🇺🇿 {t.oldPriceUz}<input type="number" inputMode="numeric" min={0} value={p.old_price ?? ''} onChange={(e) => set('old_price', priceInput(e.target.value))} /></label>
+          <label>🇰🇷 {t.oldPriceKr}<input type="number" inputMode="numeric" min={0} value={p.old_price_kr ?? ''} onChange={(e) => set('old_price_kr', priceInput(e.target.value))} /></label>
+          <span className="muted small">{t.oldPriceHint}</span>
+        </div>
         <label>{t.category}
           <select value={p.category_id ?? ''} onChange={(e) => set('category_id', e.target.value ? Number(e.target.value) : null)}>
             <option value="">{t.noCategory}</option>
@@ -92,6 +98,14 @@ export default function ProductForm({ product, onSaved }: { product?: Product; o
         </label>
         <label>{t.descUz}<textarea rows={3} value={p.description_uz} onChange={(e) => set('description_uz', e.target.value)} /></label>
         <label>{t.descRu}<textarea rows={3} value={p.description_ru} onChange={(e) => set('description_ru', e.target.value)} /></label>
+        <label className="switch-row">
+          <span>{t.markTop}</span>
+          <input type="checkbox" checked={!!p.is_top} onChange={(e) => set('is_top', e.target.checked)} />
+        </label>
+        <label className="switch-row">
+          <span>{t.markNew}</span>
+          <input type="checkbox" checked={!!p.is_new} onChange={(e) => set('is_new', e.target.checked)} />
+        </label>
         <label className="switch-row">
           <span>{t.inStock}</span>
           <input type="checkbox" checked={p.in_stock} onChange={(e) => set('in_stock', e.target.checked)} />

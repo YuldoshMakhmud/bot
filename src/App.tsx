@@ -8,6 +8,7 @@ import Checkout from './pages/Checkout.tsx'
 import ProductForm from './pages/ProductForm.tsx'
 import ProductPage from './pages/ProductPage.tsx'
 import Profile from './pages/Profile.tsx'
+import { isIlgak } from './api.ts'
 import { StoreProvider, useStore } from './store.tsx'
 import { haptic, tg } from './telegram.ts'
 
@@ -20,7 +21,7 @@ export default function App() {
 }
 
 // Admin panel alohida manzilda: /admin (demo'da #admin)
-const adminPage = location.pathname.startsWith('/admin') || location.hash === '#admin'
+const adminPage = location.pathname.startsWith('/admin') || isIlgak || location.hash === '#admin'
 
 function Shell() {
   const { t, cartCount } = useStore()

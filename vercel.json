@@ -16,6 +16,10 @@
       "destination": "/infini-beauty.html"
     },
     {
+      "source": "/ilgak",
+      "destination": "/ilgak.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, resizeImage } from '../api.ts'
+import { api, isIlgak, resizeImage } from '../api.ts'
 import { Empty, ErrorBox, Loader, StatusBadge, Thumb } from '../components.tsx'
 import { IconTrash } from '../icons.tsx'
 import { FLAGS, formatPrice, pick } from '../i18n.ts'
@@ -18,7 +18,7 @@ export default function Admin() {
 
   return (
     <div className="page">
-      <h1 className="admin-title">{t.adminPanel}</h1>
+      <h1 className="admin-title">{t.adminPanel}{isIlgak && ' · ILGAK/06'}</h1>
       <div className="segmented wide">
         {(['orders', 'products', 'categories', 'banners', 'payment'] as Section[]).map((s) => (
           <button key={s} className={section === s ? 'active' : ''} onClick={() => setSection(s)}>{t[s]}</button>
@@ -73,7 +73,7 @@ function OrdersAdmin() {
             <div className="row-between"><b>{FLAGS[o.country ?? 'uz']} #{o.id}</b><StatusBadge status={o.status} /></div>
             <div className="muted small">{new Date(o.created_at).toLocaleString(lang === 'ru' ? 'ru-RU' : 'uz-UZ')}</div>
             <div className="order-items">
-              {o.items.map((i) => <div key={i.id}>{pick(i, 'name', lang)} × {i.qty} — {formatPrice(i.price * i.qty, lang, o.country)}</div>)}
+              {o.items.map((i, n) => <div key={n}>{pick(i, 'name', lang)} × {i.qty} — {formatPrice(i.price * i.qty, lang, o.country)}</div>)}
             </div>
             <div className="row-between"><span>{t.total}</span><b>{formatPrice(o.total, lang, o.country)}</b></div>
             <div className="contact">

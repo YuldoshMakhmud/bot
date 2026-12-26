@@ -1,7 +1,11 @@
 import { tg } from './telegram.ts'
 import type { Banner, Category, Country, Order, OrderStatus, PaymentSettings, Product } from './types.ts'
 
+/** Kiyim do'koni admini (/ilgak/admin) o'z jadvallari bilan ishlaydi, qolgan hamma joy asosiy do'kon. */
+export const isIlgak = location.pathname.startsWith('/ilgak/admin')
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (isIlgak) path += (path.includes('?') ? '&' : '?') + 'shop=ilgak'
   const res = await fetch(path, {
     ...init,
     headers: {
@@ -54,8 +58,8 @@ export const api = {
   },
 }
 
-/** Rasmni 1200px gacha kichraytirib, JPEG data URL qiladi. */
-export function resizeImage(file: File, max = 1200): Promise<string> {
+/** Rasmni 1200px gacha kichraytirib, JPEG data URL qiladi. alpha: shaffof fon saqlanadi (WebP yoki PNG). */
+export function resizeImage(file: File, max = 1200, alpha = false): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onload = () => {
@@ -65,7 +69,7 @@ export function resizeImage(file: File, max = 1200): Promise<string> {
       canvas.height = Math.round(img.height * k)
       canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
       URL.revokeObjectURL(img.src)
-      resolve(canvas.toDataURL('image/jpeg', 0.85))
+      resolve(canvas.toDataURL(alpha ? 'image/webp' : 'image/jpeg', 0.85))
     }
     img.onerror = reject
     img.src = URL.createObjectURL(file)

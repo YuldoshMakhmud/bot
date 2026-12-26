@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>G'ildirak velosipedlari</title>
+<meta name="claude:search" content="Velosiped ishlab chiqaruvchi do'konining namuna sahifasi. Yorug' xonada olti xil velosiped ilgichda osilib turadi: surib tanlanadi, rangi almashtiriladi, yaqindan aylantirib ko'riladi, bo'yga qarab rama o'lchami topiladi. 3D bicycle shop, showroom, configurator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Olti xil velosiped bitta xonada. Suring, rangini tanlang, aylantirib ko'ring.">
+<meta property="og:title" content="G'ildirak velosipedlari">
+<meta property="og:description" content="Olti xil velosiped bitta xonada. Suring, rangini tanlang, aylantirib ko'ring.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/velosiped/muqova.jpg">
+<meta name="theme-color" content="#dcd8d0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%23d8391f' stroke-width='5'/><circle cx='16' cy='16' r='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<link rel="modulepreload" href="velosiped/three.js">
+<style>
+:root{color-scheme:light;--ink:#1d2a22;--soft:#525b50;--hot:#c9341b;--stone:#e6e0d7;--line:#1d2a2230;--pad:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--stone);color:var(--ink);font:16px/1.4 "Golos Text",system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#photo{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;pointer-events:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .5s;user-select:none;-webkit-user-select:none}
+#stage.on{opacity:1}#stage:active{cursor:grabbing}
+#fade{position:absolute;inset:auto 0 0;height:calc(var(--panel,250px) + 70px);background:linear-gradient(#e6e0d700,#e6e0d7e8 34%,#e6e0d7);pointer-events:none}
+
+#veil{position:absolute;inset:auto 0 0;height:calc(var(--panel,250px) + 14px);background:linear-gradient(#e6e0d700,#e6e0d7d9 26px,#e6e0d7f2);pointer-events:none}
+header{position:absolute;z-index:3;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 0}
+.bar{display:flex;align-items:center;height:48px}
+.logo{font:700 19px/1 Unbounded,sans-serif;letter-spacing:-.03em;display:flex;align-items:center}
+.logo svg{width:23px;height:23px;margin-right:8px;stroke:var(--hot);stroke-width:4.4}
+.bar button{height:44px;min-width:44px;display:grid;place-items:center;font-weight:600}
+.bar .lang{margin-left:auto}
+#bag{position:relative;margin-right:-10px}
+#bag b{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--hot);color:#fff;font-size:12px;line-height:19px}
+#kinds{display:flex;gap:4px;margin:2px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 12px);overflow-x:auto;scrollbar-width:none;transition:opacity .25s,visibility .25s}
+#kinds::-webkit-scrollbar{display:none}
+#kinds button{flex:none;height:44px;padding:0 12px;border-radius:22px;color:#3c463c;font-weight:500}
+#kinds [aria-pressed=true]{color:var(--ink);font-weight:600;background:#ffffffa6}
+#back{display:none;align-items:center;gap:6px}
+.near #back{display:flex}.near .logo{display:none}
+.near #kinds{opacity:0;visibility:hidden}
+
+#panel{position:absolute;z-index:3;inset:auto 0 0;padding:0 var(--pad) calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+#panel>*{pointer-events:auto}
+.title{display:flex;justify-content:space-between;align-items:end;gap:16px;pointer-events:none}
+h1{font:700 33px/1 Unbounded,sans-serif;letter-spacing:-.045em}
+.price{font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#line{color:var(--soft);margin-top:7px}
+#colors{display:flex;align-items:center;gap:2px;margin:8px 0 12px -7px}
+#colors button{width:46px;height:46px;display:grid;place-items:center}
+#colors i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #0000001f,inset 5px 6px 8px #ffffff52;transition:transform .2s}
+#colors [aria-pressed=true] i{outline:2.5px solid var(--ink);outline-offset:3px;transform:scale(.88)}
+#colors span{margin-left:8px;white-space:nowrap;color:var(--soft)}
+.go{width:100%;min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;padding:0 20px;transition:background .2s,transform .12s}
+.go:active{transform:scale(.985)}.go.done{background:#2c6a47}
+.arrow{position:absolute;z-index:3;top:46%;width:52px;height:52px;border-radius:50%;background:#ffffffb8;place-items:center;display:none}
+.arrow:first-of-type{left:24px}.arrow:last-of-type{right:24px}
+#more{display:none}
+.near #more{display:block}.near #line{display:none}.near #colors{margin-block:4px 6px}
+#spec{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;padding:10px 0;border-block:1px solid var(--line)}
+#spec dt{font-size:13px;color:var(--soft)}#spec dd{font-weight:600;white-space:nowrap}
+.fit{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.fit b{font-weight:600}.fit output{font:700 17px Unbounded,sans-serif}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),#1d2a2233 0)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),#1d2a2233 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:7px solid var(--hot)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--hot)}
+#hint{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--panel) + 4px);font-size:14px;color:#3c463c;display:flex;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#hint.off{opacity:0}#hint svg{width:20px;height:20px}
+#wait{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);width:180px;text-align:center;color:#2c372e;font-weight:500}
+#wait i{display:block;height:4px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,var(--hot) var(--p,8%),#ffffff90 0)}
+
+dialog{border:0;padding:20px var(--pad) calc(20px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;border-radius:22px 22px 0 0;background:#f6f3ee;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#1d2a2270}
+dialog header{position:static;padding:0;display:flex;justify-content:space-between;align-items:center}
+h2{font:700 24px/1.1 Unbounded,sans-serif;letter-spacing:-.04em}
+dialog header button{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+dialog li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);list-style:none}
+dialog li i{width:14px;height:44px;border-radius:7px;box-shadow:inset 0 0 0 1px #0000001f}
+dialog li b{display:block;font-weight:600}dialog li span{font-size:15px;color:var(--soft)}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:22px}.qty b{min-width:20px;text-align:center}
+.sum{display:flex;justify-content:space-between;font-weight:600;font-size:19px;padding:16px 0}
+.note{color:var(--soft);font-size:14px;text-align:center;margin-top:12px}.empty{color:var(--soft);padding:16px 0 22px}
+@media(max-width:374px){:root{--pad:16px}h1{font-size:28px}.price{font-size:16px}#spec dd{font-size:15px}#colors span{display:none}}
+@media(max-height:700px){#line{display:none}#colors{margin-block:4px 6px}.go{min-height:50px}}
+@media(min-width:821px){
+  :root{--pad:40px}#fade{height:38%}#veil{height:19%}
+  header{display:flex;align-items:center;gap:30px;padding-top:18px}.bar{display:contents}#kinds{margin:0;padding:0;order:1}.bar .lang{order:2}#bag{order:3}
+  #panel{padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(260px,320px);align-items:end;gap:14px 40px}
+  .title{display:block}h1{font-size:52px}.price{font-size:22px;margin-top:10px}#line{margin:0;grid-row:2;grid-column:1}#colors{margin:0}.near #colors{margin:0}
+  #more{grid-column:1/-1;grid-row:2}.near #more{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}#spec{border:0}.fit{margin:0}
+  #kinds button,#hint{color:var(--ink)}
+  .arrow{display:grid}.near .arrow{display:none}#hint{bottom:auto;left:auto;right:180px;top:30px;transform:none}
+  dialog{margin:auto;border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <img id="photo" src="velosiped/xona.webp" alt="" draggable="false">
+  <div id="fade"></div>
+  <canvas id="stage" tabindex="0" role="img"></canvas>
+  <div id="veil"></div>
+  <div id="wait"><span></span><i></i></div>
+  <header>
+    <div class="bar"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/></svg>G'ildirak</div><button id="back"></button>
+      <button class="lang" id="lang"></button><button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b hidden></b></button></div>
+    <nav id="kinds"></nav>
+  </header>
+  <div id="hint"></div>
+  <div id="arrows"><button class="arrow" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <section id="panel">
+    <div class="title" aria-live="polite"><h1 id="name"></h1><p class="price" id="price"></p></div>
+    <p id="line"></p>
+    <div id="colors" role="group"></div>
+    <div id="more"><dl id="spec"></dl><div><div class="fit"><label for="tall"><span id="tl"></span> <b id="cm"></b></label><output for="tall" id="size"></output></div><input type="range" id="tall"></div></div>
+    <button class="go" id="go"></button>
+  </section>
+</div>
+<dialog id="cart" aria-labelledby="ch"></dialog>
+
+<script type="module">
+/* Velosiped do'koni namunasi. Modellar, ranglar va narxlar shu ro'yxatda: narx va xususiyatlar namunaviy. */
+const BRAND = "G'ILDIRAK";
+const C = {tomat: ["#c92a14", "Pomidor qizil", "Томатный"], kobalt: ["#1b3fb4", "Kobalt", "Кобальт"], sariq: ["#eda413", "Zarg'aldoq", "Шафран"], sut: ["#ece4d2", "Sutrang", "Молочный"], qora: ["#1a1c1e", "Qora", "Чёрный"], zumrad: ["#0c4f3c", "Zumrad", "Изумруд"], pushti: ["#e58a98", "Pushti", "Розовый"], osmon: ["#7fb2cf", "Osmonrang", "Небесный"]};
+/* tall: bo'y oralig'i (sm), sizes: [shu bo'ygacha, rama o'lchami] */
+const LIST = [
+  {shape: "shahar", name: ["Shahar", "Город"], line: ["Savatli, past ramali, minib-tushish oson", "С корзиной и низкой рамой, легко садиться"], price: 3900000, colors: ["tomat", "sut", "zumrad", "osmon", "pushti"], kg: 14.8, gear: 1, wheel: 28, tall: [150, 190, 168], sizes: [[163, "S"], [176, "M"], [190, "L"]]},
+  {shape: "shosse", name: ["Shosse", "Шоссе"], line: ["Yengil rama, uzoq va tez yurish uchun", "Лёгкая рама для скорости и дальних дорог"], price: 8400000, colors: ["kobalt", "tomat", "sut", "qora"], kg: 8.9, gear: 22, wheel: 28, tall: [160, 198, 176], sizes: [[168, "52"], [177, "54"], [186, "56"], [198, "58"]]},
+  {shape: "tog", name: ["Tog'", "Горный"], line: ["Amortizatorli vilka va keng shinalar", "Амортизационная вилка и широкие шины"], price: 6200000, colors: ["zumrad", "sariq", "qora", "kobalt"], kg: 13.4, gear: 12, wheel: 29, tall: [155, 198, 174], sizes: [[167, "S"], [177, "M"], [187, "L"], [198, "XL"]]},
+  {shape: "bola", name: ["Bola", "Детский"], line: ["5 yoshdan 8 yoshgacha, past va yengil", "Для детей от 5 до 8 лет, низкий и лёгкий"], price: 1950000, colors: ["sariq", "pushti", "osmon", "tomat"], kg: 7.6, gear: 1, wheel: 16, tall: [104, 130, 116], sizes: [[130, "16″"]]},
+  {shape: "yigma", name: ["Yig'ma", "Складной"], line: ["Yarmidan buklanadi, mashina yukxonasiga sig'adi", "Складывается пополам и входит в багажник"], price: 4700000, colors: ["osmon", "sut", "tomat", "qora"], kg: 11.9, gear: 7, wheel: 20, tall: [145, 190, 170], sizes: [[190, "Bir xil"]]},
+  {shape: "tok", name: ["Tok", "Электро"], line: ["Orqa g'ildirak motori, bir quvvatda 70 km", "Мотор в заднем колесе, 70 км на заряде"], price: 12900000, colors: ["sut", "qora", "zumrad", "tomat"], kg: 21.5, gear: 8, wheel: 28, tall: [155, 195, 175], sizes: [[168, "S"], [180, "M"], [195, "L"]]},
+].map(p => ({...p, c: 0, cm: p.tall[2], colors: p.colors.map(k => ({hex: C[k][0], label: C[k].slice(1)}))}));
+const TEXT = [
+  {sum: "so'm", see: "Yaqindan ko'rish", add: "Savatga qo'shish", added: "Savatga qo'shildi", back: "Xonaga qaytish", drag: "Velosipedlarni suring", turn: "Aylantirib ko'ring", kg: "Og'irlik", gear: "Tezlik", wheel: "G'ildirak", rng: "Bo'y", tall: "Bo'yingiz", frame: "Rama", bag: "Savat", empty: "Savat hozircha bo'sh. Xonadan velosiped tanlang.", total: "Jami", order: "Buyurtma berish", sample: "Bu namuna sahifa: narxlar taxminiy, buyurtma hech qayerga yuborilmaydi.", close: "Yopish", less: "Kamaytirish", more: "Ko'paytirish", prev: "Oldingi", next: "Keyingi", wait: "Xona tayyorlanmoqda", cm: "sm", kgu: "kg", other: "RU", one: "Bitta o'lcham", fail: "Qurilmangiz 3D ko'rinishni ocholmadi. Model va ranglarni pastdan tanlashingiz mumkin."},
+  {sum: "сум", see: "Рассмотреть ближе", add: "В корзину", added: "Добавлено в корзину", back: "В комнату", drag: "Листайте велосипеды", turn: "Покрутите велосипед", kg: "Вес", gear: "Скорости", wheel: "Колёса", rng: "Рост", tall: "Ваш рост", frame: "Рама", bag: "Корзина", empty: "В корзине пусто. Выберите велосипед в комнате.", total: "Итого", order: "Оформить заказ", sample: "Это образец: цены примерные, заказ никуда не отправляется.", close: "Закрыть", less: "Меньше", more: "Больше", prev: "Предыдущий", next: "Следующий", wait: "Готовим комнату", cm: "см", kgu: "кг", other: "UZ", one: "Единый размер", fail: "Устройство не смогло открыть 3D. Модель и цвет можно выбрать ниже."},
+];
+const $ = id => document.getElementById(id);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("velo-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("velo-" + k, JSON.stringify(v)); } catch {} };
+let L = load("lang", (navigator.language || "").startsWith("ru") ? 1 : 0) ? 1 : 0, now = 0, near = false, stage = null, timer = 0, moved = false;
+let cart = load("cart", []); cart = Array.isArray(cart) ? cart.filter(x => LIST[x?.i]?.colors[x.c] && LIST[x.i].sizes.some(s => s[1] === x.s) && x.n > 0) : [];
+const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + TEXT[L].sum;
+const sizeOf = p => p.sizes.find(s => p.cm <= s[0])[1];
+
+function text() {
+  const t = TEXT[L]; document.documentElement.lang = L ? "ru" : "uz";
+  $("lang").textContent = t.other; $("lang").setAttribute("aria-label", L ? "O'zbek tili" : "Русский язык"); $("bag").setAttribute("aria-label", t.bag);
+  $("back").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${t.back}`;
+  $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next); $("tl").textContent = t.tall; document.querySelector("#wait span").textContent = t.wait;
+  $("kinds").innerHTML = LIST.map((p, i) => `<button data-i="${i}">${p.name[L]}</button>`).join(""); show();
+}
+function show() {
+  const p = LIST[now], t = TEXT[L];
+  $("name").textContent = p.name[L]; $("price").textContent = money(p.price); $("line").textContent = p.line[L];
+  $("stage").setAttribute("aria-label", `${p.name[L]}, ${p.colors[p.c].label[L]}`);
+  $("colors").innerHTML = p.colors.map((c, i) => `<button data-c="${i}" aria-pressed="${i === p.c}" aria-label="${c.label[L]}"><i style="background:${c.hex}"></i></button>`).join("") + `<span>${p.colors[p.c].label[L]}</span>`;
+  $("spec").innerHTML = [[t.kg, p.kg + " " + t.kgu], [t.gear, p.gear], [t.wheel, p.wheel + "″"], [t.rng, `${p.tall[0]}–${p.tall[1]}`]].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+  const r = $("tall"); r.min = p.tall[0]; r.max = p.tall[1]; r.value = p.cm; fit();
+  for (const b of $("kinds").children) { const on = +b.dataset.i === now; b.setAttribute("aria-pressed", on); if (on) $("kinds").scrollTo({left: b.offsetLeft - ($("kinds").clientWidth - b.offsetWidth) / 2, behavior: "smooth"}); }
+  if (!$("go").classList.contains("done")) $("go").textContent = near ? t.add : t.see;
+  $("hint").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>${near ? t.turn : t.drag}`;
+  const n = cart.reduce((s, x) => s + x.n, 0), b = $("bag").querySelector("b"); b.textContent = n; b.hidden = !n;
+}
+function fit() { const p = LIST[now], r = $("tall"); $("cm").textContent = `${p.cm} ${TEXT[L].cm}`; $("size").textContent = p.sizes.length > 1 || p.shape === "bola" ? `${TEXT[L].frame} ${sizeOf(p)}` : TEXT[L].one; r.style.setProperty("--p", (p.cm - p.tall[0]) / (p.tall[1] - p.tall[0]) * 100 + "%"); }
+function place() { const h = $("panel").offsetHeight; $("app").style.setProperty("--panel", h + "px"); stage?.size(h, $("kinds").getBoundingClientRect().bottom); }
+function closer(on) {
+  if (near === on) return; near = on; $("app").classList.toggle("near", on); calm(); show(); place(); stage?.detail(on);
+  $("hint").classList.remove("off"); moved = false;
+  if (on && stage) setTimeout(() => near && !moved && stage.turn(-.5), 450);
+}
+function calm() { clearTimeout(timer); $("go").classList.remove("done"); }
+function pick(i) { if (stage) stage.go(i); else { now = i; show(); } }
+function bagSheet() {
+  const t = TEXT[L], sum = cart.reduce((s, x) => s + LIST[x.i].price * x.n, 0);
+  $("cart").innerHTML = `<header><h2 id="ch">${t.bag}</h2><button data-x aria-label="${t.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>` + (cart.length ? `<ul>${cart.map((x, k) => { const p = LIST[x.i], c = p.colors[x.c]; return `<li><i style="background:${c.hex}"></i><div><b>${p.name[L]}</b><span>${c.label[L]}, ${x.s === "Bir xil" ? t.one.toLowerCase() : t.frame.toLowerCase() + " " + x.s}<br>${money(p.price * x.n)}</span></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="${t.less}">−</button><b>${x.n}</b><button data-k="${k}" data-d="1" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul><p class="sum"><span>${t.total}</span><span>${money(sum)}</span></p><button class="go" data-order>${t.order}</button><p class="note" role="status" hidden>${t.sample}</p>` : `<p class="empty">${t.empty}</p><button class="go" data-x>${t.back}</button>`);
+}
+$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); };
+$("colors").onclick = e => { const b = e.target.closest("button"); if (!b) return; LIST[now].c = +b.dataset.c; calm(); show(); $("colors").children[b.dataset.c].focus({preventScroll: true}); stage?.paint(now); };
+$("tall").oninput = e => { LIST[now].cm = +e.target.value; calm(); $("go").textContent = TEXT[L].add; fit(); };
+$("go").onclick = () => {
+  if (!near) return closer(true);
+  const p = LIST[now], s = sizeOf(p), x = cart.find(x => x.i === now && x.c === p.c && x.s === s);
+  if (x) x.n++; else cart.push({i: now, c: p.c, s, n: 1}); save("cart", cart);
+  try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success"); } catch {}
+  calm(); $("go").classList.add("done"); $("go").textContent = TEXT[L].added; show(); timer = setTimeout(() => { calm(); show(); }, 1500);
+};
+$("back").onclick = () => closer(false);
+$("lang").onclick = () => { L = 1 - L; save("lang", L); calm(); text(); place(); };
+$("bag").onclick = () => { bagSheet(); $("cart").showModal(); };
+$("cart").onclick = e => { if (e.target === $("cart") || e.target.closest("[data-x]")) return $("cart").close(); if (e.target.closest("[data-order]")) return $("cart").querySelector(".note").hidden = false;
+  const b = e.target.closest("[data-k]"); if (b) { const x = cart[b.dataset.k]; x.n += +b.dataset.d; if (x.n < 1) cart.splice(b.dataset.k, 1); save("cart", cart); bagSheet(); show(); } };
+$("prev").onclick = () => stage ? stage.step(-1) : pick((now + LIST.length - 1) % LIST.length); $("next").onclick = () => stage ? stage.step(1) : pick((now + 1) % LIST.length);
+addEventListener("keydown", e => { if ($("cart").open || e.target.matches("input")) return; if (e.key === "ArrowLeft" && !near) $("prev").click(); if (e.key === "ArrowRight" && !near) $("next").click(); if (e.key === "Escape") closer(false); });
+$("stage").addEventListener("pointermove", e => { if (e.buttons && !moved) { moved = true; $("hint").classList.add("off"); } });
+addEventListener("resize", place);
+text(); place();
+const bar = p => document.querySelector("#wait i").style.setProperty("--p", p + "%");
+try {
+  bar(20);
+  const {room} = await import("./velosiped/sahna.js"); bar(45);
+  await Promise.race([Promise.all([document.fonts.load("700 40px Unbounded"), document.fonts.load("500 16px 'Golos Text'")]).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+  const s = await room({canvas: $("stage"), photo: $("photo"), list: LIST, brand: BRAND, still: matchMedia("(prefers-reduced-motion:reduce)").matches,
+    onIndex: i => { now = i; calm(); try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch {} show(); if (near) place(); }, onTap: () => { if (!near) closer(true); }});
+  for (let i = 0; i < LIST.length; i++) { await s.add(i); bar(45 + (i + 1) * 9); await new Promise(r => setTimeout(r)); }
+  stage = s; if (now) s.start = now; place(); $("wait").hidden = true; $("stage").classList.add("on"); if (near) s.detail(true);
+} catch (e) { console.error(e); document.querySelector("#wait span").textContent = TEXT[L].fail; document.querySelector("#wait i").hidden = true; $("photo").style.cssText = "width:100%;height:100%;object-fit:cover"; }
+document.documentElement.dataset.ready = 1;
+const tg = document.createElement("script"); tg.src = "https://telegram.org/js/telegram-web-app.js"; tg.async = true;
+tg.onload = () => { try { const w = window.Telegram.WebApp; w.ready(); w.expand(); w.disableVerticalSwipes?.(); w.setHeaderColor?.("#dcd8d0"); } catch {} }; document.head.append(tg);
+</script>
+</body>
+</html>

@@ -22,6 +22,10 @@ Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),
 chunki Vercel Hobby'da 12 ta funksiya chegarasi to'lgan: yangi `api/` fayli qo'shmang. Tovar = kategoriya + rang, o'lchamlar `sizes` da.
 
+Velosiped do'koni namunasi (faqat UI): `/velosiped` (`public/velosiped.html`, fayllari `public/velosiped/`), o'zbek/rus tili, bazadan mustaqil, buyurtma yuborilmaydi.
+Xona rasm (`xona.webp`), 6 ta velosiped esa kod bilan chizilgan 3D (`velosiped.js` modellar, `sahna.js` xona va surish). Model, rang, narxlar html dagi `LIST` da (namunaviy).
+`three.js` three 0.188 ning kerakli qismi, qo'lda tahrirlanmaydi.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

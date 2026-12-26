@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Kakaoxona shokoladlari</title>
+<meta name="claude:search" content="Shokolad do'konining namuna sahifasi. Pushti xonada shokolad hovuzi ustida yetti xil shokolad suzib yuradi: surib tanlanadi, ustidan boshqa shokolad quyiladi, ikkiga bo'lib ichi ko'riladi, qutiga solinadi. 3D chocolate shop, showroom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Yetti xil shokolad bitta shirin xonada. Suring, ustidan shokolad quying, ichini ko'ring.">
+<meta property="og:title" content="Kakaoxona shokoladlari">
+<meta property="og:description" content="Yetti xil shokolad bitta shirin xonada. Suring, ustidan shokolad quying, ichini ko'ring.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/shokolad/muqova.jpg">
+<meta name="theme-color" content="#d9c5b4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 4h26v13c0 3-4 3-4 0 0-2-4-2-4 1v7c0 4-5 4-5 0v-6c0-3-4-3-4 0 0 3-4 3-4 0v-3c0-3-5-2-5 0z' fill='%23512413'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600&display=swap">
+<link rel="modulepreload" href="shokolad/three.js">
+<style>
+:root{color-scheme:light;--choc:#2a120a;--deep:#1f0c06;--cream:#fff0e2;--milk:#e9cdb9;--pink:#ffb3b5;--berry:#a81c3a;--line:#fff0e22e;--pad:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--deep);color:var(--choc);font:16px/1.4 Onest,system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header :focus-visible,dialog :focus-visible{outline-color:var(--berry)}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .6s;user-select:none;-webkit-user-select:none}
+#stage.on{opacity:1}#stage:active{cursor:grabbing}
+#veil{position:absolute;inset:auto 0 0;height:calc(var(--panel,250px) + 46px);background:linear-gradient(#1f0c0600,#1f0c06b8 70px,#1f0c06f0);pointer-events:none}
+header{position:absolute;z-index:3;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 0}
+.bar{display:flex;align-items:center;height:48px}
+.logo{font:400 21px/1 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.bar button{height:44px;min-width:44px;display:grid;place-items:center;font-weight:600}
+.bar .lang{margin-left:auto}
+#bag{position:relative;margin-right:-10px}
+#bag b{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--berry);color:#fff;font-size:12px;line-height:19px}
+#kinds{display:flex;gap:6px;margin:4px calc(var(--pad)*-1) 0;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;transition:opacity .25s,visibility .25s}
+#kinds::-webkit-scrollbar{display:none}
+#kinds button{flex:none;white-space:nowrap;height:44px;padding:0 16px;border-radius:22px;background:#fff0e2f0;font-weight:500}
+#kinds [aria-pressed=true]{background:var(--choc);color:var(--cream);font-weight:600;box-shadow:0 0 0 2px var(--cream) inset}
+#back{display:none;align-items:center;gap:6px}
+.near #back{display:flex}.near .logo{display:none}
+.near .bar{margin-inline:-8px;padding-inline:8px;border-radius:24px;background:#fff0e2f0}.near #bag{margin-right:0}
+.near #kinds{opacity:0;visibility:hidden}
+
+#panel{position:absolute;z-index:3;inset:auto 0 0;padding:0 var(--pad) calc(16px + env(safe-area-inset-bottom));color:var(--cream);pointer-events:none}
+#panel>*{pointer-events:auto}
+.title{display:flex;justify-content:space-between;align-items:end;gap:16px;pointer-events:none!important}
+h1{font:400 34px/1 "Dela Gothic One",sans-serif;letter-spacing:-.02em}
+.price{flex:none;font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#line{color:var(--milk);margin-top:8px}
+#coats{display:flex;align-items:center;gap:2px;margin:8px 0 12px -6px}
+#coats button{width:46px;height:46px;display:grid;place-items:center}
+#coats i{position:relative;width:32px;height:32px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;box-shadow:0 0 0 1.5px #fff0e24d,inset 5px 6px 7px #ffffff3d;transition:transform .2s}
+#coats [aria-pressed=true] i{outline:2.5px solid var(--cream);outline-offset:3px;transform:scale(.88)}
+#coats span{margin-left:8px;color:var(--milk);line-height:1.2}
+.go{width:100%;min-height:54px;border-radius:27px;background:var(--pink);color:var(--choc);font-weight:600;font-size:17px;padding:0 20px;transition:background .2s,transform .12s}
+.go:active{transform:scale(.985)}.go.done{background:#cfe0a1}
+.arrow{position:absolute;z-index:3;top:46%;width:52px;height:52px;border-radius:50%;background:#fff0e2f0;place-items:center;display:none}
+#prev{left:24px}#next{right:24px}
+#more{display:none}
+.near #more{display:block}.near #line{display:none}.near #coats{margin-block:4px 6px}
+#spec{display:flex;gap:26px;padding:10px 0;border-block:1px solid var(--line)}
+#spec dt{font-size:13px;color:var(--milk)}#spec dd{font-weight:600}
+#packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#packs button{height:46px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #fff0e259;font-weight:500}
+#packs [aria-pressed=true]{background:var(--cream);color:var(--choc);font-weight:600;box-shadow:none}
+#aid{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(var(--panel) + 2px);height:44px;display:flex;align-items:center;justify-content:center;color:var(--cream);pointer-events:none}
+#hint{font-size:14px;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:opacity .4s;text-shadow:0 1px 5px #1f0c06}
+#hint.off{opacity:0}#hint svg{width:20px;height:20px}
+#cut{display:none;pointer-events:auto;height:44px;padding:0 18px;border-radius:22px;background:var(--cream);color:var(--choc);font-weight:600}
+.near #cut{display:block}.near #aid{justify-content:space-between}
+#wait{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);width:200px;padding:14px 16px;border-radius:18px;text-align:center;background:#fff0e2f0;font-weight:500}
+#wait i{display:block;height:6px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--choc) var(--p,8%),#2a120a26 0)}
+
+dialog{border:0;padding:18px var(--pad) calc(20px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:520px;max-height:90dvh;border-radius:24px 24px 0 0;background:#fdeee3;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#1f0c06a8}
+dialog .go{background:var(--choc);color:var(--cream)}
+.top{display:flex;justify-content:space-between;align-items:center}
+h2{font:400 25px/1.1 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.top button{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+dialog li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2a120a24;list-style:none}
+dialog li img{width:76px;height:76px;border-radius:18px;background:#f5bcb9;object-fit:cover}
+dialog li b{display:block;font-weight:600}dialog li span{font-size:15px;color:#6b4636}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:22px}.qty b{min-width:20px;text-align:center}
+.gift{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer}
+.gift input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:50px;height:30px;border-radius:15px;background:radial-gradient(circle at 15px 50%,#fff 11px,#0000 12px),#a98c7d;transition:background .2s;cursor:pointer}
+.gift input:checked{background:radial-gradient(circle at 35px 50%,#fff 11px,#0000 12px),var(--berry)}
+.sum{display:flex;justify-content:space-between;font-weight:600;font-size:19px;padding:12px 0 16px;border-top:1px solid #2a120a24}
+.f{display:block;margin-top:14px;font-weight:500}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #2a120a59;border-radius:14px;background:#fff8f2;font-size:16px;font-weight:400;resize:none}
+.f input:user-invalid{border-color:var(--berry)}
+form .sum{margin-top:18px}
+.back{font-weight:600;height:44px;margin-top:6px;width:100%}
+.note{color:#6b4636;font-size:14px;text-align:center;margin-top:12px}.empty{color:#6b4636;padding:12px 0 20px}
+.tag{position:absolute;z-index:2;height:44px;padding:0 14px;border-radius:22px;background:#fff0e2f0;font-weight:600;font-size:15px;white-space:nowrap;transform:translate(-50%,-100%);transition:opacity .25s,visibility .25s}
+.near .tag,.shelf .tag{opacity:0;visibility:hidden}
+.shelf #back{display:flex}.shelf .logo,.shelf #coats,.shelf #aid{display:none}
+.shelf .bar{margin-inline:-8px;padding-inline:8px;border-radius:24px;background:#fff0e2f0}.shelf #bag{margin-right:0}.shelf #kinds button{flex:1}
+.shelf #line{margin-bottom:12px}.shelf h1{font-size:27px;line-height:1.05}
+@media(max-width:374px){:root{--pad:16px}h1{font-size:28px}.price{font-size:16px}#coats button{width:44px}#spec{gap:18px}}
+@media(max-height:700px){#line{display:none}.shelf .title{margin-bottom:12px}#coats{margin-block:4px 6px}.go{min-height:50px}#spec{padding:6px 0}#packs{margin:8px 0}}
+@media(min-width:821px){
+  :root{--pad:40px}#veil{height:34%;background:linear-gradient(#1f0c0600,#1f0c06cc 60%,#1f0c06ee)}
+  header{display:flex;align-items:center;gap:30px;padding-top:18px}.bar,.near .bar,.shelf .bar{display:contents}.shelf .arrow{display:none!important}.shelf #go{grid-column:3}.shelf #kinds button{flex:none}.shelf h1{font-size:40px}.shelf #line{display:block;margin:0}.logo,#back,.bar .lang,#bag{background:#fff0e2f0;border-radius:24px;padding:0 16px;height:44px}.logo{line-height:44px;flex:none}#bag{padding:0;margin:0}#kinds{margin:0;padding:0;order:1}.bar .lang{order:2}#bag{order:3}
+  #panel{padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(260px,320px);align-items:end;gap:14px 40px}
+  .title{display:block}h1{font-size:52px}.price{font-size:22px;margin-top:10px}#line{margin:0;grid-row:2;grid-column:1/-1}#coats,.near #coats{margin:0}#coats span{white-space:nowrap}
+  #more{grid-column:1/-1;grid-row:2}.near #more{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}#spec{border:0}#packs{margin:0}
+  .arrow{display:grid}.near .arrow{display:none}#aid,.near #aid{justify-content:center;gap:24px}
+  dialog{margin:auto;border-radius:24px}
+}
+@media(min-width:821px) and (max-height:520px){:root{--pad:24px}.logo{flex:none}header{gap:12px;padding-top:10px}h1{font-size:30px}.price{font-size:17px;margin-top:6px}#hint,.arrow{display:none}#panel{padding-bottom:16px;gap:8px 20px;grid-template-columns:minmax(0,1fr) auto 220px}#coats span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <img id="photo" src="shokolad/xona.webp" alt="" draggable="false">
+  <canvas id="stage" tabindex="0" role="img"></canvas>
+  <div id="veil"></div>
+  <div id="wait"><span></span><i></i></div>
+  <header>
+    <div class="bar"><div class="logo">Kakaoxona</div><button id="back"></button>
+      <button class="lang" id="lang"></button><button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b hidden></b></button></div>
+    <nav id="kinds"></nav>
+  </header>
+  <div id="aid"><div id="hint"></div><button id="cut"></button></div>
+  <button class="tag" id="t0"></button><button class="tag" id="t1"></button>
+  <button class="arrow" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <section id="panel">
+    <div class="title" aria-live="polite"><h1 id="name"></h1><p class="price" id="price"></p></div>
+    <p id="line"></p>
+    <div id="coats" role="group"></div>
+    <div id="more"><dl id="spec"></dl><div id="packs" role="group"></div></div>
+    <button class="go" id="go"></button>
+  </section>
+</div>
+<dialog id="cart" aria-labelledby="ch"></dialog>
+
+<script type="module">
+/* Shokolad do'koni namunasi. Nomlar, narxlar va tarkib shu ro'yxatda: hammasi namunaviy.
+   hex: shokolad rangi, line: ustidagi chiziq rangi, cacao: kakao foizi */
+const C = {
+  qora: {hex: "#34170d", line: "#f3e3c8", cacao: 72, label: ["Qora shokolad", "Тёмный шоколад"]},
+  sut: {hex: "#743c1f", line: "#f3e3c8", cacao: 38, label: ["Sutli shokolad", "Молочный шоколад"]},
+  oq: {hex: "#f6ead0", line: "#5a2a16", cacao: 30, label: ["Oq shokolad", "Белый шоколад"]},
+  ruby: {hex: "#d4637a", line: "#fbeedd", cacao: 47, label: ["Ruby shokolad", "Рубиновый шоколад"]},
+  karamel: {hex: "#aa7040", line: "#4a2212", cacao: 32, label: ["Karamelli shokolad", "Карамельный шоколад"]},
+  pista: {hex: "#a3ad5a", line: "#fbeedd", cacao: 30, label: ["Pistali shokolad", "Фисташковый шоколад"]},
+};
+/* price: bir dona narxi (so'm), g: bir dona og'irligi */
+const LIST = [
+  {shape: "yurak", name: ["Yurak", "Сердце"], line: ["Ichida yumshoq qulupnay murabbosi", "Внутри нежный клубничный джем"], inside: ["Qulupnay murabbosi", "Клубничный джем"], price: 18000, g: 28, coats: ["ruby", "sut", "qora", "oq"]},
+  {shape: "funduk", name: ["Funduk", "Фундук"], line: ["Yong'oqli krem va ustida butun funduk", "Ореховый крем и целый фундук сверху"], inside: ["Yong'oqli krem", "Ореховый крем"], price: 14000, g: 18, coats: ["sut", "qora", "oq", "karamel"]},
+  {shape: "qulupnay", name: ["Qulupnay", "Клубника"], line: ["Yangi qulupnay shokoladga botirilgan", "Свежая клубника в шоколаде"], inside: ["Yangi qulupnay", "Свежая клубника"], price: 16000, g: 32, coats: ["oq", "qora", "sut", "ruby"]},
+  {shape: "plitka", name: ["Plitka", "Плитка"], line: ["Klassik plitka, butun funduklar bilan", "Классическая плитка с цельным фундуком"], inside: ["Butun funduk", "Цельный фундук"], price: 45000, g: 100, coats: ["karamel", "sut", "qora", "ruby", "oq"]},
+  {shape: "pista", name: ["Pista", "Фисташка"], line: ["Pista kremi va qarsildoq kadayif", "Фисташковый крем и хрустящий кадаиф"], inside: ["Pista va kadayif", "Фисташка и кадаиф"], price: 65000, g: 120, coats: ["sut", "pista", "qora", "oq"]},
+  {shape: "tryufel", name: ["Tryufel", "Трюфель"], line: ["Yumshoq ganash, maydalangan yong'oqda", "Мягкий ганаш в дроблёном орехе"], inside: ["Yumshoq ganash", "Мягкий ганаш"], price: 12000, g: 15, coats: ["qora", "sut", "karamel", "pista"]},
+  {shape: "mendiant", name: ["Mendiant", "Мендиант"], line: ["Yupqa shokolad, yong'oq va mevalar", "Тонкий шоколад, орехи и сухофрукты"], inside: ["Yong'oq va mevalar", "Орехи и ягоды"], price: 24000, g: 40, coats: ["oq", "qora", "sut", "ruby"]},
+].map(p => ({...p, c: 0, n: 0, keys: p.coats, coats: p.coats.map(k => C[k])}));
+const PACK = [1, 6, 12], GIFT = 25000;
+/* Orqa javonlardagi brendlar: 12 tasi chap (plitkalar), 12 tasi o'ng (qutilar) javonda, tepadan pastga uchtadan.
+   Brend nomlari haqiqiy, narx va og'irliklar namunaviy. kind: qadoq shakli (javon.js), bg/fg/ac: qadoq ranglari, tag: yorliqdagi yozuv */
+const K = {sut: ["Sutli shokolad", "Молочный шоколад"], qora: ["Qora shokolad", "Тёмный шоколад"], fun: ["Fundukli shokolad", "Шоколад с фундуком"]};
+const BRAND = [
+  {brand: "Lindt", what: K.qora, g: 100, price: 62000, kind: "slim", bg: "#1f1a18", fg: "#e9cf95", ac: "#8c6a35", art: "squares"},
+  {brand: "Milka", what: K.sut, g: 90, price: 24000, kind: "bar", bg: "#8a6cc0", fg: "#ffffff", ac: "#ffffff", art: "peak"},
+  {brand: "Alpen Gold", tag: "Alpen|Gold", what: K.fun, g: 85, price: 17000, kind: "bar", bg: "#f2b71f", fg: "#5b1f12", ac: "#b5472a", art: "peak"},
+  {brand: "Ritter Sport", tag: "Ritter|Sport", what: K.fun, g: 100, price: 36000, kind: "square", bg: "#2f8a4a", fg: "#ffffff", ac: "#c98a4a", art: "dots"},
+  {brand: "Schogetten", what: K.sut, g: 100, price: 29000, kind: "bar", bg: "#2b63b5", fg: "#ffffff", ac: "#7a4322", art: "squares"},
+  {brand: "Alyonka", what: K.sut, g: 90, price: 16000, kind: "square", bg: "#f6dd7c", fg: "#b3202a", ac: "#e08a35", art: "sun"},
+  {brand: "Dove", what: K.sut, g: 90, price: 27000, kind: "bar", bg: "#5a2a17", fg: "#f3dcae", ac: "#a8683a", art: "wave"},
+  {brand: "Toblerone", what: ["Asal va bodomli", "С мёдом и миндалём"], g: 100, price: 39000, kind: "prism", bg: "#f0d795", fg: "#b3202a", ac: "#c79a3c"},
+  {brand: "Nestlé", what: K.qora, g: 90, price: 25000, kind: "slim", bg: "#c22a2a", fg: "#ffffff", ac: "#5a1712", art: "band"},
+  {brand: "Snickers", what: ["Yeryong'oq va karamel", "Арахис и карамель"], g: 50, price: 9000, kind: "stick", bg: "#4a2414", fg: "#ffffff", ac: "#2f66b8"},
+  {brand: "Twix", what: ["Pechenye va karamel", "Печенье и карамель"], g: 50, price: 9000, kind: "stick", bg: "#d9a236", fg: "#a81f22", ac: "#a81f22"},
+  {brand: "KitKat", what: ["Qarsildoq vafli", "Хрустящая вафля"], g: 41, price: 8500, kind: "stick", bg: "#cf2027", fg: "#ffffff", ac: "#ffffff"},
+  {brand: "Ferrero Rocher", tag: "Ferrero|Rocher", what: ["Butun fundukli konfet", "Конфеты с цельным фундуком"], g: 200, price: 98000, kind: "balls", ball: "#d9a53a", cup: "#6b3517", bg: "#fbf0da", fg: "#6b3517", ac: "#d9a53a"},
+  {brand: "Merci", what: ["Shokoladlar to'plami", "Набор шоколада"], g: 250, price: 89000, kind: "tall", bg: "#c0262d", fg: "#ffffff", ac: "#e8c778", art: "band"},
+  {brand: "Raffaello", what: ["Kokosli konfet", "Конфеты с кокосом"], g: 150, price: 82000, kind: "balls", ball: "#fffaf2", cup: "#f3d9d4", bg: "#ffffff", fg: "#c8242f", ac: "#c8242f"},
+  {brand: "After Eight", tag: "After|Eight", what: ["Yalpizli qora shokolad", "Тёмный шоколад с мятой"], g: 200, price: 74000, kind: "carton", bg: "#1f4a37", fg: "#ecd391", ac: "#caa04d", art: "wave"},
+  {brand: "Kinder Surprise", tag: "Kinder", what: ["Sovg'ali tuxum", "Яйцо с сюрпризом"], g: 20, price: 14000, kind: "egg", bg: "#fbf6ee", fg: "#d8431f", ac: "#ea6a2a"},
+  {brand: "Lindor", what: ["Yumshoq ichli konfet", "Конфеты с нежной начинкой"], g: 200, price: 115000, kind: "balls", ball: "#c5202b", tray: "#e8c778", bg: "#c5202b", fg: "#f6dfa6", ac: "#e8c778"},
+  {brand: "M&M's", what: ["Rangli draje", "Цветное драже"], g: 45, price: 11000, kind: "bag", bg: "#f2c521", fg: "#4a2414", ac: "#cf3a2a", art: "dots"},
+  {brand: "Nutella", what: ["Yong'oqli krem", "Ореховая паста"], g: 350, price: 56000, kind: "jar", glass: "#4a210f", lid: "#ffffff", bg: "#fdf8ef", fg: "#c3202a", ac: "#8a4b1f"},
+  {brand: "Maltesers", what: ["Qarsildoq sharchalar", "Хрустящие шарики"], g: 85, price: 23000, kind: "bag", bg: "#c4202c", fg: "#ffffff", ac: "#6b3517", art: "dots"},
+  {brand: "Godiva", what: ["Belgiya pralinelari", "Бельгийское пралине"], g: 150, price: 185000, kind: "carton", bg: "#c79a45", fg: "#3a1a0d", ac: "#efd9a3", art: "band"},
+  {brand: "Bounty", what: ["Kokosli batonchik", "Батончик с кокосом"], g: 55, price: 9000, kind: "stick", bg: "#1e7fb8", fg: "#ffffff", ac: "#fbf4ea"},
+  {brand: "Guylian", what: ["Dengiz chig'anoqlari", "Морские ракушки"], g: 125, price: 92000, kind: "carton", bg: "#f2e4cd", fg: "#5a2a17", ac: "#a8683a", art: "wave"},
+];
+const SIDE = [["Plitkalar", "Плитки"], ["Qutilar", "Коробки"]];
+const TEXT = [
+  {sum: "so'm", see: "Yaqindan ko'rish", add: "Savatga qo'shish", added: "Savatga qo'shildi", back: "Xonaga qaytish", drag: "Shokoladlarni suring", turn: "Aylantirib ko'ring", cut: "Ichini ko'rish", join: "Yopish", cacao: "Kakao", kg: "Og'irligi", inside: "Ichida", g: "g", pc: "dona", box: "talik quti", pour: "Shokolad turi", bag: "Savat", empty: "Savat hozircha bo'sh. Xonadan shokolad tanlang.", gift: "Sovg'a qutisi, lenta bilan", total: "Jami", next1: "Rasmiylashtirish", form: "Buyurtma", who: "Ismingiz", phone: "Telefon raqamingiz", addr: "Yetkazish manzili", card: "Otkritkaga yozuv", order: "Buyurtma berish", back2: "Savatga qaytish", ok: "Shunday ko'rinadi", okText: "Bu namuna sahifa: narxlar taxminiy, buyurtma hech qayerga yuborilmadi.", close: "Yopish", less: "Kamaytirish", more: "Ko'paytirish", prev: "Oldingi", next: "Keyingi", wait: "Shokolad erimoqda", other: "RU", fail: "Qurilmangiz 3D ko'rinishni ocholmadi. Shokoladni pastdan tanlashingiz mumkin."},
+  {sum: "сум", see: "Рассмотреть ближе", add: "В корзину", added: "Добавлено в корзину", back: "В комнату", drag: "Листайте шоколад", turn: "Покрутите шоколад", cut: "Что внутри", join: "Закрыть", cacao: "Какао", kg: "Вес", inside: "Внутри", g: "г", pc: "шт.", box: "в коробке", pour: "Вид шоколада", bag: "Корзина", empty: "В корзине пусто. Выберите шоколад в комнате.", gift: "Подарочная коробка с лентой", total: "Итого", next1: "Оформить", form: "Заказ", who: "Ваше имя", phone: "Номер телефона", addr: "Адрес доставки", card: "Текст на открытке", order: "Заказать", back2: "Назад в корзину", ok: "Вот так это выглядит", okText: "Это образец: цены примерные, заказ никуда не отправлен.", close: "Закрыть", less: "Меньше", more: "Больше", prev: "Предыдущий", next: "Следующий", wait: "Шоколад тает", other: "UZ", fail: "Устройство не смогло открыть 3D. Шоколад можно выбрать ниже."},
+];
+const $ = id => document.getElementById(id);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("shok-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("shok-" + k, JSON.stringify(v)); } catch {} };
+const buzz = (f, a) => { try { window.Telegram?.WebApp?.HapticFeedback?.[f](a); } catch {} };
+const X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+let L = load("lang", (navigator.language || "").startsWith("ru") ? 1 : 0) ? 1 : 0, now = 0, near = false, side = -1, sel = 1, opened = false, stage = null, timer = 0, moved = false, gift = !!load("gift", false);
+let cart = load("cart", []); cart = Array.isArray(cart) ? cart.filter(x => BRAND[x?.b] ? x.n > 0 : LIST[x?.i]?.coats[x.c] && PACK.includes(x.p) && x.n > 0) : [];
+const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + TEXT[L].sum;
+const packName = p => p === 1 ? `1 ${TEXT[L].pc}` : L ? `${p} ${TEXT[L].box}` : `${p} ${TEXT[L].box}`;
+const cost = x => (x.b >= 0 ? BRAND[x.b].price : LIST[x.i].price * x.p) * x.n;
+const total = () => cart.reduce((s, x) => s + cost(x), 0) + (gift && cart.length ? GIFT : 0);
+
+function text() {
+  const t = TEXT[L]; document.documentElement.lang = L ? "ru" : "uz";
+  $("lang").textContent = t.other; $("lang").setAttribute("aria-label", L ? "O'zbek tili" : "Русский язык"); $("bag").setAttribute("aria-label", t.bag); $("coats").setAttribute("aria-label", t.pour);
+  $("back").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${t.back}`; $("back").style.cssText = "grid-auto-flow:column";
+  $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next); document.querySelector("#wait span").textContent = t.wait;
+  SIDE.forEach((n, i) => $("t" + i).textContent = n[L]); menu(); show();
+}
+function menu() { $("kinds").innerHTML = (side < 0 ? LIST.map(p => p.name) : SIDE).map((n, i) => `<button data-i="${i}">${n[L]}</button>`).join(""); $("kinds").scrollLeft = 0; }
+function count() { const n = cart.reduce((s, x) => s + x.n, 0), b = $("bag").querySelector("b"); b.textContent = n; b.hidden = !n; }
+/* Javon ochiq payt: tanlangan brend */
+function showPack() {
+  const p = BRAND[sel], t = TEXT[L]; $("name").textContent = p.brand; $("price").textContent = money(p.price); $("line").textContent = `${p.what[L]}, ${p.g} ${t.g}`; $("stage").setAttribute("aria-label", `${p.brand}, ${p.what[L]}`);
+  for (const b of $("kinds").children) b.setAttribute("aria-pressed", +b.dataset.i === side); if (!$("go").classList.contains("done")) $("go").textContent = t.add; count();
+}
+function show() {
+  if (side >= 0) return showPack();
+  const p = LIST[now], t = TEXT[L], k = p.coats[p.c];
+  $("name").textContent = p.name[L]; $("price").textContent = money(p.price * (near ? PACK[p.n] : 1)); $("line").textContent = p.line[L];
+  $("stage").setAttribute("aria-label", `${p.name[L]}, ${k.label[L]}`);
+  $("coats").innerHTML = p.coats.map((c, i) => `<button data-c="${i}" aria-pressed="${i === p.c}" aria-label="${c.label[L]}"><i style="background:${c.hex}"></i></button>`).join("") + `<span>${k.label[L]}</span>`;
+  $("spec").innerHTML = [[t.cacao, k.cacao + "%"], [t.kg, p.g + " " + t.g], [t.inside, p.inside[L]]].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+  $("packs").innerHTML = PACK.map((n, i) => `<button data-n="${i}" aria-pressed="${i === p.n}">${packName(n)}</button>`).join("");
+  for (const b of $("kinds").children) { const on = +b.dataset.i === now; b.setAttribute("aria-pressed", on); if (on) $("kinds").scrollTo({left: b.offsetLeft - ($("kinds").clientWidth - b.offsetWidth) / 2, behavior: "smooth"}); }
+  if (!$("go").classList.contains("done")) $("go").textContent = near ? t.add : t.see;
+  $("cut").textContent = opened ? t.join : t.cut;
+  $("hint").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg>${near ? t.turn : t.drag}`;
+  count();
+}
+function place() { const h = $("panel").offsetHeight; $("app").style.setProperty("--panel", h + "px"); stage?.size(near ? h + 22 : h, near ? 64 : $("kinds").getBoundingClientRect().bottom);
+  if (side < 0 && !near) stage?.spots().forEach((p, i) => { const b = $("t" + i), w = b.offsetWidth / 2 + 8; b.style.left = Math.max(w, Math.min(innerWidth - w, p.x)) + "px"; const lo = $("kinds").getBoundingClientRect().bottom + 48; b.style.top = (p.y - 8 >= lo ? p.y - 8 : innerWidth > 820 ? p.y1 + 52 : lo) + "px"; }); }
+function calm() { clearTimeout(timer); $("go").classList.remove("done"); }
+function slice(on) { opened = !!stage?.cut(on); $("cut").textContent = opened ? TEXT[L].join : TEXT[L].cut; $("hint").classList.toggle("off", opened || moved); if (opened) buzz("impactOccurred", "medium"); }
+function closer(on) {
+  if (near === on) return; near = on; if (opened) slice(false); moved = false; $("app").classList.toggle("near", on); calm(); show(); place(); stage?.detail(on); $("hint").classList.remove("off");
+}
+/* Javonga borish va qaytish */
+function visit(u) {
+  if (!stage || u === side) return; if (near) closer(false); const was = side; side = u; $("app").classList.toggle("shelf", u >= 0); calm();
+  if (u >= 0) { sel = u * 12 + 1; stage.choose(sel); } if ((was < 0) !== (u < 0)) menu(); stage.shelf(u); show(); place(); buzz("impactOccurred", "light");
+}
+function take(j) { if (j < 0 || j >= BRAND.length) return; const u = Math.floor(j / 12); if (u !== side) visit(u); sel = j; stage?.choose(j); calm(); show(); place(); buzz("selectionChanged"); }
+function pick(i) { if (stage) stage.go(i); else { now = i; show(); } }
+
+/* Savat, buyurtma, yakun */
+function sheet(step = "bag") {
+  const t = TEXT[L], d = $("cart"), head = h => `<div class="top"><h2 id="ch">${h}</h2><button data-x aria-label="${t.close}">${X}</button></div>`, sum = `<p class="sum"><span>${t.total}</span><span>${money(total())}</span></p>`;
+  if (step === "form") d.innerHTML = head(t.form) + `<form><label class="f">${t.who}<input name="n" required autocomplete="name"></label><label class="f">${t.phone}<input name="p" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+998"></label><label class="f">${t.addr}<input name="a" required autocomplete="street-address"></label>${gift ? `<label class="f">${t.card}<textarea name="c" rows="2" maxlength="120"></textarea></label>` : ""}${sum}<button class="go">${t.order}</button><button class="back" type="button" data-bag>${t.back2}</button></form>`;
+  else if (step === "ok") d.innerHTML = head(t.ok) + `<p class="empty" role="status">${t.okText}</p><button class="go" data-x>${t.back}</button>`;
+  else d.innerHTML = head(t.bag) + (cart.length ? `<ul>${cart.map((x, k) => { const q = BRAND[x.b], p = q || LIST[x.i], c = q ? {hex: q.bg} : p.coats[x.c], src = x.b >= 0 ? stage?.packThumb(x.b) : stage?.thumb(x.i, x.c); return `<li>${src ? `<img src="${src}" alt="">` : `<img alt="" style="background:${c.hex}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">`}<div><b>${q ? q.brand : p.name[L]}</b><span>${q ? `${q.what[L]}, ${q.g} ${t.g}` : `${c.label[L]}, ${packName(x.p)}`}<br>${money(cost(x))}</span></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="${t.less}">−</button><b>${x.n}</b><button data-k="${k}" data-d="1" aria-label="${t.more}">+</button></div></li>`; }).join("")}</ul><label class="gift"><input type="checkbox" ${gift ? "checked" : ""}><span>${t.gift}, ${money(GIFT)}</span></label>${sum}<button class="go" data-form>${t.next1}</button>` : `<p class="empty">${t.empty}</p><button class="go" data-x>${t.back}</button>`);
+}
+$("cart").onclick = e => { const q = s => e.target.closest(s); if (e.target === $("cart") || q("[data-x]")) return $("cart").close(); if (q("[data-form]")) { sheet("form"); return $("cart").querySelector("input").focus(); } if (q("[data-bag]")) return sheet();
+  const b = q("[data-k]"); if (b) { const x = cart[b.dataset.k]; x.n += +b.dataset.d; if (x.n < 1) cart.splice(b.dataset.k, 1); save("cart", cart); sheet(); show(); ($("cart").querySelector(`[data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`) || $("cart").querySelector("[data-x]")).focus(); } };
+$("cart").onchange = e => { if (e.target.type === "checkbox") { gift = e.target.checked; save("gift", gift); $("cart").querySelector(".sum span:last-child").textContent = money(total()); } };
+$("cart").onsubmit = e => { e.preventDefault(); cart = []; save("cart", cart); show(); sheet("ok"); buzz("notificationOccurred", "success"); };
+
+$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) side < 0 ? pick(+b.dataset.i) : visit(+b.dataset.i); };
+$("t0").onclick = () => visit(0); $("t1").onclick = () => visit(1);
+$("coats").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (opened) slice(false); LIST[now].c = +b.dataset.c; calm(); show(); $("coats").children[b.dataset.c].focus({preventScroll: true}); stage?.paint(now); buzz("impactOccurred", "light"); };
+$("packs").onclick = e => { const b = e.target.closest("button"); if (!b) return; LIST[now].n = +b.dataset.n; calm(); show(); $("packs").children[b.dataset.n].focus({preventScroll: true}); };
+$("cut").onclick = () => slice(!opened);
+$("go").onclick = () => {
+  if (side < 0 && !near) return closer(true);
+  const p = LIST[now], k = PACK[p.n], x = side >= 0 ? cart.find(x => x.b === sel) : cart.find(x => x.i === now && x.c === p.c && x.p === k);
+  if (x) x.n++; else cart.push(side >= 0 ? {b: sel, n: 1} : {i: now, c: p.c, p: k, n: 1}); save("cart", cart); buzz("notificationOccurred", "success");
+  calm(); $("go").classList.add("done"); $("go").textContent = TEXT[L].added; show(); timer = setTimeout(() => { calm(); show(); }, 1500);
+};
+$("back").onclick = () => side >= 0 ? visit(-1) : closer(false);
+$("lang").onclick = () => { L = 1 - L; save("lang", L); calm(); text(); place(); };
+$("bag").onclick = () => { sheet(); $("cart").showModal(); };
+$("prev").onclick = () => stage ? stage.step(-1) : pick((now + LIST.length - 1) % LIST.length); $("next").onclick = () => stage ? stage.step(1) : pick((now + 1) % LIST.length);
+addEventListener("keydown", e => { if ($("cart").open) return; if (side >= 0) { const d = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3}[e.key]; if (d) { e.preventDefault(); take(sel + d); } if (e.key === "Escape") visit(-1); return; } if (e.key === "ArrowLeft" && !near) $("prev").click(); if (e.key === "ArrowRight" && !near) $("next").click(); if (e.key === "Escape") closer(false); });
+$("stage").addEventListener("pointermove", e => { if (e.buttons && !moved) { moved = true; $("hint").classList.add("off"); } });
+addEventListener("resize", place);
+text(); place();
+const bar = p => document.querySelector("#wait i").style.setProperty("--p", p + "%");
+try {
+  bar(15); const {room} = await import("./shokolad/sahna.js"); bar(35);
+  await Promise.race([Promise.all([document.fonts.load("400 40px 'Dela Gothic One'"), document.fonts.load("600 20px Onest")]).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+  const s = await room({canvas: $("stage"), photo: $("photo"), list: LIST, brands: BRAND, onShelf: visit, onPack: take, onSide: visit, still: matchMedia("(prefers-reduced-motion:reduce)").matches,
+    onIndex: i => { now = i; opened = false; if (side >= 0) return; calm(); buzz("selectionChanged"); show(); place(); }, onTap: () => near ? slice(!opened) : closer(true)});
+  for (let i = 0; i < LIST.length; i++) { await s.add(i); bar(35 + (i + 1) * 9); await new Promise(r => setTimeout(r)); }
+  stage = s; if (now) s.start = now; place(); s.open(); $("wait").hidden = true; $("stage").classList.add("on"); if (near) s.detail(true);
+  if (location.hash === "#test") window.shop = s;
+} catch (e) { console.error(e); document.querySelector("#wait span").textContent = TEXT[L].fail; document.querySelector("#wait i").hidden = true; }
+document.documentElement.dataset.ready = 1;
+document.fonts?.ready.then(place);
+const tg = document.createElement("script"); tg.src = "https://telegram.org/js/telegram-web-app.js"; tg.async = true;
+tg.onload = () => { try { const w = window.Telegram.WebApp; w.ready(); w.expand(); w.disableVerticalSwipes?.(); w.setHeaderColor?.("#d9c5b4"); } catch {} }; document.head.append(tg);
+</script>
+</body>
+</html>

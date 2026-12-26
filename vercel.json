@@ -24,6 +24,10 @@
       "destination": "/velosiped.html"
     },
     {
+      "source": "/shokolad",
+      "destination": "/shokolad.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

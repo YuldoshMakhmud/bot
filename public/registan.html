@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registan Fresh Market, Naperville</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sample online shop: halal meat, fresh fruit, bread and sweets. Order ahead, pick up when it suits you.">
+<meta property="og:title" content="Registan Fresh Market">
+<meta property="og:description" content="Halal meat, fresh fruit, bread and sweets. Order ahead, pick up in Naperville.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/registan/muqova.jpg">
+<meta name="theme-color" content="#15265e">
+<link rel="icon" href="/registan/logo.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Tuzilishi asosiy mini app'dagidek (qidiruv, javonlar, kategoriyalar, pastki menyu), ranglar do'kon logotipidan. */
+:root{color-scheme:light;--ink:#15204a;--mute:#5d6480;--line:#e3e5ee;--card:#f1f2f7;--blue:#1d3f9e;--night:#15265e;--gold:#e0b050;--cream:#fff3d9;--red:#c4261d;--green:#1b7443;--tab:calc(62px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0}
+html{background:#e9ebf2;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:#fff;color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+h2{font-size:21px;font-weight:600;line-height:1.2;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue)}
+img{display:block;width:100%;height:auto}
+svg{display:block;width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.mute{color:var(--mute);font-size:14px}
+
+.mode{background:var(--night);color:#fff;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.mode div{display:flex;background:#ffffff1c;border-radius:11px;padding:3px}
+.mode button{white-space:nowrap;min-height:38px;min-width:40px;padding:0 11px;border-radius:9px;font-weight:500}
+.mode [aria-pressed=true]{background:#fff;color:var(--ink)}
+.mode em{font-style:normal;font-weight:600;background:var(--gold);color:var(--ink);border-radius:9px;padding:1px 6px;margin-left:6px;font-size:13px}
+
+main{padding:16px 16px calc(var(--tab) + 28px)}
+.greet{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;padding:14px 16px 0}
+.greet h1{font-size:21px;font-weight:600;line-height:1.15}
+.open{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mute);margin-top:3px}
+.open:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.open.no:before{background:var(--red)}
+.search{display:flex;align-items:center;gap:10px;border:1px solid #b9bed0;border-radius:14px;margin:14px 16px;padding:0 14px}
+.search input{flex:1;border:0;background:none;padding:13px 0;font-size:16px;outline:none}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #1d3f9e2e}
+.search svg{color:var(--mute)}
+
+/* Registon darvozasi: mevalar arkdan dumalab o'tadi */
+.gate{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding-bottom:18px}
+.gate>svg{position:absolute;top:0;left:50%;width:520px;height:272px;translate:-50%}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:62px calc(50% - 125px) 0;position:relative;height:272px}
+.track::-webkit-scrollbar{display:none}
+.track button{flex:none;width:250px;height:196px;scroll-snap-align:center;display:grid;place-items:end center;outline-offset:-4px}
+.track img{width:190px;height:190px;border-radius:50%;will-change:transform}
+.now{padding:14px 16px 0;display:grid;grid-template-columns:1fr 132px;gap:2px 12px;align-items:center}
+.now h2{font-size:23px}
+.now .p{font-size:19px;font-weight:600}
+.now .p small{font-weight:400;font-size:15px}
+.now>div:last-child{grid-column:2;grid-row:1/3}
+
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 12px}
+.link{color:var(--blue);font-weight:600;font-size:14px;min-height:44px;white-space:nowrap}
+.shelf{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;scroll-padding:16px;scroll-snap-type:x proximity}
+.shelf::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.shelf .prod{flex:none;width:156px;scroll-snap-align:start}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px -16px 0;padding:10px 16px;position:sticky;top:0;background:#fff;z-index:4}
+.chips button{flex:none;border:1px solid #b9bed0;border-radius:99px;min-height:42px;padding:0 17px;font-size:14px;font-weight:500}
+.chips [aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.sort{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
+.sort select{font:inherit;font-size:14px;color:inherit;border:1px solid #b9bed0;border-radius:99px;background:#fff;min-height:42px;padding:0 12px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.prod{position:relative}
+.pic{display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--card)}
+.pic img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.pic.ph img{mix-blend-mode:normal}
+.prod h3{font-size:15px;font-weight:500;line-height:1.3;margin-top:9px}
+.p{font-weight:600;font-size:16px;white-space:nowrap}
+.p small{font-weight:400;font-size:13px}
+.p s{font-weight:400;font-size:13px;color:var(--mute);margin-left:5px}
+.p.sale b{color:var(--red);font-weight:600}
+.prod .q{position:absolute;right:7px;top:0;padding-top:calc(100% - 51px);pointer-events:none}
+.prod .q>*{pointer-events:auto}
+.tag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px}
+.tag.n{background:var(--green)}
+.out .pic img{opacity:.35}
+.plus{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 3px 10px #15265e4d}
+.plus svg{stroke-width:2.6}
+.step{display:flex;align-items:center;justify-content:space-between;background:#fff;color:var(--ink);border-radius:99px;box-shadow:0 3px 10px #15265e33;font-weight:600;height:44px}
+.step button{width:44px;height:44px;font-size:21px;line-height:1;flex:none;color:var(--blue)}
+.step span{min-width:24px;text-align:center;white-space:nowrap}
+.wide .step{box-shadow:none;background:#e6ebf8;border-radius:14px;height:52px}
+.wide .step button{height:52px;width:50px}
+.gate .add{background:var(--gold);color:var(--ink)}
+.add,.main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;padding:8px 14px;text-align:center}
+.add:active,.main:active,.plus:active{transform:scale(.97)}
+.alt{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;margin-top:10px}
+
+.shop{display:grid;grid-template-columns:128px 1fr;gap:14px;background:var(--cream);border-radius:20px;overflow:hidden;margin-top:34px}
+.shop img{height:100%;object-fit:cover}
+.shop div{padding:14px 14px 14px 0}
+.shop h3{font-size:17px;font-weight:600}
+.shop a{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600;text-decoration:none;white-space:nowrap;font-size:14px}
+.shop svg{width:19px}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+
+.tabs{position:fixed;z-index:9;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:flex;background:#fff;border-top:1px solid var(--line)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mute)}
+.tabs [aria-current]{color:var(--blue);font-weight:600}
+.tabs span{position:relative}
+.tabs em{position:absolute;left:13px;top:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font:600 12px/19px Poppins,sans-serif;text-align:center;padding:0 5px}
+
+.back{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #15265e33;z-index:2}
+.item{position:relative}
+.item .pic{border-radius:0 0 28px 28px;max-height:52vh;display:grid;place-items:center}
+.item .pic img{width:auto;max-width:100%}
+.item .pic.ph img{width:100%}
+.item h1{font-size:23px;font-weight:600;line-height:1.2}
+.item .p{font-size:22px;margin:6px 0 12px}.item .p small,.item .p s{font-size:15px}
+.buy{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.buy.up{bottom:var(--tab);padding-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{display:flex;justify-content:space-between;font-size:17px;margin-bottom:8px}
+.head{display:flex;align-items:center;gap:4px;padding:10px 16px 0 6px}
+.head button{width:46px;height:46px;display:grid;place-items:center}
+
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row .pic{border-radius:14px}
+.row b{font-weight:500;display:block;line-height:1.3}
+.li{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.li>:last-child{white-space:nowrap}
+.li b{font-weight:600}
+fieldset{border:0;margin:26px 0 0;padding:0}
+legend,.lg{font-size:18px;font-weight:600;padding:0;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick.t{grid-template-columns:repeat(4,1fr);margin-top:8px}
+.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:48px;border-radius:13px;border:1px solid #b9bed0;font-weight:500;text-align:center;padding:4px}
+.pick input:checked+span{background:var(--night);border-color:var(--night);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.f{display:block;font-weight:500;margin-top:14px}
+.f input{display:block;width:100%;min-height:52px;border:1px solid #9aa1b8;border-radius:13px;padding:10px 14px;margin-top:5px;font-size:16px;background:#fff}
+.err{color:var(--red);font-weight:600;margin-top:16px}
+.empty{text-align:center;padding:52px 10px}
+.empty .main{width:auto;margin:20px auto 0;padding:8px 26px}
+
+.ord{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.ord .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ord h3{font-size:18px;font-weight:600}
+.badge{font-size:13px;font-weight:600;border-radius:99px;padding:3px 11px;background:var(--cream);color:#6d4a00;white-space:nowrap}
+.badge.s1{background:#e2e9fb;color:var(--blue)}.badge.s2{background:#dff1e6;color:#155c35}
+.ord ul{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.st button{min-height:46px;border-radius:12px;background:var(--card);font-weight:500;font-size:14px;line-height:1.15}
+.st [aria-pressed=true]{background:var(--night);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:14px;padding:4px;margin-bottom:18px}
+.seg button{min-height:44px;border-radius:11px;font-weight:500;font-size:14px}
+.seg [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 4px #15265e26}
+.pack{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
+.pack .pic{border-radius:11px}.pack b{font-size:18px;font-weight:600;white-space:nowrap}
+.good{display:grid;grid-template-columns:52px 1fr 96px;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.good .pic{border-radius:12px}
+.good b{font-weight:500;line-height:1.25;display:block}
+.money{display:flex;align-items:center;border:1px solid #9aa1b8;border-radius:12px;padding-left:10px;min-height:46px}
+.money:focus-within{outline:3px solid var(--gold)}
+.money input{border:0;background:none;width:100%;padding:8px 8px 8px 3px;font-size:16px;font-weight:600;outline:none}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:14px;color:var(--mute);cursor:pointer}
+.sw input{appearance:none;width:42px;height:25px;border-radius:20px;background:#a3a9bd;margin:0;position:relative;transition:background .15s;cursor:pointer}
+.sw input:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;left:3px;top:3px;transition:left .15s}
+.sw input:checked{background:var(--green)}.sw input:checked:before{left:20px}
+@media (max-width:380px){.mode{padding:7px 6px;font-size:13px;gap:4px}.mode button{padding:0 8px;min-width:34px}.shop{grid-template-columns:104px 1fr}.pick.t{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:480px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="mode"><div id="mode"></div><div id="lang"></div></div>
+<div id="app"></div>
+<div id="bar"></div>
+<script>
+"use strict";
+/* ---------- Sozlamalar: tovar ro'yxati va narxlar NAMUNAVIY, haqiqiysi kelganda shu qism almashadi ----------
+   Rasm: public/registan/<id>.webp. lb: og'irlik bilan sotiladi. was: eski narx (chegirma). isNew: javonda yangi.
+   ph: do'konning o'z Instagram rasmi. roll: bosh sahifadagi arkdan dumalaydi (r-<id>.webp, doira rasm). */
+const PHONE = "(331) 305-3535", MAP = "https://www.google.com/maps/search/?api=1&query=Registan+Halal+Food+Fresh+Market+Naperville+IL", OPEN = 9, CLOSE = 22;
+const CATS = {
+  fruit: ["Fruit", "Mevalar", "Фрукты"], veg: ["Vegetables", "Sabzavotlar", "Овощи"], meat: ["Halal meat", "Halol go'sht", "Халяль мясо"],
+  deli: ["Sausages", "Kolbasalar", "Колбасы"], bread: ["Bread", "Non", "Хлеб"], dairy: ["Dairy and eggs", "Sut va tuxum", "Молочное и яйца"],
+  pantry: ["Pantry", "Oziq-ovqat", "Бакалея"], sweet: ["Sweets and drinks", "Shirinlik va ichimlik", "Сладости и напитки"]
+};
+const LIST = [
+  {id: "melon", cat: "fruit", price: 7.99, roll: 1, n: ["Uzbek melon", "O'zbek qovuni", "Узбекская дыня"], d: ["Sweet and fragrant, sold whole.", "Shirin va xushbo'y, butun sotiladi.", "Сладкая и ароматная, продаётся целиком."]},
+  {id: "watermelon", cat: "fruit", price: 6.99, was: 8.99, roll: 1, n: ["Watermelon", "Tarvuz", "Арбуз"], d: ["Ripe and juicy, sold whole.", "Pishgan, suvli, butun sotiladi.", "Спелый и сочный, продаётся целиком."]},
+  {id: "pomegranate", cat: "fruit", price: 2.49, roll: 1, n: ["Pomegranate", "Anor", "Гранат"], d: ["Large fruit with dark red seeds.", "Yirik, donasi to'q qizil.", "Крупный, с тёмно-красными зёрнами."]},
+  {id: "grapes", cat: "fruit", price: 2.99, lb: 1, n: ["Green grapes", "Oq uzum", "Белый виноград"], d: ["Crisp and sweet.", "Qarsildoq va shirin.", "Хрустящий и сладкий."]},
+  {id: "peach", cat: "fruit", price: 2.79, lb: 1, n: ["Peaches", "Shaftoli", "Персики"], d: ["Soft and juicy.", "Yumshoq va suvli.", "Мягкие и сочные."]},
+  {id: "persimmon", cat: "fruit", price: 3.49, lb: 1, n: ["Persimmon", "Xurmo", "Хурма"], d: ["Sweet autumn fruit.", "Kuzning shirin mevasi.", "Сладкий осенний фрукт."]},
+  {id: "apple", cat: "fruit", price: 1.79, lb: 1, n: ["Red apples", "Qizil olma", "Красные яблоки"], d: ["Crisp, good for snacks and compote.", "Qarsildoq, kompotga ham yaxshi.", "Хрустящие, хороши и для компота."]},
+  {id: "strawberry", cat: "fruit", price: 3.99, n: ["Strawberries, 1 lb", "Qulupnay, 1 lb", "Клубника, 1 lb"], d: ["One pound box.", "Bir funtlik quti.", "Коробка в один фунт."]},
+  {id: "lemon", cat: "fruit", price: .59, n: ["Lemon", "Limon", "Лимон"], d: ["For tea, salad and marinade.", "Choy, salat va marinad uchun.", "К чаю, в салат и маринад."]},
+  {id: "tomato", cat: "veg", price: 1.99, lb: 1, roll: 1, n: ["Tomatoes on the vine", "Pomidor", "Помидоры на ветке"], d: ["For achichuk and every salad.", "Achichuk va har qanday salat uchun.", "Для ачичука и любого салата."]},
+  {id: "cucumber", cat: "veg", price: 1.49, lb: 1, n: ["Cucumbers", "Bodring", "Огурцы"], d: ["Fresh and crunchy.", "Yangi va qarsildoq.", "Свежие и хрустящие."]},
+  {id: "carrot", cat: "veg", price: .99, lb: 1, n: ["Carrots", "Sabzi", "Морковь"], d: ["For plov, soup and salad.", "Osh, sho'rva va salat uchun.", "Для плова, супа и салата."]},
+  {id: "onion", cat: "veg", price: .99, lb: 1, n: ["Red onion", "Qizil piyoz", "Красный лук"], d: ["Mild, good raw in salad.", "Achchiq emas, salatga yaxshi.", "Не горький, хорош в салат."]},
+  {id: "potato", cat: "veg", price: .89, lb: 1, n: ["Potatoes", "Kartoshka", "Картофель"], d: ["For frying, stews and soup.", "Qovurish, dimlama va sho'rvaga.", "Для жарки, рагу и супа."]},
+  {id: "pepper", cat: "veg", price: 1.99, lb: 1, n: ["Green bell pepper", "Bulg'or qalampiri", "Болгарский перец"], d: ["Good for stuffing.", "Do'lma uchun qulay.", "Удобен для фаршировки."]},
+  {id: "greens", cat: "veg", price: 1.29, n: ["Fresh herbs, bunch", "Ko'katlar, bog'i", "Зелень, пучок"], d: ["Parsley and dill.", "Petrushka va shivit.", "Петрушка и укроп."]},
+  {id: "lamb", cat: "meat", price: 13.99, lb: 1, n: ["Lamb chops", "Qo'zi qovurg'asi", "Бараньи рёбрышки"], d: ["Halal lamb for the grill or pan.", "Halol, panjara yoki tovaga.", "Халяль, на гриль или сковороду."]},
+  {id: "beef", cat: "meat", price: 8.99, lb: 1, n: ["Beef cubes", "Mol go'shti, to'g'ralgan", "Говядина кубиками"], d: ["Halal beef, cut for plov and stew.", "Halol, osh va dimlamaga to'g'ralgan.", "Халяль, нарезана для плова и рагу."]},
+  {id: "mince", cat: "meat", price: 7.49, was: 8.49, lb: 1, n: ["Ground beef", "Mol go'shti qiymasi", "Говяжий фарш"], d: ["Halal, for manti, samsa and kebab.", "Halol, manti, somsa va kabobga.", "Халяль, для мантов, самсы и кебаба."]},
+  {id: "chicken", cat: "meat", price: 3.29, lb: 1, n: ["Whole chicken", "Butun tovuq", "Курица целая"], d: ["Halal, cleaned.", "Halol, tozalangan.", "Халяль, потрошёная."]},
+  {id: "salami", cat: "deli", price: 9.99, ph: 1, isNew: 1, n: ["Vatan salami", "Vatan salyami", "Салями Vatan"], d: ["Halal zabiha, whole stick.", "Halol zabiha, butun batoni.", "Халяль забиха, целый батон."]},
+  {id: "hotdog", cat: "deli", price: 6.99, ph: 1, isNew: 1, n: ["Vatan hot dogs", "Vatan sosiskasi", "Сосиски Vatan"], d: ["Halal zabiha, one pack.", "Halol zabiha, bir qadoq.", "Халяль забиха, одна упаковка."]},
+  {id: "bologna", cat: "deli", price: 7.99, ph: 1, isNew: 1, n: ["Vatan beef bologna", "Vatan mol go'shti kolbasasi", "Говяжья колбаса Vatan"], d: ["Halal zabiha, one piece.", "Halol zabiha, bir dona.", "Халяль забиха, одна штука."]},
+  {id: "non", cat: "bread", price: 3.5, roll: 1, n: ["Uzbek bread", "Non", "Узбекская лепёшка"], d: ["Round loaf with sesame.", "Kunjutli dumaloq non.", "Круглая, с кунжутом."]},
+  {id: "boorsok", cat: "bread", price: 4.99, n: ["Bogirsoq, 1 lb", "Bo'g'irsoq, 1 lb", "Баурсаки, 1 lb"], d: ["Fried dough bites for tea.", "Choy uchun qovurilgan xamir.", "Жареные кусочки теста к чаю."]},
+  {id: "eggs", cat: "dairy", price: 4.49, n: ["Brown eggs, 12", "Tuxum, 12 dona", "Яйца, 12 штук"], d: ["One dozen.", "O'n ikki dona, bitta quti.", "Одна дюжина."]},
+  {id: "milk", cat: "dairy", price: 3.99, n: ["Whole milk", "Sut", "Молоко"], d: ["One glass bottle.", "Bir shisha idish.", "Одна стеклянная бутылка."]},
+  {id: "kurut", cat: "dairy", price: 6.99, n: ["Qurt, 8 oz", "Qurt, 8 oz", "Курт, 8 oz"], d: ["Salty dried yogurt balls.", "Sho'r, quritilgan.", "Солёные шарики из сушёного творога."]},
+  {id: "rice", cat: "pantry", price: 11.99, n: ["Rice for plov, 5 lb", "Osh guruchi, 5 lb", "Рис для плова, 5 lb"], d: ["Grains stay whole and separate.", "Donasi butun va sochilib turadi.", "Зёрна остаются целыми и рассыпчатыми."]},
+  {id: "noodles", cat: "pantry", price: 4.99, n: ["Lagman noodles", "Lag'mon xamiri", "Лапша для лагмана"], d: ["Long pulled noodles.", "Uzun cho'zma lag'mon.", "Длинная тянутая лапша."]},
+  {id: "chickpeas", cat: "pantry", price: 2.99, n: ["Chickpeas, 2 lb", "No'xat, 2 lb", "Нут, 2 lb"], d: ["Dry, soak overnight.", "Quruq, bir kecha ivitiladi.", "Сухой, замочить на ночь."]},
+  {id: "flour", cat: "pantry", price: 5.49, n: ["Flour, 5 lb", "Un, 5 lb", "Мука, 5 lb"], d: ["For dough, samsa and manti.", "Xamir, somsa va mantiga.", "Для теста, самсы и мантов."]},
+  {id: "oil", cat: "pantry", price: 5.99, n: ["Sunflower oil, 1 L", "Kungaboqar yog'i, 1 L", "Подсолнечное масло, 1 л"], d: ["For frying and salads.", "Qovurish va salat uchun.", "Для жарки и салатов."]},
+  {id: "pickles", cat: "pantry", price: 5.49, n: ["Pickled cucumbers", "Tuzlangan bodring", "Солёные огурцы"], d: ["With garlic and dill, glass jar.", "Sarimsoq va shivit bilan, shisha bankada.", "С чесноком и укропом, в банке."]},
+  {id: "walnut", cat: "pantry", price: 7.99, n: ["Walnuts, 1 lb", "Yong'oq, 1 lb", "Грецкий орех, 1 lb"], d: ["In the shell.", "Po'chog'i bilan.", "В скорлупе."]},
+  {id: "raisins", cat: "pantry", price: 4.99, n: ["Golden raisins, 1 lb", "Mayiz, 1 lb", "Изюм, 1 lb"], d: ["For plov, baking and tea.", "Osh, pishiriq va choyga.", "Для плова, выпечки и чая."]},
+  {id: "driedapricot", cat: "pantry", price: 6.99, was: 8.49, n: ["Dried apricots, 1 lb", "Turshak, 1 lb", "Курага, 1 lb"], d: ["Soft and sweet.", "Yumshoq va shirin.", "Мягкая и сладкая."]},
+  {id: "miray", cat: "sweet", price: .99, ph: 1, isNew: 1, n: ["Miray Classic cake", "Miray Classic pirojniysi", "Пирожное Miray Classic"], d: ["With chocolate cream and chocolate coating.", "Shokoladli krem va shokolad qoplama bilan.", "С шоколадным кремом в шоколадной глазури."]},
+  {id: "juice", cat: "sweet", price: 3.99, ph: 1, isNew: 1, n: ["Melon juice", "Qovun sharbati", "Дынный сок"], d: ["Qovun sharbati, one bottle.", "Bir shisha.", "Qovun sharbati, одна бутылка."]},
+  {id: "honey", cat: "sweet", price: 12.99, n: ["Creamed honey", "Oq asal", "Крем-мёд"], d: ["Thick white honey, glass jar.", "Quyuq oq asal, shisha bankada.", "Густой белый мёд в банке."]},
+  {id: "apricot", cat: "sweet", price: 6.49, n: ["Apricot preserve", "O'rik murabbosi", "Абрикосовое варенье"], d: ["Halves in syrup, glass jar.", "Yarimta o'riklar qiyomda, shisha bankada.", "Половинки в сиропе, в банке."]}
+];
+const LANGS = ["en", "uz", "ru"];
+const T = {
+  en: {buyer: "Customer", owner: "Owner", till: "Open until 10 PM", from: "Closed now, opens at 9 AM", search: "Search the shop", add: "Add", all: "All", sale: "On sale", isNew: "New in the shop", see: "See all", items: n => n + (n === 1 ? " item" : " items"),
+    sort: "Sort", s0: "Our order", s1: "Price: low to high", s2: "Price: high to low", none: "Nothing found. Try another word.", showAll: "Show everything", out: "Sold out", hours: "Every day, 9 AM to 10 PM", dir: "Directions",
+    foot: "This is a sample. Products and prices are placeholders until the shop sends its own list.", shop: "Shop", cart: "Cart", orders: "Orders", back: "Back", less: "Less", more: "More", buy: "Buy now", total: "Total", empty: "Your cart is empty.", go: "Go shopping",
+    check: "Checkout", how: "How do you want it?", pick: "Pick up", del: "Delivery", delT: "The shop will call to agree on the delivery price and time.", adr: "Delivery address", when: "When?", today: "Today", tom: "Tomorrow", who: "Your details", name: "Name", tel: "Phone", pay: "Payment", payT: "You pay when you get your order.", card: "Card", cash: "Cash",
+    send: "Place order", weigh: "Items sold by the pound are weighed at the shop, so the final total can change a little.", eAdr: "Enter the delivery address.", eTime: "Choose a time.", eName: "Enter your name.", eTel: "Enter a 10-digit phone number.",
+    ok: "Order placed", okP: "Give this number at the counter", asOwner: "See it as the owner", again: "Back to the shop", noOrd: "You have no orders yet.", st: ["New", "Packed", "Handed over"], sample: "example",
+    oOrd: "Orders", oPack: "To pack", oGoods: "Products", packT: "Everything in the new orders, added up by shelf.", packNo: "All orders are packed.", goodsT: "Change a price or switch off what has run out. Customers see it right away.", inStock: "In stock", price: "Price", ownFoot: "In this sample, orders stay on this phone. In the finished app every customer's order comes here."},
+  uz: {buyer: "Mijoz", owner: "Egasi", till: "Ochiq, 22:00 gacha", from: "Hozir yopiq, 9:00 da ochiladi", search: "Do'kondan qidirish", add: "Qo'shish", all: "Hammasi", sale: "Chegirma", isNew: "Do'konda yangi", see: "Hammasi", items: n => n + " ta tovar",
+    sort: "Saralash", s0: "Odatdagidek", s1: "Avval arzoni", s2: "Avval qimmati", none: "Hech narsa topilmadi. Boshqa so'z yozib ko'ring.", showAll: "Hammasini ko'rsatish", out: "Tugagan", hours: "Har kuni 9:00 dan 22:00 gacha", dir: "Yo'lni ko'rish",
+    foot: "Bu namuna. Tovar va narxlar taxminiy, do'kon ro'yxati kelganda almashtiriladi.", shop: "Do'kon", cart: "Savat", orders: "Buyurtmalar", back: "Orqaga", less: "Kamaytirish", more: "Ko'paytirish", buy: "Hozir olish", total: "Jami", empty: "Savat hozircha bo'sh.", go: "Do'konga o'tish",
+    check: "Buyurtma berish", how: "Qanday olasiz?", pick: "O'zim olib ketaman", del: "Yetkazib berish", delT: "Do'kon qo'ng'iroq qilib, yetkazish narxi va vaqtini kelishadi.", adr: "Yetkazish manzili", when: "Qachon?", today: "Bugun", tom: "Ertaga", who: "Ma'lumotlaringiz", name: "Ism", tel: "Telefon", pay: "To'lov", payT: "Pulni buyurtmani olganda to'laysiz.", card: "Karta", cash: "Naqd",
+    send: "Buyurtma berish", weigh: "Funtlab sotiladigan tovar do'konda tortiladi, shuning uchun jami narx biroz o'zgarishi mumkin.", eAdr: "Yetkazish manzilini yozing.", eTime: "Vaqtni tanlang.", eName: "Ismingizni yozing.", eTel: "Telefon raqamini to'liq yozing, 10 ta raqam.",
+    ok: "Buyurtma qabul qilindi", okP: "Kassada shu raqamni ayting", asOwner: "Egasi buni qanday ko'radi", again: "Do'konga qaytish", noOrd: "Hali buyurtma bermagansiz.", st: ["Yangi", "Yig'ildi", "Topshirildi"], sample: "misol",
+    oOrd: "Buyurtmalar", oPack: "Yig'ish", oGoods: "Tovarlar", packT: "Yangi buyurtmalardagi hamma tovar, javonlar bo'yicha qo'shilgan.", packNo: "Hamma buyurtma yig'ilgan.", goodsT: "Narxni o'zgartiring yoki tugagan tovarni o'chiring. Mijoz darrov ko'radi.", inStock: "Bor", price: "Narx", ownFoot: "Namunada buyurtmalar faqat shu telefonda saqlanadi. Tayyor ilovada hamma mijozning buyurtmasi shu yerga tushadi."},
+  ru: {buyer: "Клиент", owner: "Владелец", till: "Открыто до 22:00", from: "Закрыто, откроется в 9:00", search: "Поиск по магазину", add: "Добавить", all: "Все", sale: "Скидки", isNew: "Новинки магазина", see: "Все", items: n => "Товаров: " + n,
+    sort: "Сортировка", s0: "Как в магазине", s1: "Сначала дешевле", s2: "Сначала дороже", none: "Ничего не найдено. Попробуйте другое слово.", showAll: "Показать всё", out: "Закончилось", hours: "Каждый день с 9:00 до 22:00", dir: "Маршрут",
+    foot: "Это пример. Товары и цены условные, их заменят на список магазина.", shop: "Магазин", cart: "Корзина", orders: "Заказы", back: "Назад", less: "Меньше", more: "Больше", buy: "Купить сейчас", total: "Итого", empty: "Корзина пока пустая.", go: "В магазин",
+    check: "Оформление", how: "Как получите заказ?", pick: "Заберу сам(а)", del: "Доставка", delT: "Магазин позвонит и договорится о цене и времени доставки.", adr: "Адрес доставки", when: "Когда?", today: "Сегодня", tom: "Завтра", who: "Ваши данные", name: "Имя", tel: "Телефон", pay: "Оплата", payT: "Вы платите при получении заказа.", card: "Карта", cash: "Наличные",
+    send: "Заказать", weigh: "Весовые товары взвешивают в магазине, поэтому итог может немного измениться.", eAdr: "Укажите адрес доставки.", eTime: "Выберите время.", eName: "Напишите ваше имя.", eTel: "Укажите телефон полностью, 10 цифр.",
+    ok: "Заказ принят", okP: "Назовите этот номер на кассе", asOwner: "Как это видит владелец", again: "Вернуться в магазин", noOrd: "У вас пока нет заказов.", st: ["Новый", "Собран", "Выдан"], sample: "образец",
+    oOrd: "Заказы", oPack: "Собрать", oGoods: "Товары", packT: "Все товары из новых заказов, сложены по отделам.", packNo: "Все заказы собраны.", goodsT: "Измените цену или отключите то, что закончилось. Клиенты увидят сразу.", inStock: "В наличии", price: "Цена", ownFoot: "В примере заказы хранятся только на этом телефоне. В готовом приложении сюда приходят заказы всех клиентов."}
+};
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const by = Object.fromEntries(LIST.map(p => [p.id, p]));
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("rg-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("rg-" + k, JSON.stringify(v)); } catch {} };
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  back: svg('<path d="M15 18l-6-6 6-6"/>'), plus: svg('<path d="M12 5v14M5 12h14"/>'), search: svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  shop: svg('<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/>'), cart: svg('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/>'),
+  list: svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/>'), tel: svg('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>'), pin: svg('<path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>')
+};
+const asked = new URLSearchParams(location.search).get("til");
+let L = T[asked] ? asked : load("til", "en"), t = T[L];
+const k3 = () => LANGS.indexOf(L), nm = p => p.n[k3()], usd = n => "$" + n.toFixed(2), press = on => `aria-pressed="${on}"`;
+let edit = load("edit", {});                       /* egasi o'zgartirgan narx va "tugagan" belgisi */
+const price = p => edit[p.id]?.price ?? p.price, off = p => !!edit[p.id]?.off, was = p => p.was > price(p) ? p.was : 0;
+const qty = (p, n) => p.lb ? n + " lb" : n;
+const cost = o => o.sum ?? sum(o.items), sum = c => Object.entries(c).reduce((s, [id, n]) => s + price(by[id]) * n, 0);
+const count = c => Object.keys(c).length;
+const pic = (p, tag = "span", more = "") => `<${tag} class="pic${p.ph ? " ph" : ""}" ${more}><img src="/registan/${p.id}.webp" alt="" loading="lazy"></${tag}>`;
+const cash = p => `<div class="p${was(p) ? " sale" : ""}"><b>${usd(price(p))}</b>${p.lb ? "<small> / lb</small>" : ""}${was(p) ? `<s>${usd(was(p))}</s>` : ""}</div>`;
+/* Vaqt har doim do'kon joylashgan Illinoys bo'yicha */
+const hourIL = () => +new Intl.DateTimeFormat("en-US", {timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23"}).format(new Date());
+const clock = h => L === "en" ? (h > 12 ? h - 12 : h) + (h < 12 ? " AM" : " PM") : h + ":00";
+const free = day => Array.from({length: CLOSE - OPEN}, (_, i) => OPEN + i).filter(h => day || h > hourIL());
+
+/* ---------- Holat ---------- */
+let cart = load("cart", {}), orders = load("orders", []), view = "", itemId = "", homeY = 0, trackX = 250, cur = -1, q = "", cat = "", sort = "0", tab = "ord";
+const tidy = () => { cart = Object.fromEntries(Object.entries(cart).filter(([id, n]) => by[id] && n > 0 && !off(by[id]))); };
+tidy();
+const form = {way: "pick", adr: "", day: free(0).length ? 0 : 1, hour: 0, name: "", tel: "", pay: "card", ...load("me", {})};
+const SAMPLE = [
+  {no: 218, items: {beef: 3, rice: 1, carrot: 3, non: 2}, way: "pick", day: 0, hour: 17, name: "Dilnoza", pay: "card"},
+  {no: 217, items: {melon: 2, juice: 2, salami: 1}, way: "pick", day: 0, hour: 18, name: "Michael", pay: "card"},
+  {no: 216, items: {lamb: 4, tomato: 2, greens: 2, non: 3}, way: "pick", day: 0, hour: 19, name: "Aziz", pay: "cash"}
+];
+let sampleSt = load("sample", [0, 0, 1]);
+const all = () => [...orders, ...SAMPLE.map((o, k) => ({...o, st: sampleSt[k], demo: 1}))];
+const when = o => `${o.day ? t.tom : t.today}, ${clock(o.hour)}`;
+
+/* ---------- Do'kon ---------- */
+const small = p => off(p) ? "" : cart[p.id] ? stepper(p) : `<button class="plus" data-add="${p.id}" aria-label="${t.add}: ${nm(p)}">${I.plus}</button>`;
+const stepper = p => `<div class="step"><button data-sub="${p.id}" aria-label="${t.less}: ${nm(p)}">−</button><span>${qty(p, cart[p.id])}</span><button data-add="${p.id}" aria-label="${t.more}: ${nm(p)}">+</button></div>`;
+const big = p => off(p) ? `<span>${t.out}</span>` : cart[p.id] ? stepper(p) : `<button class="add" data-add="${p.id}" aria-label="${t.add}: ${nm(p)}">${t.add}</button>`;
+const slot = (p, kind) => `<div class="${kind === "big" ? "wide" : "q"}" data-c="${p.id}" data-k="${kind}">${kind === "big" ? big(p) : small(p)}</div>`;
+const card = p => `<article class="prod${off(p) ? " out" : ""}">${pic(p, "button", `data-open="${p.id}" aria-label="${nm(p)}"`)}${off(p) ? `<span class="tag" style="background:var(--mute)">${t.out}</span>` : was(p) ? `<span class="tag">−${Math.round(100 - price(p) / was(p) * 100)}%</span>` : ""}${slot(p, "small")}<h3>${nm(p)}</h3>${cash(p)}</article>`;
+let ROLL = [];                                     /* tugagan tovar arkda chiqmaydi */
+/* Sakkiz qirrali yulduzli koshin va gumbazli ark */
+const ARCH = "M126 272V122C126 84 166 66 214 46 238 36 252 25 260 10 268 25 282 36 306 46 354 66 394 84 394 122V272Z";
+const GATE = `<svg viewBox="0 0 520 272" aria-hidden="true"><defs><pattern id="tile" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#8fb4f2" stroke-opacity=".5" stroke-width="1.300"><path d="M22 4l5.300 5.300h7.400v7.400L40 22l-5.300 5.300v7.400h-7.400L22 40l-5.300-5.300H9.300v-7.400L4 22l5.300-5.300V9.300h7.400z"/><path d="M22 4V0M22 40v4M4 22H0M40 22h4M34.700 9.300L44 0M9.300 9.300L0 0M9.300 34.700L0 44M34.700 34.700L44 44"/></g></pattern></defs>
+  <rect width="520" height="272" fill="url(#tile)"/><path d="${ARCH}" fill="#e0b050" stroke="#e0b050" stroke-width="16" stroke-linejoin="round"/><path d="${ARCH}" fill="#fff3d9" stroke="#15265e" stroke-width="4"/><rect y="256" width="520" height="16" fill="#15265e"/><rect y="254" width="520" height="3" fill="#e0b050"/></svg>`;
+const found = () => {
+  const s = q.trim().toLowerCase();
+  const l = LIST.filter(p => (!cat || (cat === "sale" ? was(p) : p.cat === cat)) && (!s || [...p.n, ...CATS[p.cat]].some(x => x.toLowerCase().includes(s))));
+  return sort === "0" ? l : l.sort((a, b) => (price(a) - price(b)) * (sort === "1" ? 1 : -1));
+};
+const grid = () => { const l = found(); return l.length ? `<div class="grid">${l.map(card).join("")}</div>` : `<div class="empty"><p>${t.none}</p><button class="main" data-reset>${t.showAll}</button></div>`; };
+const chips = () => [["", t.all], ...(LIST.some(was) ? [["sale", t.sale]] : []), ...Object.entries(CATS).map(([k, v]) => [k, v[k3()]])].map(([k, s]) => `<button data-cat="${k}" ${press(cat === k)}>${s}</button>`).join("");
+const isOpen = () => { const h = hourIL(); return h >= OPEN && h < CLOSE; };
+const shelf = (title, l, more = "") => l.length ? `<div class="sec"><h2>${title}</h2>${more}</div><div class="shelf">${l.map(card).join("")}</div>` : "";
+const home = () => (ROLL = LIST.filter(p => p.roll && !off(p)), `<header class="greet"><img src="/registan/logo.webp" alt="" width="300" height="300"><div><h1>Registan Fresh Market</h1><p class="open${isOpen() ? "" : " no"}">${isOpen() ? t.till : t.from}</p></div></header>
+  <label class="search">${I.search}<input id="q" type="search" value="${esc(q)}" placeholder="${t.search}" aria-label="${t.search}" autocomplete="off"></label>
+  <section class="gate" ${ROLL.length ? "data-top" : "hidden"} ${q ? "hidden" : ""}>${GATE}<div class="track" id="track">${ROLL.map(p => `<button data-open="${p.id}" aria-label="${nm(p)}"><img src="/registan/r-${p.id}.webp" alt="" width="420" height="420"></button>`).join("")}</div><div class="now" id="now"></div></section>
+  <main style="padding-top:0"><div data-top ${q ? "hidden" : ""}>${shelf(t.isNew, LIST.filter(p => p.isNew))}${shelf(t.sale, LIST.filter(was), `<button class="link" data-cat="sale" data-jump>${t.see}</button>`)}</div>
+  <div class="chips" id="chips">${chips()}</div><div class="sort"><span class="mute" id="n">${t.items(found().length)}</span><select id="sort" aria-label="${t.sort}">${[t.s0, t.s1, t.s2].map((s, i) => `<option value="${i}" ${sort === "" + i ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+  <div id="grid">${grid()}</div>
+  <section class="shop"><img src="/registan/store.webp" alt="" loading="lazy"><div><h3>Naperville, IL</h3><p class="mute">${t.hours}</p><a href="tel:+13313053535">${I.tel}${PHONE}</a><a href="${MAP}" target="_blank" rel="noopener">${I.pin}${t.dir}</a></div></section><p class="foot">${t.foot}</p></main>`);
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+function roll() {
+  const el = $("track"); if (!el || !el.clientWidth || !ROLL.length) return;
+  trackX = el.scrollLeft;
+  const k = Math.max(0, Math.min(ROLL.length - 1, Math.round(trackX / 250)));
+  /* bosib o'tgan yo'l / radius: meva sirpanmasdan dumalaydi */
+  if (!calm.matches) [...el.children].forEach((b, i) => { b.firstChild.style.transform = `rotate(${(i * 250 - trackX) / 95}rad)`; });
+  if (k !== cur) { cur = k; const p = ROLL[k]; $("now").innerHTML = `<h2>${nm(p)}</h2>${cash(p).replace(" sale", "").replace(/<s>.*<\/s>/, "")}${slot(p, "big")}`; }
+}
+function filter() {
+  document.querySelectorAll("[data-top]").forEach(e => { e.hidden = !!q; });
+  $("chips").innerHTML = chips(); $("grid").innerHTML = grid(); $("n").textContent = t.items(found().length);
+}
+
+/* ---------- Tovar, savat, buyurtma ---------- */
+const item = () => { const p = by[itemId]; return `<div class="item"><button class="back" data-back aria-label="${t.back}">${I.back}</button>${pic(p)}<main><p class="mute">${CATS[p.cat][k3()]}</p><h1>${nm(p)}</h1>${cash(p)}<p>${p.d[k3()]}</p>${p.lb ? `<p class="mute" style="margin-top:10px">${t.weigh}</p>` : ""}</main></div>`; };
+const row = p => `<div class="row">${pic(p, "button", `data-open="${p.id}" aria-label="${nm(p)}"`)}<div><b>${nm(p)}</b><span class="p">${usd(price(p) * cart[p.id])}</span></div><div data-c="${p.id}" data-k="small">${small(p)}</div></div>`;
+const cartList = () => Object.keys(cart).map(id => row(by[id])).join("") + (Object.keys(cart).some(id => by[id].lb) ? `<p class="foot">${t.weigh}</p>` : "");
+const empty = (s, b = t.go) => `<div class="empty"><p>${s}</p><button class="main" data-go="">${b}</button></div>`;
+const basket = () => `<main><h2>${t.cart}</h2><div id="rows">${count(cart) ? cartList() : empty(t.empty)}</div><div style="height:90px"></div></main>`;
+const pick = (name, list) => list.map(([v, s]) => `<label><input type="radio" name="${name}" value="${v}" ${String(form[name]) === String(v) ? "checked" : ""}><span>${s}</span></label>`).join("");
+const hours = () => { if (!free(form.day).includes(form.hour)) form.hour = 0; return pick("hour", free(form.day).map(h => [h, clock(h)])); };
+const field = (k, label, more = "") => `<label class="f">${label}<input name="${k}" value="${esc(form[k])}" maxlength="120" ${more}></label>`;
+const items = o => Object.entries(o.items).map(([id, n]) => `<li class="li"><span>${nm(by[id])}</span><span>${by[id].lb ? qty(by[id], n) : "× " + n}</span></li>`).join("");
+const checkout = () => !count(cart) ? basket() : `<div class="head"><button data-back aria-label="${t.back}">${I.back}</button><h2>${t.check}</h2></div><main style="padding-top:4px"><form id="form" novalidate>
+  <fieldset style="margin-top:12px"><legend>${t.how}</legend><div class="pick">${pick("way", [["pick", t.pick], ["del", t.del]])}</div><div id="adr" ${form.way === "del" ? "" : "hidden"}>${field("adr", t.adr, 'autocomplete="street-address"')}<p class="foot" style="margin-top:8px">${t.delT}</p></div></fieldset>
+  <fieldset><legend>${t.when}</legend><div class="pick">${pick("day", [...(free(0).length ? [[0, t.today]] : []), [1, t.tom]])}</div><div class="pick t" id="hours">${hours()}</div></fieldset>
+  <fieldset><legend>${t.who}</legend>${field("name", t.name, 'autocomplete="name"')}${field("tel", t.tel, 'type="tel" autocomplete="tel" placeholder="(630) 555-0100"')}</fieldset>
+  <fieldset><legend>${t.pay}</legend><div class="pick">${pick("pay", [["card", t.card], ["cash", t.cash]])}</div><p class="foot" style="margin-top:8px">${t.payT}</p></fieldset>
+  <p class="err" id="err" role="alert" hidden></p><div class="sum" style="margin-top:26px"><span>${t.total}</span><b>${usd(sum(cart))}</b></div><button class="main">${t.send}</button></form></main>`;
+const done = () => {
+  const o = orders[0]; if (!o) return basket();
+  return `<main><h2 style="text-align:center;margin-top:18px">${t.ok}</h2><div style="background:var(--cream);border-radius:22px;text-align:center;padding:20px 16px;margin:18px 0"><p>${o.way === "pick" ? t.okP : t.delT}</p><p style="font-size:64px;font-weight:700;line-height:1.15">${o.no}</p><p style="font-weight:600">${when(o)}</p></div>
+  <ul>${items(o)}<li class="li"><b>${t.total}</b><b>${usd(cost(o))}</b></li></ul><button class="main" style="margin-top:22px" data-go="owner">${t.asOwner}</button><button class="alt" data-go="">${t.again}</button><p class="foot">${t.foot}</p></main>`;
+};
+const history_ = () => `<main><h2>${t.orders}</h2>${orders.length ? orders.map(o => `<article class="ord"><div class="r"><h3>${o.no}</h3><span class="badge s${o.st}">${t.st[o.st]}</span></div><p class="mute">${when(o)}, ${o.way === "pick" ? t.pick : t.del}</p><ul>${items(o)}<li class="li"><b>${t.total}</b><b>${usd(cost(o))}</b></li></ul></article>`).join("") : empty(t.noOrd)}</main>`;
+
+/* ---------- Egasi ---------- */
+const oOrders = () => [...all()].sort((a, b) => (a.st === 2) - (b.st === 2) || a.day - b.day || a.hour - b.hour).map(o => `<article class="ord"><div class="r"><h3>${when(o)}</h3><span class="badge s${o.st}">${t.st[o.st]}</span></div>
+  <p>${o.no}${o.demo ? ` (${t.sample})` : ""}, ${esc(o.name)}${o.tel ? `, <a href="tel:${esc(o.tel.replace(/[^\d+]/g, ""))}">${esc(o.tel)}</a>` : ""}</p><p class="mute">${o.way === "pick" ? t.pick : `${t.del}: ${esc(o.adr)}`}</p>
+  <ul>${items(o)}<li class="li"><b>${t.total}, ${t[o.pay]}</b><b>${usd(cost(o))}</b></li></ul><div class="st" role="group" aria-label="${o.no}">${t.st.map((x, k) => `<button data-st="${o.no}-${k}" ${press(o.st === k)}>${x}</button>`).join("")}</div></article>`).join("") + `<p class="foot">${t.ownFoot}</p>`;
+const oPack = () => {
+  const m = {}; all().filter(o => !o.st).forEach(o => Object.entries(o.items).forEach(([id, n]) => { m[id] = (m[id] || 0) + n; }));
+  return !count(m) ? `<div class="empty">${t.packNo}</div>` : `<p class="mute">${t.packT}</p>` + Object.entries(CATS).map(([c, v]) => { const l = LIST.filter(p => p.cat === c && m[p.id]); return l.length ? `<h3 style="margin:20px 0 4px;font-size:16px;font-weight:600">${v[k3()]}</h3>${l.map(p => `<div class="pack">${pic(p)}<span>${nm(p)}</span><b>${p.lb ? m[p.id] + " lb" : "× " + m[p.id]}</b></div>`).join("")}` : ""; }).join("");
+};
+const oGoods = () => `<p class="mute" style="margin-bottom:8px">${t.goodsT}</p>` + LIST.map(p => `<div class="good">${pic(p)}<div><b>${nm(p)}</b><label class="sw"><input type="checkbox" role="switch" data-off="${p.id}" ${off(p) ? "" : "checked"} aria-label="${t.inStock}: ${nm(p)}"><span>${off(p) ? t.out : t.inStock}</span></label></div><label class="money">$<input inputmode="decimal" data-price="${p.id}" value="${price(p).toFixed(2)}" aria-label="${t.price}: ${nm(p)}"></label></div>`).join("");
+const owner = () => `<main><div class="seg">${[["ord", t.oOrd], ["pack", t.oPack], ["goods", t.oGoods]].map(([k, s]) => `<button data-tab="${k}" ${press(tab === k)}>${s}</button>`).join("")}</div>${{ord: oOrders, pack: oPack, goods: oGoods}[tab]()}</main>`;
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function chrome() {
+  const n = all().filter(o => !o.st).length, own = view === "owner", c = count(cart);
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>${t.buyer}</button><button data-go="owner" ${press(own)}>${t.owner}${n ? `<em>${n}</em>` : ""}</button>`;
+  $("lang").innerHTML = LANGS.map(x => `<button data-til="${x}" ${press(L === x)} aria-label="${{en: "English", uz: "O'zbekcha", ru: "Русский"}[x]}">${{en: "En", uz: "O'z", ru: "Ру"}[x]}</button>`).join("");
+  const tabs = `<nav class="tabs">${[["", t.shop, I.shop, "home"], ["cart", t.cart, I.cart, "cart"], ["orders", t.orders, I.list, "orders"]].map(([h, s, i, v]) => `<button data-go="${h}" ${view === v ? 'aria-current="page"' : ""}><span>${i}${h === "cart" && c ? `<em>${c}</em>` : ""}</span>${s}</button>`).join("")}</nav>`;
+  const p = by[itemId];
+  $("bar").innerHTML = view === "item" ? (off(p) ? `<div class="buy">${t.out}</div>` : `<div class="buy"><div class="two">${slot(p, "big")}<button class="main" style="background:var(--night)" data-buy="${p.id}">${t.buy}</button></div></div>`)
+    : view === "cart" && c ? `<div class="buy up"><div class="sum"><span>${t.total}</span><b>${usd(sum(cart))}</b></div><button class="main" data-go="checkout">${t.check}</button></div>${tabs}`
+    : own || view === "checkout" ? "" : tabs;
+}
+function draw() {
+  $("app").innerHTML = {home, item, cart: basket, checkout, done, orders: history_, owner}[view]();
+  if (view === "home") { cur = -1; const x = trackX; $("track").scrollLeft = x; roll(); $("track").addEventListener("scroll", roll, {passive: true}); $("chips").scrollLeft = $("chips").querySelector("[aria-pressed=true]").offsetLeft - 60; }
+  chrome();
+}
+function route() {
+  const h = location.hash.slice(1), p = h.startsWith("p-") && by[h.slice(2)];
+  view = p ? "item" : {cart: "cart", checkout: "checkout", done: "done", orders: "orders", owner: "owner"}[h] || "home";
+  if (p) itemId = p.id;
+  const y = homeY; draw(); scrollTo(0, view === "home" ? y : 0);
+}
+let inside = 0;                                    /* sahifa ichida oldinga yurilganmi: "orqaga" saytdan chiqarib yubormasin */
+const back = () => inside > 0 ? history.back() : go(view === "checkout" ? "cart" : "");
+function change(id, d) {
+  const n = Math.min((cart[id] || 0) + d, 99);
+  if (n > 0) cart[id] = n; else delete cart[id];
+  save("cart", cart);
+  const active = document.activeElement, from = active?.closest("[data-c]"), sub = active?.dataset?.sub;
+  if (view === "cart") { const at = from && `[data-${sub ? "sub" : "add"}="${id}"]`; $("rows").innerHTML = count(cart) ? cartList() : empty(t.empty); chrome(); if (at) $("rows").querySelector(at)?.focus({preventScroll: true}); return; }
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(e => { e.innerHTML = e.dataset.k === "big" ? big(by[id]) : small(by[id]); if (e === from) (sub && e.querySelector("[data-sub]") || e.querySelector("[data-add]")).focus({preventScroll: true}); });
+  if (view === "item") return;
+  chrome();
+}
+addEventListener("scroll", () => { if (view === "home") homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.add) change(d.add, 1);
+  else if (d.sub) change(d.sub, -1);
+  else if (d.open) { inside++; go("p-" + d.open); }
+  else if ("back" in d) back();
+  else if (d.buy) { if (!cart[d.buy]) { cart[d.buy] = 1; save("cart", cart); } inside++; go("checkout"); }
+  else if ("reset" in d) { q = ""; cat = ""; $("q").value = ""; filter(); }
+  else if ("cat" in d) { cat = d.cat; filter(); const el = $("chips"); if ("jump" in d || el.getBoundingClientRect().top <= 0) scrollTo(0, $("grid").getBoundingClientRect().top + scrollY - 122); const on = el.querySelector("[aria-pressed=true]"); el.scrollLeft = on.offsetLeft - 60; on.focus({preventScroll: true}); }
+  else if ("go" in d) { if (d.go === "") { if (view === "home" || q) homeY = 0; q = ""; } inside++; go(d.go); }
+  else if (d.til) { L = d.til; t = T[L]; save("til", L); document.documentElement.lang = L; const y = scrollY; draw(); scrollTo(0, y); }
+  else if (d.tab) { tab = d.tab; draw(); scrollTo(0, 0); }
+  else if (d.st) {
+    const [no, k] = d.st.split("-").map(Number), o = orders.find(x => x.no === no);
+    if (o) { o.st = k; save("orders", orders); } else { sampleSt[SAMPLE.findIndex(x => x.no === no)] = k; save("sample", sampleSt); }
+    draw(); document.querySelector(`[data-st="${d.st}"]`).focus();
+  }
+});
+document.addEventListener("input", e => {
+  const {name, value, id} = e.target;
+  if (id === "q") { q = value; filter(); return; }
+  if (!(name in form)) return;
+  form[name] = name === "day" || name === "hour" ? +value : value;
+  if (name === "way") $("adr").hidden = value !== "del";
+  if (name === "day") $("hours").innerHTML = hours();
+  $("err").hidden = true;
+});
+document.addEventListener("change", e => {
+  const el = e.target, d = el.dataset;
+  if (el.id === "sort") { sort = el.value; filter(); }
+  else if (d.off) { edit[d.off] = {...edit[d.off], off: !el.checked}; save("edit", edit); el.nextElementSibling.textContent = el.checked ? t.inStock : t.out; tidy(); save("cart", cart); }
+  else if (d.price) {
+    const v = Math.round(parseFloat(el.value.replace(",", ".")) * 100) / 100;
+    if (v > 0 && v < 10000) { edit[d.price] = {...edit[d.price], price: v}; save("edit", edit); }
+    el.value = price(by[d.price]).toFixed(2);
+  }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = {...form}; for (const k of ["adr", "name", "tel"]) v[k] = v[k].trim();
+  const bad = v.way === "del" && !v.adr ? ["adr", t.eAdr] : !v.hour ? ["hour", t.eTime] : !v.name ? ["name", t.eName] : v.tel.replace(/\D/g, "").length < 10 ? ["tel", t.eTel] : null;
+  if (bad) { $("err").textContent = bad[1]; $("err").hidden = false; const f = e.target.elements[bad[0]]; (f.focus ? f : f[0]).focus(); return; }
+  orders.unshift({no: 219 + orders.length, items: cart, sum: sum(cart), ...v, st: 0});
+  save("orders", orders); save("me", {name: v.name, tel: v.tel}); cart = {}; save("cart", cart); form.hour = 0;
+  history.replaceState(null, "", "#done"); route();
+});
+document.documentElement.lang = L;
+route();
+</script>
+</body>
+</html>

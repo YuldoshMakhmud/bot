@@ -23,6 +23,10 @@ mustaqil, buyurtmalar faqat brauzerda. Menyu, narx (dollar) va trak stoplar namu
 Mijoz uchun namuna do'kon: `/vietkorea` (`public/vietkorea.html`, rasmlar `public/vietkorea/`), VietKorea Mart (Koreyadagi Vyetnam mahsulotlari do'koni), koreys/vyetnam tili (`?til=vi`),
 mustaqil, buyurtmalar faqat brauzerda. Taom tanlansa, masalliqlari atrofida chiqadi va bittada savatga tushadi. Tovar, narx (von) va yetkazish namunaviy: fayldagi `ITEMS`, `DISHES`, `FREE`, `SHIP`.
 
+Mijoz uchun namuna do'kon: `/print-on` (`public/print-on.html`, fayllari `public/print-on/`), PRINT•ON KOREA (Koreyada buyurtma print), rus tilida,
+mustaqil, buyurtmalar faqat brauzerda. Kiyim kulrang rasmdan canvas'da bo'yaladi, mijoz rasm yuklab (IndexedDB) yoki yozuv qo'shib joyini suradi, maketni do'kon yuboradi, mijoz tasdiqlaydi.
+Narx, aksiya, o'lcham jadvali va rasmlar namunaviy: fayl boshidagi `TYPES`, `IDEAS`, `FREE`, `SHIP`, `PAIR_OFF`, `MANY_OFF`.
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

@@ -52,6 +52,10 @@
       "destination": "/vietkorea.html"
     },
     {
+      "source": "/print-on",
+      "destination": "/print-on.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAZZA Fresh Halal Kitchen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Namuna menyu: taomni tanlang, trak stop va vaqtni belgilang.">
+<meta property="og:title" content="MAZZA Fresh Halal Kitchen">
+<meta property="og:description" content="Palov, qozon kabob, jarkop, mastava. Taomni tanlang, trak stop va vaqtni belgilang.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/mazza/muqova.jpg">
+<meta name="theme-color" content="#1d2022">
+<link rel="icon" href="/mazza/logo.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+/* Yo'l belgilari: yashil ko'rsatkich, asfalt, sariq chiziq. Overpass shrifti AQSh yo'l belgilari shriftidan olingan. */
+:root{color-scheme:light;--road:#2b2f32;--night:#1d2022;--sign:#006548;--lane:#ffc72c;--page:#eceeea;--card:#fff;--ink:#1d2022;--mute:#575f61;--line:#cfd4cf;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:var(--page);color:var(--ink);font:17px/1.4 Overpass,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+h2{font-size:25px;font-weight:900;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
+[hidden]{display:none!important}
+
+.mode{background:var(--night);color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.mode div{display:flex;background:#ffffff1f;border-radius:10px;padding:3px}
+.mode button{white-space:nowrap;min-height:38px;min-width:42px;padding:2px 12px 0;border-radius:8px;font-weight:600}
+.mode [aria-pressed=true]{background:#fff;color:var(--ink)}
+.mode em{font-style:normal;background:var(--lane);color:var(--ink);border-radius:9px;padding:1px 6px 0;margin-left:6px}
+
+/* Yashil ko'rsatkich */
+.sign{background:var(--sign);color:#fff;border-radius:14px;padding:4px}
+.sign>div{border:2.5px solid #fff;border-radius:11px;padding:13px 14px 11px}
+.top{background:var(--road);padding:14px 14px 0}
+.top .sign>div{display:grid;grid-template-columns:1fr 68px;gap:12px;align-items:center}
+.top h1{font-size:44px;font-weight:900;line-height:.95;letter-spacing:-.02em}
+.top p{font-weight:600;line-height:1.25;margin-top:2px}
+.top img{border-radius:50%}
+.legs{display:flex;justify-content:space-between;padding:0 54px;height:14px}
+.legs i{width:9px;background:#90989a}
+
+/* Yo'l: kosalar g'ildirakdek dumalaydi */
+.road{background:var(--road);color:#fff;position:relative;padding-bottom:22px;overflow:hidden}
+.road:before{content:"";position:absolute;left:0;right:0;top:148px;height:7px;background:repeating-linear-gradient(90deg,var(--lane) 0 46px,#0000 46px 84px);background-position-x:var(--x,0)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px calc(50% - 137px) 10px;position:relative}
+.track::-webkit-scrollbar{display:none}
+.track button{flex:none;width:274px;height:274px;scroll-snap-align:center;padding:0 8px;border-radius:50%}
+.track img{filter:drop-shadow(0 10px 12px #0009);will-change:transform}
+.now{padding:0 18px;display:grid;grid-template-columns:1fr 148px;gap:4px 14px;align-items:center}
+.now h2{font-size:30px}.now p{grid-column:1/-1;color:#d4d9da}
+.now .pr{font-size:30px}
+.pr{font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+
+.step{display:flex;align-items:center;justify-content:space-between;height:46px;border-radius:12px;background:var(--sign);color:#fff;font-weight:800}
+.step button{width:44px;height:46px;font-size:24px;line-height:1;flex:none}
+.add{width:100%;min-height:46px;border-radius:12px;background:var(--lane);color:var(--ink);font-weight:800;padding-top:3px}
+.add:active,.main:active{transform:scale(.98)}
+
+main{padding:24px 16px 124px}
+.dish{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dish>button{grid-row:1/3;align-self:center;border-radius:50%}
+.dish h3{font-size:19px;font-weight:800;line-height:1.15}
+.dish p{color:var(--mute);font-size:15px;line-height:1.3}
+.dish .b{display:grid;grid-template-columns:1fr 132px;align-items:center;margin-top:4px}
+.dish .pr{font-size:22px}
+.foot{color:var(--mute);font-size:15px;margin-top:20px}
+
+.bar{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--page);border-top:1px solid var(--line)}
+.main{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;background:var(--sign);color:#fff;font-weight:800;font-size:18px;padding:10px 18px 7px}
+.bar .main{justify-content:space-between}
+.alt{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--sign);color:var(--sign);font-weight:800;margin-top:10px;padding-top:3px}
+
+.head{display:flex;align-items:center;gap:6px;padding:14px 16px 0 8px}
+.head button{width:46px;height:46px;display:grid;place-items:center}
+.head svg,.x svg{width:24px}
+.cart{padding-top:8px}
+.row{display:grid;grid-template-columns:56px 1fr 124px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row b{display:block;font-weight:800;line-height:1.2}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding:16px 0 30px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend,.q{font-size:21px;font-weight:900;padding:0;margin-bottom:12px;line-height:1.15}
+fieldset label{position:relative;display:block}
+fieldset input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+/* Trak stop: chiqish belgisi */
+.exit{margin-bottom:12px;padding-top:21px}
+.exit em{position:absolute;right:14px;top:0;height:28px;background:var(--sign);color:#fff;font-style:normal;font-weight:800;font-size:15px;border-radius:9px 9px 0 0;padding:5px 12px 0}
+.exit .sign>div{display:grid;grid-template-columns:1fr 34px;gap:10px;align-items:center}
+.exit b{display:block;font-size:23px;font-weight:900;line-height:1.05}
+.exit small{font-size:15px;line-height:1.25;display:block;margin-top:3px}
+.exit i{width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center}
+.exit i svg{width:20px;stroke-width:3.4;opacity:0}
+.exit input:checked~.sign i{background:var(--lane);border-color:var(--lane);color:var(--ink)}
+.exit input:checked~.sign i svg{opacity:1}
+.exit input:checked~.sign{box-shadow:0 0 0 4px var(--lane)}
+.exit input:focus-visible~.sign,.pick input:focus-visible+span{outline:3px solid #1a6dff;outline-offset:5px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick.t{grid-template-columns:repeat(4,1fr);margin-top:8px}
+.pick span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid #8c9594;background:var(--card);font-weight:600;padding-top:3px;text-align:center}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.f{display:block;font-weight:600;margin-bottom:16px}
+.f input{display:block;width:100%;min-height:52px;border:1.5px solid #8c9594;border-radius:12px;background:var(--card);padding:12px 14px 9px;margin-top:5px;font-weight:400}
+.f input::placeholder{color:#6b7476}
+.err{color:var(--red);font-weight:600;margin-bottom:14px}
+
+dialog{border:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--road);color:#fff;max-height:94dvh}
+dialog::backdrop{background:#000a}
+dialog>img{max-width:min(320px,46dvh);margin:0 auto 14px}
+dialog .x{position:absolute;right:12px;top:12px;width:46px;height:46px;display:grid;place-items:center}
+dialog p{color:#d4d9da;margin:6px 0 14px}
+dialog .b{display:grid;grid-template-columns:1fr 160px;align-items:center}dialog .pr{font-size:30px}
+
+.done .sign{margin:18px 0}
+.done .sign b{font-size:26px;font-weight:900;line-height:1.1;display:block}
+.done ul{margin:0 0 22px}.li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.li>:last-child{white-space:nowrap}
+
+/* Egasi */
+.pot{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;margin:12px 0 34px}
+.pot li{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.15}
+.pot b{font-size:26px;font-weight:900}
+.stop{margin-bottom:30px}
+.stop .sign b{font-size:21px;font-weight:900;line-height:1.1;display:block}
+.ord{padding:16px 0;border-bottom:1px solid var(--line)}
+.ord .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ord h3{font-size:24px;font-weight:900}.ord .m{color:var(--mute);font-size:15px}
+.ord a{white-space:nowrap;color:var(--sign);font-weight:600}
+.new h3:after{content:attr(data-new);font-size:14px;font-weight:800;background:var(--lane);border-radius:7px;padding:3px 8px 1px;margin-left:9px;vertical-align:3px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.st button{min-height:46px;border-radius:11px;background:#d9ddd8;font-weight:600;font-size:15px;padding-top:3px}
+.st [aria-pressed=true]{background:var(--ink);color:#fff}
+@media (max-width:380px){.mode{padding:8px 8px;font-size:14px}.mode button{padding:2px 8px 0;min-width:36px}.mode em{margin-left:4px}}
+@media (max-width:350px){.now{grid-template-columns:1fr 128px}.pot{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="mode"><div id="mode"></div><div id="lang"></div></div>
+<div id="app"></div>
+<div class="bar" id="bar" hidden></div>
+<dialog id="sheet"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar: menyu, narx va manzillar NAMUNAVIY, haqiqiysi kelganda faqat shu qism almashadi ----------
+   Rasm: public/mazza/<id>.webp (doira shaklida qirqilgan). top: yo'lda dumalaydigan asosiy taomlar. */
+const LIST = [
+  {id: "palov", top: 1, price: 14, uz: ["Palov", "Mol go'shti, sabzi, no'xat va sarimsoq bilan."], ru: ["Плов", "С говядиной, морковью, нутом и чесноком."]},
+  {id: "qozon", top: 1, price: 17, uz: ["Qozon kabob", "Qovurilgan qo'y go'shti, kartoshka, piyoz."], ru: ["Казан-кебаб", "Жареная баранина, картофель, лук."]},
+  {id: "jarkop", top: 1, price: 14, uz: ["Jarkop", "Dimlangan mol go'shti, kartoshka va sabzi."], ru: ["Жаркое", "Тушёная говядина, картофель и морковь."]},
+  {id: "mastava", top: 1, price: 11, uz: ["Mastava", "Guruchli issiq sho'rva, qatiq bilan."], ru: ["Мастава", "Горячий суп с рисом и катыком."]},
+  {id: "lagmon", price: 14, uz: ["Lag'mon", "Qo'lda cho'zilgan xamir, go'sht, qalampir."], ru: ["Лагман", "Тянутая лапша, мясо, перец."]},
+  {id: "manti", price: 13, uz: ["Manti", "5 dona, smetana bilan."], ru: ["Манты", "5 штук, со сметаной."]},
+  {id: "somsa", price: 9, uz: ["Somsa", "2 dona, go'shtli."], ru: ["Самса", "2 штуки, с мясом."]},
+  {id: "achichuk", price: 6, uz: ["Achichuk", "Pomidor, piyoz, achchiq qalampir."], ru: ["Ачичук", "Помидоры, лук, острый перец."]},
+  {id: "non", price: 4, uz: ["Non", "Tandir noni, 1 dona."], ru: ["Лепёшка", "Из тандыра, 1 штука."]}
+];
+const STOPS = [
+  {id: "ta", exit: 57, name: "TA Ontario", adr: "4265 E Guasti Rd, I-10"},
+  {id: "petro", exit: 57, name: "Petro Ontario", adr: "4325 E Guasti Rd, I-10"},
+  {id: "other"}
+];
+const HOURS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+const T = {
+  uz: {buyer: "Mijoz", owner: "Egasi", tag: "Issiq o'zbek taomlari trakingizgacha", menu: "Menyu", add: "Qo'shish", cart: "Savat", pc: "ta", back: "Orqaga", close: "Yopish", less: "Kamaytirish", more: "Ko'paytirish",
+    foot: "Bu namuna. Menyu, narx va manzillar taxminiy, haqiqiylari bilan almashtiriladi.", empty: "Savat hozircha bo'sh.", toMenu: "Menyuni ochish", total: "Jami", where: "Qaysi trak stopga?", exit: "Chiqish", other: "Boshqa joy", otherT: "Manzilni o'zingiz yozasiz", adr: "Manzil yoki trak stop nomi",
+    when: "Qachon kerak?", today: "Bugun", tomorrow: "Ertaga", who: "Sizni qanday topamiz?", truck: "Trak rangi va turgan joyi", truckP: "Oq Volvo, 42-joy", name: "Ismingiz", tel: "Telefon", pay: "To'lov", cash: "Naqd", send: "Buyurtma berish",
+    eAdr: "Qayerga olib borishni yozing.", eTime: "Vaqtni tanlang.", eName: "Ismingizni yozing.", eTel: "Telefon raqami to'liq emas, tekshirib ko'ring.", ok: "Buyurtma qabul qilindi", okT: "Yetkazishdan oldin sizga qo'ng'iroq qilinadi:", asOwner: "Egasi buni qanday ko'radi", again: "Menyuga qaytish",
+    cook: "Nima pishirish kerak", route: "Qayerga olib borish kerak", ready: "Hozircha pishiriladigan narsa yo'q.", st: ["Yangi", "Tayyor", "Topshirildi"], sample: "misol", ownFoot: "Namunada buyurtmalar faqat shu telefonda saqlanadi. Tayyor ilovada hamma mijozlarning buyurtmasi shu yerga tushadi."},
+  ru: {buyer: "Клиент", owner: "Владелец", tag: "Горячая узбекская еда прямо к вашему траку", menu: "Меню", add: "Добавить", cart: "Корзина", pc: "шт", back: "Назад", close: "Закрыть", less: "Меньше", more: "Больше",
+    foot: "Это пример. Меню, цены и адреса условные, их заменят на настоящие.", empty: "Корзина пока пустая.", toMenu: "Открыть меню", total: "Итого", where: "На какой трак-стоп?", exit: "Съезд", other: "Другое место", otherT: "Напишете адрес сами", adr: "Адрес или название трак-стопа",
+    when: "Когда привезти?", today: "Сегодня", tomorrow: "Завтра", who: "Как вас найти?", truck: "Цвет трака и место стоянки", truckP: "Белый Volvo, место 42", name: "Ваше имя", tel: "Телефон", pay: "Оплата", cash: "Наличные", send: "Заказать",
+    eAdr: "Напишите, куда привезти.", eTime: "Выберите время.", eName: "Напишите ваше имя.", eTel: "Номер телефона неполный, проверьте его.", ok: "Заказ принят", okT: "Перед доставкой вам позвонят:", asOwner: "Как это видит владелец", again: "Вернуться в меню",
+    cook: "Что готовить", route: "Куда везти", ready: "Пока готовить нечего.", st: ["Новый", "Готов", "Выдан"], sample: "образец", ownFoot: "В примере заказы хранятся только на этом телефоне. В готовом приложении сюда приходят заказы всех клиентов."}
+};
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const by = Object.fromEntries(LIST.map(p => [p.id, p]));
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("mz-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("mz-" + k, JSON.stringify(v)); } catch {} };
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BACK = svg('<path d="M15 5l-7 7 7 7"/>'), X = svg('<path d="M6 6l12 12M18 6L6 18"/>'), OK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+const til = new URLSearchParams(location.search).get("til");
+let L = T[til] ? til : load("til", "uz"), t = T[L];
+const nm = p => p[L][0], usd = n => "$" + n, press = on => `aria-pressed="${on}"`;
+const img = p => `<img src="/mazza/${p.id}.webp" alt="" width="500" height="500">`;
+const sum = c => Object.entries(c).reduce((s, [id, n]) => s + by[id].price * n, 0);
+const count = c => Object.values(c).reduce((s, n) => s + n, 0);
+/* Vaqt har doim Kaliforniya bo'yicha */
+const hourLA = () => +new Intl.DateTimeFormat("en-US", {timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23"}).format(new Date());
+const free = day => HOURS.filter(h => day || h > hourLA() + 1);
+
+/* ---------- Holat ---------- */
+let cart = load("cart", {}), orders = load("orders", []), view = "", homeY = 0, trackX = 0, cur = -1;
+cart = Object.fromEntries(Object.entries(cart).filter(([id, n]) => by[id] && n > 0));
+const form = {stop: "ta", adr: "", day: free(0).length ? 0 : 1, hour: 0, truck: "", name: "", tel: "", pay: "cash", ...load("me", {})};
+const SAMPLE = [
+  {no: 103, items: {palov: 3, achichuk: 1}, stop: "ta", day: 0, hour: 18, truck: "Freightliner, 17", name: "Jasur", pay: "cash"},
+  {no: 102, items: {jarkop: 2, non: 1, mastava: 1}, stop: "ta", day: 0, hour: 19, truck: "Volvo, 64", name: "Bek", pay: "zelle"},
+  {no: 101, items: {qozon: 2, palov: 1}, stop: "petro", day: 0, hour: 19, truck: "Kenworth, 8", name: "Sardor", pay: "cash"}
+];
+let sampleSt = load("sample", [0, 1, 1]);
+const all = () => [...orders, ...SAMPLE.map((o, k) => ({...o, st: sampleSt[k], demo: 1}))];
+const stopName = o => o.stop === "other" ? esc(o.adr) : STOPS.find(s => s.id === o.stop).name;
+const when = o => `${o.day ? t.tomorrow : t.today}, ${o.hour}:00`;
+
+/* ---------- Mijoz ---------- */
+const control = p => cart[p.id]
+  ? `<div class="step"><button data-sub="${p.id}" aria-label="${t.less}: ${nm(p)}">−</button><span>${cart[p.id]}</span><button data-add="${p.id}" aria-label="${t.more}: ${nm(p)}">+</button></div>`
+  : `<button class="add" data-add="${p.id}" aria-label="${t.add}: ${nm(p)}">${t.add}</button>`;
+const slot = p => `<div data-c="${p.id}">${control(p)}</div>`;
+const TOP = LIST.filter(p => p.top);
+const home = () => `<header class="top"><div class="sign"><div><div><h1>MAZZA</h1><p>${t.tag}</p></div><img src="/mazza/logo.webp" alt="" width="320" height="320"></div></div><div class="legs"><i></i><i></i></div></header>
+  <section class="road" id="road"><div class="track" id="track">${TOP.map(p => `<button data-open="${p.id}" aria-label="${nm(p)}">${img(p)}</button>`).join("")}</div><div class="now" id="now"></div></section>
+  <main><h2>${t.menu}</h2>${LIST.map(p => `<article class="dish"><button data-open="${p.id}" aria-label="${nm(p)}">${img(p)}</button><div><h3>${nm(p)}</h3><p>${p[L][1]}</p></div><div class="b"><span class="pr">${usd(p.price)}</span>${slot(p)}</div></article>`).join("")}<p class="foot">${t.foot}</p></main>`;
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+function roll() {
+  const el = $("track"); if (!el) return;
+  trackX = el.scrollLeft;
+  const k = Math.max(0, Math.min(TOP.length - 1, Math.round(trackX / 274)));
+  $("road").style.setProperty("--x", -trackX + "px");
+  /* aylana uzunligi bo'yicha: kosa siljigan masofasiga teng dumalaydi */
+  if (!calm.matches) [...el.children].forEach((b, i) => { b.firstChild.style.transform = `rotate(${(i * 274 - trackX) / 129 * 57.3 * .6}deg)`; });
+  if (k !== cur) {
+    cur = k; const p = TOP[k];
+    $("now").innerHTML = `<h2>${nm(p)}</h2><span class="pr" style="text-align:right">${usd(p.price)}</span><p>${p[L][1]}</p><div style="grid-column:1/-1;margin-top:8px">${slot(p)}</div>`;
+  }
+}
+const head = s => `<div class="head"><button data-go="" aria-label="${t.back}">${BACK}</button><h2>${s}</h2></div>`;
+const rows = () => Object.entries(cart).map(([id, n]) => `<div class="row">${img(by[id])}<div><b>${nm(by[id])}</b>${usd(by[id].price * n)}</div>${slot(by[id])}</div>`).join("");
+const pick = (name, list) => list.map(([v, s]) => `<label><input type="radio" name="${name}" value="${v}" ${String(form[name]) === String(v) ? "checked" : ""}><span>${s}</span></label>`).join("");
+const hours = () => { if (!free(form.day).includes(form.hour)) form.hour = 0; return pick("hour", free(form.day).map(h => [h, h + ":00"])); };
+const field = (k, label, more = "") => `<label class="f">${label}<input name="${k}" value="${esc(form[k])}" maxlength="120" ${more}></label>`;
+const checkout = () => !count(cart) ? `${head(t.cart)}<main class="cart"><p style="padding:26px 0">${t.empty}</p><button class="main" data-go="">${t.toMenu}</button></main>`
+  : `${head(t.cart)}<main class="cart"><div id="rows">${rows()}</div><div class="tot"><span>${t.total}</span><span id="tot">${usd(sum(cart))}</span></div>
+  <form id="form" novalidate>
+  <fieldset><legend>${t.where}</legend>${STOPS.map(s => `<label class="exit"><input type="radio" name="stop" value="${s.id}" ${form.stop === s.id ? "checked" : ""}>${s.exit ? `<em>${t.exit} ${s.exit}</em>` : ""}<div class="sign"><div><span><b>${s.name || t.other}</b><small>${s.adr || t.otherT}</small></span><i>${OK}</i></div></div></label>`).join("")}
+  <div id="adr" ${form.stop === "other" ? "" : "hidden"}>${field("adr", t.adr)}</div></fieldset>
+  <fieldset><legend>${t.when}</legend><div class="pick">${pick("day", [...(free(0).length ? [[0, t.today]] : []), [1, t.tomorrow]])}</div><div class="pick t" id="hours">${hours()}</div></fieldset>
+  <div class="q">${t.who}</div>${field("truck", t.truck, `placeholder="${t.truckP}"`)}${field("name", t.name, 'autocomplete="name"')}${field("tel", t.tel, 'type="tel" autocomplete="tel" placeholder="+1"')}
+  <fieldset><legend>${t.pay}</legend><div class="pick">${pick("pay", [["cash", t.cash], ["zelle", "Zelle"]])}</div></fieldset>
+  <p class="err" id="err" role="alert" hidden></p><button class="main">${t.send}</button></form></main>`;
+const items = o => Object.entries(o.items).map(([id, n]) => `<li class="li"><span>${n} × ${nm(by[id])}</span><span>${usd(by[id].price * n)}</span></li>`).join("");
+const done = () => {
+  const o = orders[0]; if (!o) return checkout();
+  return `<main class="done"><h2>${t.ok}, №${o.no}</h2><div class="sign"><div><b>${stopName(o)}</b>${when(o)}${o.truck ? "<br>" + esc(o.truck) : ""}</div></div>
+  <ul>${items(o)}<li class="li"><b>${t.total}</b><b>${usd(sum(o.items))}</b></li></ul><p style="margin-bottom:22px">${t.okT} <b style="white-space:nowrap">${esc(o.tel)}</b></p>
+  <button class="main" data-go="owner">${t.asOwner}</button><button class="alt" data-go="">${t.again}</button></main>`;
+};
+
+/* ---------- Egasi: qozonga nechta, qayerga soat nechada ---------- */
+const owner = () => {
+  const l = all(), pot = {};
+  l.filter(o => !o.st).forEach(o => Object.entries(o.items).forEach(([id, n]) => { pot[id] = (pot[id] || 0) + n; }));
+  const groups = {};
+  [...l].sort((a, b) => (a.st === 2) - (b.st === 2) || a.day - b.day || a.hour - b.hour).forEach(o => (groups[stopName(o)] ||= []).push(o));
+  return `<main><h2>${t.cook}</h2>${count(pot) ? `<ul class="pot">${LIST.filter(p => pot[p.id]).map(p => `<li>${img(p)}<span>${nm(p)}</span><b>${pot[p.id]}</b></li>`).join("")}</ul>` : `<p style="margin:8px 0 34px">${t.ready}</p>`}
+  <h2 style="margin-bottom:14px">${t.route}</h2>${Object.entries(groups).map(([s, os]) => `<section class="stop"><div class="sign"><div><b>${s}</b>${os.length} ${t.pc}, ${usd(os.reduce((a, o) => a + sum(o.items), 0))}</div></div>
+  ${os.map(o => `<article class="ord${o.st ? "" : " new"}"><div class="r"><h3 data-new="${t.st[0]}">${when(o)}</h3><span class="m">№${o.no}${o.demo ? ", " + t.sample : ""}</span></div>
+  <p>${esc(o.name)}${o.truck ? ", " + esc(o.truck) : ""}${o.tel ? `, <a href="tel:${esc(o.tel.replace(/[^\d+]/g, ""))}">${esc(o.tel)}</a>` : ""}</p>
+  <ul style="margin-top:6px">${items(o)}<li class="li"><b>${t.total}, ${o.pay === "cash" ? t.cash : "Zelle"}</b><b>${usd(sum(o.items))}</b></li></ul>
+  <div class="st" role="group" aria-label="№${o.no}">${t.st.map((x, k) => `<button data-st="${o.no}-${k}" ${press(o.st === k)}>${x}</button>`).join("")}</div></article>`).join("")}</section>`).join("")}<p class="foot">${t.ownFoot}</p></main>`;
+};
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function chrome() {
+  const n = all().filter(o => !o.st).length, own = view === "owner", k = count(cart);
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>${t.buyer}</button><button data-go="owner" ${press(own)}>${t.owner}${n ? `<em>${n}</em>` : ""}</button>`;
+  $("lang").innerHTML = ["uz", "ru"].map(x => `<button data-til="${x}" ${press(L === x)} aria-label="${x === "uz" ? "O'zbekcha" : "Русский"}">${x === "uz" ? "O'z" : "Ру"}</button>`).join("");
+  $("bar").hidden = view !== "home" || !k;
+  $("bar").innerHTML = `<button class="main" data-go="cart"><span>${t.cart}, ${k} ${t.pc}</span><span>${usd(sum(cart))}</span></button>`;
+}
+function draw() {
+  $("app").innerHTML = {home, cart: checkout, done, owner}[view]();
+  if (view === "home") { cur = -1; const x = trackX; $("track").scrollLeft = x; roll(); $("track").addEventListener("scroll", roll, {passive: true}); }
+  chrome();
+}
+function route() {
+  const h = location.hash.slice(1), p = h.startsWith("t-") && by[h.slice(2)];
+  const next = {cart: "cart", done: "done", owner: "owner"}[h] || "home";
+  if (!p && $("sheet").open) $("sheet").close();
+  if (next !== view || next !== "home") { view = next; draw(); scrollTo(0, view === "home" ? homeY : 0); }
+  if (p) {
+    $("sheet").setAttribute("aria-label", nm(p));
+    $("sheet").innerHTML = `<button class="x" data-close aria-label="${t.close}">${X}</button>${img(p)}<h2>${nm(p)}</h2><p>${p[L][1]}</p><div class="b"><span class="pr">${usd(p.price)}</span>${slot(p)}</div>`;
+    if (!$("sheet").open) $("sheet").showModal();
+  }
+}
+function change(id, d) {
+  const n = Math.min((cart[id] || 0) + d, 50);
+  if (n > 0) cart[id] = n; else delete cart[id];
+  save("cart", cart);
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(e => {
+    const had = e.contains(document.activeElement); e.innerHTML = control(by[id]);
+    if (had) e.querySelector("[data-add]").focus({preventScroll: true});
+  });
+  if (view === "cart") { if (count(cart)) { $("rows").innerHTML = rows(); $("tot").textContent = usd(sum(cart)); } else draw(); }
+  chrome();
+}
+addEventListener("scroll", () => { if (view === "home" && !$("sheet").open) homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  if (e.target === $("sheet")) return go("");
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.add) change(d.add, 1);
+  else if (d.sub) change(d.sub, -1);
+  else if (d.open) go("t-" + d.open);
+  else if ("close" in d) go("");
+  else if ("go" in d) go(d.go);
+  else if (d.til) { L = d.til; t = T[L]; save("til", L); document.documentElement.lang = L; draw(); }
+  else if (d.st) {
+    const [no, k] = d.st.split("-").map(Number), o = orders.find(x => x.no === no);
+    if (o) { o.st = k; save("orders", orders); } else { sampleSt[SAMPLE.findIndex(x => x.no === no)] = k; save("sample", sampleSt); }
+    draw(); document.querySelector(`[data-st="${d.st}"]`).focus();
+  }
+});
+document.addEventListener("input", e => {
+  const {name, value} = e.target; if (!(name in form)) return;
+  form[name] = name === "day" || name === "hour" ? +value : value;
+  if (name === "stop") $("adr").hidden = value !== "other";
+  if (name === "day") $("hours").innerHTML = hours();
+  $("err").hidden = true;
+});
+$("sheet").addEventListener("cancel", e => { e.preventDefault(); go(""); });
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = {...form}; for (const k of ["adr", "truck", "name", "tel"]) v[k] = v[k].trim();
+  const bad = v.stop === "other" && !v.adr ? ["adr", t.eAdr] : !v.hour ? ["hour", t.eTime] : !v.name ? ["name", t.eName] : v.tel.replace(/\D/g, "").length < 10 ? ["tel", t.eTel] : null;
+  if (bad) { $("err").textContent = bad[1]; $("err").hidden = false; const f = e.target.elements[bad[0]]; (f.focus ? f : f[0]).focus(); return; }
+  orders.unshift({no: 104 + orders.length, items: cart, ...v, st: 0});
+  save("orders", orders); save("me", {name: v.name, tel: v.tel, truck: v.truck}); cart = {}; save("cart", cart); form.hour = 0;
+  history.replaceState(null, "", "#done"); route();
+});
+document.documentElement.lang = L;
+route();
+</script>
+</body>
+</html>

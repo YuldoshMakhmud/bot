@@ -60,6 +60,10 @@
       "destination": "/registan.html"
     },
     {
+      "source": "/usa-market",
+      "destination": "/usa-market.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

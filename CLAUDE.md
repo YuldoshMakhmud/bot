@@ -31,6 +31,9 @@ Mijoz uchun namuna do'kon: `/registan` (`public/registan.html`, rasmlar `public/
 mustaqil, buyurtmalar faqat brauzerda. Tuzilishi asosiy mini app'dagidek, bosh sahifada kesilgan mevalar (`r-*.webp`) arkdan dumalaydi. Egasi narxni o'zgartiradi va tugagan tovarni o'chiradi.
 Tovar va narx (dollar) namunaviy: fayldagi `LIST`; ish vaqti `OPEN`, `CLOSE`. `ph` belgili rasmlar do'konning Instagram postlaridan.
 
+Amerika halol do'konlari uchun umumiy namuna: `/usa-market` (`public/usa-market.html`, rasmlar `public/usa-market/`), `/registan` ning nomsiz nusxasi, aniq do'kon nomi va rasmlari yo'q.
+Havolada nom berilsa, sahifada o'sha nom chiqadi: `/usa-market?shop=Azizon+Market`. Nomsiz "Your Halal Market" ko'rinadi. Tovar va narxlar namunaviy (`LIST`).
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

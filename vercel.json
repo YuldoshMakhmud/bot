@@ -56,6 +56,10 @@
       "destination": "/print-on.html"
     },
     {
+      "source": "/registan",
+      "destination": "/registan.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

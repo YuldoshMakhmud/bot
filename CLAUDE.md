@@ -27,6 +27,10 @@ Mijoz uchun namuna do'kon: `/print-on` (`public/print-on.html`, fayllari `public
 mustaqil, buyurtmalar faqat brauzerda. Kiyim kulrang rasmdan canvas'da bo'yaladi, mijoz rasm yuklab (IndexedDB) yoki yozuv qo'shib joyini suradi, maketni do'kon yuboradi, mijoz tasdiqlaydi.
 Narx, aksiya, o'lcham jadvali va rasmlar namunaviy: fayl boshidagi `TYPES`, `IDEAS`, `FREE`, `SHIP`, `PAIR_OFF`, `MANY_OFF`.
 
+Mijoz uchun namuna do'kon: `/registan` (`public/registan.html`, rasmlar `public/registan/`), Registan Fresh Market (Naperville, Illinoys), ingliz/o'zbek/rus tili (`?til=uz`, `?til=ru`),
+mustaqil, buyurtmalar faqat brauzerda. Tuzilishi asosiy mini app'dagidek, bosh sahifada kesilgan mevalar (`r-*.webp`) arkdan dumalaydi. Egasi narxni o'zgartiradi va tugagan tovarni o'chiradi.
+Tovar va narx (dollar) namunaviy: fayldagi `LIST`; ish vaqti `OPEN`, `CLOSE`. `ph` belgili rasmlar do'konning Instagram postlaridan.
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

@@ -20,6 +20,9 @@ mustaqil. Tovar, rasm va chakana narxlar mijozning Telegram kanalidan, ulgurji n
 Mijoz uchun namuna menyu: `/mazza` (`public/mazza.html`, rasmlar `public/mazza/`), MAZZA Fresh Halal Kitchen (Ontario, Kaliforniya), o'zbek/rus tili (`?til=ru`),
 mustaqil, buyurtmalar faqat brauzerda. Menyu, narx (dollar) va trak stoplar namunaviy: fayldagi `LIST`, `STOPS`, `HOURS`. Rasmlar doira qilib qirqilgan webp (bosh sahifada dumalaydi).
 
+Mijoz uchun namuna do'kon: `/vietkorea` (`public/vietkorea.html`, rasmlar `public/vietkorea/`), VietKorea Mart (Koreyadagi Vyetnam mahsulotlari do'koni), koreys/vyetnam tili (`?til=vi`),
+mustaqil, buyurtmalar faqat brauzerda. Taom tanlansa, masalliqlari atrofida chiqadi va bittada savatga tushadi. Tovar, narx (von) va yetkazish namunaviy: fayldagi `ITEMS`, `DISHES`, `FREE`, `SHIP`.
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

@@ -48,6 +48,10 @@
       "destination": "/mazza.html"
     },
     {
+      "source": "/vietkorea",
+      "destination": "/vietkorea.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

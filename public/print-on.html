@@ -62,9 +62,11 @@ canvas,img{display:block;width:100%;height:auto}
 .fix{position:sticky;top:0;z-index:4;padding-bottom:10px}
 .fix .stage{max-width:min(400px,38dvh)}
 @media (max-height:600px){.fix{position:static}.fix .stage{max-width:300px}}
-.sides{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 4px}
+.sides{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 6px 4px}
 .sides .seg{margin:0}
-.sides .seg button{padding:0 11px}
+.sides .seg button{padding:0 9px;font-size:14px}
+.sides .seg+.seg{margin:0}
+html{scroll-padding-bottom:96px}@media (min-height:601px){html:has(.fix){scroll-padding-top:calc(38dvh + 80px)}}
 
 .dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
 .dots button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}

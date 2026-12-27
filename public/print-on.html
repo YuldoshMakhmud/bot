@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRINT•ON KOREA</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Пример магазина: выберите вещь, загрузите свою картинку и посмотрите, как она ляжет на ткань.">
+<meta property="og:title" content="PRINT•ON KOREA: вещи с вашим принтом">
+<meta property="og:description" content="Футболки, свитшоты и толстовки. Загрузите картинку, выберите цвет и размер, согласуйте макет.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/print-on/muqova.jpg">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="/print-on/logo.webp">
+<link rel="preload" as="image" href="/print-on/tee-f.webp">
+<style>
+/* Ko'rinish mijoz sahifasidan: qora doira logotip va rangli halqa, qadalgan postlardagi beton fon va Lobster yozuvi. */
+@font-face{font-family:Mont;src:url(/print-on/mont-c.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Mont;src:url(/print-on/mont-l.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Lob;src:url(/print-on/lob-c.woff2);font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lob;src:url(/print-on/lob-l.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rub;src:url(/print-on/rub-c.woff2);font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rub;src:url(/print-on/rub-l.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cav;src:url(/print-on/cav-c.woff2);font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Cav;src:url(/print-on/cav-l.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--ink:#141414;--mute:#5f5a55;--line:#d9d5d1;--soft:#efedeb;--wall:#beb6ae;--ring:conic-gradient(#ee4f8e,#f5803e 9%,#f6d32f 21%,#f59a35 31%,#ee4a86 40%,#b45be0 50%,#3ccfe0 62%,#4a90ee 75%,#9a5be6 86%,#ee4f8e)}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:#fff;color:var(--ink);font:500 16px/1.45 Mont,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;list-style:none}
+h1{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:23px;font-weight:800;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+h3{font-size:16px;font-weight:700;line-height:1.3}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+canvas,img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+[hidden]{display:none!important}
+.sub{color:var(--mute);font-size:14px;line-height:1.4}
+
+.mode{background:var(--ink);color:#fff;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.mode div{display:flex;background:#ffffff26;border-radius:10px;padding:3px}
+.mode button{min-height:38px;padding:0 13px;border-radius:8px;font-weight:600;white-space:nowrap}
+.mode [aria-pressed=true]{background:#fff;color:var(--ink)}
+.mode em{font-style:normal;background:#d3215f;color:#fff;border-radius:9px;padding:1px 7px;margin-left:6px}
+
+.wall{background:var(--wall) url(/print-on/beton.webp) center/520px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 0;font-weight:800;letter-spacing:.01em}
+.top img{width:46px}
+.top small{display:block;font-weight:600;font-size:13px;letter-spacing:0}
+.hero h1{padding:14px 16px 0;font-size:min(22.5px,5.8vw)}
+.stage{position:relative;max-width:430px;margin:0 auto}
+.hero .stage{max-width:min(400px,45dvh)}
+.hero .stage canvas{cursor:pointer}
+.box{position:absolute;touch-action:none;cursor:grab} /* rangli ramka: faqat chetlari bo'yaladi */
+.box:before{content:"";position:absolute;inset:-6px;border-radius:9px;padding:3px;background:var(--ring);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.box i{position:absolute;right:-24px;bottom:-24px;width:44px;height:44px;cursor:nwse-resize;touch-action:none;display:grid;place-items:center}
+.box i:before{content:"";width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid #fff}
+.seg{display:flex;gap:4px;background:#ffffffb8;border-radius:12px;padding:4px;width:max-content;max-width:100%;margin:0 auto}
+.seg button{min-height:40px;padding:0 14px;border-radius:9px;font-weight:600;font-size:15px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+/* sozlashda kiyim ko'rinib turadi: yozuv yoki o'lcham o'zgarsa natija darrov ko'rinadi */
+.fix{position:sticky;top:0;z-index:4;padding-bottom:10px}
+.fix .stage{max-width:min(400px,38dvh)}
+@media (max-height:600px){.fix{position:static}.fix .stage{max-width:300px}}
+.sides{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 4px}
+.sides .seg{margin:0}
+.sides .seg button{padding:0 11px}
+
+.dots{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.dots button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.dots i{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000003d}
+.dots [aria-pressed=true]{background:var(--ring)}
+.dots [aria-pressed=true] i{width:36px;height:36px;box-shadow:0 0 0 3px #fff}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 4px}
+.strip::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.strip>*{flex:none;width:76px;height:76px;border-radius:14px;background:#d8d3ce;display:grid;place-items:center;position:relative;font-size:13px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}
+.strip img{width:60px;height:60px;object-fit:contain}
+.strip .own{background:var(--ink);color:#fff;width:96px;padding:6px}
+.strip .own svg{width:24px;display:block;margin:0 auto 4px}
+.strip [aria-pressed=true]:after{content:"";position:absolute;inset:0;border-radius:14px;padding:4px;background:var(--ring);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.strip .own:focus-within{outline:3px solid #2f7de1;outline-offset:2px}
+.strip input,.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+
+.main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:8px 18px;text-align:center}
+.main.two{justify-content:space-between;text-align:left}.main.two span:last-child{white-space:nowrap}
+.main:active,.alt:active{transform:scale(.98)}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:2px solid var(--ink);font-weight:700;padding:6px 14px;margin-top:10px;text-align:center}
+.lnk{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.pad{padding:12px 16px 26px}
+
+.sec{padding:8px 16px 26px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:12px 16px 14px}
+.cats button{flex:none;min-height:44px;padding:0 15px;border-radius:12px;background:var(--soft);font-weight:600}
+.cats [aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px}
+.card{text-align:left;display:flex;flex-direction:column}
+.card s{font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0;margin-left:4px}
+.card .pic{border-radius:16px;overflow:hidden;padding:10px 6px;margin-bottom:9px}
+.card b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tiles button{aspect-ratio:9/10;font:400 clamp(17px,5.1vw,25px)/1.25 Lob,cursive;padding:4px}
+.foot{padding:20px 16px 110px}
+
+.head{display:flex;align-items:center;gap:2px;padding:10px 16px 0 6px}
+.head button{width:46px;height:46px;display:grid;place-items:center}
+.head svg,.x svg{width:24px}
+.set{padding:18px 16px 130px;display:grid;gap:24px}
+.set>section>h3,.f,legend{font-weight:700;font-size:16px}
+.set .strip{margin:0 -16px;padding:10px 16px 2px}
+.set .seg{background:var(--soft);margin:10px 0 0}
+.set .dots{justify-content:flex-start;margin:6px 0 0 -7px}
+.li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.li>:last-child{white-space:nowrap}
+.range{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.small{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px}
+.warn{background:#fff0d6;border-radius:12px;padding:10px 12px;font-size:15px;margin-bottom:10px}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.sizes button{min-height:48px;border-radius:12px;border:1.5px solid #8a847e;font-weight:700}
+.sizes [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.f{display:block}
+.f input,.f textarea{display:block;width:100%;min-height:52px;border:1.5px solid #8a847e;border-radius:12px;background:#fff;padding:12px 14px;margin-top:7px;font-weight:500;font-size:16px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#6d6762}
+.fonts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
+.fonts button{min-height:50px;border-radius:12px;background:var(--soft);font-size:19px;line-height:1}
+.fonts [aria-pressed=true]{background:var(--ink);color:#fff}
+.up{position:relative}
+.up:focus-within{outline:3px solid #2f7de1;outline-offset:2px}
+.step{display:inline-flex;align-items:center;border-radius:12px;background:var(--soft);font-weight:700}
+.step button{width:46px;height:46px;font-size:23px;line-height:1}
+.step span{min-width:24px;text-align:center}
+.bar{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+
+.page{padding:10px 16px 48px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.shot{border-radius:14px;overflow:hidden;padding:6px 4px;align-self:start}
+.row .li{margin-top:8px;align-items:center}
+.sum{padding:14px 0 26px;display:grid;gap:5px}
+.sum .all{font-size:21px;font-weight:800}
+.free{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:15px}
+form .f{margin-bottom:16px}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:7px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:50px;border-radius:12px;border:1.5px solid #8a847e;font-weight:600;text-align:center}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid #2f7de1;outline-offset:2px}
+.err{color:#b3123f;font-weight:600;margin-bottom:14px}
+
+.ord{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+.ord .in{padding:14px 16px 16px;display:grid;gap:10px}
+.ord.hot{border-color:var(--ink)}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));max-width:none;padding:8px}
+.st{font-weight:700;background:var(--soft);border-radius:9px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.hot .st{background:var(--ink);color:#fff}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.file .small{flex:none}
+.need{background:var(--soft);border-radius:16px;padding:14px 16px;margin:12px 0 30px;display:grid;gap:4px}
+.quote{background:#fff0d6;border-radius:12px;padding:10px 12px}
+.sent a{color:inherit;font-weight:700}
+
+dialog{border:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#141414a6}
+dialog h2{font:400 29px/1.2 Lob,cursive;letter-spacing:0;padding-right:44px;margin-bottom:12px}
+dialog .x{position:absolute;right:10px;top:12px;width:46px;height:46px;display:grid;place-items:center}
+dialog .seg{background:var(--soft);margin:0 0 6px}
+dialog li{padding:11px 0;border-top:1px solid var(--line)}
+dialog li b{display:block;font-weight:700}
+dialog ol{counter-reset:n}dialog ol li{counter-increment:n;padding-left:42px;position:relative}
+dialog ol li:before{content:counter(n);position:absolute;left:0;top:11px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:600;color:var(--mute)}
+td,th{padding:12px 0;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left;font-weight:700}
+@media (max-width:350px){.mode{font-size:13px;padding:7px 8px}.mode button{padding:0 9px}.seg button{padding:0 10px;font-size:14px}.row{grid-template-columns:84px 1fr}.sizes{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(50px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="mode"><div id="mode"></div><button id="mine" data-go="orders"></button></div>
+<div id="app"></div>
+<div class="bar" id="bar" hidden></div>
+<dialog id="sheet"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar: narx, aksiya, o'lcham va yetkazish NAMUNAVIY. Haqiqiysi kelganda faqat shu qism almashadi ---------- */
+const BACK_PRICE = 7000;            /* ikkinchi tomondagi print */
+const FREE = 70000, SHIP = 4000;    /* bepul yetkazish chegarasi va pochta narxi */
+const PAIR_OFF = 10, MANY = 5, MANY_OFF = 15; /* aksiyalar, foizda */
+const SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
+/* f, b: print joyi [markaz x, tepa y, eni, bo'yi], 960x1000 ramkada. table: [eni, bo'yi] sm */
+const TYPES = {
+  tee: {name: "Футболка", many: "Футболки", adj: "f", price: 25000, f: [480, 205, 340, 440], b: [480, 135, 340, 480], table: [[50, 70], [53, 72], [56, 74], [59, 76], [62, 78], [65, 80]]},
+  sweat: {name: "Свитшот", many: "Свитшоты", adj: "m", price: 38000, f: [480, 215, 340, 440], b: [480, 165, 340, 480], table: [[54, 66], [57, 68], [60, 70], [63, 72], [66, 74], [69, 76]]},
+  hood: {name: "Толстовка", many: "Толстовки", adj: "f", price: 45000, f: [480, 250, 330, 360], b: [480, 325, 340, 440], table: [[55, 67], [58, 69], [61, 71], [64, 73], [67, 75], [70, 77]]}
+};
+const CM = .11; /* ramkaning bir birligi necha sm */
+const COLORS = {
+  white: {m: "белый", f: "белая", c: "#fbfbfa"}, black: {m: "чёрный", f: "чёрная", c: "#262628"}, grey: {m: "серый", f: "серая", c: "#b4b6ba"},
+  sand: {m: "бежевый", f: "бежевая", c: "#dfcfb3"}, navy: {m: "тёмно-синий", f: "тёмно-синяя", c: "#212d4e"}, pink: {m: "розовый", f: "розовая", c: "#f0c3cb"}
+};
+const PRINTS = {fox: "Лис с чаем", tiger: "Корейский тигр", astro: "Космонавт", corgi: "Корги", gate: "Ворота Сеула", magnolia: "Магнолия", whale: "Кит с городом", cat1: "Чёрный кот", cat2: "Белый кот"};
+const FONTS = {Lob: ["Lobster", 400], Mont: ["Montserrat", 900], Rub: ["Rubik Mono", 400], Cav: ["Caveat", 400]};
+const INKS = {"#141414": "чёрная", "#ffffff": "белая", "#d8322b": "красная", "#1f5f8f": "синяя", "#f2b21c": "жёлтая", "#e8698f": "розовая"};
+const I = (src, w = .8, x = .5, y = .42) => ({src, w, x, y});
+const X = (t, font, ink, w = .9, x = .5, y = .5) => ({t, font, ink, w, x, y});
+const P = (color, f, b) => ({color, size: "L", f: f || {}, b: b || {}});
+/* Tayyor g'oyalar */
+const IDEAS = [
+  {id: "astro", name: "Космонавт и рамён", type: "tee", parts: [P("black", {img: I("astro", .86)})]},
+  {id: "fox", name: "Сегодня никуда", type: "hood", parts: [P("sand", {img: I("fox", .56, .5, .36), txt: X("Сегодня никуда", "Lob", "#141414", .8, .5, .88)})]},
+  {id: "cats", name: "Парные: коты", type: "tee", pair: 1, parts: [P("white", {img: I("cat1", .74)}), P("black", {img: I("cat2", .8)})]},
+  {id: "tiger", name: "Корейский тигр", type: "tee", parts: [P("white", {img: I("tiger", .74)})]},
+  {id: "korea", name: "Мама, я в Корее", type: "sweat", parts: [P("navy", {txt: X("Мама,\nя в Корее", "Lob", "#ffffff", .92, .5, .3)})]},
+  {id: "corgi", name: "Корги в очках", type: "sweat", parts: [P("grey", {img: I("corgi", .7)})]},
+  {id: "magnolia", name: "Магнолия", type: "sweat", parts: [P("black", {img: I("magnolia", .74)})]},
+  {id: "gate", name: "Ворота Сеула", type: "tee", parts: [P("sand", {img: I("gate", .84, .5, .38)})]},
+  {id: "pets", name: "Парные: лис и корги", type: "hood", pair: 1, parts: [P("white", {img: I("fox", .72, .5, .45)}), P("navy", {img: I("corgi", .7, .5, .45)})]},
+  {id: "whale", name: "Кит с городом", type: "hood", side: "b", parts: [P("white", {}, {img: I("whale", .98, .5, .4)})]},
+  {id: "sleep", name: "Скоро отпуск", type: "tee", parts: [P("pink", {txt: X("СКОРО\nОТПУСК", "Rub", "#d8322b", .9, .5, .26)})]},
+  {id: "tigerb", name: "Тигр на спине", type: "hood", side: "b", parts: [P("black", {}, {img: I("tiger", .84, .5, .45)})]}
+];
+/* Bosqichlar: [nomi, egasining tugmasi] */
+const STEPS = [["Готовим макет", "Отправить макет клиенту"], ["Макет на согласовании"], ["Макет согласован", "Начать печать"], ["Печатаем", "Отметить отправленным"], ["Отправлен"]];
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("po-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("po-" + k, JSON.stringify(v)); } catch {} };
+const copy = o => JSON.parse(JSON.stringify(o));
+const won = n => n.toLocaleString("ru-RU").replace(/\s/g, "\u00a0") + "\u00a0₩";
+const press = on => `aria-pressed="${!!on}"`;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BACK = svg('<path d="M15 5l-7 7 7 7"/>'), CLOSE = svg('<path d="M6 6l12 12M18 6L6 18"/>'), UP = svg('<path d="M12 16V5M7 9.5L12 4.5l5 5M4 16v4h16v-4"/>');
+const word = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
+const things = n => `${n} ${word(n, "вещь", "вещи", "вещей")}`;
+const shade = (type, c) => COLORS[c][TYPES[type].adj];
+
+/* ---------- Yuklangan rasmlar: brauzerning IndexedDB xotirasida (localStorage'ga sig'maydi) ---------- */
+const db = new Promise(ok => { try { const r = indexedDB.open("print-on", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch { ok(null); } });
+const blobs = {};
+async function putBlob(id, blob) { blobs[id] = blob; const d = await db; if (d) try { d.transaction("f", "readwrite").objectStore("f").put(blob, id); } catch {} }
+async function getBlob(id) {
+  if (blobs[id]) return blobs[id];
+  const d = await db; if (!d) return null;
+  return new Promise(ok => { const r = d.transaction("f").objectStore("f").get(id); r.onsuccess = () => ok(blobs[id] = r.result || null); r.onerror = () => ok(null); });
+}
+const pics = {}, wait = {};
+function loadPic(key) {
+  return wait[key] ??= (async () => {
+    let url = `/print-on/${key}.webp`;
+    if (/^u\d/.test(key)) { const b = await getBlob(key); if (!b) return null; url = URL.createObjectURL(b); }
+    const im = new Image(); im.src = url;
+    try { await im.decode(); pics[key] = im; } catch { delete wait[key]; }
+    return pics[key] || null;
+  })();
+}
+
+/* ---------- Chizish: kulrang kiyim rasmi tanlangan rangga bo'yaladi, print ustiga mato soyasi tushadi ---------- */
+const cloth = {}, folds = {}, W = 960, H = 1000;
+const canvas = (w, h) => Object.assign(document.createElement("canvas"), {width: w, height: h});
+function tint(type, side, color, big) {
+  const key = type + side + color + big;
+  if (cloth[key]) return cloth[key];
+  const k = big ? 1 : .5, c = canvas(W * k, H * k), g = c.getContext("2d", {willReadFrequently: true});
+  g.drawImage(pics[`${type}-${side}`], 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), a = d.data, hex = COLORS[color].c;
+  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), dark = 1 - (rgb[0] + rgb[1] + rgb[2]) / 765, pow = 1 + dark * 1.6;
+  const lut = rgb.map(v => Uint8ClampedArray.from({length: 256}, (_, l) => v * Math.pow(l / 219, pow) + (l > 219 ? (l - 219) * dark : 0)));
+  for (let i = 0; i < a.length; i += 4) if (a[i + 3]) { const l = a[i]; a[i] = lut[0][l]; a[i + 1] = lut[1][l]; a[i + 2] = lut[2][l]; }
+  g.putImageData(d, 0, 0);
+  const full = Object.keys(cloth).filter(x => x.endsWith("true")); if (big && full.length > 7) delete cloth[full[0]];
+  return cloth[key] = c;
+}
+function fold(type, side) {
+  const key = type + side; if (folds[key]) return folds[key];
+  const c = canvas(W / 2, H / 2), g = c.getContext("2d", {willReadFrequently: true}); g.drawImage(pics[`${type}-${side}`], 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { const s = 219 - a[i]; a[i + 3] = a[i + 3] ? clamp(s * 2.1, 0, 150) : 0; a[i] = a[i + 1] = a[i + 2] = 0; }
+  g.putImageData(d, 0, 0); return folds[key] = c;
+}
+const pen = canvas(1, 1).getContext("2d");
+const face = (x, px) => `${FONTS[x.font][1]} ${px}px ${x.font}, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+function textBox(x) { /* 100px shrift uchun o'lcham */
+  pen.font = face(x, 100); const lines = (x.t || " ").split("\n");
+  return {lines, w: Math.max(40, ...lines.map(s => pen.measureText(s).width)), h: lines.length * 108};
+}
+const ratio = l => l.src ? (pics[l.src] ? pics[l.src].naturalHeight / pics[l.src].naturalWidth : 1) : (b => b.h / b.w)(textBox(l));
+/* qatlamni print joyidan chiqarmaydi */
+function fit(l, type, side) {
+  const [, , w, h] = TYPES[type][side], r = ratio(l);
+  l.w = clamp(l.w, .15, Math.min(1, h / (r * w))); const hh = l.w * r * w / h / 2;
+  l.x = clamp(l.x, l.w / 2, 1 - l.w / 2); l.y = clamp(l.y, hh, 1 - hh); return l;
+}
+function rect(l, type, side) { const [cx, y, w, h] = TYPES[type][side], lw = l.w * w, lh = lw * ratio(l); return [cx - w / 2 + l.x * w - lw / 2, y + l.y * h - lh / 2, lw, lh]; }
+function drawPart(g, type, part, side, big, pop = 1) {
+  g.drawImage(tint(type, side, part.color, big), 0, 0, W, H);
+  const p = part[side], ls = [p.img, p.txt].filter(Boolean); if (!ls.length) return;
+  const k = big ? 1 : .5, c = canvas(W * k, H * k), q = c.getContext("2d"); q.scale(k, k); q.imageSmoothingQuality = "high";
+  for (const l of ls) {
+    fit(l, type, side); const [x, y, w, h] = rect(l, type, side);
+    if (l.src) { if (pics[l.src]) q.drawImage(pics[l.src], x, y, w, h); }
+    else {
+      const b = textBox(l), s = w / b.w; q.save(); q.translate(x + w / 2, y); q.scale(s, s); q.font = face(l, 100); q.textAlign = "center"; q.fillStyle = l.ink;
+      b.lines.forEach((t, i) => q.fillText(t, 0, i * 108 + 84)); q.restore();
+    }
+  }
+  q.globalCompositeOperation = "source-atop"; q.drawImage(fold(type, side), 0, 0, W, H);
+  g.save(); g.globalAlpha = pop * .97; const z = 1 + (1 - pop) * .08, [cx, cy, , ch] = TYPES[type][side];
+  g.translate(cx, cy + ch / 2); g.scale(z, z); g.translate(-cx, -cy - ch / 2); g.drawImage(c, 0, 0, W, H); g.restore();
+}
+const need = (type, parts, sides) => Promise.all(parts.flatMap(p => sides.flatMap(s => [
+  loadPic(`${type}-${s}`), p[s].img && loadPic(p[s].img.src), p[s].txt && document.fonts.load(face(p[s].txt, 40), p[s].txt.t || "А").catch(() => {})])));
+let shots = [];
+const shot = (type, parts, side, alt) => `<canvas width="480" height="500" role="img" aria-label="${esc(alt)}" data-shot="${shots.push({type, parts, side}) - 1}"></canvas>`;
+function paintShots() {
+  document.querySelectorAll("canvas[data-shot]").forEach(async c => {
+    const {type, parts, side} = shots[c.dataset.shot]; c.removeAttribute("data-shot");
+    await need(type, parts, [side]); const g = c.getContext("2d");
+    if (parts.length === 1) { g.scale(.5, .5); return drawPart(g, type, parts[0], side, false); }
+    [[-8, 0], [196, 192]].forEach(([x, y], i) => { g.save(); g.translate(x, y); g.scale(.305, .305); drawPart(g, type, parts[i], side, false); g.restore(); });
+  });
+}
+
+/* ---------- Holat ---------- */
+const layers = p => [p.f.img, p.f.txt, p.b.img, p.b.txt].filter(Boolean);
+const has = p => !!(p.img || p.txt);
+const mainSide = parts => parts.some(p => has(p.f)) || !parts.some(p => has(p.b)) ? "f" : "b";
+let S = load("draft", null) || {type: "tee", parts: [P("black", {img: I("astro", .86)})], qty: 1, note: ""};
+let cart = load("cart", []), uploads = load("uploads", []), view = "", homeY = 0, cat = "", side = mainSide(S.parts), pi = 0, sel = "img", chart = "tee", editing = 0;
+const form = {name: "", tel: "", adr: "", memo: "", pay: "Перевод на счёт", ...load("me", {})};
+const day = n => new Date(Date.now() - n * 864e5).toLocaleDateString("sv");
+const idea = id => { const d = IDEAS.find(x => x.id === id); return {type: d.type, parts: copy(d.parts), qty: 1, note: ""}; };
+const sized = (l, ...s) => { l.parts.forEach((p, i) => p.size = s[i] || s[0]); return l; };
+let orders = load("orders", null) || [
+  {no: 214, demo: 1, date: day(0), time: "00:47", st: 0, lines: [{...sized(idea("tiger"), "XL"), note: "Можно тигра чуть крупнее и подпись «Ансан» снизу?"}], name: "Алина", tel: "", adr: "경기도 안산시 단원구", memo: "", pay: "Перевод на счёт"},
+  {no: 213, demo: 1, date: day(1), time: "22:10", st: 2, lines: [sized(idea("cats"), "M", "XL")], name: "Руслан и Вика", tel: "", adr: "인천시 연수구", memo: "", pay: "Карта"},
+  {no: 212, demo: 1, date: day(2), time: "19:32", st: 3, lines: [{...sized(idea("korea"), "L"), qty: 3}, sized(idea("whale"), "M")], name: "Тимур", tel: "", adr: "충청북도 청주시", memo: "Оставьте у двери", pay: "Перевод на счёт"}
+];
+const cur = () => S.parts[pi], lay = () => cur()[side][sel];
+const keep = () => save("draft", S);
+
+const unit = l => l.parts.reduce((s, p) => s + TYPES[l.type].price + (has(p.f) && has(p.b) ? BACK_PRICE : 0), 0);
+const pcs = c => c.reduce((s, l) => s + l.parts.length * l.qty, 0);
+function bill(c) {
+  const goods = c.reduce((s, l) => s + unit(l) * l.qty, 0), pair = c.filter(l => l.parts.length > 1).reduce((s, l) => s + unit(l) * l.qty * PAIR_OFF / 100, 0);
+  const many = pcs(c) >= MANY ? goods * MANY_OFF / 100 : 0, off = Math.round(Math.max(pair, many)), ship = goods - off >= FREE ? 0 : SHIP;
+  return {goods, off, why: many > pair ? `Скидка ${MANY_OFF}% от ${MANY} вещей` : `Скидка ${PAIR_OFF}% на парный комплект`, ship, total: goods - off + ship};
+}
+const about = l => l.parts.map(p => `${TYPES[l.type].name} ${shade(l.type, p.color)}, ${p.size}`);
+const cm = l => Math.round(l.w * 340 * CM);
+
+/* ---------- Umumiy bo'laklar ---------- */
+const typeSeg = () => `<div class="seg" role="group" aria-label="Вещь">${Object.entries(TYPES).map(([k, t]) => `<button data-type="${k}" ${press(S.type === k)}>${t.name}</button>`).join("")}</div>`;
+const dots = () => `<div class="dots" role="group" aria-label="Цвет">${Object.entries(COLORS).map(([k, c]) => `<button data-color="${k}" ${press(cur().color === k)} aria-label="${shade(S.type, k)}" title="${shade(S.type, k)}"><i style="--c:${c.c}"></i></button>`).join("")}</div>`;
+const strip = () => { const p = cur()[side]; return `<div class="strip" id="strip"><label class="own"><span>${UP}Своя картинка</span><input type="file" accept="image/*" data-file aria-label="Загрузить свою картинку"></label>
+  <button class="own" data-text ${press(p.txt)}><span><span style="display:block;font:400 25px/1.1 Lob,cursive;margin-bottom:2px">Аа</span>Надпись</span></button>
+  ${uploads.map(u => `<button data-print="${u}" ${press(p.img?.src.replace("c", "") === u)} aria-label="Ваша картинка"><img data-pic="${u}" alt=""></button>`).join("")}
+  ${Object.entries(PRINTS).map(([k, n]) => `<button data-print="${k}" ${press(p.img?.src === k)} aria-label="${n}"><img src="/print-on/${k}.webp" alt="" loading="lazy"></button>`).join("")}</div>`; };
+const fillPics = () => document.querySelectorAll("img[data-pic]").forEach(async e => { const im = await loadPic(e.dataset.pic); if (im) e.src = im.src; });
+const head = s => `<div class="head"><button data-back aria-label="Назад">${BACK}</button><h2>${s}</h2></div>`;
+
+/* ---------- Bosh sahifa ---------- */
+const title = () => `${TYPES[S.type].name} с вашим принтом`;
+const cards = () => IDEAS.filter(d => !cat || (cat === "pair" ? d.pair : d.type === cat && !d.pair)).map(d => { const l = idea(d.id); return `<button class="card" data-idea="${d.id}"><div class="pic wall">${shot(d.type, l.parts, d.side || "f", `${d.name}: ${about(l).join(" и ")}`)}</div><h3>${d.name}</h3><span class="sub">${d.pair ? `2 ${d.type === "tee" ? "футболки" : "толстовки"}` : `${TYPES[d.type].name} ${shade(d.type, l.parts[0].color)}`}</span><b>${won(bill([l]).goods - bill([l]).off)}${d.pair ? ` <s>${won(unit(l))}</s>` : ""}</b></button>`; }).join("");
+const chips = () => [["", "Все"], ...Object.entries(TYPES).map(([k, t]) => [k, t.many]), ["pair", "Парные"]].map(([k, n]) => `<button data-cat="${k}" ${press(cat === k)}>${n}</button>`).join("");
+const home = () => `<section class="hero wall"><header class="top"><img src="/print-on/logo.webp" alt="" width="240" height="240"><span>PRINT•ON KOREA<small>Печать на заказ, доставка по всей Корее</small></span></header>
+  <h1 id="h1">${title()}</h1><div class="stage"><canvas id="cv" width="${W}" height="${H}" role="img" data-go="make"></canvas></div><div id="opts">${opts()}</div></section>
+  <div id="strips">${strip()}</div><div class="pad"><button class="main two" data-go="make"><span>Выбрать размер</span><span id="price">${won(unit(S))}</span></button></div>
+  <section class="sec"><h2>Готовые идеи</h2><nav class="cats" id="cats" aria-label="Разделы">${chips()}</nav><div class="grid" id="grid">${cards()}</div></section>
+  <div class="tiles"><button class="wall" data-info="sizes">Размерный ряд</button><button class="wall" data-info="steps">Порядок согласования макета</button><button class="wall" data-info="promo">Постоянные акции</button></div>
+  <p class="foot sub">Это пример магазина. Рисунки, цены, акции, размеры и сроки условные, заменим их на ваши.</p>`;
+const opts = () => `${typeSeg()}<div style="padding:6px 0 8px">${dots()}</div>`;
+
+/* ---------- Sozlash sahifasi ---------- */
+const sideName = {f: "Спереди", b: "На спине"};
+const sides = () => `<div class="seg" role="group" aria-label="Сторона">${["f", "b"].map(s => `<button data-side="${s}" ${press(side === s)}>${sideName[s]}</button>`).join("")}</div>${S.parts.length > 1 ? `<div class="seg" role="group" aria-label="Вещь из пары">${[0, 1].map(i => `<button data-part="${i}" ${press(pi === i)}>${i + 1}-я вещь</button>`).join("")}</div>` : ""}`;
+function dpiWarn(l) {
+  const im = l?.src?.[0] === "u" && pics[l.src]; if (!im) return "";
+  const dpi = im.naturalWidth / (cm(l) / 2.54);
+  return dpi < 110 ? `<p class="warn">Для чёткой печати картинка маловата. Уменьшите принт или загрузите файл покрупнее.</p>` : "";
+}
+function layerPanel() {
+  const p = cur()[side], l = lay(); if (!l) return `<p class="sub">Выберите рисунок ниже, загрузите свой или добавьте надпись.</p>`;
+  return `${p.img && p.txt ? `<div class="seg" role="group" aria-label="Что меняем" style="margin:0 0 12px"><button data-sel="img" ${press(sel === "img")}>Картинка</button><button data-sel="txt" ${press(sel === "txt")}>Надпись</button></div>` : ""}
+  ${sel === "txt" ? `<label class="f">Текст<textarea id="txt" rows="2" maxlength="60">${esc(l.t)}</textarea></label><div class="fonts" role="group" aria-label="Шрифт">${Object.entries(FONTS).map(([k, f]) => `<button data-font="${k}" ${press(l.font === k)} aria-label="${f[0]}" style="font-family:${k};font-weight:${f[1]}">Аа</button>`).join("")}</div>
+  <div class="dots" role="group" aria-label="Цвет надписи" style="margin-bottom:8px">${Object.entries(INKS).map(([k, n]) => `<button data-ink="${k}" ${press(l.ink === k)} aria-label="${n}"><i style="--c:${k}"></i></button>`).join("")}</div>` : ""}
+  <label class="range"><span class="sub" style="display:block;margin-bottom:8px">Двигайте рисунок прямо на вещи, размер меняйте за уголок.</span><span class="li"><span>Ширина принта</span><span id="cm">${cm(l)} см</span></span><input type="range" id="rng" min="15" max="100" value="${Math.round(l.w * 100)}"></label><div id="warn">${dpiWarn(l)}</div>
+  <div class="acts"><button data-center>По центру</button>${l.src?.[0] === "u" && l.cut ? `<button data-cut ${press(l.src.endsWith("c"))}>${l.src.endsWith("c") ? "Вернуть фон" : "Убрать фон"}</button>` : ""}<button data-del>${sel === "txt" ? "Удалить надпись" : "Убрать картинку"}</button></div>`;
+}
+const sizeBtns = () => `<div class="sizes" role="group" aria-label="Размер">${SIZES.map(s => `<button data-size="${s}" ${press(cur().size === s)}>${s}</button>`).join("")}</div>`;
+const ofPart = () => S.parts.length > 1 ? `, ${pi + 1}-я вещь` : "";
+const setup = () => `<div id="p-layer"><section>${layerPanel()}</section></div><section><h3>Рисунок</h3>${strip()}</section>
+  <section><h3>Вещь</h3>${typeSeg()}${dots()}</section>
+  <section><div class="li"><h3>Размер${ofPart()}</h3><button class="lnk" data-info="sizes">Размерный ряд</button></div>${sizeBtns()}</section>
+  <section>${S.parts.length > 1 ? `<h3>Парный комплект, скидка ${PAIR_OFF}%</h3><p class="sub" style="margin:4px 0 10px">Цвет, размер и рисунок у каждой вещи свои.</p><button class="small" data-pair>Оставить одну вещь</button>` : `<h3>Нужна парная?</h3><p class="sub" style="margin:4px 0 10px">Добавим вторую вещь со своим цветом, размером и рисунком. Скидка ${PAIR_OFF}%.</p><button class="small" data-pair>Сделать парный комплект</button>`}</section>
+  <label class="f">Комментарий или идея для принта<textarea id="note" rows="3" maxlength="400" placeholder="Нет картинки? Опишите идею, нарисуем макет">${esc(S.note)}</textarea></label>
+  <div class="li" style="align-items:center"><h3>Количество</h3>${stepper(S.qty, "q")}</div>
+  <p class="err" id="err" role="alert" hidden style="margin:0"></p>`;
+const stepper = (n, k) => `<div class="step"><button data-qty="${k}:-1" aria-label="Меньше">−</button><span>${n}</span><button data-qty="${k}:1" aria-label="Больше">+</button></div>`;
+const make = () => `<div class="wall">${head(editing ? "Изменить вещь" : "Ваш принт")}</div><div class="wall fix"><div class="stage" id="stage"><canvas id="cv" width="${W}" height="${H}" role="img"></canvas><div class="box" id="box" hidden><i></i></div></div><div class="sides" id="sides">${sides()}</div></div><main class="set" id="set">${setup()}</main>`;
+
+/* sahnani chizish; pop: yangi print "bosilganda" qisqa harakat */
+let job = 0;
+async function stage(pop) {
+  const me = ++job, c = $("cv"); if (!c) return;
+  await need(S.type, S.parts, [side]); if (me !== job || !c.isConnected) return;
+  const p = cur(), g = c.getContext("2d");
+  c.setAttribute("aria-label", `${TYPES[S.type].name} ${shade(S.type, p.color)}, ${side === "f" ? "вид спереди" : "вид сзади"}${has(p[side]) ? ", с принтом" : ""}`);
+  const step = t => { g.clearRect(0, 0, W, H); drawPart(g, S.type, p, side, true, t); };
+  step(1); place();
+  if (pop && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const t0 = performance.now(); const run = t => { if (me !== job) return; const k = clamp((t - t0) / 260, 0, 1); step(1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
+  }
+}
+function place() {
+  const b = $("box"); if (!b) return; const l = lay(); b.hidden = !l; if (!l) return;
+  const [x, y, w, h] = rect(l, S.type, side);
+  Object.assign(b.style, {left: x / W * 100 + "%", top: y / H * 100 + "%", width: w / W * 100 + "%", height: h / H * 100 + "%"});
+  if ($("cm")) $("cm").textContent = cm(l) + " см"; if ($("rng")) $("rng").value = Math.round(l.w * 100); if ($("warn")) $("warn").innerHTML = dpiWarn(l);
+}
+/* S o'zgargandan keyin ekranni yangilash */
+function sync(pop, focus) {
+  if (!lay()) sel = cur()[side].img ? "img" : cur()[side].txt ? "txt" : sel;
+  keep(); const x = $("strip")?.scrollLeft || 0;
+  if (view === "home") { $("h1").textContent = title(); $("opts").innerHTML = opts(); $("strips").innerHTML = strip(); $("price").textContent = won(unit(S)); }
+  if (view === "make") { $("sides").innerHTML = sides(); $("set").innerHTML = setup(); }
+  if ($("strip")) $("strip").scrollLeft = x;
+  fillPics(); chrome(); stage(pop); if (focus) document.querySelector(focus)?.focus({preventScroll: true});
+}
+function setPrint(src, cut) {
+  const p = cur()[side], old = p.img; p.img = {...I(src, .74), ...(old && {x: old.x, y: old.y, w: old.w}), ...(cut && {cut: 1})}; sel = "img";
+}
+
+/* Rasm yuklash. Burchaklari bir xil rangda bo'lsa, fonini olib tashlash taklif qilinadi */
+async function upload(file) {
+  const id = "u" + Date.now(); let bmp;
+  try { bmp = await createImageBitmap(file, {imageOrientation: "from-image"}); } catch { return say("Не получилось открыть файл. Подойдут JPG, PNG или WEBP."); }
+  const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), c = canvas(Math.max(1, Math.round(bmp.width * k)), Math.max(1, Math.round(bmp.height * k)));
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const toBlob = (x, type) => new Promise(ok => x.toBlob(ok, type, .92));
+  await putBlob(id, k < 1 ? await toBlob(c, file.type === "image/jpeg" ? "image/jpeg" : "image/png") : file);
+  const cut = cutBg(c); if (cut) await putBlob(id + "c", await toBlob(cut, "image/png"));
+  await loadPic(id); if (!pics[id]) return say("Не получилось открыть файл. Подойдут JPG, PNG или WEBP.");
+  uploads = [id, ...uploads].slice(0, 8); save("uploads", uploads); setPrint(id, !!cut); sync(true); if ($("strip")) $("strip").scrollLeft = 0;
+}
+function cutBg(src) {
+  const w = src.width, h = src.height, c = canvas(w, h), g = c.getContext("2d");
+  g.drawImage(src, 0, 0, w, h); const d = g.getImageData(0, 0, w, h), a = d.data, at = i => [a[i * 4], a[i * 4 + 1], a[i * 4 + 2]];
+  const corner = [0, w - 1, (h - 1) * w, h * w - 1], b = at(0), far = i => Math.abs(a[i * 4] - b[0]) + Math.abs(a[i * 4 + 1] - b[1]) + Math.abs(a[i * 4 + 2] - b[2]);
+  if (corner.some(i => a[i * 4 + 3] < 250 || far(i) > 40)) return null;
+  const seen = new Uint8Array(w * h), q = new Int32Array(w * h); let n = 0; const add = i => { if (!seen[i] && far(i) < 66) { seen[i] = 1; q[n++] = i; } };
+  for (let x = 0; x < w; x++) { add(x); add((h - 1) * w + x); } for (let y = 0; y < h; y++) { add(y * w); add(y * w + w - 1); }
+  for (let j = 0; j < n; j++) { const i = q[j], x = i % w; if (x) add(i - 1); if (x < w - 1) add(i + 1); if (i >= w) add(i - w); if (i < w * (h - 1)) add(i + w); }
+  if (n > w * h * .985) return null;
+  for (let j = 0; j < n; j++) a[q[j] * 4 + 3] = 0;
+  let l = w, t = h, r = 0, m = 0; for (let i = 0; i < w * h; i++) if (!seen[i]) { const x = i % w, y = i / w | 0; if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > m) m = y; }
+  const o = canvas(r - l + 1, m - t + 1); o.getContext("2d").putImageData(d, -l, -t); return o;
+}
+function say(s) { const e = $("err"); if (e) { e.textContent = s; e.hidden = false; e.scrollIntoView({block: "center"}); } else { $("sheet").innerHTML = `<button class="x" data-close aria-label="Закрыть">${CLOSE}</button><p style="padding:6px 50px 6px 0">${s}</p>`; $("sheet").setAttribute("aria-label", "Сообщение"); $("sheet").showModal(); } }
+
+/* ---------- Savat ---------- */
+const billRows = (c, b = bill(c)) => `<div class="li"><span>${things(pcs(c))}</span><span>${won(b.goods)}</span></div>${b.off ? `<div class="li"><span>${b.why}</span><span>−${won(b.off)}</span></div>` : ""}<div class="li"><span>Доставка</span><span>${b.ship ? won(b.ship) : "бесплатно"}</span></div><div class="li all"><span>Итого</span><span>${won(b.total)}</span></div>`;
+const field = (k, label, more = "") => `<label class="f">${label}<input name="${k}" value="${esc(form[k])}" maxlength="160" ${more}></label>`;
+const picks = (l, alt) => { const s = mainSide(l.parts); return shot(l.type, l.parts, s, alt); };
+const cartPage = () => !cart.length ? `${head("Корзина")}<main class="page"><p style="padding:20px 0">Пока пусто. Выберите вещь и рисунок, макет останется здесь.</p><button class="main" data-go="">К вещам</button></main>`
+  : `${head("Корзина")}<main class="page">${cart.map((l, i) => `<div class="row"><div class="shot wall">${picks(l, about(l).join(" и "))}</div><div>${about(l).map(s => `<h3>${s}</h3>`).join("")}<p class="sub">${l.parts.some(p => has(p.f) && has(p.b)) ? "Принт с двух сторон" : l.parts.some(p => layers(p).length) ? "Принт " + (mainSide(l.parts) === "f" ? "спереди" : "на спине") : "Рисунок по вашей идее"}</p>${l.note ? `<p class="sub">«${esc(l.note)}»</p>` : ""}
+    <div class="li">${stepper(l.qty, i)}<b>${won(unit(l) * l.qty)}</b></div><div class="li" style="justify-content:flex-start;gap:18px"><button class="lnk" data-edit="${i}">Изменить</button><button class="lnk" data-drop="${i}">Удалить</button></div></div></div>`).join("")}
+  ${(b => b.ship ? `<p class="free">Ещё ${won(FREE - b.goods + b.off)}, и доставка бесплатная</p>` : "")(bill(cart))}<div class="sum">${billRows(cart)}</div>
+  <form novalidate>${field("name", "Имя", 'autocomplete="name"')}${field("tel", "Телефон", 'type="tel" autocomplete="tel" placeholder="010-0000-0000"')}${field("adr", "Адрес доставки в Корее", 'autocomplete="street-address" placeholder="Город, улица, дом, квартира"')}${field("memo", "Комментарий курьеру", 'placeholder="Например: оставьте у двери"')}
+  <fieldset><legend>Оплата после согласования макета</legend><div class="pick">${["Перевод на счёт", "Карта"].map(v => `<label><input type="radio" name="pay" value="${v}" ${form.pay === v ? "checked" : ""}><span>${v}</span></label>`).join("")}</div></fieldset>
+  <p class="err" id="err" role="alert" hidden></p><button class="main">Оформить заказ</button></form></main>`;
+
+/* ---------- Mijozning buyurtmalari va maket tasdig'i ---------- */
+const maps = o => `<div class="maps wall">${o.lines.flatMap(l => l.parts.flatMap((p, i) => { const s = ["f", "b"].filter(x => has(p[x])); return (s.length ? s : ["f"]).map(x => shot(l.type, [p], x, `${about(l)[i]}, ${sideName[x].toLowerCase()}`)); })).join("")}</div>`;
+const spec = o => o.lines.map(l => `<p>${about(l).join("<br>")}${l.qty > 1 ? ` × ${l.qty}` : ""}</p>`).join("");
+const mineList = () => orders.filter(o => !o.demo);
+const hint = ["Проверяем файл и готовим макет. Пришлём его сюда.", "Проверьте рисунок, цвет и размер. Печатаем только после вашего согласия.", "Спасибо, макет принят. Скоро начнём печать.", "Ваш заказ печатается.", "Посылка уже в пути."];
+const myOrders = () => `${head("Мои заказы")}<main class="page">${mineList().map(o => `<article class="ord ${o.st === 1 ? "hot" : ""}">${maps(o)}<div class="in"><div class="li"><h3>Заказ №${o.no}</h3><span class="st">${o.st === 1 ? "Проверьте макет" : STEPS[o.st][0]}</span></div>${spec(o)}<p class="sub">${hint[o.st]}</p>
+  ${o.fix ? `<p class="quote">Ваши правки: ${esc(o.fix)}</p>` : ""}${o.st === 1 ? `<button class="main" data-ok="${o.no}">Всё верно, печатайте</button><details><summary class="lnk" style="cursor:pointer;padding:10px 0">Нужны правки</summary><label class="f">Что поправить?<textarea data-fixt="${o.no}" rows="2" maxlength="300"></textarea></label><button class="alt" data-fix="${o.no}">Отправить правки</button></details>` : ""}
+  <div class="li"><b>Итого</b><b>${won(o.total)}</b></div></div></article>`).join("") || `<p style="padding:20px 0">Здесь появятся ваши заказы и макеты на согласование.</p><button class="main" data-go="">К вещам</button>`}</main>`;
+const done = () => { const o = mineList()[0]; return !o ? cartPage() : `<main class="page" style="padding-top:28px"><h2>Заказ №${o.no} принят</h2><p style="margin:8px 0 16px">Сначала пришлём макет. Печатаем после вашего согласия.</p><div style="border-radius:18px;overflow:hidden">${maps(o)}</div><div class="sum">${billRows(o.lines)}</div>
+  <p class="sub" style="margin-bottom:16px">Это пример, заказ никуда не отправлен. Откройте вид магазина и отправьте макет, затем вернитесь в «Мои заказы» и согласуйте его.</p><button class="main" data-go="owner">Открыть вид магазина</button><button class="alt" data-go="orders">Мои заказы</button></main>`; };
+
+/* ---------- Do'kon egasi ---------- */
+const when = o => `${o.date === day(0) ? "сегодня" : o.date === day(1) ? "вчера" : o.date.slice(8) + "." + o.date.slice(5, 7)}, ${o.time}`;
+const files = o => o.lines.flatMap(l => l.parts.flatMap((p, i) => ["f", "b"].flatMap(s => [
+  p[s].img && `<div class="file"><span>${l.parts.length > 1 ? `${i + 1}-я вещь, ` : ""}${sideName[s].toLowerCase()}: ${PRINTS[p[s].img.src] || "картинка клиента"}, ${cm(p[s].img)} см</span><button class="small" data-dl="${p[s].img.src}">Скачать</button></div>`,
+  p[s].txt && `<p style="font-size:15px">${l.parts.length > 1 ? `${i + 1}-я вещь, ` : ""}${sideName[s].toLowerCase()}: «${esc(p[s].txt.t.replace(/\n/g, " "))}», ${FONTS[p[s].txt.font][0]}, ${INKS[p[s].txt.ink]}, ${cm(p[s].txt)} см</p>`]))).filter(Boolean).join("");
+const owner = () => {
+  const blank = {}; orders.filter(o => o.st < 3).forEach(o => o.lines.forEach(l => about(l).forEach(k => blank[k] = (blank[k] || 0) + l.qty)));
+  const list = [...orders].sort((a, b) => (a.st === 4) - (b.st === 4) || b.no - a.no);
+  return `<main class="page" style="padding-top:20px"><h2>Какие вещи подготовить</h2><div class="need">${Object.entries(blank).map(([k, n]) => `<div class="li"><span>${k}</span><b>${n}</b></div>`).join("") || "Всё уже в печати."}</div>
+  <h2>Заказы и макеты</h2>${list.map(o => { const act = STEPS[o.st][1]; return `<article class="ord ${act && o.st !== 3 ? "hot" : ""}">${maps(o)}<div class="in"><div class="li"><h3>№${o.no}${o.demo ? ", пример" : ""}</h3><span class="st">${o.st ? STEPS[o.st][0] : o.fix ? "Нужны правки" : "Новый"}</span></div><p class="sub">${when(o)}</p>${spec(o)}${files(o)}
+  ${o.lines.filter(l => l.note).map(l => `<p class="quote">${esc(l.note)}</p>`).join("")}${o.fix ? `<p class="quote">Правки: ${esc(o.fix)}</p>` : ""}
+  <div class="sent"><p>${esc(o.name)}${o.tel ? `, <a href="tel:${esc(o.tel.replace(/[^\d+]/g, ""))}">${esc(o.tel)}</a>` : ""}</p><p>${esc(o.adr)}</p>${o.memo ? `<p class="sub">${esc(o.memo)}</p>` : ""}</div>
+  <div class="li"><b>${won(bill(o.lines).total)}</b><span class="sub">${o.pay}</span></div>${act ? `<button class="main" data-next="${o.no}">${act}</button>` : o.st === 1 ? `<p class="sub">Ждём ответа клиента.</p>` : ""}</div></article>`; }).join("")}
+  <p class="sub" style="padding-top:20px">В примере заказы хранятся только в этом телефоне. В рабочем магазине бот сразу присылает их вам в Telegram.</p></main>`;
+};
+
+/* ---------- Ma'lumot oynalari ---------- */
+const INFO = {
+  sizes: () => ["Размерный ряд", `<div class="seg" role="group" aria-label="Вещь">${Object.entries(TYPES).map(([k, t]) => `<button data-chart="${k}" ${press(chart === k)}>${t.name}</button>`).join("")}</div><table><thead><tr><th scope="col">Размер</th><th scope="col">Ширина, см</th><th scope="col">Длина, см</th></tr></thead><tbody>${SIZES.map((s, i) => `<tr><td>${s}</td><td>${TYPES[chart].table[i][0]}</td><td>${TYPES[chart].table[i][1]}</td></tr>`).join("")}</tbody></table><p class="sub" style="margin-top:12px">Измерьте свою любимую вещь: ширину под рукавами и длину от плеча до низа. Сравните с таблицей.</p>`],
+  steps: () => ["Порядок согласования макета", `<ol><li><b>Вы оформляете заказ</b>Картинка, цвет, размер и комментарий приходят нам вместе.</li><li><b>Мы готовим макет</b>Проверяем качество файла и ставим рисунок на вещь.</li><li><b>Вы проверяете</b>Можно согласовать или попросить правки.</li><li><b>Печатаем и отправляем</b>Без вашего согласия печать не начинаем.</li></ol>`],
+  promo: () => ["Постоянные акции", `<ul><li><b>Парный комплект: −${PAIR_OFF}%</b>Две вещи со своими цветами, размерами и рисунками.</li><li><b>От ${MANY} вещей: −${MANY_OFF}%</b>Для семьи, команды или друзей. Скидки не складываются, считаем большую.</li><li><b>Бесплатная доставка от ${won(FREE)}</b>По всей Корее. Меньше этой суммы: ${won(SHIP)}.</li></ul>`]
+};
+function info(k) { const [h, b] = INFO[k](), s = $("sheet"); s.setAttribute("aria-label", h); s.innerHTML = `<button class="x" data-close aria-label="Закрыть">${CLOSE}</button><h2>${h}</h2>${b}`; if (!s.open) s.showModal(); }
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function chrome() {
+  const own = view === "owner", n = orders.filter(o => !o.st).length, m = mineList(), ask = m.filter(o => o.st === 1).length;
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>Покупатель</button><button data-go="owner" ${press(own)}>Магазин${n ? `<em>${n}</em>` : ""}</button>`;
+  $("mine").hidden = !m.length || own; $("mine").innerHTML = `Мои заказы${ask ? `<em>${ask}</em>` : ""}`;
+  const bar = $("bar"); bar.hidden = !(view === "make" || view === "home" && cart.length);
+  bar.innerHTML = view === "make" ? `<button class="main two" data-put><span>${editing ? "Сохранить" : "В корзину"}</span><span>${won((b => b.goods - b.off)(bill([S])))}</span></button>` : `<button class="main two" data-go="cart"><span>Корзина, ${things(pcs(cart))}</span><span>${won(bill(cart).total)}</span></button>`;
+}
+function draw() { shots = []; $("app").innerHTML = {home, make, cart: cartPage, done, orders: myOrders, owner}[view](); chrome(); paintShots(); fillPics(); stage(); }
+function route() {
+  if ($("sheet").open) $("sheet").close();
+  const h = location.hash.slice(1); view = ["make", "cart", "done", "orders", "owner"].includes(h) ? h : "home";
+  if (view !== "make") editing = 0;
+  if (view === "home") { pi = 0; }
+  if (!lay()) sel = cur()[side].img ? "img" : "txt";
+  draw(); scrollTo(0, view === "home" ? homeY : 0);
+}
+addEventListener("scroll", () => { if (view === "home") homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+const setOrder = (no, x) => { Object.assign(orders.find(o => o.no === no), x); save("orders", orders); const y = scrollY; draw(); scrollTo(0, y); };
+
+document.addEventListener("click", async e => {
+  if (e.target === $("sheet")) return $("sheet").close();
+  const b = e.target.closest("button,canvas[data-go]"); if (!b) return;
+  const d = b.dataset;
+  if ("close" in d) $("sheet").close();
+  else if ("back" in d) history.length > 1 ? history.back() : go("");
+  else if ("go" in d) { if (d.go === "" && view === "home") { homeY = 0; scrollTo(0, 0); } else go(d.go); }
+  else if (d.info) { if (d.info === "sizes") chart = S.type; info(d.info); }
+  else if (d.chart) { chart = d.chart; info("sizes"); $("sheet").querySelector(`[data-chart=${chart}]`).focus(); }
+  else if (d.type) { S.type = d.type; sync(true, `[data-type=${d.type}]`); }
+  else if (d.color) { cur().color = d.color; sync(false, `[data-color=${d.color}]`); }
+  else if (d.print) {
+    const now = cur()[side].img?.src.replace("c", "") === d.print && d.print[0] === "u" || cur()[side].img?.src === d.print;
+    if (now && view === "make") { sel = "img"; } else setPrint(d.print, d.print[0] === "u" && !!(await getBlob(d.print + "c")));
+    sync(!now, `[data-print=${d.print}]`);
+  }
+  else if ("text" in d) {
+    const p = cur()[side]; if (!p.txt) { if (p.img) p.img.y = 0; p.txt = X("Ваш текст", "Lob", ["black", "navy"].includes(cur().color) ? "#ffffff" : "#141414", .7, .5, p.img ? .92 : .35); }
+    sel = "txt"; if (view === "home") return keep(), go("make"); sync(true); $("txt").focus(); $("txt").select();
+  }
+  else if (d.cat !== undefined) { cat = d.cat; shots = []; $("cats").innerHTML = chips(); $("grid").innerHTML = cards(); paintShots(); $("cats").querySelector("[aria-pressed=true]").focus({preventScroll: true}); }
+  else if (d.idea) { S = idea(d.idea); side = mainSide(S.parts); pi = 0; sel = "img"; keep(); go("make"); }
+  else if (d.side) { side = d.side; sync(false, `[data-side=${d.side}]`); }
+  else if (d.part) { pi = +d.part; sync(false, `[data-part="${d.part}"]`); }
+  else if (d.sel) { sel = d.sel; sync(false, `[data-sel=${d.sel}]`); }
+  else if (d.font) { lay().font = d.font; sync(false, `[data-font=${d.font}]`); }
+  else if (d.ink) { lay().ink = d.ink; sync(false, `[data-ink="${d.ink}"]`); }
+  else if (d.size) { cur().size = d.size; sync(false, `[data-size="${d.size}"]`); }
+  else if ("center" in d) { lay().x = .5; if (!(cur()[side].img && cur()[side].txt)) lay().y = .42; sync(); }
+  else if ("cut" in d) { const l = lay(), s = l.src.endsWith("c") ? l.src.slice(0, -1) : l.src + "c"; l.src = s; await loadPic(s); sync(true, "[data-cut]"); }
+  else if ("del" in d) { delete cur()[side][sel]; sync(); }
+  else if ("pair" in d) { if (S.parts.length > 1) { S.parts = [cur()]; pi = 0; } else { S.parts.push(copy(S.parts[0])); pi = 1; scrollTo({top: 0}); } sync(true); }
+  else if (d.qty) {
+    const [k, n] = d.qty.split(":"), l = k === "q" ? S : cart[k]; l.qty = clamp(l.qty + +n, 1, 99);
+    if (k === "q") sync(false, `[data-qty="${d.qty}"]`); else { save("cart", cart); const y = scrollY; draw(); scrollTo(0, y); document.querySelector(`[data-qty="${d.qty}"]`).focus({preventScroll: true}); }
+  }
+  else if ("put" in d) {
+    if (S.parts.some(p => !layers(p).length) && !S.note.trim()) return say("Выберите рисунок, загрузите свой или опишите идею.");
+    const l = copy(S); if (editing) cart[editing - 1] = l; else cart.push(l);
+    save("cart", cart); editing = 0; S.note = ""; S.qty = 1; keep(); go("cart");
+  }
+  else if (d.edit) { S = copy(cart[d.edit]); editing = +d.edit + 1; pi = 0; side = mainSide(S.parts); sel = "img"; go("make"); }
+  else if (d.drop) { cart.splice(d.drop, 1); save("cart", cart); const y = scrollY; draw(); scrollTo(0, y); }
+  else if (d.next) { const o = orders.find(x => x.no === +d.next); setOrder(o.no, {st: o.st + 1, fix: ""}); }
+  else if (d.ok) setOrder(+d.ok, {st: 2});
+  else if (d.fix) { const t = document.querySelector(`[data-fixt="${d.fix}"]`), v = t.value.trim(); if (v) setOrder(+d.fix, {st: 0, fix: v}); else t.focus(); }
+  else if (d.dl) {
+    const im = await loadPic(d.dl); if (!im) return; const f = blobs[d.dl], a = document.createElement("a");
+    a.href = im.src; a.download = `print-${d.dl}.${f ? f.type.split("/")[1].replace("jpeg", "jpg") : "webp"}`; a.click();
+  }
+});
+document.addEventListener("change", e => { if ("file" in e.target.dataset && e.target.files[0]) { upload(e.target.files[0]); e.target.value = ""; } });
+document.addEventListener("input", e => {
+  const {id, name, value} = e.target;
+  if (id === "note") { S.note = value; keep(); $("err").hidden = true; }
+  if (id === "txt" && lay()) { lay().t = value; keep(); stage(); }
+  if (id === "rng" && lay()) { lay().w = value / 100; keep(); stage(); }
+  if (name in form) { form[name] = value; if ($("err")) $("err").hidden = true; }
+});
+/* Printni surish va burchagidan kattalashtirish */
+let drag = null;
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("#box"), l = b && lay(); if (!l) return;
+  e.preventDefault(); b.setPointerCapture(e.pointerId);
+  drag = {id: e.pointerId, l, x: e.clientX, y: e.clientY, o: {...l}, big: e.target.tagName === "I", k: W / $("cv").clientWidth};
+});
+document.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const {l, o, k} = drag, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k, [, , w, h] = TYPES[S.type][side];
+  if (drag.big) { l.w = o.w + (dx + dy) / w; l.x = o.x; l.y = o.y; } else { l.x = o.x + dx / w; l.y = o.y + dy / h; if (Math.abs(l.x - .5) < .025) l.x = .5; }
+  stage();
+});
+const drop = e => { if (drag && e.pointerId === drag.id) { drag = null; keep(); } };
+document.addEventListener("pointerup", drop); document.addEventListener("pointercancel", drop);
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = Object.fromEntries(Object.entries(form).map(([k, x]) => [k, x.trim()]));
+  const bad = !v.name ? ["name", "Напишите имя."] : !/^(0|82)\d{8,10}$/.test(v.tel.replace(/\D/g, "")) ? ["tel", "Проверьте номер телефона."] : !v.adr ? ["adr", "Напишите адрес доставки."] : null;
+  if (bad) { $("err").textContent = bad[1]; $("err").hidden = false; e.target.elements[bad[0]].focus(); return; }
+  orders.unshift({no: Math.max(...orders.map(o => o.no)) + 1, date: day(0), time: new Date().toTimeString().slice(0, 5), lines: cart, total: bill(cart).total, ...v, st: 0});
+  save("orders", orders); save("me", {name: v.name, tel: v.tel, adr: v.adr}); cart = []; save("cart", cart); form.memo = "";
+  history.replaceState(null, "", "#done"); route();
+});
+route();
+</script>
+</body>
+</html>

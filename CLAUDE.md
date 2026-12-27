@@ -17,6 +17,9 @@ asosiy do'kon va bazadan mustaqil. Tovarlar fayl boshidagi `ITEMS` da, buyurtmal
 Mijoz uchun namuna do'kon: `/infini-beauty` (`public/infini-beauty.html`, rasmlar `public/infini-beauty/`), Infini Beauty (Koreya kosmetikasi), rus tilida,
 mustaqil. Tovar, rasm va chakana narxlar mijozning Telegram kanalidan, ulgurji narx namunaviy (`OPT`, `OPT_MIN`), 7 valyuta kursi `CUR` da.
 
+Mijoz uchun namuna menyu: `/mazza` (`public/mazza.html`, rasmlar `public/mazza/`), MAZZA Fresh Halal Kitchen (Ontario, Kaliforniya), o'zbek/rus tili (`?til=ru`),
+mustaqil, buyurtmalar faqat brauzerda. Menyu, narx (dollar) va trak stoplar namunaviy: fayldagi `LIST`, `STOPS`, `HOURS`. Rasmlar doira qilib qirqilgan webp (bosh sahifada dumalaydi).
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

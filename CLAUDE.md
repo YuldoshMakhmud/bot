@@ -34,6 +34,10 @@ Tovar va narx (dollar) namunaviy: fayldagi `LIST`; ish vaqti `OPEN`, `CLOSE`. `p
 Amerika halol do'konlari uchun umumiy namuna: `/usa-market` (`public/usa-market.html`, rasmlar `public/usa-market/`), `/registan` ning nomsiz nusxasi, aniq do'kon nomi va rasmlari yo'q.
 Havolada nom berilsa, sahifada o'sha nom chiqadi: `/usa-market?shop=Azizon+Market`. Nomsiz "Your Halal Market" ko'rinadi. Tovar va narxlar namunaviy (`LIST`).
 
+Mijoz uchun namuna: `/dong-cargo` (`public/dong-cargo.html`, fayllari `public/dong-cargo/`), Dong Cargo (Koreyadan MDHga aviakargo, pochta, aviabilet), rus/o'zbek tili (`?til=uz`),
+mustaqil, arizalar faqat brauzerda. Mijoz yuklarni aeroport tarozisiga qo'yadi (`pack` taxlaydi), tabloda vazn va narx chiqadi; jo'natma kuzatuvi, reyslar, aviabilet so'rovi va xodim ko'rinishi bor.
+Tarif, reys kunlari, muddat va buyum vaznlari namunaviy: fayl boshidagi `CITIES`, `BREAKS`, `MAIL_BASE`, `PICKUP`, `ITEMS`. Xarita Natural Earth ma'lumotidan (`MAP`).
+
 Kiyim do'koni: `/ilgak` (`public/ilgak.html`, rasmlar `public/ilgak/`), ILGAK/06, dizayni Instagram reeldagi g'oya bo'yicha (ilgichdagi ranglarni surib tanlash).
 Funksiyalari asosiy mini app bilan bir xil, lekin ma'lumotlari alohida: `ilgak_*` jadvallari (`supabase/ilgak.sql`), admin paneli `/ilgak/admin`
 (o'sha React admin, `src/api.ts` dagi `isIlgak`), botda `/kiyim` buyrug'i. API umumiy, `?shop=ilgak` bilan ajratiladi (`api/_lib.ts` dagi `shopOf`),

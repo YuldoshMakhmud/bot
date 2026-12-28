@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dong Cargo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Пример приложения: поставьте вещи на весы, узнайте цену доставки из Кореи и следите за посылкой.">
+<meta property="og:title" content="Dong Cargo: доставка из Кореи">
+<meta property="og:description" content="Поставьте вещи на весы, узнайте цену и отследите посылку.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/dong-cargo/muqova.jpg">
+<meta name="theme-color" content="#0c2340">
+<link rel="icon" href="/dong-cargo/logo.webp">
+<link rel="preload" as="image" href="/dong-cargo/zal.webp">
+<style>
+/* Ranglar logotipdan (ko'k va qizil). Bosh g'oya: aeroport tarozisi, yuklar ustiga taxlanadi, tabloda vazn va narx. */
+@font-face{font-family:SS;src:url(/dong-cargo/ss-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:SS;src:url(/dong-cargo/ss-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:SC;src:url(/dong-cargo/sc-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:SC;src:url(/dong-cargo/sc-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:LED;src:url(/dong-cargo/led.woff2);font-display:block;unicode-range:U+002D-0039}
+:root{color-scheme:light;--ink:#0c2340;--mute:#4f6078;--line:#d3dde9;--soft:#eaf1f9;--blue:#1564c0;--red:#d3183f;--edge:#75869c}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;-webkit-text-size-adjust:100%;scroll-padding-bottom:90px}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:#fff;color:var(--ink);font:450 17px/1.42 SS,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;list-style:none}
+h1,h2{font-family:SC,SS,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:min(35px,9vw)}h2{font-size:29px}h3{font-size:18px;font-weight:700;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #288cfc;outline-offset:2px}
+[hidden]{display:none!important}
+.sub{color:var(--mute);font-size:15px;line-height:1.4}
+.num{font-variant-numeric:tabular-nums}
+
+.mode{background:var(--ink);color:#fff;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.mode div{display:flex;background:#ffffff24;border-radius:10px;padding:3px}
+.mode button{min-height:38px;padding:0 13px;border-radius:8px;font-weight:650;white-space:nowrap}
+.mode [aria-pressed=true]{background:#fff;color:var(--ink)}
+.mode em{font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:1px 7px;margin-left:6px}
+
+/* Tarozi sahnasi: 1000x880 rasm, yuklar foizda joylashadi */
+.hero{position:relative;background:#c5dffa;overflow:hidden}
+.scene{position:relative;width:100%;aspect-ratio:1000/880;background:url(/dong-cargo/zal.webp) center/100% 100%;margin-top:-14px}
+.top{position:relative;z-index:2;padding:12px 16px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;line-height:1.15}
+.brand img{width:42px;height:42px}
+.brand small{display:block;font-size:14px;font-weight:500}
+.brand a{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.brand a svg{width:22px}
+.top h1{padding-top:12px}
+.load{position:absolute;padding:0;transition:left .45s cubic-bezier(.2,.8,.3,1),bottom .45s cubic-bezier(.2,.8,.3,1),width .45s cubic-bezier(.2,.8,.3,1)}
+.load img{width:100%;height:auto;filter:drop-shadow(0 3px 3px #0c234033)}
+.led{position:absolute;left:50%;bottom:0;translate:-50%;width:86%;background:#10141a;border-radius:12px 12px 0 0;border:2px solid #3b434e;border-bottom:0;padding:7px 14px 9px;display:flex;justify-content:space-between;gap:10px;color:#fff;box-shadow:0 8px 14px #0c23404d}
+.led div:last-child{text-align:right}
+.led small{display:block;font-size:13px;font-weight:600;color:#c3ccd8;line-height:1.2;margin-bottom:5px}
+.led b{font:400 min(25px,6.4vw)/1.2 LED,monospace;color:#ff5a4d;white-space:nowrap}
+.led b i{font-style:normal;margin-left:.28em}
+.empty{position:absolute;left:0;right:0;bottom:30%;text-align:center;font-weight:650;padding:0 40px}
+
+.tray{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 4px}
+.tray::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tray button{flex:none;width:92px;padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:650;line-height:1.15;text-align:center;position:relative}
+.tray button:active{background:var(--soft)}
+.tray span.p{height:62px;display:flex;align-items:flex-end;margin-bottom:6px}
+.tray img{max-width:72px;max-height:62px}
+.tray small{font-size:14px;font-weight:450;color:var(--mute)}
+.tray em{position:absolute;top:0;right:4px;font-style:normal;background:var(--red);color:#fff;min-width:23px;height:23px;border-radius:12px;font-size:14px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.acts{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 16px}
+.lnk{min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-align:left}
+
+.pad{padding:10px 16px 28px}
+.f{display:block;font-weight:650;margin-bottom:15px}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:52px;border:1.5px solid var(--edge);border-radius:12px;background:#fff;padding:10px 13px;margin-top:6px;font-weight:500;font-size:17px}
+.f select,.route select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c2340' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:38px}
+.f input::placeholder,.f textarea::placeholder{color:#5d6d84}
+.f textarea{resize:vertical}
+.route{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px}
+.route>svg{width:24px;flex:none;color:var(--red)}
+.route select{flex:1;min-height:52px;border:1.5px solid var(--edge);border-radius:12px;padding-left:13px;font-weight:750}
+.ways{border:0;margin:12px 0 14px;padding:0;display:grid;gap:8px}
+.ways label{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--edge);border-radius:14px;padding:10px 14px 10px 46px;min-height:64px;cursor:pointer}
+.ways input{position:absolute;left:14px;top:50%;translate:0 -50%;width:21px;height:21px;margin:0;accent-color:var(--blue)}
+.ways label:has(:checked){border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.ways b{white-space:nowrap;font-size:18px;flex:none}
+.main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:55px;border-radius:14px;background:var(--red);color:#fff;font-weight:750;font-size:18px;padding:8px 18px;text-align:center;text-decoration:none}
+.main:active,.alt:active{transform:scale(.98)}
+.main:disabled{background:#66768b;cursor:default;transform:none}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:2px solid var(--ink);font-weight:700;padding:6px 14px;margin-top:10px;text-align:center;text-decoration:none}
+.small{min-height:46px;padding:0 15px;border-radius:12px;background:var(--ink);color:#fff;font-weight:650;white-space:nowrap}
+
+.li{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.li>:last-child{white-space:nowrap;flex:none}
+.fly{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.fly:last-child{border-bottom:1px solid var(--line)}
+.fly .d{flex:none;width:58px;font:800 31px/.95 SC;text-align:center}
+.fly .d small{display:block;font:600 15px/1.2 SS;margin-top:3px}
+.fly>div:nth-child(2){flex:1}
+.fly .small{background:var(--soft);color:var(--ink)}
+.no{display:grid;gap:8px;margin:12px 0 8px}
+.no li{padding-left:30px;position:relative}
+.no li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--red);background:linear-gradient(45deg,#0000 44%,var(--red) 45% 55%,#0000 56%)}
+.no.ask li:before{border-color:#a86400;background:none;content:"?";font:800 13px/13px SS;color:#8a5200;text-align:center}
+section{margin-top:34px}
+
+.head{display:flex;align-items:center;gap:2px;padding:12px 16px 0 6px}
+.head button{width:46px;height:46px;display:grid;place-items:center;flex:none}
+.head svg{width:24px}
+.page{padding:16px 16px 120px}
+.box{background:var(--soft);border-radius:16px;padding:14px 16px;display:grid;gap:5px}
+.box .all{font-size:22px;font-weight:800}
+form h2,.gap{margin:28px 0 12px}
+fieldset{border:0;margin:0 0 15px;padding:0}legend{padding:0;margin-bottom:7px;font-weight:650}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:52px;border-radius:12px;border:1.5px solid var(--edge);font-weight:650;text-align:center;padding:5px 8px;line-height:1.2}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid #288cfc;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.err{color:#b3123f;font-weight:650;margin-bottom:12px}
+
+.map{background:#c4def7;overflow:hidden;position:relative}
+.map svg{width:100%;height:auto}
+.map text{font:700 27px SS;fill:var(--ink);paint-order:stroke;stroke:#eef3f9;stroke-width:7px;stroke-linejoin:round}
+.steps{margin-top:18px}
+.steps li{position:relative;padding:0 0 20px 38px;color:var(--mute)}
+.steps li:before{content:"";position:absolute;left:5px;top:3px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--edge);background:#fff;z-index:1}
+.steps li:not(:last-child):after{content:"";position:absolute;left:12.5px;top:20px;bottom:-4px;width:3px;background:var(--line)}
+.steps .ok{color:var(--ink)}
+.steps .ok:before{background:var(--blue);border-color:var(--blue)}
+.steps .ok:not(.now):after{background:var(--blue)}
+.steps .now{font-weight:750}
+.steps .now:before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px #d3183f33}
+.steps small{display:block;font-weight:450;font-size:15px}
+.find{display:flex;gap:8px;align-items:flex-end}
+.find .f{flex:1;margin:0}.find .small{min-height:52px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 14px}
+.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:650}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.mine{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line)}
+.mine:last-of-type{border-bottom:1px solid var(--line)}
+.mine svg{width:20px;flex:none}
+
+.ord{border:1.5px solid var(--line);border-radius:18px;margin-top:12px;padding:14px 16px 16px;display:grid;gap:9px}
+.ord.hot{border-color:var(--ink)}
+.st{font-weight:650;background:var(--soft);border-radius:9px;padding:3px 10px;font-size:15px}
+.hot .st{background:var(--ink);color:#fff}
+.note{background:#fff1d8;border-radius:12px;padding:10px 12px}
+.weigh{display:flex;gap:8px;align-items:flex-end}.weigh .f{flex:1;margin:0}.weigh .small{min-height:52px}
+table{width:100%;border-collapse:collapse}
+th{font-size:15px;font-weight:600;color:var(--mute);text-align:left;padding:6px 3px}
+td{padding:4px 3px}td:first-child{font-weight:650;padding-left:0;width:34%}
+td input{width:100%;min-height:46px;border:1.5px solid var(--edge);border-radius:10px;padding:4px 8px;background:#fff}
+
+nav.tabs{position:fixed;z-index:8;bottom:0;left:50%;translate:-50%;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:4px 6px calc(5px + env(safe-area-inset-bottom))}
+.tabs button{min-height:54px;font-size:14px;font-weight:600;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:2px;position:relative}
+.tabs svg{width:25px}
+.tabs [aria-current]{color:var(--red)}
+.tabs em{position:absolute;top:5px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:var(--red)}
+
+dialog{border:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto auto 0;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#0c2340a6}
+dialog h2{padding-right:50px;margin-bottom:8px}
+dialog .x{position:absolute;right:10px;top:10px;width:46px;height:46px;display:grid;place-items:center}
+dialog .x svg{width:24px}
+@media (max-width:350px){.ways label{padding-right:10px;gap:8px}.ways b{font-size:17px}.led{padding:4px 12px 6px}.led small{margin-bottom:3px}td input{padding:4px 5px;font-size:16px}td:first-child{width:30%}.mode button{padding:0 9px}.led{width:94%}.find,.weigh{flex-wrap:wrap}.three{gap:6px}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(50px);opacity:.4}}}
+@media (prefers-reduced-motion:reduce){.load{transition:none}}
+</style>
+</head>
+<body>
+<div class="mode"><div id="mode"></div><button id="lang"></button></div>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<dialog id="sheet"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar. Tarif, reys kunlari, muddat va omborlar NAMUNAVIY: haqiqiysi kelganda faqat shu qism almashadi ---------- */
+const TEL = "+82 10 2498 6131";                 /* mijozning Instagram profilidan */
+const BREAKS = [0, 10, 45];                     /* tarif chegaralari, kg */
+const MAIL_BASE = 15000, MAIL_K = 1.35;         /* eshikkacha pochta: boshlang'ich haq va kg narxiga ko'paytma */
+const PICKUP = 10000;                           /* kuryer Koreyada uydan olib ketishi */
+const VOL = 6000;                               /* hajmiy vazn: sm3 / 6000 */
+const CUT = "18:00";                            /* reysdan bir kun oldin qabul tugaydi */
+/* rate: 1 kg narxi (von) 10 kg gacha, 10 kg dan, 45 kg dan; fly: reys kunlari (0 yakshanba); air, mail: necha kun */
+const CITIES = {
+  tas: {n: ["Ташкент", "Toshkent"], land: "uz", rate: [9000, 8000, 7000], fly: [2, 5], air: [3, 5], mail: [6, 10]},
+  skd: {n: ["Самарканд", "Samarqand"], land: "uz", rate: [9500, 8500, 7500], fly: [5], air: [4, 6], mail: [7, 11]},
+  ala: {n: ["Алматы", "Olmaota"], land: "kz", rate: [9500, 8500, 7500], fly: [3, 6], air: [3, 5], mail: [6, 10]},
+  nqz: {n: ["Астана", "Ostona"], land: "kz", rate: [10500, 9500, 8500], fly: [3], air: [4, 7], mail: [7, 12]},
+  fru: {n: ["Бишкек", "Bishkek"], land: "kg", rate: [10000, 9000, 8000], fly: [4], air: [4, 6], mail: [7, 11]},
+  dyu: {n: ["Душанбе", "Dushanbe"], land: "tj", rate: [10500, 9500, 8500], fly: [1], air: [4, 7], mail: [7, 12]}
+};
+/* kg: taxminiy vazn, w: kengligi sm (sahnada), r: bo'yi/eni, flat: ustiga yuk qo'yilsa bo'ladimi */
+const ITEMS = {
+  box: {n: ["Коробка", "Karobka"], kg: 10, w: 52, r: .819, flat: 1},
+  case: {n: ["Чемодан", "Chamadon"], kg: 23, w: 48, r: 1.303, flat: 1},
+  clothes: {n: ["Одежда", "Kiyimlar"], kg: 4, w: 40, r: .756, flat: 1},
+  shoes: {n: ["Обувь", "Oyoq kiyim"], kg: 1.2, w: 35, r: .835},
+  cosm: {n: ["Косметика", "Kosmetika"], kg: 1.5, w: 34, r: .69},
+  ramen: {n: ["Рамён", "Ramyon"], kg: 5, w: 52, r: .586},
+  cooker: {n: ["Рисоварка", "Guruch pishirgich"], kg: 5.5, w: 32, r: .99},
+  wheel: {n: ["Диск", "Disk"], kg: 11, w: 46, r: .991},
+  lamp: {n: ["Фара", "Fara"], kg: 4, w: 52, r: .696}
+};
+const MAP = {"land":"M-10 264L-7 264L-7 261L-4 262L-4 259L-8 255L-10 252L-10 -10L810 -10L810 30L807 34L804 37L801 40L795 44L793 47L789 51L786 52L783 55L784 58L790 61L793 60L797 60L799 63L798 69L798 74L801 73L803 70L802 67L806 65L806 68L807 71L806 75L803 77L808 78L810 191L807 195L802 201L799 204L797 207L793 211L791 214L786 220L784 224L780 228L773 233L769 236L765 237L762 237L759 235L755 235L755 230L752 232L751 229L747 234L745 237L742 238L739 238L739 242L735 244L732 247L730 251L730 255L729 258L730 261L726 263L724 266L721 268L718 271L714 272L711 274L708 277L708 281L710 284L712 287L715 289L719 296L721 299L723 302L726 307L727 311L727 315L727 318L726 321L727 326L726 330L723 333L719 333L717 336L714 335L710 335L710 338L707 336L708 339L705 340L705 337L702 341L699 341L696 339L699 336L696 334L697 331L698 328L700 325L700 322L699 319L699 316L695 314L697 311L700 311L703 311L701 308L700 305L699 302L697 299L694 301L691 298L688 301L684 299L683 296L680 296L683 292L686 290L689 289L686 289L687 282L687 279L684 278L681 276L678 274L675 275L671 275L667 276L664 277L657 281L655 284L652 285L649 287L646 289L645 286L651 284L652 281L649 281L647 278L649 275L652 273L656 268L656 265L653 262L650 262L646 261L644 264L639 270L633 273L629 276L627 280L625 283L622 283L618 284L615 282L611 287L611 290L612 293L615 296L620 297L623 296L625 299L625 302L624 306L628 308L632 308L636 304L638 301L642 300L645 301L648 303L651 304L654 305L657 305L660 305L660 308L659 311L656 312L653 311L648 313L645 315L642 315L641 318L641 321L638 322L635 324L633 327L630 330L628 333L626 336L629 338L632 340L637 342L639 348L641 352L642 355L643 358L643 361L647 364L648 367L651 369L653 372L648 371L644 371L641 369L636 370L639 369L642 370L645 373L648 375L651 377L652 380L650 383L647 384L644 386L641 388L637 389L641 391L646 389L649 390L652 393L655 394L651 397L654 397L653 402L650 401L651 404L649 407L650 411L647 412L644 414L641 417L641 420L639 423L636 427L635 430L633 427L631 430L633 433L630 435L627 435L630 436L630 440L631 443L628 443L625 445L624 448L621 449L118 450L114 449L114 446L112 443L109 441L106 443L101 443L98 444L95 444L89 444L85 443L82 444L79 445L74 445L71 446L67 446L63 445L60 446L55 444L52 444L48 443L44 443L41 443L36 441L32 441L29 440L26 440L22 439L21 436L20 432L20 429L18 426L13 423L10 424L6 426L3 428L-2 430L-5 430L-8 429L-10 264ZM-4 450L0 447L2 444L8 439L10 436L12 433L13 439L13 447L14 450L-4 450ZM643 450L645 447L648 446L651 445L653 448L643 450ZM696 355L697 352L700 351L702 354L699 355ZM802 52L801 55L798 54L801 52ZM810 57L807 59L806 56L803 57L804 53L806 50L810 52L810 57ZM744 351L747 351L747 355L751 355L751 358L749 363L748 366L747 369L747 372L745 376L742 377L741 380L740 377L739 374L738 377L735 378L735 375L734 372L734 368L737 366L739 362L737 358L734 356L734 359L735 362L732 361L729 359L732 360L730 357L729 354L732 352L735 351L737 348L741 347L743 350ZM775 343L778 343L778 346L777 349L774 352L773 355L770 352L764 354L763 357L761 360L758 361L757 358L757 355L753 354L757 350L759 347L762 345L765 347L768 345L771 342L774 342ZM810 339L806 338L801 339L804 338L801 337L800 334L797 337L799 341L796 343L792 349L788 352L785 351L784 348L783 344L784 341L785 338L782 339L779 337L776 337L773 338L770 340L767 341L764 342L759 343L756 342L754 346L750 346L747 346L744 347L741 346L741 343L745 341L748 339L752 337L754 334L758 331L761 328L764 328L768 328L771 328L774 328L780 326L783 325L784 328L787 328L790 327L791 324L792 321L794 318L796 315L798 311L798 308L799 305L803 304L802 307L801 310L802 313L805 311L810 309L810 339ZM715 429L712 432L711 435L710 432L712 429L715 428ZM727 412L724 412L727 410L730 409L727 412ZM11 426L9 429L6 429L3 430L7 428L10 426ZM653 375L649 375L647 372L650 373L653 375Z","lines":"M112 306L108 305L104 303L103 306L100 307L97 308L95 311L93 316L91 320L88 321L84 323L80 324L79 327L76 330L73 331L70 332L68 329L65 329L62 328L60 325L59 322L60 319L60 315L55 314L51 315L50 312L45 308L42 306L38 302L35 302L32 302L28 300L24 299L22 296L18 295L14 295L11 297L8 297L5 297L1 298L-2 301L-3 304L-6 305L-9 306M-10 242L-6 244L-2 247L0 251L2 254L5 256L8 256M155 270L152 272L149 271L146 270L141 271L141 274L138 275L139 279L142 278L145 278L148 278L151 278L154 280L157 279L160 278L163 280L166 281L169 281L172 280L175 281L178 280L181 280L182 284L182 287L183 290L186 290L190 290L193 292L193 295L194 299L194 302L196 305L193 307L190 305L187 306L184 307L181 307L180 304L177 305L174 307L172 310L169 310L165 313L162 314L160 310L160 307L161 303L161 300L158 299L159 296L156 293L153 293L150 297L148 301L145 303L142 303L140 307L137 307L134 307L130 308L127 311L124 308M699 301L701 298L703 295L706 294L709 294L712 294L715 293L716 290M739 243L738 240L736 237L739 236L742 235L743 232L744 229L744 226L744 220L743 214L743 211L742 208L745 207L748 205L750 202L753 203L757 205L760 205L763 204L763 199L766 198L766 195L768 192L770 189L770 186L772 182L772 179L773 176L774 173L777 171L779 168L777 164L778 161L776 158L773 158L770 160L767 162L763 162L760 164L757 167L753 168L750 168L747 168L743 168L741 165L739 162L740 159L738 155L738 152L734 151L730 146L727 143L724 143L721 142L718 140L715 141L711 140L708 137L708 134L709 131L706 129L706 126L706 123L703 119L702 116L702 113L701 110L700 106L698 102L697 99L696 96L693 93L693 90L690 88L688 85L684 83L680 83L677 82L674 80L671 78L668 78L665 78L661 79L658 79L655 79L652 81L648 82L644 82L641 84L639 87L636 90L635 93L638 93L641 94L641 98L642 101L640 105L637 107L634 112L632 116L630 119L630 122L628 125L626 128L628 132L625 134L622 134L619 136L617 139L614 141L610 140L605 139L602 137L599 134L595 135L591 136L588 135L586 132L583 130L580 130L577 131L573 133L569 136L567 139L564 141L561 141L557 143L554 143L551 144L545 146L542 146L539 146L534 145L531 145L526 144L523 144L519 141L517 138L517 135L514 134L511 134L508 133L506 130L503 129L500 129L497 128L493 127L490 127L485 129L482 130L479 132L476 131L473 131L470 129L467 129L464 127L461 125L461 122L461 119L460 115L457 112L454 111L451 111L448 109L444 107L441 107L438 107L435 105L431 103L428 101L427 104L423 107L422 111L419 113L419 116L418 119L419 122L420 125L422 129L421 132L418 135L415 136L412 138L407 135L404 135L401 134L398 134L395 135L392 135L388 133L385 132L384 129L383 126L380 125L377 125L374 125L371 124L368 123L365 122L362 123L359 123L356 125L353 127L350 128L346 131L342 132L340 135L338 138L335 140L332 142L329 142L326 142L323 143L322 146L319 146L316 148L313 145L310 142L309 139L306 139L303 141L297 140L294 138L292 135L291 132L288 131L285 129L284 126L282 122L279 120L276 119L273 120L270 121L266 123L263 122L260 123L257 120L254 119L255 116L252 114L249 115L248 119L245 121L242 119L241 116L239 113L235 105L234 102L231 97L229 93L226 88L224 85L223 82L219 79L216 76L213 73L210 71L209 68L212 65L209 65L206 66L203 68L199 69L197 72L194 73L189 76L189 79L186 77L182 77L179 79L178 75L181 73L182 70L179 71L176 71L173 68L171 71L169 68L167 65L164 67L159 68L156 66L157 63L157 60L156 54L155 51L153 48L150 49L147 50L143 48L139 47L136 47L133 48L129 50L129 53L126 54L123 56L119 56L114 58L109 59L106 59L102 60L99 62L98 65L95 64L92 64L89 65L86 66L83 67L80 67L74 69L68 70L64 70L61 70L59 73L58 76L61 78L60 81L64 83L68 85L67 88L63 87L60 87L57 89L56 92L58 97L55 100L52 101L49 103L52 106L54 109L58 110L61 112L64 115L62 119L60 122L57 123L54 124L51 123L48 121L46 125L43 126L40 124L37 123L34 119L30 117L27 117L25 120L22 119L19 118L15 119L12 119L10 122L7 125L3 124L-1 121L-4 118L-4 122L-4 125L-6 122L-9 119M64 445L64 441L65 438L66 435L69 433L72 430L75 430L78 430L79 427L80 424L77 423L76 420L75 417L75 412L72 411L69 409L65 407L63 403L61 400L59 397L56 394L60 395L63 396L68 398L71 399L83 398L87 399L90 398L94 397L98 397L102 396L106 395L109 394L109 391L110 387L110 383L113 381L115 378L118 378L121 378L124 377L127 373L131 372L134 374L137 372L139 367L138 364L140 361L141 358L145 357L148 354L147 351L145 347L148 346L152 347L156 346L157 343L155 340L158 337L161 334L161 331L161 328L160 324L157 322L160 319L163 317L166 315L169 313L172 312L175 312L179 312L182 311L185 312L189 310L192 310L195 310L198 311L201 313L204 316L204 320L206 323L209 324L212 326L213 329L214 332L213 335L210 337L206 338L203 340L199 340L196 339L193 338L190 337L187 338L184 340L184 343L184 346L187 346L185 349L186 352L185 355L187 358L188 361L191 361L192 364L195 364L198 366L195 368L192 370L190 373L191 376L190 379L189 382L185 386L184 389L182 392L179 393L178 397L175 402L172 405L169 406L167 410L165 413L163 416L158 416L154 418L152 415L149 415L146 418L143 422L141 426L142 429L145 430L147 433L147 436L148 440L151 440L152 443L154 447L156 450M677 273L678 270L681 269L684 266L687 264L690 263L693 261L696 258L698 255L699 252L702 250L704 253L707 253L710 254L713 254L716 252L714 249L716 246L719 246L722 246L725 243L728 242L730 239L730 236L733 234L735 237L737 240M602 137L599 143L598 146L596 150L595 154L593 157L593 160L591 164L593 167L596 167L599 166L602 166L605 166L608 169L611 167L613 164L616 163L620 164L622 167L625 168L626 171L630 174L632 177L634 180L633 183L629 183L626 183L623 182L619 182L616 183L613 185L610 184L609 187L605 187L602 188L599 191L598 194L597 197L593 199L590 200L587 201L583 200L581 203L578 206L575 208L572 210L569 209L563 208L560 205L557 205L554 207L552 211L551 214L552 217L555 221L556 224L553 226L548 228L545 231L543 234L540 237L537 238L534 239L531 241L528 241L524 241L521 241L518 241L515 241L510 242L507 243L503 244L496 247L493 248L490 250L487 251L483 251L483 248L478 249L475 250L471 248L467 246L464 246L460 245L457 243L455 240L452 240L447 239L444 239L440 238L437 238L434 239L429 239L422 238L417 237L412 236L408 237L404 237L403 234L399 231L398 228L397 225L396 222L393 219L394 216L391 216L387 215L384 213L380 211L377 208L374 207L370 206L367 206L363 206L359 205L356 205L353 204L350 204L349 201L348 198L349 194L351 191L350 188L351 185L351 182L350 179L347 175L346 172L345 169L342 167L339 166L336 163L333 164L330 162L327 160L325 157L322 156L322 153L319 151L320 148M155 243L158 244L155 246L152 248L148 252L152 254L154 257L157 258L160 258L160 255L163 254L164 257L167 257L167 260L170 260L174 262L177 262L173 264L169 265L169 268L166 268L163 270L160 270L157 269L152 270L149 267L153 264L152 261L149 261L146 263L143 264L140 262L139 265L139 268L136 270L133 270L136 271L135 274L132 276L131 279L127 278L124 277L121 279L120 282L123 283L124 286L127 286L127 289L127 292L130 295L129 298L126 301L125 304L124 307L121 307L118 307L115 306L112 306L112 303L112 300L111 297L108 296L105 294L101 293L98 291L95 289L92 288L89 286L85 283L82 281L78 277L74 274L71 268L69 264L68 261L66 258L63 256L60 257L57 257L53 257L50 255L49 252L49 249L48 246L47 243L43 243L40 240L37 239L34 236L31 238L33 241L30 241L27 244L23 245L20 247L19 251L19 254L14 256L11 256L9 253L9 250L9 247L9 244L9 241L9 237L9 234L9 231L9 228L9 225L9 222L9 219L9 216L9 213L9 210L9 206L12 205L15 204L18 203L22 202L25 201L28 200L31 199L34 199L38 201L41 203L45 206L49 208L53 211L57 214L59 217L62 220L64 223L67 226L70 227L74 226L78 225L82 225L86 226L89 226L92 226L95 224L98 226L101 228L103 231L104 234L107 234L108 237L107 241L107 244L107 247L110 247L112 250L113 253L113 256L117 258L120 258L124 257L127 259L127 262L130 265L132 262L134 259L137 256L140 253L143 251L146 250L148 247L151 246L154 244L155 241L157 238L160 236L163 236L167 237L171 238L174 239L177 240L180 241L180 237L181 233L184 232L187 231L191 233L195 235L198 236L201 236L204 234L207 234L210 235L214 234L217 235L220 235L224 235L227 235L230 236L233 236L236 238L239 241L242 241L246 244L243 247L239 249L235 250L231 252L228 254L225 259L222 259L217 260L214 259L211 262L210 265L208 268L205 268L201 269L201 266L197 266L193 266L192 269L189 271L186 272L184 275L184 278L181 280M315 148L312 147L309 150L309 153L308 156L305 157L301 158L299 161L298 165L298 170L299 173L298 177L295 178L291 180L288 179L285 178L281 178L277 177L274 175L273 178L271 184L270 187L269 190L267 195L266 198L269 200L269 203L266 203L263 204L260 201L257 203L254 204L251 204L248 205L244 206L243 209L246 209L247 212L247 216L247 219L249 224L250 228L251 231L247 233L246 236L245 240L246 243M60 327L60 330L59 333L59 336L57 339L57 342L54 343L53 348L54 351L57 352L54 356L54 360L55 363L56 367L56 370L56 373L59 376L64 377L66 380L66 383L63 385L61 388L59 391L56 394M215 333L218 331L221 329L224 329L225 333L226 337L229 340L232 341L233 344L232 347L232 350L233 353L235 356L236 359L236 363L233 365L230 363L229 366L231 369L231 372L231 375L232 378L235 376L237 380L240 381L243 382L246 384L249 387L252 389M323 416L323 419L322 424L323 428L322 432L319 432L316 432L313 432L310 432L306 430L302 429L299 429L295 428L292 426L289 425L289 422L285 421L282 421L278 421L275 421L272 420L269 418L266 417L263 416L260 415L256 413L254 410L251 409L248 408L245 406L245 402L246 399L248 395L250 392L253 390L256 391L257 388L260 388L264 389L265 392L268 393L272 396L275 397L277 400L281 401L284 401L285 404L289 407L293 408L294 411L299 412L301 415L304 413L307 415L310 414L313 416L317 417L320 416L323 416L326 414L329 414L330 417L329 420L329 423L330 426L333 428L336 428L339 429L343 428L346 427L349 428L352 428L355 427L358 428L361 427L361 424L361 421L358 421L357 418L360 418L363 417L366 416L368 413L371 411L373 408L377 407L380 405L383 402L387 400L390 402L393 403L397 400L400 398L402 401L401 404L404 403L406 406L403 409L406 409L410 411L413 412L413 415L410 417L409 420L411 424L408 422L403 423L400 424L397 426L393 429L391 433L391 436L390 439L388 442L386 445L387 448M363 450L366 449L363 446L359 446L356 446L352 445L348 446L344 445L341 445L340 441L339 438L339 435L336 437L333 435L332 432L329 433L326 430L326 433L323 436L323 439L326 441L329 442L331 445L328 445L325 448L322 450M415 450L417 447L420 444L421 441L424 439L425 436L426 433L427 430L427 427L426 424L426 421L424 418L421 415L420 412L417 411L414 410M357 417L355 414L352 415L348 414L345 414L342 411L339 413L336 414L333 418L331 421M222 328L219 329L215 328L212 326","cs":{"kr":"M699 301L701 298L703 295L706 294L709 294L712 294L715 293L716 290L719 296L721 299L723 302L726 307L727 311L727 315L727 318L726 321L727 326L726 330L723 333L719 333L717 336L714 335L710 335L710 338L707 336L708 339L705 340L705 337L702 341L699 341L696 339L699 336L696 334L697 331L698 328L700 325L700 322L699 319L699 316L695 314L697 311L700 311L703 311L701 308L700 305L699 302ZM696 355L697 352L700 351L702 354L699 355Z","uz":"M155 243L158 244L155 246L152 248L148 252L152 254L154 257L157 258L160 258L160 255L163 254L164 257L167 257L167 260L170 260L174 262L177 262L173 264L169 265L169 268L166 268L163 270L160 270L157 269L152 270L149 267L153 264L152 261L149 261L146 263L143 264L140 262L139 265L139 268L136 270L133 270L136 271L135 274L132 276L131 279L127 278L124 277L121 279L120 282L123 283L124 286L127 286L127 289L127 292L130 295L129 298L126 301L125 304L124 307L121 307L118 307L115 306L112 306L112 303L112 300L111 297L108 296L105 294L101 293L98 291L95 289L92 288L89 286L85 283L82 281L78 277L74 274L71 268L69 264L68 261L66 258L63 256L60 257L57 257L53 257L50 255L49 252L49 249L48 246L47 243L43 243L40 240L37 239L34 236L31 238L33 241L30 241L27 244L23 245L20 247L19 251L19 254L14 256L11 256L9 253L9 250L9 247L9 244L9 241L9 237L9 234L9 231L9 228L9 225L9 222L9 219L9 216L9 213L9 210L9 206L12 205L15 204L18 203L22 202L25 201L28 200L31 199L34 199L38 201L41 203L45 206L49 208L53 211L57 214L59 217L62 220L64 223L67 226L70 227L74 226L78 225L82 225L86 226L89 226L92 226L95 224L98 226L101 228L103 231L104 234L107 234L108 237L107 241L107 244L107 247L110 247L112 250L113 253L113 256L117 258L120 258L124 257L127 259L127 262L130 265L132 262L134 259L137 256L140 253L143 251L146 250L148 247L151 246L154 244Z","kz":"M-10 117L-8 120L-6 124L-5 120L-2 119L1 122L5 125L8 124L10 121L14 118L17 118L21 118L24 120L27 117L30 117L34 119L37 123L40 124L43 124L46 126L47 123L50 122L53 124L57 123L60 122L62 119L63 116L63 113L58 111L54 109L52 106L49 105L50 102L53 100L56 99L56 94L56 91L58 88L62 87L65 87L68 87L65 84L62 83L60 80L63 79L60 78L59 75L59 72L64 70L67 71L73 70L78 69L81 67L84 66L87 66L92 64L95 64L98 65L99 62L102 60L106 59L109 59L112 58L118 57L121 56L125 54L128 54L128 51L131 50L135 47L139 47L143 48L146 50L149 50L153 48L155 51L156 54L157 58L157 61L157 64L157 67L162 67L165 67L168 66L169 69L172 68L176 71L179 71L182 69L181 73L178 75L178 78L181 77L184 77L187 77L192 74L195 73L198 71L201 69L206 66L209 65L212 63L211 67L209 70L213 73L216 76L219 79L222 82L224 85L226 88L229 93L231 97L234 102L235 105L238 111L241 116L242 119L243 122L246 120L248 117L250 114L253 115L254 118L257 119L258 122L261 122L264 123L268 123L271 120L274 119L279 120L282 122L284 125L285 129L288 131L291 132L292 135L294 138L297 140L301 141L304 141L307 138L309 141L312 144L315 147L312 147L309 150L309 153L308 156L305 157L301 158L299 161L298 165L298 170L299 173L298 177L295 178L291 180L288 179L285 178L281 178L277 177L274 175L273 178L271 184L270 187L269 190L267 195L266 198L269 200L269 203L266 203L263 204L260 201L257 203L254 204L251 204L248 205L244 206L243 209L246 209L247 212L247 216L247 219L249 224L250 228L251 231L247 233L246 236L245 240L246 243L243 241L240 241L237 240L235 237L232 236L229 235L224 235L220 235L217 235L214 234L211 234L207 234L204 234L201 236L198 236L195 235L191 233L187 230L184 231L181 233L180 237L180 241L177 240L174 239L171 238L168 237L164 236L161 237L158 237L156 240L155 243L152 245L149 246L147 249L144 251L140 253L137 255L135 258L132 261L132 264L129 264L127 260L126 257L122 257L119 258L115 258L113 255L112 252L112 248L109 247L107 244L107 241L108 237L108 234L105 235L103 231L101 228L98 226L95 224L92 226L89 226L86 226L82 225L79 225L76 226L72 226L68 227L65 224L62 220L59 218L59 215L55 213L51 210L47 207L43 205L39 202L36 200L33 199L30 200L25 201L22 202L18 203L15 204L12 205L9 206L9 210L9 213L9 216L9 219L9 222L9 225L9 228L9 231L9 234L9 237L9 241L9 244L9 247L9 250L9 253L9 256L6 256L3 255L1 252L-1 249L-4 246L-8 243L-10 117Z","kg":"M155 270L159 269L162 270L165 269L168 267L171 266L176 263L172 261L169 259L166 258L164 255L161 255L160 258L157 258L154 257L153 254L150 254L150 250L153 248L156 246L157 243L156 240L158 237L161 237L164 236L167 237L171 238L174 239L177 240L180 241L180 237L181 233L184 232L187 231L191 233L195 235L198 236L201 236L204 234L207 234L210 235L214 234L217 235L220 235L224 235L227 235L230 236L233 236L236 238L239 241L242 241L246 244L243 247L239 249L235 250L231 252L228 254L225 259L222 259L217 260L214 259L211 262L210 265L208 268L205 268L201 269L201 266L197 266L193 266L192 269L189 271L186 272L184 275L184 278L181 280L178 280L175 281L172 280L169 281L166 281L163 282L161 279L158 279L154 280L151 278L148 278L145 278L142 278L139 279L138 276L139 273L144 271L147 270L150 272L153 271Z","tj":"M124 308L125 304L126 301L129 298L130 295L127 292L127 289L128 286L125 286L123 283L120 283L121 279L124 277L127 278L130 279L132 276L135 274L136 271L133 271L136 270L139 270L138 265L140 262L143 264L146 263L149 261L152 261L153 264L150 267L152 270L155 270L152 272L149 271L146 270L141 271L141 274L138 275L139 279L142 278L145 278L148 278L151 278L154 280L157 279L160 278L163 280L166 281L169 281L172 280L175 281L178 280L181 280L182 284L182 287L183 290L186 290L190 290L193 292L193 295L194 299L194 302L196 305L193 307L190 305L187 306L184 307L181 307L180 304L177 305L174 307L172 310L169 310L165 313L162 314L160 310L160 307L161 303L161 300L158 299L159 296L156 293L153 293L150 297L148 301L145 303L142 303L140 307L137 307L134 307L130 308L127 311L124 308Z"},"c":{"icn":[698,304],"tas":[139,256],"skd":[116,276],"ala":[215,229],"nqz":[160,118],"fru":[190,233],"dyu":[134,291]}};
+
+/* ---------- Yordamchilar ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("dc-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("dc-" + k, JSON.stringify(v)); } catch {} };
+let L = {ru: 0, uz: 1}[new URLSearchParams(location.search).get("til")] ?? load("lang", 0);
+const t = (ru, uz) => L ? uz : ru, nm = o => o.n[L];
+const sp = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+const won = n => sp(n) + "\u00a0₩";
+const kgs = n => (Math.round(n * 10) / 10).toString().replace(".", ",") + "\u00a0" + t("кг", "kg");
+const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+const press = on => `aria-pressed="${!!on}"`;
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  phone: svg('<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>'),
+  arrow: svg('<path d="M4 12h15M13 6l6 6-6 6"/>'),
+  scale: svg('<path d="M3 18h18M5 18v2.5M19 18v2.5M6 14V7h6v7M14 14V10h4v4"/>'), pin: svg('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.4"/>'),
+  plane: svg('<path d="M10.5 13.5L3 11.5l1.5-1.5 7 .5L16 6c1.200-1.200 3-1.700 3.700-1s.2 2.500-1 3.700l-4.500 4.500.5 7-1.500 1.500-2.200-7.200-3 3 .2 2.300-1 1-1.300-3-3-1.300 1-1 2.300.2z"/>'),
+  ticket: svg('<path d="M3 7h18v3.500a1.800 1.800 0 0 0 0 3.500V17.500H3V14a1.800 1.800 0 0 0 0-3.500z"/><path d="M14.500 7v2M14.500 11.500v1.500M14.500 15.500v2"/>')};
+const WD = [["вс", "пн", "вт", "ср", "чт", "пт", "сб"], ["yak", "du", "se", "chor", "pay", "ju", "sha"]];
+const MO = [["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]];
+const iso = d => d.toLocaleDateString("sv"), plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const at = s => new Date(s + "T12:00"), dm = s => { const d = at(s); return L ? `${d.getDate()}-${MO[1][d.getMonth()]}` : `${d.getDate()} ${MO[0][d.getMonth()]}`; };
+const wd = s => WD[L][at(s).getDay()];
+const today = () => iso(new Date());
+
+/* ---------- Hisob ---------- */
+const rates = Object.assign(Object.fromEntries(Object.entries(CITIES).map(([k, c]) => [k, [...c.rate]])), load("rates", {}));
+/* og'irroq pog'ona arzonroq chiqsa, o'shasi olinadi (45 kg narxi 44 kg nikidan arzon bo'lib qolmasin) */
+function tier(city, kg) { return Math.min(...BREAKS.map((b, i) => Math.max(kg, b, 1) * rates[city][i])); }
+const price = (city, way, kg) => kg <= 0 ? 0 : Math.ceil((way === "mail" ? MAIL_BASE + tier(city, kg) * MAIL_K : tier(city, kg)) / 100) * 100;
+function flights(city, n) {
+  const out = [], late = new Date().getHours() >= parseInt(CUT);
+  for (let i = late ? 2 : 1; out.length < n; i++) { const d = plus(new Date(), i); if (CITIES[city].fly.includes(d.getDay())) out.push(iso(d)); }
+  return out;
+}
+const wayName = w => w === "mail" ? t("Почта до двери", "Pochta, eshikkacha") : t("Авиакарго", "Aviakargo");
+const daysOf = (c, w) => { const [a, b] = CITIES[c][w]; return `${a}–${b} ${t("дней", "kun")}`; };
+
+/* ---------- Holat ---------- */
+let uid = 1;
+const S = {city: "tas", way: "air", put: [{id: uid++, k: "case"}, {id: uid++, k: "box"}], man: null, fl: "", ...load("draft", {})};
+S.put.forEach(p => uid = Math.max(uid, p.id + 1));
+const form = {name: "", tel: "", hand: "self", adr: "", rname: "", rtel: "", radr: "", what: "", ...load("me", {})};
+const trip = {from: "ICN", to: "tas", date: iso(plus(new Date(), 14)), ret: "", pax: 1, name: "", tel: "", ...load("trip", {})};
+let view = "", code = "", homeY = 0, lastFound = "";
+const ago = n => iso(plus(new Date(), -n));
+const O = (no, city, way, kg, real, st, d, name, rname, what, x) => ({no, demo: 1, city, way, kg, real, st, date: ago(d), log: Array.from({length: st + 1}, (_, i) => ago(Math.max(0, d - i))), name, tel: "", rname, rtel: "", radr: "", hand: "self", adr: "", what, paid: st > 1, ...x});
+let orders = load("orders", null) || [
+  O(1048, "tas", "air", 33, 0, 0, 0, "Азиз|Aziz", "Нодира|Nodira", [["case", 1], ["box", 1]], {hand: "courier", adr: "경기도 안산시 단원구"}),
+  O(1047, "ala", "mail", 6.7, 0, 0, 0, "Динара|Dinara", "Айгуль|Aygul", [["cosm", 1], ["shoes", 1], ["clothes", 1]], {radr: "Алматы|Olmaota"}),
+  O(1046, "tas", "air", 48, 51.4, 1, 1, "Шерзод|Sherzod", "Бахтиёр|Baxtiyor", [["wheel", 4], ["lamp", 1]]),
+  O(1042, "tas", "air", 23, 24.6, 3, 4, "Мадина|Madina", "Гулнора|Gulnora", [["case", 1]])
+];
+let asks = load("asks", null) || [{id: 1, demo: 1, from: "ICN", to: "tas", date: iso(plus(new Date(), 20)), ret: "", pax: 2, name: "Жасур|Jasur", tel: "", offer: "", ok: 0}];
+const keep = () => save("draft", {city: S.city, way: S.way, put: S.put, man: S.man, fl: S.fl}), store = () => { save("orders", orders); save("asks", asks); };
+if (!CITIES[S.city]) S.city = "tas";
+
+const volume = m => m && m.l && m.w && m.h ? m.l * m.w * m.h / VOL : 0;
+const weight = () => S.man ? Math.max(S.man.kg, volume(S.man)) : S.put.reduce((s, p) => s + ITEMS[p.k].kg, 0);
+const counts = list => Object.entries(list.reduce((a, p) => (a[p.k] = (a[p.k] || 0) + 1, a), {}));
+const list = w => w.map(([k, n]) => ITEMS[k] ? nm(ITEMS[k]) + (n > 1 ? " × " + n : "") : "").filter(Boolean).join(", ");
+const sumOf = o => o.sum && !o.real ? o.sum : price(o.city, o.way, o.real || o.kg) + (o.hand === "courier" ? PICKUP : 0);
+const mine = () => orders.filter(o => !o.demo);
+/* Holatlar: [mijozga nomi, izoh, xodim tugmasi] */
+const steps = o => [
+  [t("Заявка принята", "Ariza qabul qilindi"), o.hand === "courier" ? t("Курьер заберёт вещи по адресу", "Kuryer manzildan olib ketadi") : t("Ждём вещи на складе", "Yukni omborda kutyapmiz")],
+  [t("На складе, взвесили", "Omborda, tortildi"), o.real ? `${kgs(o.real)}, ${won(sumOf(o))}` : t("Назовём точный вес и цену", "Aniq vazn va narxni aytamiz"), t("Отправить рейсом", "Reysga berish")],
+  [t("Вылетело из Инчхона", "Inchondan uchib ketdi"), t("В самолёте", "Samolyotda"), t("Прибыло на таможню", "Bojxonaga yetib keldi")],
+  [t("На таможне", "Bojxonada"), nm(CITIES[o.city]), o.way === "mail" ? t("Передать курьеру", "Kuryerga berish") : t("Готово к выдаче", "Olib ketishga tayyor")],
+  o.way === "mail" ? [t("У курьера", "Kuryerda"), t("Позвонит получателю", "Oluvchiga qo'ng'iroq qiladi"), t("Доставлено", "Yetkazildi")] : [t("Можно забирать", "Olib ketish mumkin"), nm(CITIES[o.city]), t("Выдано", "Topshirildi")],
+  [t("Получено", "Qabul qilib olindi"), ""]
+];
+
+/* ---------- Tarozi: yuklar pastdan yuqoriga taxlanadi, sig'masa hammasi kichrayadi ---------- */
+const FLOOR = 26.8, LEFT = 9, RIGHT = 91, ROOM = 56, TALL = 1000 / 880; /* sahna enining foizida */
+function pack(put) {
+  const list = put.map(p => ({...p, ...ITEMS[p.k]})).sort((a, b) => (b.flat || 0) - (a.flat || 0) || b.w * b.w * b.r - a.w * a.w * a.r || a.id - b.id);
+  for (let k = .62; ; k *= .94) for (const low of [1, .4, .15, .05]) { /* low: pastroq joyni qanchalik afzal ko'rish */
+    const N = 164, cell = (RIGHT - LEFT) / N, sky = new Float64Array(N), out = []; let peak = 0;
+    for (const i of list) {
+      const w = i.w * k, h = w * i.r, n = Math.min(N, Math.ceil(w / cell)); let best = null;
+      for (let x = 0; x + n <= N; x++) {
+        let y = 0; for (let j = x + 1; j < x + n - 1; j++) if (sky[j] > y) y = sky[j];
+        let hold = 0, l = 0, r = 0; for (let j = x; j < x + n; j++) if (y - sky[j] < .6) { hold++; if (j < x + n / 2) l++; else r++; }
+        if (hold < n * .55 || !l || !r) continue;
+        const mid = Math.abs(x + n / 2 - N / 2) / N, s = y * low + mid * (y ? 4 : 9);
+        if (!best || s < best.s) best = {x, y, s};
+      }
+      if (!best || best.y > 900) { peak = 1e9; break; }
+      for (let j = best.x; j < best.x + n; j++) sky[j] = i.flat ? best.y + h : 1000;
+      out.push({id: i.id, k: i.k, x: LEFT + best.x * cell + (n * cell - w) / 2, y: best.y, w}); peak = Math.max(peak, best.y + h);
+    }
+    if (peak <= ROOM || k < .05) {
+      const a = Math.min(...out.map(o => o.x)), b = Math.max(...out.map(o => o.x + o.w)), d = (LEFT + RIGHT - a - b) / 2; out.forEach(o => o.x += d);
+      return out;
+    }
+  }
+}
+function placeLoads(fresh) {
+  const box = $("loads"); if (!box) return;
+  const put = S.man ? [{id: 0, k: "box"}] : S.put, pos = put.length ? pack(put) : [], seen = new Set();
+  pos.forEach((p, i) => {
+    let e = box.querySelector(`[data-off="${p.id}"]`), add = !e; seen.add(String(p.id));
+    if (add) { e = document.createElement("button"); e.className = "load"; e.dataset.off = p.id; e.innerHTML = `<img src="/dong-cargo/${p.k}.webp" alt="">`; box.append(e); }
+    e.setAttribute("aria-label", `${t("Убрать с весов", "Tarozidan olish")}: ${nm(ITEMS[p.k])}`); if (S.man) { e.disabled = true; e.removeAttribute("aria-label"); }
+    Object.assign(e.style, {left: p.x + "%", bottom: FLOOR + p.y * TALL + "%", width: p.w + "%", zIndex: i + 1});
+    if (add && fresh && !still()) e.animate([{transform: "translateY(-260px)", opacity: 0}, {opacity: 1, offset: .3}, {transform: "none", offset: .72, easing: "ease-out"}, {transform: "translateY(-7px)", offset: .86, easing: "ease-in"}, {transform: "none"}], {duration: 520, easing: "cubic-bezier(.5,0,.9,.6)"});
+  });
+  box.querySelectorAll(".load").forEach(e => seen.has(e.dataset.off) || e.remove());
+  $("empty").hidden = pos.length > 0;
+}
+let ledJob = 0, shown = [0, 0];
+function led(anim) {
+  if (!$("kg")) return; const me = ++ledJob, to = [weight(), price(S.city, S.way, weight())], from = shown, t0 = performance.now();
+  const put = ([k, p]) => { $("kg").textContent = k.toFixed(1); $("won").innerHTML = Math.round(p).toString().replace(/\B(?=(\d{3})+$)/g, " ").split(" ").map((s, i) => i ? `<i>${s}</i>` : s).join(""); };
+  const run = n => { if (me !== ledJob || !$("kg")) return; const q = anim && !still() ? Math.min(1, Math.max(0, (n - t0) / 480)) : 1, e = 1 - (1 - q) ** 3; shown = to.map((v, i) => from[i] + (v - from[i]) * e); if (q < 1) put([shown[0], Math.round(shown[1] / 100) * 100]); else put(shown = to); if (q < 1) requestAnimationFrame(run); };
+  run(t0);
+}
+
+/* ---------- Bosh sahifa ---------- */
+const cityOpts = v => Object.entries(CITIES).map(([k, c]) => `<option value="${k}" ${v === k ? "selected" : ""}>${nm(c)}</option>`).join("");
+const tray = () => { const c = Object.fromEntries(S.man ? [] : counts(S.put)); return Object.entries(ITEMS).map(([k, i]) => `<button data-add="${k}" aria-label="${t("Положить", "Qo'shish")}: ${nm(i)}, ${kgs(i.kg)}${c[k] ? `, ${t("на весах", "tarozida")} ${c[k]}` : ""}"><span class="p"><img src="/dong-cargo/${k}.webp" alt=""></span>${nm(i)}<small>≈ ${kgs(i.kg)}</small>${c[k] ? `<em>${c[k]}</em>` : ""}</button>`).join(""); };
+const acts = () => `<button class="lnk" data-weigh>${S.man ? t("Изменить вес", "Vaznni o'zgartirish") : t("Знаю точный вес", "Aniq vaznni bilaman")}</button>${S.man || S.put.length ? `<button class="lnk" data-clear>${t("Освободить весы", "Tarozini bo'shatish")}</button>` : ""}`;
+const manNote = () => { const v = volume(S.man); return S.man ? `<p class="sub" style="padding:0 16px 6px">${v > S.man.kg ? t(`Коробка лёгкая, но большая: вес ${kgs(S.man.kg)}, объёмный ${kgs(v)}. Считаем по объёмному.`, `Karobka yengil, lekin katta: vazni ${kgs(S.man.kg)}, hajmiy vazni ${kgs(v)}. Narx hajmiy vazndan olinadi.`) : t(`Ваш вес: ${kgs(S.man.kg)}.`, `Siz kiritgan vazn: ${kgs(S.man.kg)}.`)}</p>` : ""; };
+const ways = () => ["air", "mail"].map(w => `<label><input type="radio" name="way" value="${w}" ${S.way === w ? "checked" : ""}><span><span style="font-weight:700">${wayName(w)}</span><br><span class="sub">${daysOf(S.city, w)}${w === "air" ? t(", выдача в городе", ", shahardan olib ketiladi") : ""}</span></span><b class="num">${weight() ? won(price(S.city, w, weight())) : "–"}</b></label>`).join("");
+const flyRow = (city, d, btn) => `<div class="fly"><div class="d num">${at(d).getDate()}<small>${wd(d)}</small></div><div><h3>${dm(d)}</h3><p class="sub">${t("Приём", "Qabul")}: ${L ? `${dm(iso(plus(at(d), -1)))}, ${CUT} gacha` : `до ${dm(iso(plus(at(d), -1)))}, ${CUT}`}</p></div>${btn ? `<button class="small" data-fly="${d}" aria-label="${t("Отправить рейсом", "Shu reysda yuborish")} ${dm(d)}">${t("Отправить", "Yuborish")}</button>` : ""}</div>`;
+const home = () => `<div class="hero"><div class="top"><div class="brand"><img src="/dong-cargo/logo.webp" alt="" width="240" height="240"><span>Dong Cargo<small>${t("Из Кореи в СНГ с 2007 года", "2007-yildan beri Koreyadan MDHga")}</small></span><a href="tel:${TEL.replace(/ /g, "")}" aria-label="${t("Позвонить", "Qo'ng'iroq qilish")} ${TEL}">${IC.phone}</a></div>
+  <h1>${t("Вещи не влезают в чемодан? Ставьте на весы", "Narsalar chamadonga sig'mayaptimi? Taroziga qo'ying")}</h1></div>
+  <div class="scene"><p class="empty" id="empty" hidden>${t("Весы пустые. Выберите вещи ниже", "Tarozi bo'sh. Pastdan yuk tanlang")}</p><div id="loads"></div>
+  <div class="led" role="status"><div><small>${t("Вес, кг", "Vazn, kg")}</small><b id="kg">0.0</b></div><div><small id="ledto">${ledTo()}</small><b id="won">0</b></div></div></div></div>
+  <div class="tray" id="tray">${tray()}</div><div class="acts" id="acts">${acts()}</div><div id="man">${manNote()}</div>
+  <div class="pad"><div class="route"><span>${t("Инчхон", "Inchon")}</span>${IC.arrow}<select id="city" aria-label="${t("Город назначения", "Qaysi shaharga")}">${cityOpts(S.city)}</select></div>
+  <fieldset class="ways" id="ways" aria-label="${t("Способ доставки", "Yuborish turi")}">${ways()}</fieldset>
+  <button class="main" data-go="form" id="order" ${weight() ? "" : "disabled"}>${t("Оформить отправку", "Jo'natmani rasmiylashtirish")}</button>
+  <p class="sub" style="margin-top:10px">${t("Вес примерный. Точный вес и цену подтвердим после взвешивания на складе.", "Vazn taxminiy. Aniq vazn va narxni omborda tortgandan keyin tasdiqlaymiz.")}</p>
+  <section><h2 style="margin-bottom:12px">${t("Ближайшие рейсы", "Yaqin reyslar")}</h2><div id="near">${near()}</div></section>
+  <section><h2>${t("Что нельзя отправить", "Nimalarni yuborib bo'lmaydi")}</h2><ul class="no">${[["Аэрозоли, газ, зажигалки, горючее", "Aerozol, gaz, zajigalka, yonuvchi narsalar"], ["Пауэрбанки и отдельные аккумуляторы", "Pauerbank va alohida akkumulyatorlar"], ["Оружие, наркотики, наличные деньги", "Qurol, giyohvand modda, naqd pul"]].map(x => `<li>${x[L]}</li>`).join("")}</ul>
+  <h3 style="margin-top:18px">${t("Сначала спросите нас", "Avval bizdan so'rang")}</h3><ul class="no ask">${[["Лекарства, духи, семена", "Dori, atir, urug'"], ["Телефоны и ноутбуки", "Telefon va noutbuk"]].map(x => `<li>${x[L]}</li>`).join("")}</ul></section>
+  <p class="sub" style="margin:30px 0 90px">${t("Это пример приложения. Тарифы, вес вещей, рейсы, сроки и список запретов условные, заменим их на ваши.", "Bu ilova namunasi. Tariflar, buyumlar vazni, reyslar, muddatlar va taqiqlar ro'yxati shartli, o'zingiznikiga almashtiramiz.")}</p></div>`;
+const ledTo = () => `${nm(CITIES[S.city])}, ${t("вон", "von")}`;
+const near = () => flights(S.city, 2).map(d => flyRow(S.city, d)).join("");
+function sync(fresh) { /* sahifani qayta chizmasdan yangilash */
+  keep(); if (view !== "home") return;
+  const x = $("tray").scrollLeft, f = document.activeElement, sel = f?.dataset.add ? `[data-add=${f.dataset.add}]` : f?.name === "way" ? "[name=way]:checked" : "";
+  $("tray").innerHTML = tray(); $("tray").scrollLeft = x; $("acts").innerHTML = acts(); $("man").innerHTML = manNote(); $("ways").innerHTML = ways(); $("near").innerHTML = near(); $("ledto").textContent = ledTo(); $("order").disabled = !weight();
+  if (sel) document.querySelector(sel)?.focus({preventScroll: true}); placeLoads(fresh); led(true);
+}
+
+/* ---------- Rasmiylashtirish ---------- */
+const head = s => `<div class="head"><button data-back aria-label="${t("Назад", "Orqaga")}">${IC.back}</button><h2>${s}</h2></div>`;
+const field = (o, k, label, more = "") => `<label class="f">${label}<input name="${k}" value="${esc(o[k])}" maxlength="120" ${more}></label>`;
+const radio = (name, val, opts) => `<div class="pick">${opts.map(([v, s]) => `<label><input type="radio" name="${name}" value="${v}" ${val === v ? "checked" : ""}><span>${s}</span></label>`).join("")}</div>`;
+const errP = '<p class="err" id="err" role="alert" hidden></p>';
+const cargoText = () => S.man ? t("Свой вес", "O'zi kiritgan vazn") : list(counts(S.put));
+const bill = () => { const p = price(S.city, S.way, weight()), c = form.hand === "courier" ? PICKUP : 0; return `<h3>${t("Инчхон", "Inchon")} → ${nm(CITIES[S.city])}</h3><p>${cargoText()}</p><div class="li"><span>${wayName(S.way)}, ${kgs(weight())}</span><span>${won(p)}</span></div>${c ? `<div class="li"><span>${t("Курьер в Корее", "Koreyada kuryer")}</span><span>${won(c)}</span></div>` : ""}<div class="li all"><span>${t("Примерно", "Taxminan")}</span><span>${won(p + c)}</span></div>`; };
+const formPage = () => { if (!weight()) return `${head(t("Отправка", "Jo'natma"))}<main class="page"><p style="margin-bottom:16px">${t("Весы пустые. Сначала положите на них вещи.", "Tarozi bo'sh. Avval yuklarni qo'ying.")}</p><button class="main" data-go="">${t("К весам", "Taroziga")}</button></main>`;
+  const fs = flights(S.city, 4); if (!fs.includes(S.fl)) S.fl = fs[0];
+  return `${head(t("Отправка", "Jo'natma"))}<main class="page"><div class="box" id="bill">${bill()}</div><form id="send" novalidate>
+  <h2>${t("Вы в Корее", "Siz Koreyadasiz")}</h2>${field(form, "name", t("Ваше имя", "Ismingiz"), 'autocomplete="name"')}${field(form, "tel", t("Телефон в Корее", "Koreyadagi telefon"), 'type="tel" autocomplete="tel" placeholder="010-0000-0000"')}
+  <fieldset><legend>${t("Как передадите вещи", "Yukni qanday topshirasiz")}</legend>${radio("hand", form.hand, [["self", t("Привезу на склад", "Omborga olib boraman")], ["courier", `${t("Заберёт курьер", "Kuryer olib ketadi")}, ${won(PICKUP)}`]])}</fieldset><div id="adr" ${form.hand === "courier" ? "" : "hidden"}>${field(form, "adr", t("Адрес в Корее", "Koreyadagi manzil"), 'autocomplete="street-address"')}</div>
+  <label class="f">${t("Рейс", "Reys")}<select name="fl">${fs.map(d => `<option value="${d}" ${S.fl === d ? "selected" : ""}>${dm(d)}, ${wd(d)}</option>`).join("")}</select></label>
+  <h2>${t("Кто получит", "Kim oladi")}</h2>${field(form, "rname", t("Имя получателя", "Oluvchining ismi"))}${field(form, "rtel", t("Телефон получателя", "Oluvchining telefoni"), 'type="tel"')}${S.way === "mail" ? field(form, "radr", t("Адрес доставки", "Yetkazish manzili")) : ""}
+  <label class="f">${t("Что внутри, если нужно уточнить", "Ichida nima borligi haqida izoh")}<textarea name="what" rows="2" maxlength="300">${esc(form.what)}</textarea></label>
+  ${errP}<button class="main">${t("Отправить заявку", "Arizani yuborish")}</button><p class="sub" style="margin-top:10px">${t("Оплата после взвешивания.", "To'lov yuk tortilgandan keyin.")}</p></form></main>`; };
+
+/* ---------- Xarita va kuzatish ---------- */
+const PROG = [0, 0, .52, 1, 1, 1];
+function mapOf(city, p) {
+  const [x0, y0] = MAP.c.icn, [x2, y2] = MAP.c[city], cx = (x0 + x2) / 2, cy = Math.min(y0, y2) - 150, q = u => [(1 - u) ** 2 * x0 + 2 * u * (1 - u) * cx + u * u * x2, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * cy + u * u * y2];
+  const d = `M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}`, land = CITIES[city].land;
+  mapOf.q = q;
+  return `<div class="map"><svg viewBox="0 0 800 380" role="img" aria-label="${t("Маршрут", "Yo'nalish")}: ${t("Инчхон", "Inchon")} → ${nm(CITIES[city])}"><path d="${MAP.land}" fill="#eef3f9"/><path d="${MAP.cs.kr}${MAP.cs[land]}" fill="#9cc6f0"/><path d="${MAP.lines}" fill="none" stroke="#c3d0de" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#1564c0" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path id="gone" d="${d}" pathLength="100" fill="none" stroke="#d3183f" stroke-width="5" stroke-dasharray="0 200"/>
+  <circle cx="${x0}" cy="${y0}" r="8" fill="#0c2340"/><circle cx="${x2}" cy="${y2}" r="8" fill="#0c2340"/><text x="${x0 - 8}" y="${y0 + 40}" text-anchor="middle">${t("Инчхон", "Inchon")}</text><text x="${Math.max(80, x2)}" y="${y2 + 40}" text-anchor="middle">${nm(CITIES[city])}</text>
+  <g id="jet" data-p="${p}"><circle r="25" fill="#d3183f"/><path d="M17 0c0-2-3-3.200-6-3.200H4L-4-15h-4l4 11.800h-7L-15-8h-3l2.500 8L-18 8h3l4-4.800h7L-8 15h4L4 3.200h7c3 0 6-1.200 6-3.200z" fill="#fff"/></g></svg></div>`;
+}
+let jetJob = 0;
+function fly() {
+  const j = $("jet"); if (!j) return; const me = ++jetJob, p = +j.dataset.p, q = mapOf.q, t0 = performance.now();
+  const set = u => { const [x, y] = q(u), a = q(Math.min(1, u + .01)), b = q(Math.max(0, u - .01)); j.setAttribute("transform", `translate(${x} ${y}) rotate(${Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI})`); let s = 0, all = 0, l = q(0); for (let i = 1; i <= 60; i++) { const c = q(i / 60), h = Math.hypot(c[0] - l[0], c[1] - l[1]); all += h; if (i / 60 <= u + 1e-6) s += h; l = c; } $("gone").setAttribute("stroke-dasharray", `${s / all * 100} 200`); };
+  if (still() || !p) return set(p); set(0);
+  const run = n => { if (me !== jetJob || !j.isConnected) return; const k = Math.min(1, Math.max(0, (n - t0) / 1100)); set(p * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
+}
+const orderByCode = c => { const n = String(c).replace(/\D/g, ""); return orders.find(o => String(o.no) === n); };
+const trackBody = o => { const st = steps(o); return `<div style="margin:0 -16px">${mapOf(o.city, PROG[o.st])}</div><div class="li" style="margin-top:16px;align-items:center"><h2>DC-${o.no}</h2><span class="st">${st[o.st][0]}</span></div><p class="sub" style="margin-top:4px">${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}${o.demo ? t(", пример", ", namuna") : `. ${t("Получатель", "Oluvchi")}: ${esc(o.rname)}`}</p>
+  ${o.real && !o.demo && !o.paid ? `<div class="box" style="margin-top:14px"><h3>${t("Взвесили", "Tortildi")}: ${kgs(o.real)}</h3><div class="li all"><span>${t("К оплате", "To'lov")}</span><span>${won(sumOf(o))}</span></div><p class="sub">${t("По заявке было", "Arizada")} ≈ ${kgs(o.kg)}</p></div>` : ""}
+  <ol class="steps">${st.map((s, i) => `<li class="${i <= o.st ? "ok" : ""} ${i === o.st ? "now" : ""}" ${i === o.st ? 'aria-current="step"' : ""}>${s[0]}<small>${i <= o.st ? [dm(o.log[i]), i === o.st || i === 1 ? s[1] : ""].filter(Boolean).join(". ") : ""}</small></li>`).join("")}</ol>`; };
+const track = () => { const o = orderByCode(code), my = mine(); return `<main class="page"><form class="find" id="find" novalidate><label class="f">${t("Номер отправления", "Jo'natma raqami")}<input name="code" value="${esc(code && !o ? code : o ? "DC-" + o.no : "")}" placeholder="DC-1042" autocapitalize="characters" autocomplete="off" maxlength="20"></label><button class="small">${t("Найти", "Topish")}</button></form>
+  ${code && !o ? `<p class="err" role="alert" style="margin-top:10px">${t("Такого номера нет. Проверьте цифры или позвоните нам.", "Bunday raqam yo'q. Raqamlarni tekshiring yoki bizga qo'ng'iroq qiling.")}</p>` : ""}
+  <div style="margin-top:18px">${o ? trackBody(o) : ""}</div>
+  ${my.length ? `<h2 class="gap">${t("Мои отправления", "Mening jo'natmalarim")}</h2>${my.map(m => `<button class="mine" data-track="${m.no}"><span><b>DC-${m.no}, ${nm(CITIES[m.city])}</b><br><span class="sub">${steps(m)[m.st][0]}</span></span>${IC.next}</button>`).join("")}` : o ? "" : `<p>${t("Введите номер из сообщения или посмотрите пример.", "Xabardagi raqamni yozing yoki namunani ko'ring.")}</p><button class="alt" data-track="1042">${t("Показать пример DC-1042", "DC-1042 namunasini ko'rish")}</button>`}</main>`; };
+const done = () => { const o = mine()[0]; return !o ? formPage() : `<main class="page" style="padding-top:28px"><h2>${t("Заявка", "Ariza")} DC-${o.no} ${t("принята", "qabul qilindi")}</h2><p style="margin:8px 0 16px">${o.hand === "courier" ? t("Курьер заберёт вещи по вашему адресу.", "Kuryer yukni manzilingizdan olib ketadi.") : t(`Привезите вещи на склад до ${dm(iso(plus(at(o.fl), -1)))}, ${CUT}.`, `Yukni ${dm(iso(plus(at(o.fl), -1)))}, soat ${CUT} gacha omborga olib keling.`)} ${t("После взвешивания пришлём точную цену.", "Tortgandan keyin aniq narxni yuboramiz.")}</p>
+  <div class="box"><h3>${t("Инчхон", "Inchon")} → ${nm(CITIES[o.city])}</h3><div class="li"><span>${t("Рейс", "Reys")}</span><span>${dm(o.fl)}</span></div><div class="li"><span>${t("Получатель", "Oluvchi")}</span><span>${esc(o.rname)}</span></div><div class="li all"><span>≈ ${kgs(o.kg)}</span><span>${won(sumOf(o))}</span></div></div>
+  <p class="sub" style="margin:16px 0">${t("Это пример, заявка никуда не ушла. Откройте вид сотрудника, взвесьте посылку и посмотрите, как меняется отслеживание.", "Bu namuna, ariza hech qayerga ketmadi. Xodim ko'rinishini oching, yukni torting va kuzatuv qanday o'zgarishini ko'ring.")}</p><button class="main" data-go="owner">${t("Открыть вид сотрудника", "Xodim ko'rinishini ochish")}</button><button class="alt" data-track="${o.no}">${t("Отследить", "Kuzatish")}</button></main>`; };
+
+/* ---------- Reyslar ---------- */
+const flyPage = () => `<main class="page"><h2 style="margin-bottom:10px">${t("Рейсы из Инчхона", "Inchondan reyslar")}</h2><div class="chips" id="chips">${Object.entries(CITIES).map(([k, c]) => `<button data-city="${k}" ${press(S.city === k)}>${nm(c)}</button>`).join("")}</div><div style="margin:0 -16px">${mapOf(S.city, 1)}</div>
+  <div class="li" style="margin:16px 0 12px"><h3>${wayName("air")}, ${daysOf(S.city, "air")}</h3></div>${flights(S.city, 5).map(d => flyRow(S.city, d, 1)).join("")}
+  <h2 class="gap">${t("Тариф за 1 кг", "1 kg narxi")}</h2><div class="box">${[t("до 10 кг", "10 kg gacha"), t("от 10 кг", "10 kg dan"), t("от 45 кг", "45 kg dan")].map((s, i) => `<div class="li"><span>${s}</span><b>${won(rates[S.city][i])}</b></div>`).join("")}</div><p class="sub" style="margin-top:10px">${t("Расписание и тарифы условные.", "Jadval va tariflar shartli.")}</p></main>`;
+
+/* ---------- Aviabiletlar ---------- */
+const FROM = {ICN: ["Сеул, Инчхон", "Seul, Inchon"], PUS: ["Пусан", "Pusan"]};
+const tripLine = a => `${FROM[a.from][L]} → ${nm(CITIES[a.to])}`;
+const tripInfo = a => `${dm(a.date)}${a.ret ? `, ${t("обратно", "qaytish")} ${dm(a.ret)}` : `, ${t("в одну сторону", "faqat borish")}`}. ${t("Пассажиров", "Yo'lovchilar")}: ${a.pax}`;
+const tickets = () => { const my = asks.filter(a => !a.demo); return `<main class="page">${my.map(a => `<article class="ord ${a.offer && !a.ok ? "hot" : ""}" style="margin:0 0 14px"><h3>${tripLine(a)}</h3><p class="sub">${tripInfo(a)}</p>${a.offer ? `<p class="note">${esc(a.offer)}</p>${a.ok ? `<p><b>${t("Вы согласились. Свяжемся для оплаты и паспортных данных.", "Siz rozi bo'ldingiz. To'lov va pasport ma'lumotlari uchun bog'lanamiz.")}</b></p>` : `<button class="main" data-take="${a.id}">${t("Подходит, беру", "Ma'qul, olaman")}</button>`}` : `<p>${t("Ищем варианты, пришлём сюда.", "Variant qidiryapmiz, shu yerga yuboramiz.")}</p>`}</article>`).join("")}
+  <h2 style="margin-bottom:14px">${t("Подберём авиабилет", "Aviabilet topib beramiz")}</h2><form id="trip" novalidate><label class="f">${t("Откуда", "Qayerdan")}<select name="from">${Object.entries(FROM).map(([k, n]) => `<option value="${k}" ${trip.from === k ? "selected" : ""}>${n[L]}</option>`).join("")}</select></label><label class="f">${t("Куда", "Qayerga")}<select name="to">${cityOpts(trip.to)}</select></label>
+  <div class="two">${field(trip, "date", t("Туда", "Borish"), `type="date" min="${today()}"`)}${field(trip, "ret", t("Обратно, если нужно", "Qaytish, kerak bo'lsa"), `type="date" min="${today()}"`)}</div>
+  <label class="f">${t("Пассажиров", "Yo'lovchilar soni")}<select name="pax">${[1, 2, 3, 4, 5, 6].map(n => `<option ${+trip.pax === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>${field(trip, "name", t("Ваше имя", "Ismingiz"), 'autocomplete="name"')}${field(trip, "tel", t("Телефон", "Telefon"), 'type="tel" autocomplete="tel"')}${errP}<button class="main">${t("Запросить варианты", "Variantlarni so'rash")}</button></form></main>`; };
+
+/* ---------- Xodim ko'rinishi ---------- */
+const two = (o, s) => o.demo && s ? s.split("|")[L] || s : s;
+const who = o => `${esc(two(o, o.name))}${o.tel ? `, <a href="tel:${esc(o.tel.replace(/[^\d+]/g, ""))}">${esc(o.tel)}</a>` : ""}`;
+const owner = () => {
+  const plan = {}; orders.filter(o => o.st < 2).forEach(o => { const d = o.fl && o.fl >= today() ? o.fl : flights(o.city, 1)[0], k = d + o.city; const p = plan[k] ||= {d, city: o.city, n: 0, kg: 0}; p.n++; p.kg += o.real || o.kg; });
+  const wait = asks.filter(a => !a.offer), rest = asks.filter(a => a.offer);
+  return `<main class="page" style="padding-bottom:50px"><h2>${t("Загрузка рейсов", "Reyslar yuklamasi")}</h2><div style="margin-top:12px">${Object.values(plan).sort((a, b) => a.d < b.d ? -1 : 1).map(p => `<div class="fly"><div class="d num">${at(p.d).getDate()}<small>${wd(p.d)}</small></div><div><h3>${nm(CITIES[p.city])}</h3><p class="sub">${t("Отправлений", "Jo'natmalar")}: ${p.n}</p></div><b class="num" style="font-size:20px">${kgs(p.kg)}</b></div>`).join("") || `<p>${t("Всё уже отправлено.", "Hammasi jo'natilgan.")}</p>`}</div>
+  <h2 class="gap">${t("Отправления", "Jo'natmalar")}</h2>${[...orders].sort((a, b) => (a.st === 5) - (b.st === 5) || b.no - a.no).map(o => { const s = steps(o); return `<article class="ord ${o.st ? "" : "hot"}"><div class="li"><h3>DC-${o.no}${o.demo ? t(", пример", ", namuna") : ""}</h3><span class="st">${o.st ? s[o.st][0] : t("Новая", "Yangi")}</span></div><p><b>${nm(CITIES[o.city])}</b>, ${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}</p>${list(o.what) ? `<p>${list(o.what)}</p>` : ""}${o.memo ? `<p class="note">${esc(o.memo)}</p>` : ""}
+  <p class="sub">${t("Отправитель", "Yuboruvchi")}: ${who(o)}${o.hand === "courier" ? `<br>${t("Забрать", "Olib ketish")}: ${esc(o.adr)}` : ""}<br>${t("Получатель", "Oluvchi")}: ${who({name: o.rname, tel: o.rtel, demo: o.demo})}${o.radr ? `, ${esc(two(o, o.radr))}` : ""}</p>
+  ${o.real ? `<div class="li"><b>${won(sumOf(o))}</b><span class="sub">${o.paid ? t("оплачено", "to'langan") : t("ждём оплату", "to'lov kutilmoqda")}</span></div>` : ""}
+  ${!o.st ? `<form class="weigh" data-real="${o.no}" novalidate><label class="f">${t("Вес на складе, кг", "Ombordagi vazn, kg")}<input name="kg" inputmode="decimal" placeholder="${String(o.kg).replace(".", ",")}" autocomplete="off" maxlength="7"></label><button class="small">${t("Принять", "Qabul qilish")}</button></form>` : o.st === 1 && !o.paid ? `<button class="main" data-paid="${o.no}">${t("Отметить оплату", "To'landi deb belgilash")}</button>` : s[o.st][2] ? `<button class="main" data-step="${o.no}">${s[o.st][2]}</button>` : ""}</article>`; }).join("")}
+  <h2 class="gap">${t("Запросы на авиабилеты", "Aviabilet so'rovlari")}</h2>${[...wait, ...rest].map(a => `<article class="ord ${a.offer ? "" : "hot"}"><h3>${tripLine(a)}${a.demo ? t(", пример", ", namuna") : ""}</h3><p class="sub">${tripInfo(a)}<br>${who(a)}</p>${a.offer ? `<p class="note">${esc(a.offer)}</p><p><b>${a.ok ? t("Клиент согласен", "Mijoz rozi") : t("Ждём ответа клиента", "Mijoz javobini kutyapmiz")}</b></p>` : `<form data-offer="${a.id}" novalidate><label class="f">${t("Вариант и цена", "Variant va narx")}<textarea name="offer" rows="2" maxlength="300" placeholder="${t("Рейс, время, багаж, цена", "Reys, vaqt, bagaj, narx")}"></textarea></label><button class="main">${t("Отправить клиенту", "Mijozga yuborish")}</button></form>`}</article>`).join("")}
+  <h2 class="gap">${t("Тарифы, вон за 1 кг", "Tariflar, 1 kg uchun von")}</h2><table><thead><tr><th scope="col">${t("Город", "Shahar")}</th><th scope="col">${t("до 10", "10 gacha")}</th><th scope="col">${t("от 10", "10 dan")}</th><th scope="col">${t("от 45", "45 dan")}</th></tr></thead><tbody>${Object.entries(CITIES).map(([k, c]) => `<tr><td>${nm(c)}</td>${rates[k].map((r, i) => `<td><input inputmode="numeric" data-rate="${k}:${i}" value="${r}" maxlength="6" aria-label="${nm(c)}, ${[t("до 10 кг", "10 kg gacha"), t("от 10 кг", "10 kg dan"), t("от 45 кг", "45 kg dan")][i]}"></td>`).join("")}</tr>`).join("")}</tbody></table><p class="sub" style="margin-top:8px">${t("Поменяйте цену, и расчёт у клиента сразу обновится.", "Narxni o'zgartirsangiz, mijozdagi hisob darrov yangilanadi.")}</p>
+  <p class="sub" style="margin-top:28px">${t("В примере всё хранится только в этом телефоне. В рабочем приложении бот пришлёт вам заявку в Telegram, а клиенту каждый новый статус.", "Namunada hammasi faqat shu telefonda saqlanadi. Ishlaydigan ilovada bot arizani sizga Telegramga, har bir yangi holatni mijozga yuboradi.")}</p></main>`;
+};
+
+/* ---------- Oyna: aniq vazn ---------- */
+function openSheet(label, html) { const s = $("sheet"); s.setAttribute("aria-label", label); s.innerHTML = `<button class="x" data-close aria-label="${t("Закрыть", "Yopish")}">${IC.close}</button><h2>${label}</h2>${html}`; if (!s.open) s.showModal(); }
+const weighSheet = () => { const m = S.man || {}, v = k => m[k] ? String(m[k]).replace(".", ",") : ""; openSheet(t("Точный вес", "Aniq vazn"), `<form id="exact" novalidate><label class="f">${t("Вес, кг", "Vazn, kg")}<input name="kg" inputmode="decimal" value="${v("kg")}" maxlength="6" autocomplete="off" autofocus></label><p style="margin-bottom:10px">${t("Для большой, но лёгкой коробки укажите размеры в сантиметрах.", "Karobka katta, lekin yengil bo'lsa, o'lchamini santimetrda yozing.")}</p><div class="three">${[["l", t("Длина", "Uzunligi")], ["w", t("Ширина", "Eni")], ["h", t("Высота", "Balandligi")]].map(([k, n]) => `<label class="f">${n}<input name="${k}" inputmode="numeric" value="${v(k)}" maxlength="4" autocomplete="off"></label>`).join("")}</div>${errP}<button class="main">${t("Посчитать", "Hisoblash")}</button></form>`); };
+
+/* ---------- Ekranlar (hash orqali, telefonning "orqaga" tugmasi ishlaydi) ---------- */
+const VIEWS = {home, form: formPage, done, track, flights: flyPage, tickets, owner};
+const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
+function chrome() {
+  const own = view === "owner", n = orders.filter(o => !o.st).length + asks.filter(a => !a.offer).length;
+  document.documentElement.lang = L ? "uz" : "ru";
+  $("mode").innerHTML = `<button data-go="" ${press(!own)}>${t("Клиент", "Mijoz")}</button><button data-go="owner" ${press(own)}>${t("Сотрудник", "Xodim")}${n ? `<em>${n}</em>` : ""}</button>`;
+  $("lang").textContent = t("O'zbekcha", "Русский"); $("lang").lang = t("uz", "ru");
+  $("tabs").hidden = own || view === "form"; $("tabs").setAttribute("aria-label", t("Разделы", "Bo'limlar"));
+  const dot = asks.some(a => !a.demo && a.offer && !a.ok);
+  $("tabs").innerHTML = [["", "home", "scale", t("Расчёт", "Hisob")], ["track", "track", "pin", t("Отследить", "Kuzatish")], ["flights", "flights", "plane", t("Рейсы", "Reyslar")], ["tickets", "tickets", "ticket", t("Билеты", "Biletlar")]].map(([h, v, i, s]) => `<button data-go="${h}" ${view === v ? 'aria-current="page"' : ""}>${IC[i]}${s}${v === "tickets" && dot ? "<em></em>" : ""}</button>`).join("");
+}
+function draw() { $("app").innerHTML = VIEWS[view](); chrome(); placeLoads(false); led(false); fly(); const c = $("chips")?.querySelector("[aria-pressed=true]"); if (c) $("chips").scrollLeft = c.offsetLeft - 60; }
+function route() {
+  if ($("sheet").open) $("sheet").close();
+  const [h, x] = location.hash.slice(1).split("/"); view = h !== "home" && VIEWS[h] ? h : "home"; if (view === "track") code = decodeURIComponent(x || "");
+  draw(); scrollTo(0, view === "home" ? homeY : 0);
+}
+const redraw = () => { const y = scrollY; draw(); scrollTo(0, y); };
+addEventListener("scroll", () => { if (view === "home") homeY = scrollY; }, {passive: true});
+addEventListener("hashchange", route);
+const fail = (f, name, s) => { const e = f.querySelector(".err"); if (e) { e.textContent = s; e.hidden = false; } const i = f.elements[name]; i.setAttribute("aria-invalid", "true"); i.focus(); i.scrollIntoView({block: "center"}); };
+const phone = s => s.replace(/\D/g, "").length >= 8, dec = s => parseFloat(String(s).replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+const advance = (o, x = {}) => { Object.assign(o, x); o.st++; o.log[o.st] = today(); store(); redraw(); };
+
+document.addEventListener("click", e => {
+  if (e.target === $("sheet")) return $("sheet").close();
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (b.id === "lang") { L = L ? 0 : 1; save("lang", L); redraw(); }
+  else if ("close" in d) $("sheet").close();
+  else if ("back" in d) history.length > 1 ? history.back() : go("");
+  else if ("go" in d) { if (!d.go) homeY = 0; go(d.go); }
+  else if (d.add) { S.man = null; if (S.put.length >= 24) return; S.put.push({id: uid++, k: d.add}); sync(true); }
+  else if (d.off) { S.put = S.put.filter(p => String(p.id) !== d.off); sync(); }
+  else if ("clear" in d) { S.man = null; S.put = []; sync(); }
+  else if ("weigh" in d) weighSheet();
+  else if (d.city) { S.city = d.city; keep(); redraw(); document.querySelector(`[data-city=${d.city}]`)?.focus({preventScroll: true}); }
+  else if (d.fly) { S.fl = d.fly; S.way = "air"; keep(); homeY = 0; go(weight() ? "form" : ""); }
+  else if (d.track) go("track/" + d.track);
+  else if (d.step) advance(orders.find(o => o.no === +d.step));
+  else if (d.paid) { orders.find(o => o.no === +d.paid).paid = true; store(); redraw(); }
+  else if (d.take) { asks.find(a => a.id === +d.take).ok = 1; store(); redraw(); }
+});
+document.addEventListener("change", e => {
+  const i = e.target;
+  if (i.id === "city") { S.city = i.value; sync(); }
+  else if (i.name === "way") { S.way = i.value; sync(); }
+  else if (i.name === "fl") { S.fl = i.value; keep(); }
+  else if (i.name === "hand") { form.hand = i.value; save("me", form); $("adr").hidden = i.value !== "courier"; $("bill").innerHTML = bill(); }
+  else if (i.dataset.rate) { const [k, n] = i.dataset.rate.split(":"), v = Math.round(dec(i.value)); if (v > 0) { rates[k][n] = v; save("rates", rates); } i.value = rates[k][n]; }
+  else if (i.form?.id === "trip") { trip[i.name] = i.value; save("trip", trip); }
+});
+document.addEventListener("input", e => { const i = e.target; i.removeAttribute("aria-invalid"); if (i.form?.id === "send" && i.name in form && i.type !== "radio") { form[i.name] = i.value; save("me", form); } if (i.form?.id === "trip") { trip[i.name] = i.value; save("trip", trip); } });
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); Object.keys(v).forEach(k => v[k] = v[k].trim());
+  if (f.id === "exact") {
+    const kg = dec(v.kg), m = {kg, l: dec(v.l), w: dec(v.w), h: dec(v.h)}; if (!kg || kg > 1000) return fail(f, "kg", t("Укажите вес от 0,1 до 1000 кг.", "Vaznni 0,1 dan 1000 kg gacha yozing."));
+    const part = ["l", "w", "h"].filter(k => m[k]); if (part.length && part.length < 3) return fail(f, ["l", "w", "h"].find(k => !m[k]), t("Нужны все три размера.", "Uchala o'lcham ham kerak."));
+    S.man = m; $("sheet").close(); $("loads").innerHTML = ""; sync(true);
+  } else if (f.id === "send") {
+    const bad = [["name", v.name, t("Напишите ваше имя.", "Ismingizni yozing.")], ["tel", phone(v.tel), t("Проверьте ваш телефон.", "Telefon raqamingizni tekshiring.")], ["adr", v.hand !== "courier" || v.adr, t("Напишите адрес, куда приехать курьеру.", "Kuryer boradigan manzilni yozing.")], ["rname", v.rname, t("Напишите имя получателя.", "Oluvchining ismini yozing.")], ["rtel", phone(v.rtel), t("Проверьте телефон получателя.", "Oluvchining telefonini tekshiring.")], ["radr", S.way !== "mail" || v.radr, t("Напишите адрес доставки.", "Yetkazish manzilini yozing.")]].find(x => !x[1]);
+    if (bad) return fail(f, bad[0], bad[2]);
+    const kg = Math.round(weight() * 10) / 10;
+    orders.unshift({no: Math.max(...orders.map(o => o.no)) + 1, city: S.city, way: S.way, kg, real: 0, sum: price(S.city, S.way, kg) + (v.hand === "courier" ? PICKUP : 0), st: 0, date: today(), log: [today()], fl: v.fl, name: v.name, tel: v.tel, hand: v.hand, adr: v.adr, rname: v.rname, rtel: v.rtel, radr: v.radr || "", what: S.man ? [] : counts(S.put), memo: v.what, paid: false});
+    store(); form.what = ""; save("me", form); S.put = []; S.man = null; keep(); homeY = 0; location.replace("#done");
+  } else if (f.id === "find") { if (!v.code) return f.elements.code.focus(); go("track/" + encodeURIComponent(v.code.toUpperCase())); }
+  else if (f.id === "trip") {
+    const bad = [["date", v.date && v.date >= today(), t("Выберите дату вылета.", "Uchish sanasini tanlang.")], ["ret", !v.ret || v.ret >= v.date, t("Обратный рейс раньше вылета.", "Qaytish sanasi borishdan oldin.")], ["name", v.name, t("Напишите ваше имя.", "Ismingizni yozing.")], ["tel", phone(v.tel), t("Проверьте ваш телефон.", "Telefon raqamingizni tekshiring.")]].find(x => !x[1]);
+    if (bad) return fail(f, bad[0], bad[2]);
+    asks.unshift({id: Date.now(), ...v, offer: "", ok: 0}); store(); draw(); scrollTo(0, 0);
+  } else if (f.dataset.real) { const kg = dec(v.kg); if (!kg || kg > 1000) return fail(f, "kg", ""); advance(orders.find(o => o.no === +f.dataset.real), {real: kg}); }
+  else if (f.dataset.offer) { if (!v.offer) return fail(f, "offer", ""); asks.find(a => a.id === +f.dataset.offer).offer = v.offer; store(); redraw(); }
+});
+route();
+</script>
+</body>
+</html>

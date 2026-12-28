@@ -36,7 +36,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 #sahna.on{opacity:1}
 #rasm3d{position:absolute;inset:0 0 auto;width:100%;height:52vh;object-fit:contain;pointer-events:none}
 
-header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0;pointer-events:none;transition:color .35s}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0;pointer-events:none;}
 header>*{pointer-events:auto}
 .logo{font-size:19px;font-weight:500;letter-spacing:-.02em;text-decoration:none;line-height:44px}
 .logo span{font-weight:300}
@@ -46,9 +46,10 @@ header>*{pointer-events:auto}
 .btn.light{background:var(--pale);color:var(--ink)}
 @media(hover:hover){.btn:hover{background:#45433c}.btn.light:hover{background:#fff}}
 .tun header{color:var(--pale)}.tun header .btn{opacity:0;visibility:hidden}
-@media(max-width:899px){header{transition:opacity .25s,visibility .25s}.tun header{opacity:0;visibility:hidden}}
+@media(max-width:899px){.tun header{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}}
 
 main{position:relative;z-index:1}
+main>section{overflow-x:clip}
 .ekran{min-height:100vh;min-height:100svh;padding:0 var(--pad) calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end}
 #bosh{touch-action:pan-y}
 #bosh .matn{will-change:opacity}
@@ -59,8 +60,11 @@ main{position:relative;z-index:1}
 #yol{position:relative}
 .sahifa{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--pad);overflow:clip}
 .bosqich{position:absolute;inset:61% var(--pad) auto;display:grid}
-.bosqich>li{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.bosqich>li.on{opacity:1;transform:none;transition-delay:.12s}
+.bosqich>li{grid-area:1/1}
+.bosqich>li>*{opacity:0;transform:translateX(-34vw);filter:blur(12px);transition:opacity .3s,transform .45s cubic-bezier(.5,0,.8,.4),filter .3s}
+.bosqich>li.otdi>*{transform:translateX(26vw)}
+.bosqich>li.on>*{opacity:1;transform:none;filter:none;transition:opacity .5s .1s,transform .85s .1s cubic-bezier(.16,1.02,.3,1),filter .6s .1s}
+.bosqich>li.on>p{transition-delay:.19s}
 .bosqich p{margin-top:12px;color:var(--soft);max-width:32em}
 .hisob{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;font-size:15px;color:var(--soft);transition:opacity .3s}
 .hisob div{display:flex;gap:6px}
@@ -92,6 +96,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 @media(min-width:900px){
   .ekran{justify-content:center;padding-bottom:0;padding-top:60px}
   .ekran>*{width:min(46vw,620px)}
+  #bosh{justify-content:flex-end;padding-bottom:64px}
   .bosqich{inset:36% auto auto var(--pad);width:min(38vw,520px)}
   .hisob{bottom:44px}
   .bosqich p,#bosh p{font-size:19px}
@@ -106,8 +111,21 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 @media(max-width:899px) and (max-height:700px){h1{font-size:30px}h2{font-size:27px}#bosh p{margin-top:10px}.qator{margin-top:18px}.xabar{margin:12px 0 14px}.tanlov{margin-top:14px}.tanlov button{min-height:44px;padding:2px 15px 0}h3{font-size:26px}body{font-size:16px}.bosqich{top:59%}.btn{min-height:50px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* Marvarid ortidagi katta so'z */
+#soz{position:fixed;left:0;right:0;top:0;text-align:center;pointer-events:none;overflow:hidden;line-height:1;white-space:nowrap}
+#soz b{display:inline-block;padding-top:.12em;font-weight:200;font-size:18vw;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(#fff 22%,#fff0 94%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity 1.5s,letter-spacing 2.2s cubic-bezier(.2,.7,.2,1)}
+
+/* Kirish: yozuvlar yon va pastdan sirg'alib, tiniqlashib joyiga tushadi (kut = hali chiqmagan) */
+.chap,.ong,.past-dan,.tepa{transition:transform 1.15s cubic-bezier(.16,1.02,.3,1),opacity .7s,filter .9s;transition-delay:calc(var(--n,0)*90ms + var(--kech,0ms))}
+.kut .chap{transform:translateX(-46vw);opacity:0;filter:blur(14px)}
+.kut .ong{transform:translateX(46vw);opacity:0;filter:blur(14px)}
+.kut .past-dan{transform:translateY(90px);opacity:0;filter:blur(10px)}
+.kut.tepa{transform:translateY(-110%)}
+.kut b{opacity:0!important;letter-spacing:.05em!important}
+#bosh{--kech:1.5s}header{--kech:.25s}
+
 /* 3D ishlamaydigan qurilmada bosh ekranda oddiy rasm, bosqichlar tepada turadi */
-.oddiy .bosqich{top:30%}
+.oddiy .bosqich{top:30%}.oddiy #soz{display:none}.oddiy #rasm3d{top:56px;height:46vh}
 
 /* Admin: chetdan chiqadigan varaq, sahifa ortida darrov o'zgaradi */
 #admin{position:fixed;z-index:9;inset:0 0 0 auto;width:min(440px,100%);height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#fff;color:var(--ink);box-shadow:0 0 60px #24231e40;font-size:16px;overscroll-behavior:contain}
@@ -130,9 +148,10 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 </style>
 </head>
 <body>
+<div id="soz" aria-hidden="true"><b data-t="brand"></b></div>
 <canvas id="sahna" aria-hidden="true"></canvas>
 
-<header>
+<header class="tepa">
   <a class="logo" href="#bosh"><b data-t="brand" style="font-weight:inherit"></b> <span data-t="brand2"></span></a>
   <a class="btn mini" data-link="yozil">Yozilish</a>
 </header>
@@ -140,11 +159,11 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 <main>
   <section class="ekran" id="bosh">
     <div class="matn">
-      <h1 data-t="title"></h1>
-      <p data-t="lead"></p>
+      <h1 class="chap" data-t="title"></h1>
+      <p class="chap" style="--n:1.5" data-t="lead"></p>
       <div class="qator">
-        <a class="btn" data-link="yozil">Konsultatsiyaga yozilish</a>
-        <div class="narx"><b data-t="price"></b><span data-t="offer"></span></div>
+        <div class="past-dan" style="--n:3"><a class="btn" data-link="yozil">Konsultatsiyaga yozilish</a></div>
+        <div class="narx ong" style="--n:4"><b data-t="price"></b><span data-t="offer"></span></div>
       </div>
     </div>
   </section>
@@ -158,24 +177,24 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 
   <section class="ekran" id="savol">
     <div>
-      <h2 data-t="ask"></h2>
+      <h2 class="chap" data-t="ask"></h2>
       <div class="tanlov" role="group" aria-label="Teri muammolari"></div>
-      <p class="xabar" aria-live="polite"><b>Xabaringiz tayyor:</b><span></span></p>
-      <a class="btn" data-link="yozil">Telegramda yuborish</a>
+      <p class="xabar past-dan" style="--n:5" aria-live="polite"><b>Xabaringiz tayyor:</b><span></span></p>
+      <div class="past-dan" style="--n:6"><a class="btn" data-link="yozil">Telegramda yuborish</a></div>
     </div>
   </section>
 
   <section id="yozilish">
     <figure><img alt="" loading="lazy" width="640" height="640"></figure>
     <div class="taklif">
-      <h2 data-t="closeTitle"></h2>
-      <div class="katta" data-t="price"></div>
-      <p class="bir" data-t="offer"></p>
-      <div class="qator"><a class="btn light" data-link="yozil">Telegramda yozilish</a><span class="bir" data-t="tg"></span></div>
+      <h2 class="chap" data-t="closeTitle"></h2>
+      <div class="katta ong" style="--n:1" data-t="price"></div>
+      <p class="bir ong" style="--n:2" data-t="offer"></p>
+      <div class="qator past-dan" style="--n:3"><a class="btn light" data-link="yozil">Telegramda yozilish</a><span class="bir" data-t="tg"></span></div>
       <nav class="yollar" aria-label="Aloqa">
-        <a data-link="zakaz">Kosmetika buyurtma qilish <span>Yozish</span></a>
-        <a data-link="guruh">Telegram guruh <span>Qo‘shilish</span></a>
-        <a data-link="insta">Instagram <span data-t="ig"></span></a>
+        <a class="past-dan" style="--n:4" data-link="zakaz">Kosmetika buyurtma qilish <span>Yozish</span></a>
+        <a class="past-dan" style="--n:5" data-link="guruh">Telegram guruh <span>Qo‘shilish</span></a>
+        <a class="past-dan" style="--n:6" data-link="insta">Instagram <span data-t="ig"></span></a>
       </nav>
     </div>
     <footer><span><span data-t="brand"></span> <span data-t="brand2"></span></span>
@@ -234,7 +253,7 @@ function chiz() {
   $("#yol").hidden = !bor.length;
   havolalar(); olcha();
 }
-$(".tanlov").append(...MUAMMO.map(([k, n]) => { const b = document.createElement("button"); b.textContent = n; b.setAttribute("aria-pressed", false); b.onclick = () => { tanlangan.has(k) ? tanlangan.delete(k) : tanlangan.add(k); b.setAttribute("aria-pressed", tanlangan.has(k)); havolalar(); joylar(); teri(); }; return b; }));
+$(".tanlov").append(...MUAMMO.map(([k, n], i) => { const b = document.createElement("button"), q = document.createElement("span"); q.className = "past-dan"; q.style.setProperty("--n", 1 + i * .8); q.append(b); b.textContent = n; b.setAttribute("aria-pressed", false); b.onclick = () => { tanlangan.has(k) ? tanlangan.delete(k) : tanlangan.add(k); b.setAttribute("aria-pressed", tanlangan.has(k)); havolalar(); joylar(); teri(); }; return q; }));
 
 /* ---------- Varaqlash: sahna holati shu yerdan boshqariladi ---------- */
 let S = null, joy = 0, vh = 1, yolT = 0, qadam = 1, savolT = 0, oxirT = 0, faol = -1;
@@ -246,7 +265,10 @@ function olcha() {
   yolT = bor.length ? tepa($("#yol")) : tepa($("#savol")); savolT = tepa($("#savol")); oxirT = tepa($("#yozilish")); joylar(); varaq();
 }
 /* Sahnaga matn ustida qancha joy qolganini aytadi (telefonda) */
-function joylar() { const bal = (e, b) => e.getBoundingClientRect().top - b.getBoundingClientRect().top; S?.room(bal($("#bosh h1"), $("#bosh")), bal($(".bosqich"), $(".sahifa")), Math.max(200, bal($("#savol h2"), $("#savol")))); }
+function joylar() { const joyi = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; }, bal = (e, b) => joyi(e) - joyi(b);   /* harakatlanayotgan yozuvda ham to'g'ri */ S?.room(bal($("#bosh h1"), $("#bosh")), bal($(".bosqich"), $(".sahifa")), Math.max(200, bal($("#savol h2"), $("#savol"))));
+  /* Katta so'z ekran kengligiga sig'adi va marvaridning tepa qismi ortida turadi */
+  const b = $("#soz b"), q = S?.hero(); b.style.fontSize = "100px"; const o = Math.min(100 * innerWidth * .95 / b.offsetWidth, vh * .42); b.style.fontSize = o + "px";
+  if (q) $("#soz").style.top = (innerWidth < 900 ? Math.max(50, q.y - q.r * .95 - o * .56) : Math.max(30, Math.min(q.y - q.r * .5 - o * .5, bal($("#bosh h1"), $("#bosh")) - o))) + "px"; }
 function varaq() {
   const y = scrollY, n = bor.length, tugash = yolT + qadam * Math.max(0, n - 1);
   let s;
@@ -257,9 +279,9 @@ function varaq() {
   joy = s; S?.go(s);
   const k = Math.max(0, Math.min(n - 1, Math.round((y - yolT) / qadam))), kor = y > yolT - vh * .45 && y < savolT - vh * .62;
   const yangi = kor ? k : -1;
-  if (yangi !== faol) { faol = yangi; $$(".bosqich li").forEach((l, i) => l.classList.toggle("on", i === faol)); $(".hisob").style.opacity = kor ? 1 : 0; }
+  if (yangi !== faol) { faol = yangi; $$(".bosqich li").forEach((l, i) => { l.classList.toggle("on", i === faol); l.classList.toggle("otdi", y > yolT && (faol < 0 ? y > tugash : i < faol)); }); $(".hisob").style.opacity = kor ? 1 : 0; }
   $$(".hisob i").forEach((l, i) => l.classList.toggle("on", i === k));
-  $("#bosh .matn").style.opacity = Math.max(0, 1 - y / (vh * .34));
+  $("#bosh .matn").style.opacity = $("#soz").style.opacity = Math.max(0, 1 - y / (vh * .34));
   /* Oxirgi bo'lim kelganda sahna sahifa bilan birga yuqoriga ketadi */
   const ket = Math.max(0, y - savolT); $("#sahna").style.transform = ket ? `translateY(${-ket}px)` : "";
   document.body.classList.toggle("tun", y > oxirT - 60);
@@ -280,10 +302,20 @@ let tahrir = false;
 if (!KORISH) fetch(API).then(r => r.ok ? r.json() : null).then(d => { if (d && !tahrir) { sayt = qosh(d.site); xotira.qoy(KESH, JSON.stringify(d.site || {})); chiz(); } }).catch(() => {});
 chiz();
 
+/* Yozuvlar kirishi: bosh ekran 3D bilan birga, qolgan bo'limlar ko'ringanda */
+const harakat = !matchMedia("(prefers-reduced-motion:reduce)").matches, boshla = () => { for (const e of [$("header"), $("#bosh")]) e.classList.remove("kut"); setTimeout(() => $("#soz").classList.remove("kut"), S && harakat ? 3300 : 300); };
+if (harakat) {
+  for (const e of [$("header"), $("#bosh"), $("#soz"), $("#savol"), $("#yozilish")]) e.classList.add("kut");
+  const k = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { x.target.classList.remove("kut"); k.unobserve(x.target); } }, { threshold: .3 });
+  k.observe($("#savol")); k.observe($("#yozilish")); setTimeout(boshla, 4000);
+}
+
 import("./mumtoza/sahna.js").then(m => {
   S = m.sahna($("#sahna"), { still: matchMedia("(prefers-reduced-motion:reduce)").matches });
   S.jump(joy); teri(); joylar(); varaq(); $("#sahna").classList.add("on");
-}).catch(e => { console.warn(e); document.body.classList.add("oddiy"); const i = new Image(); i.id = "rasm3d"; i.alt = ""; i.src = "mumtoza/zaxira.webp"; $("#sahna").after(i); });
+  if (harakat && scrollY < vh * .3 && performance.now() < 9000) S.fly();
+  boshla();
+}).catch(e => { console.warn(e); boshla(); document.body.classList.add("oddiy"); const i = new Image(); i.id = "rasm3d"; i.alt = ""; i.src = "mumtoza/zaxira.webp"; $("#sahna").after(i); });
 
 /* Admin paneli faqat kerak bo'lganda yuklanadi */
 function adminOch() {

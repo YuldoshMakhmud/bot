@@ -7,7 +7,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 const step = (a, b, x) => ease(clamp((x - a) / (b - a)));
-const TAU = Math.PI * 2, LAST = 7;
+const TAU = Math.PI * 2, LAST = 7, FLY = 4.2;   /* FLY: kirish uchishi, soniya */
 
 /* [x, y, z, o'lcham, burilish x, y, z] */
 const P = (x, y, z, k, rx = 0, ry = 0, rz = 0) => [x, y, z, k, rx, ry, rz];
@@ -119,13 +119,47 @@ function silk(material) {
     }
     return out;
   });
-  const mesh = new T.Mesh(g, material); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true;
+  /* Uchish: ro'mol pts nuqtalaridan o'tib, oxirida o'ralgan holatiga (0-yo'l) kelib tushadi.
+     Yo'l oxiridan boshiga qarab bir xil oraliqda bo'laklanadi: har bo'lakda markaz, ko'ndalang va normal. */
+  const DS = .05, len0 = new Float32Array(NU + 1); let road = null;
+  for (let i = 1; i <= NU; i++) { const f = frames[0], a = i * 10, b = a - 10; len0[i] = len0[i - 1] + Math.hypot(f[a] - f[b], f[a + 1] - f[b + 1], f[a + 2] - f[b + 2]); }
+  function chart(pts) {
+    const L0 = len0[NU], tail = PATHS[0].at(-1), c = new T.CatmullRomCurve3([tail, ...pts.toReversed()].map(p => new T.Vector3(p[0], p[1], p[2])), false, "centripetal");
+    c.arcLengthDivisions = 600; const L1 = c.getLength(), n = Math.ceil((L0 + L1) / DS), d = new Float32Array((n + 1) * 9), q = new T.Vector3(), t = new T.Vector3(), f = new T.Vector3(), s = new T.Vector3(), old = new T.Vector3(), want = new T.Vector3();
+    let k = 0, turn = 0;
+    for (let i = 0; i <= n; i++) {
+      const x = i * DS;
+      if (x < L0) {
+        while (k < NU - 1 && len0[k + 1] < x) k++;
+        const m = (x - len0[k]) / (len0[k + 1] - len0[k]), a = k * 10, F = frames[0], g = j => lerp(F[a + j], F[a + 10 + j], m);
+        q.set(g(0), g(1), g(2)); s.set(g(3), g(4), g(5)).normalize(); f.set(g(6), g(7), g(8)).normalize();
+      } else {
+        c.getPointAt(Math.min(1, (x - L0) / L1), q); t.subVectors(q, old).normalize();
+        f.addScaledVector(t, -f.dot(t)).normalize(); s.crossVectors(t, f);
+        /* matoning yuzi sekin-asta kameraga buriladi */
+        want.set(.1, .3, 1); const wf = want.dot(f), ws = want.dot(s), goal = Math.atan2(ws, wf) + .55 * Math.sin(x * .9), step1 = clamp(Math.atan2(Math.sin(goal), Math.cos(goal)) * .16, -.05, .05) * Math.hypot(wf, ws);
+        turn = lerp(turn, step1, .2); f.multiplyScalar(Math.cos(turn)).addScaledVector(s, Math.sin(turn)).normalize(); s.crossVectors(t, f).normalize();
+      }
+      d.set([q.x, q.y, q.z, s.x, s.y, s.z, f.x, f.y, f.z], i * 9); old.copy(q);
+    }
+    road = { d, n, total: n * DS };
+  }
+  const mesh = new T.Mesh(g, material); mesh.chart = chart; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true;
   const b = new Float32Array(10), hi = new T.Color(0xf4f6fa), lo = new T.Color(0xb4bfd0);
-  mesh.update = (w, t, wind) => {
-    let o = 0;
+  mesh.update = (w, t, wind, fly = 1) => {
+    let o = 0; const air = 1 - step(.8, 1, fly), away = road && fly < 1 ? road.total * Math.pow(1 - fly, 1.75) : 0, stretch = lerp(.56, 1, step(.5, .95, fly));
     for (let i = 0; i <= NU; i++) {
       const u = i / NU;
       for (let k = 0; k < 10; k++) { const m = i * 10 + k; b[k] = frames[0][m] * w[0] + frames[1][m] * w[1] + frames[2][m] * w[2]; }
+      let flap = 0;
+      if (away || air) {
+        /* uchayotgan bo'lak: yo'lning oxiridan qancha uzoqligi */
+        const x = (away + len0[i] * stretch) / DS, e = Math.min(road.n - 1, x | 0), m = Math.min(1, x - e), over = Math.max(0, x - road.n) * DS, k0 = 1 - step(.93, 1, fly);
+        for (let k = 0; k < 9; k++) { const a = road.d[e * 9 + k], z = road.d[e * 9 + 9 + k]; b[k] = lerp(b[k], lerp(a, z, m) + (k < 3 ? (z - a) / DS * over : 0), k0); }
+        b[9] = lerp(b[9], .4 * (.3 + .7 * Math.sqrt(step(0, .2, u))) * (.55 + .45 * Math.sqrt(step(0, .16, 1 - u))), air);
+        flap = air * (Math.sin(u * 9 - t * 9) * .19 + Math.sin(u * 19 - t * 14 + 1) * .06) * (.35 + u);
+        const side = air * Math.sin(u * 6 - t * 6.5) * .1; for (let k = 0; k < 3; k++) b[k] += b[3 + k] * side;
+      }
       const tight = w[0] * (1 - step(.55, .95, u)), amp = lerp(.13, .065, tight), sway = (1 - tight) * (.05 + wind * .16);
       const slow = Math.sin(u * 5.2 - t * .5) * sway, slow2 = Math.sin(u * 8.6 - t * .73 + 1.3) * sway * .6;
       /* Burmalar: har biri o'z yo'lidan yuradi, kengayib-torayib bir-biriga qo'shiladi */
@@ -133,7 +167,7 @@ function silk(material) {
       for (let j = 0; j <= NV; j++) {
         const v = j / NV * 2 - 1; let d = -.32;
         for (let k = 0; k < NF; k++) { let x = (v - fc[k]) * fw[k]; x = 1 - x * x; if (x > 0) d += x * x * fa[k]; }
-        const wd = b[9] * (1 + .1 * Math.sin(u * 7 + v * 2 - t * .4)), h = d * amp * (1 + b[9]) + slow + slow2 * v - (1 - tight) * .1 * v * v * b[9];
+        const wd = b[9] * (1 + .1 * Math.sin(u * 7 + v * 2 - t * .4)), h = d * amp * (1 + b[9]) + slow + slow2 * v + flap * (1 + .35 * v) - (1 - tight) * .1 * v * v * b[9];
         for (let k = 0; k < 3; k++) pos[o + k] = b[k] + b[3 + k] * v * wd + b[6 + k] * h;
         const s = clamp(.42 + d * .62);
         col[o] = lerp(lo.r, hi.r, s); col[o + 1] = lerp(lo.g, hi.g, s); col[o + 2] = lerp(lo.b, hi.b, s);
@@ -231,7 +265,7 @@ export function sahna(canvas, opt = {}) {
   document.fonts?.load("300 84px 'Gothic A1'", "1234").then(() => { nums.forEach(s => s.draw()); ask(); }).catch(() => {});
 
   const want = { dry: 0, oil: 0, spot: 0, pig: 0, red: 0 }, have = { ...want };
-  const st = { s: 0, goal: 0, t: 0, wind: 0, px: 0, py: 0, gx: 0, gy: 0, spin: 0, spinV: 0, w: 1, h: 1, wide: false, room: [420, 500, 400] };
+  const st = { fly: 1, s: 0, goal: 0, t: 0, wind: 0, px: 0, py: 0, gx: 0, gy: 0, spin: 0, spinV: 0, w: 1, h: 1, wide: false, room: [420, 500, 400] };
   const m4 = new T.Matrix4(), v3 = new T.Vector3(), qt = new T.Quaternion(), sc = new T.Vector3(), c1 = new T.Color(), mist = new T.Color(0xaebfd6), ink = new T.Color(0x2b2a26), blush = new T.Color(0xe79a8c), shell = new T.Color(0xf6ebe5);
 
   function resize() {
@@ -250,7 +284,7 @@ export function sahna(canvas, opt = {}) {
     const [a0, a1, a2] = [fit(st.room[0], 2.25), fit(st.room[1], 2.12), fit(st.room[2], 2)], mix = q => a1[q] + (a0[q] - a1[q]) * home + (a2[q] - a1[q]) * last;
     const k = st.wide ? Math.min(1.36, W / 5.4) : mix(0);
     stage.scale.setScalar(k);
-    stage.position.set(st.wide ? W * .2 : 0, st.wide ? 0 : mix(1), 0);
+    stage.position.set(st.wide ? W * lerp(.2, .175, home) : 0, st.wide ? H * .05 * home : mix(1) - H * .014 * home, 0);
     cam.position.set(st.px * .5, 1.15 + st.py * .3, dist); cam.lookAt(0, 0, 0);
 
     for (const n in items) {
@@ -259,6 +293,8 @@ export function sahna(canvas, opt = {}) {
       o.position.set(L(0), L(1) + Math.sin(t * .8 + a[0] * 5 + n.length) * fl, L(2)); o.scale.setScalar(Math.max(.001, L(3))); o.rotation.set(L(4), L(5), L(6));
       o.visible = o.scale.x > .01;
     }
+    /* Kirish: marvarid uzoqdan aylanib uchib keladi, ro'mol uni kelib o'raydi */
+    if (st.fly < 1) { const c = clamp((st.fly - .34) / .44), e = 1 - Math.pow(1 - c, 3), over = Math.sin(c * Math.PI) * .1 * c; pearl.position.set(lerp(1.5, pearl.position.x, e), pearl.position.y + (1 - e) * 2.4, -(1 - e) * 16); pearl.scale.multiplyScalar(c ? Math.min(1, c * 5) * (1 + over) : .001); pearl.rotation.y -= (1 - e) * 7; pearl.visible = c > 0; }
     /* Marvarid sekin aylanadi, barmoq bilan ham aylantirsa bo'ladi */
     pearl.rotation.y += st.spin + Math.sin(t * .25) * .12; pearl.rotation.x += st.py * .12;
     pearl.position.y += Math.sin(t * .7) * .018 * (1 - near(5));
@@ -314,7 +350,7 @@ export function sahna(canvas, opt = {}) {
     }
     beads.instanceMatrix.needsUpdate = true; if (beads.instanceColor) beads.instanceColor.needsUpdate = true; beads.visible = l2 + l6 > .01;
 
-    cloth.update(SILK_W[i].map((x, j) => lerp(x, SILK_W[i + 1][j], f)), t, st.wind);
+    cloth.update(SILK_W[i].map((x, j) => lerp(x, SILK_W[i + 1][j], f)), t, st.wind, st.fly);
   }
   /* Takrorlanadigan harakatlar vaqti, 0..1 */
   const cycle = k => opt.still ? { 5: .33, 6: .62 }[k] : k === 5 ? (st.t * .34) % 1 : Math.min(1, ((st.t * .13) % 1.25));
@@ -323,6 +359,7 @@ export function sahna(canvas, opt = {}) {
   function frame(now) {
     raf = 0; const dt = clamp((now - then) / 1000, 0, .05); then = now;
     if (!opt.still) st.t += dt;
+    if (st.fly < 1) st.fly = Math.min(1, st.fly + dt / FLY * (st.goal > .03 ? 5 : 1));
     if (st.soft) { st.soft = false; resize(); }
     const e = 1 - Math.exp(-dt * 6), ds = (st.goal - st.s) * (opt.still ? 1 : e); st.s += ds;
     st.wind += (clamp(Math.abs(ds) * 14) - st.wind) * e; st.px += (st.gx - st.px) * e * .6; st.py += (st.gy - st.py) * e * .6; st.spin += st.spinV; st.spinV *= .94;
@@ -330,6 +367,13 @@ export function sahna(canvas, opt = {}) {
     /* Sekin telefonda o'tkirlikni pasaytiramiz */
     if (dt > .034) { if (++slow > 40 && (st.dpr || 2) > 1) { st.dpr = Math.max(1, Math.min(devicePixelRatio || 1, st.dpr || 2) - .5); slow = 0; st.soft = true; } } else if (slow) slow--;
     if (live && !opt.still) ask();
+  }
+  /* Ro'mol yo'li ekranga nisbatan yozilgan: [x, y] ekran chetlari -1..1, z kameraga yaqinligi */
+  const ROUTE = [[-3.4, 1.9, -1], [-1.5, 1.1, -.6], [-.5, .55, .8], [.35, .08, 1.7], [.92, .3, 0], [.62, .74, -3], [-.1, .5, -4.6], [-.68, .12, -3], [-.88, -.34, .2], [-.3, -.46, 3], [.6, -.24, 2.6], [1.3, -.3, 1]];
+  function takeoff() {
+    place(0); const k = stage.scale.x, tan = Math.tan(13 * Math.PI / 180), pts = ROUTE.map(([x, y, z]) => { const h = (10 - z * k) * tan; return [(x * h * cam.aspect - stage.position.x) / k, (y * h - stage.position.y) / k, z]; });
+    const e = Math.max(3.8, pts.at(-1)[0] + .7); pts.push([e, -.75, .5], [e - .1, -1.75, .1]);
+    cloth.chart(pts); st.fly = 0; ask();
   }
   function ask() { if (!raf && live) raf = requestAnimationFrame(frame); }
   addEventListener("resize", resize); resize(); then = performance.now();
@@ -341,6 +385,9 @@ export function sahna(canvas, opt = {}) {
     skin(o) { Object.assign(want, o); ask(); },
     look(x, y) { st.gx = x; st.gy = y; }, turn(d) { st.spinV = clamp(d, -.12, .12); if (opt.still) { st.spin += d; ask(); } },
     run(on) { if (on === live) return; live = on; if (on) { then = performance.now(); ask(); } else if (raf) { cancelAnimationFrame(raf); raf = 0; } },
+    fly() { if (!opt.still) takeoff(); },
+    /* Bosh ekrandagi marvaridning ekrandagi joyi, px */
+    hero() { const s = st.s, f = st.fly; st.s = 0; st.fly = 1; place(0); const c = pearl.getWorldPosition(new T.Vector3()).project(cam), r = pearl.scale.x * stage.scale.x / (20 * Math.tan(13 * Math.PI / 180)) * st.h; st.s = s; st.fly = f; return { x: (c.x * .5 + .5) * st.w, y: (.5 - c.y * .5) * st.h, r }; },
     clock(t) { st.t = t; },
   };
 }

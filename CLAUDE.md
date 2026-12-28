@@ -75,6 +75,7 @@ Rasm nomlari: `t-` mato (takrorlanadigan naqsh), `k-` ilgichdagi abaya, `h-` naq
 
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
+Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni aylanib uchib, marvaridni o'raydi (`ROUTE`, `FLY`), yozuvlar yon va pastdan kiradi (`.kut`), orqada katta so'z chiqadi (`#soz`).
 Boshlang'ich matnlar html dagi `ASL` da, admin o'zgartirgani `mumtoza_settings` jadvalida (`supabase/mumtoza.sql`) turadi va ustidan yoziladi. Admin: sahifa oxiridagi "Admin" yoki `/mumtoza#admin`, parol bilan (`admin.js`).
 API: `/api/settings?shop=mumtoza` (`api/_mumtoza.ts`), parol xeshi jadvaldagi `auth` qatorida. `three.js` alohida to'plam, almashtirmang.
 

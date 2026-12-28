@@ -73,6 +73,11 @@ Atlas-adras abaya va hijob do'koni namunasi (faqat UI): `/abrbonu` (`public/abrb
 bazadan mustaqil, buyurtma yuborilmaydi. Bosh ekran va pastki parda WebGL2 (matn matoga singgan), derazalar, lenta va dastgoh canvas'da. Mato, narx va nomlar namunaviy: fayldagi `F`, `LOOK`, `WED`, `EX`.
 Rasm nomlari: `t-` mato (takrorlanadigan naqsh), `k-` ilgichdagi abaya, `h-` naqshli hijob, `p-` bir rangli hijob, `m-` model, `b-` bezak, `s` manzara. Modellar AI rasmi, haqiqiy odamlar emas.
 
+Bog'chalar uchun umumiy namuna: `/bogcha` (`public/bogcha.html`, rasmlar `public/bogcha/`), kunlik hisobot (g'oyasi Koreyadagi Kidsnote'dan, dizayni o'zimizniki, uning nomi ishlatilmaydi), o'zbek/rus tili (`?til=ru`),
+bazadan mustaqil, hammasi brauzerda. Nom havoladan: `/bogcha?shop=Bog'cha+nomi`. Ikki tomon: Ota-ona (Bugun, Albom, E'lonlar, To'lov) va Ustoz (Guruh, Hisobot, E'lon, To'lov). Likopchadagi ovqat qancha yeyilganini ko'rsatadi (`plate`, `eat`).
+Bolalar yuzi yo'q: har bolaning kigiz belgisi bor (`b-*.webp`), `f-` taomlar, `a-` belgilar, `r-` namunaviy rasmlar (AI). Bolalar, menyu, narx, karta namunaviy: `KIDS`, `MENU`, `FEE`, `CARD`, `TPL`.
+Botda `/bogcha` buyrug'i yoki `t.me/Miniappuchun_bot?start=bogcha`: shu yo'l bilan ochilsa, ustoz yuborgan hisobot, e'lon va eslatma sinayotgan odamning o'z chatiga ham keladi (`/api/settings?shop=bogcha`, `api/_bogcha.ts`).
+
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
 Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni aylanib uchib, marvaridni o'raydi (`ROUTE`, `FLY`), yozuvlar yon va pastdan kiradi (`.kut`), orqada katta so'z chiqadi (`#soz`).

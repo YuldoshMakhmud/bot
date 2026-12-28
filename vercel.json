@@ -80,6 +80,10 @@
       "destination": "/abrbonu.html"
     },
     {
+      "source": "/mumtoza",
+      "destination": "/mumtoza.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -73,6 +73,11 @@ Atlas-adras abaya va hijob do'koni namunasi (faqat UI): `/abrbonu` (`public/abrb
 bazadan mustaqil, buyurtma yuborilmaydi. Bosh ekran va pastki parda WebGL2 (matn matoga singgan), derazalar, lenta va dastgoh canvas'da. Mato, narx va nomlar namunaviy: fayldagi `F`, `LOOK`, `WED`, `EX`.
 Rasm nomlari: `t-` mato (takrorlanadigan naqsh), `k-` ilgichdagi abaya, `h-` naqshli hijob, `p-` bir rangli hijob, `m-` model, `b-` bezak, `s` manzara. Modellar AI rasmi, haqiqiy odamlar emas.
 
+Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
+Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
+Boshlang'ich matnlar html dagi `ASL` da, admin o'zgartirgani `mumtoza_settings` jadvalida (`supabase/mumtoza.sql`) turadi va ustidan yoziladi. Admin: sahifa oxiridagi "Admin" yoki `/mumtoza#admin`, parol bilan (`admin.js`).
+API: `/api/settings?shop=mumtoza` (`api/_mumtoza.ts`), parol xeshi jadvaldagi `auth` qatorida. `three.js` alohida to'plam, almashtirmang.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

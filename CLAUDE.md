@@ -58,6 +58,10 @@ Xona rasm (`xona.webp`), 7 xil shokolad kod bilan chizilgan 3D (`shokolad.js` mo
 Orqa devorda 2 ta javon, 24 ta brend (`BRAND` ro'yxati html da, qadoqlar `javon.js` da kod bilan chizilgan, asl logotiplar ishlatilmagan).
 Bu yerdagi `three.js` ham 0.188, lekin velosipednikidan boshqa to'plam, almashtirmang.
 
+Burger va fastfud namunasi (faqat UI): `/qars` (`public/qars.html`, rasmlar `public/qars/`), Qars Burger, faqat o'zbekcha, dizayni Instagram reel muqovasi bo'yicha (qizil sahna, katta so'z).
+Bazadan mustaqil, buyurtma yuborilmaydi. Burgerlar tayyor rasm emas, qatlam rasmlaridan taxlanadi: narxi va vazni ham qatlamlardan yig'iladi (`LAY`). Mijoz qatlam qo'shib o'z burgerini yig'adi,
+savat patnisda ko'rinadi, asosiy taom + gazak + ichimlik bo'lsa `OFF` chegirmasi. Taom va narxlar namunaviy: `LAY`, `LIST`, `SCENE`, `SETS`.
+
 Sotuv katalogi: `/katalog` (`public/katalog.html`, rasm va videolar `public/katalog/`), businessUp uslubida, o'zbek/rus tili. Pastdagi uchta namunani sotadi,
 narx ataylab yozilmagan. Aloqa uchun username fayldagi `TELEGRAM` da. Katalogdagi videolar namunalarning ekran yozuvi: namuna o'zgarsa, qayta yoziladi.
 Uchta namuna (faqat UI, bazadan mustaqil, buyurtma yuborilmaydi, nom va narxlar namunaviy, `?til=ru` ruscha ochadi):

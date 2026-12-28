@@ -72,6 +72,10 @@
       "destination": "/motosikl.html"
     },
     {
+      "source": "/qars",
+      "destination": "/qars.html"
+    },
+    {
       "source": "/abrbonu",
       "destination": "/abrbonu.html"
     },

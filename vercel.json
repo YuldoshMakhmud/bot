@@ -68,6 +68,10 @@
       "destination": "/kargo.html"
     },
     {
+      "source": "/motosikl",
+      "destination": "/motosikl.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

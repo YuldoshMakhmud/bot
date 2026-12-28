@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dong Cargo</title>
+<title>Карго из Кореи</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Пример приложения: поставьте вещи на весы, узнайте цену доставки из Кореи и следите за посылкой.">
-<meta property="og:title" content="Dong Cargo: доставка из Кореи">
+<meta property="og:title" content="Карго из Кореи: пример мини-приложения">
 <meta property="og:description" content="Поставьте вещи на весы, узнайте цену и отследите посылку.">
-<meta property="og:image" content="https://bot-orpin-nine.vercel.app/dong-cargo/muqova.jpg">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/kargo/muqova.jpg">
 <meta name="theme-color" content="#0c2340">
-<link rel="icon" href="/dong-cargo/logo.webp">
-<link rel="preload" as="image" href="/dong-cargo/zal.webp">
+<link rel="icon" href="/kargo/logo.svg">
+<link rel="preload" as="image" href="/kargo/zal.webp">
 <style>
-/* Ranglar logotipdan (ko'k va qizil). Bosh g'oya: aeroport tarozisi, yuklar ustiga taxlanadi, tabloda vazn va narx. */
-@font-face{font-family:SS;src:url(/dong-cargo/ss-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:SS;src:url(/dong-cargo/ss-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
-@font-face{font-family:SC;src:url(/dong-cargo/sc-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:SC;src:url(/dong-cargo/sc-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
-@font-face{font-family:LED;src:url(/dong-cargo/led.woff2);font-display:block;unicode-range:U+002D-0039}
-:root{color-scheme:light;--ink:#0c2340;--mute:#4f6078;--line:#d3dde9;--soft:#eaf1f9;--blue:#1564c0;--red:#d3183f;--edge:#75869c}
+/* Umumiy namuna, aniq kompaniyaga bog'lanmagan. Bosh g'oya: aeroport tarozisi, yuklar ustiga taxlanadi, tabloda vazn va narx. */
+@font-face{font-family:SS;src:url(/kargo/ss-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:SS;src:url(/kargo/ss-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:SC;src:url(/kargo/sc-c.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:SC;src:url(/kargo/sc-l.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:LED;src:url(/kargo/led.woff2);font-display:block;unicode-range:U+002D-0039}
+:root{color-scheme:light;--ink:#0c2340;--mute:#4f6078;--line:#d3dde9;--soft:#eaf1f9;--blue:#1564c0;--red:#c2410c;--edge:#75869c}
 *{box-sizing:border-box;min-width:0}
 html{background:#fff;-webkit-text-size-adjust:100%;scroll-padding-bottom:90px}
 body{margin:0 auto;max-width:520px;min-height:100dvh;background:#fff;color:var(--ink);font:450 17px/1.42 SS,system-ui,sans-serif;overflow-wrap:break-word}
@@ -43,7 +43,7 @@ a{color:inherit}
 
 /* Tarozi sahnasi: 1000x880 rasm, yuklar foizda joylashadi */
 .hero{position:relative;background:#c5dffa;overflow:hidden}
-.scene{position:relative;width:100%;aspect-ratio:1000/880;background:url(/dong-cargo/zal.webp) center/100% 100%;margin-top:-14px}
+.scene{position:relative;width:100%;aspect-ratio:1000/880;background:url(/kargo/zal.webp) center/100% 100%;margin-top:-14px}
 .top{position:relative;z-index:2;padding:12px 16px 0}
 .brand{display:flex;align-items:center;gap:9px;font-weight:750;line-height:1.15}
 .brand img{width:42px;height:42px}
@@ -120,7 +120,7 @@ fieldset{border:0;margin:0 0 15px;padding:0}legend{padding:0;margin-bottom:7px;f
 .pick input:focus-visible+span{outline:3px solid #288cfc;outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.err{color:#b3123f;font-weight:650;margin-bottom:12px}
+.err{color:#b42318;font-weight:650;margin-bottom:12px}
 
 .map{background:#c4def7;overflow:hidden;position:relative}
 .map svg{width:100%;height:auto}
@@ -133,7 +133,7 @@ fieldset{border:0;margin:0 0 15px;padding:0}legend{padding:0;margin-bottom:7px;f
 .steps .ok:before{background:var(--blue);border-color:var(--blue)}
 .steps .ok:not(.now):after{background:var(--blue)}
 .steps .now{font-weight:750}
-.steps .now:before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px #d3183f33}
+.steps .now:before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px #c2410c33}
 .steps small{display:block;font-weight:450;font-size:15px}
 .find{display:flex;gap:8px;align-items:flex-end}
 .find .f{flex:1;margin:0}.find .small{min-height:52px}
@@ -179,7 +179,8 @@ dialog .x svg{width:24px}
 <script>
 "use strict";
 /* ---------- Sozlamalar. Tarif, reys kunlari, muddat va omborlar NAMUNAVIY: haqiqiysi kelganda faqat shu qism almashadi ---------- */
-const TEL = "+82 10 2498 6131";                 /* mijozning Instagram profilidan */
+/* Nom va telefon havoladan olinadi: /kargo?shop=Kompaniya+nomi&tel=01012345678 */
+const Q = new URLSearchParams(location.search), SHOP = (Q.get("shop") || "").trim().slice(0, 40), TEL = (Q.get("tel") || "").replace(/[^\d+]/g, "").slice(0, 16);
 const BREAKS = [0, 10, 45];                     /* tarif chegaralari, kg */
 const MAIL_BASE = 15000, MAIL_K = 1.35;         /* eshikkacha pochta: boshlang'ich haq va kg narxiga ko'paytma */
 const PICKUP = 10000;                           /* kuryer Koreyada uydan olib ketishi */
@@ -211,9 +212,9 @@ const MAP = {"land":"M-10 264L-7 264L-7 261L-4 262L-4 259L-8 255L-10 252L-10 -10
 /* ---------- Yordamchilar ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem("dc-" + k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem("dc-" + k, JSON.stringify(v)); } catch {} };
-let L = {ru: 0, uz: 1}[new URLSearchParams(location.search).get("til")] ?? load("lang", 0);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem("kargo-" + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem("kargo-" + k, JSON.stringify(v)); } catch {} };
+let L = {ru: 0, uz: 1}[Q.get("til")] ?? load("lang", 0);
 const t = (ru, uz) => L ? uz : ru, nm = o => o.n[L];
 const sp = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, "\u00a0");
 const won = n => sp(n) + "\u00a0₩";
@@ -312,7 +313,7 @@ function placeLoads(fresh) {
   const put = S.man ? [{id: 0, k: "box"}] : S.put, pos = put.length ? pack(put) : [], seen = new Set();
   pos.forEach((p, i) => {
     let e = box.querySelector(`[data-off="${p.id}"]`), add = !e; seen.add(String(p.id));
-    if (add) { e = document.createElement("button"); e.className = "load"; e.dataset.off = p.id; e.innerHTML = `<img src="/dong-cargo/${p.k}.webp" alt="">`; box.append(e); }
+    if (add) { e = document.createElement("button"); e.className = "load"; e.dataset.off = p.id; e.innerHTML = `<img src="/kargo/${p.k}.webp" alt="">`; box.append(e); }
     e.setAttribute("aria-label", `${t("Убрать с весов", "Tarozidan olish")}: ${nm(ITEMS[p.k])}`); if (S.man) { e.disabled = true; e.removeAttribute("aria-label"); }
     Object.assign(e.style, {left: p.x + "%", bottom: FLOOR + p.y * TALL + "%", width: p.w + "%", zIndex: i + 1});
     if (add && fresh && !still()) e.animate([{transform: "translateY(-260px)", opacity: 0}, {opacity: 1, offset: .3}, {transform: "none", offset: .72, easing: "ease-out"}, {transform: "translateY(-7px)", offset: .86, easing: "ease-in"}, {transform: "none"}], {duration: 520, easing: "cubic-bezier(.5,0,.9,.6)"});
@@ -330,13 +331,13 @@ function led(anim) {
 
 /* ---------- Bosh sahifa ---------- */
 const cityOpts = v => Object.entries(CITIES).map(([k, c]) => `<option value="${k}" ${v === k ? "selected" : ""}>${nm(c)}</option>`).join("");
-const tray = () => { const c = Object.fromEntries(S.man ? [] : counts(S.put)); return Object.entries(ITEMS).map(([k, i]) => `<button data-add="${k}" aria-label="${t("Положить", "Qo'shish")}: ${nm(i)}, ${kgs(i.kg)}${c[k] ? `, ${t("на весах", "tarozida")} ${c[k]}` : ""}"><span class="p"><img src="/dong-cargo/${k}.webp" alt=""></span>${nm(i)}<small>≈ ${kgs(i.kg)}</small>${c[k] ? `<em>${c[k]}</em>` : ""}</button>`).join(""); };
+const tray = () => { const c = Object.fromEntries(S.man ? [] : counts(S.put)); return Object.entries(ITEMS).map(([k, i]) => `<button data-add="${k}" aria-label="${t("Положить", "Qo'shish")}: ${nm(i)}, ${kgs(i.kg)}${c[k] ? `, ${t("на весах", "tarozida")} ${c[k]}` : ""}"><span class="p"><img src="/kargo/${k}.webp" alt=""></span>${nm(i)}<small>≈ ${kgs(i.kg)}</small>${c[k] ? `<em>${c[k]}</em>` : ""}</button>`).join(""); };
 const acts = () => `<button class="lnk" data-weigh>${S.man ? t("Изменить вес", "Vaznni o'zgartirish") : t("Знаю точный вес", "Aniq vaznni bilaman")}</button>${S.man || S.put.length ? `<button class="lnk" data-clear>${t("Освободить весы", "Tarozini bo'shatish")}</button>` : ""}`;
 const manNote = () => { const v = volume(S.man); return S.man ? `<p class="sub" style="padding:0 16px 6px">${v > S.man.kg ? t(`Коробка лёгкая, но большая: вес ${kgs(S.man.kg)}, объёмный ${kgs(v)}. Считаем по объёмному.`, `Karobka yengil, lekin katta: vazni ${kgs(S.man.kg)}, hajmiy vazni ${kgs(v)}. Narx hajmiy vazndan olinadi.`) : t(`Ваш вес: ${kgs(S.man.kg)}.`, `Siz kiritgan vazn: ${kgs(S.man.kg)}.`)}</p>` : ""; };
 const ways = () => ["air", "mail"].map(w => `<label><input type="radio" name="way" value="${w}" ${S.way === w ? "checked" : ""}><span><span style="font-weight:700">${wayName(w)}</span><br><span class="sub">${daysOf(S.city, w)}${w === "air" ? t(", выдача в городе", ", shahardan olib ketiladi") : ""}</span></span><b class="num">${weight() ? won(price(S.city, w, weight())) : "–"}</b></label>`).join("");
 const flyRow = (city, d, btn) => `<div class="fly"><div class="d num">${at(d).getDate()}<small>${wd(d)}</small></div><div><h3>${dm(d)}</h3><p class="sub">${t("Приём", "Qabul")}: ${L ? `${dm(iso(plus(at(d), -1)))}, ${CUT} gacha` : `до ${dm(iso(plus(at(d), -1)))}, ${CUT}`}</p></div>${btn ? `<button class="small" data-fly="${d}" aria-label="${t("Отправить рейсом", "Shu reysda yuborish")} ${dm(d)}">${t("Отправить", "Yuborish")}</button>` : ""}</div>`;
-const home = () => `<div class="hero"><div class="top"><div class="brand"><img src="/dong-cargo/logo.webp" alt="" width="240" height="240"><span>Dong Cargo<small>${t("Из Кореи в СНГ с 2007 года", "2007-yildan beri Koreyadan MDHga")}</small></span><a href="tel:${TEL.replace(/ /g, "")}" aria-label="${t("Позвонить", "Qo'ng'iroq qilish")} ${TEL}">${IC.phone}</a></div>
-  <h1>${t("Вещи не влезают в чемодан? Ставьте на весы", "Narsalar chamadonga sig'mayaptimi? Taroziga qo'ying")}</h1></div>
+const home = () => `<div class="hero"><div class="top"><div class="brand"><img src="/kargo/logo.svg" alt="" width="240" height="240"><span>${esc(SHOP) || t("Ваше карго", "Sizning kargongiz")}<small>${t("Доставка из Кореи в СНГ", "Koreyadan MDHga yetkazish")}</small></span>${TEL ? `<a href="tel:${TEL}" aria-label="${t("Позвонить", "Qo'ng'iroq qilish")}">${IC.phone}</a>` : ""}</div>
+  <h1>${t("Поставьте вещи на весы и узнайте цену", "Yukni taroziga qo'ying, narxini biling")}</h1></div>
   <div class="scene"><p class="empty" id="empty" hidden>${t("Весы пустые. Выберите вещи ниже", "Tarozi bo'sh. Pastdan yuk tanlang")}</p><div id="loads"></div>
   <div class="led" role="status"><div><small>${t("Вес, кг", "Vazn, kg")}</small><b id="kg">0.0</b></div><div><small id="ledto">${ledTo()}</small><b id="won">0</b></div></div></div></div>
   <div class="tray" id="tray">${tray()}</div><div class="acts" id="acts">${acts()}</div><div id="man">${manNote()}</div>
@@ -380,9 +381,9 @@ function mapOf(city, p) {
   const [x0, y0] = MAP.c.icn, [x2, y2] = MAP.c[city], cx = (x0 + x2) / 2, cy = Math.min(y0, y2) - 150, q = u => [(1 - u) ** 2 * x0 + 2 * u * (1 - u) * cx + u * u * x2, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * cy + u * u * y2];
   const d = `M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}`, land = CITIES[city].land;
   mapOf.q = q;
-  return `<div class="map"><svg viewBox="0 0 800 380" role="img" aria-label="${t("Маршрут", "Yo'nalish")}: ${t("Инчхон", "Inchon")} → ${nm(CITIES[city])}"><path d="${MAP.land}" fill="#eef3f9"/><path d="${MAP.cs.kr}${MAP.cs[land]}" fill="#9cc6f0"/><path d="${MAP.lines}" fill="none" stroke="#c3d0de" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#1564c0" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path id="gone" d="${d}" pathLength="100" fill="none" stroke="#d3183f" stroke-width="5" stroke-dasharray="0 200"/>
+  return `<div class="map"><svg viewBox="0 0 800 380" role="img" aria-label="${t("Маршрут", "Yo'nalish")}: ${t("Инчхон", "Inchon")} → ${nm(CITIES[city])}"><path d="${MAP.land}" fill="#eef3f9"/><path d="${MAP.cs.kr}${MAP.cs[land]}" fill="#9cc6f0"/><path d="${MAP.lines}" fill="none" stroke="#c3d0de" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#1564c0" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><path id="gone" d="${d}" pathLength="100" fill="none" stroke="#c2410c" stroke-width="5" stroke-dasharray="0 200"/>
   <circle cx="${x0}" cy="${y0}" r="8" fill="#0c2340"/><circle cx="${x2}" cy="${y2}" r="8" fill="#0c2340"/><text x="${x0 - 8}" y="${y0 + 40}" text-anchor="middle">${t("Инчхон", "Inchon")}</text><text x="${Math.max(80, x2)}" y="${y2 + 40}" text-anchor="middle">${nm(CITIES[city])}</text>
-  <g id="jet" data-p="${p}"><circle r="25" fill="#d3183f"/><path d="M17 0c0-2-3-3.200-6-3.200H4L-4-15h-4l4 11.800h-7L-15-8h-3l2.500 8L-18 8h3l4-4.800h7L-8 15h4L4 3.200h7c3 0 6-1.200 6-3.200z" fill="#fff"/></g></svg></div>`;
+  <g id="jet" data-p="${p}"><circle r="25" fill="#c2410c"/><path d="M17 0c0-2-3-3.200-6-3.200H4L-4-15h-4l4 11.800h-7L-15-8h-3l2.500 8L-18 8h3l4-4.800h7L-8 15h4L4 3.200h7c3 0 6-1.200 6-3.200z" fill="#fff"/></g></svg></div>`;
 }
 let jetJob = 0;
 function fly() {
@@ -392,14 +393,14 @@ function fly() {
   const run = n => { if (me !== jetJob || !j.isConnected) return; const k = Math.min(1, Math.max(0, (n - t0) / 1100)); set(p * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
 }
 const orderByCode = c => { const n = String(c).replace(/\D/g, ""); return orders.find(o => String(o.no) === n); };
-const trackBody = o => { const st = steps(o); return `<div style="margin:0 -16px">${mapOf(o.city, PROG[o.st])}</div><div class="li" style="margin-top:16px;align-items:center"><h2>DC-${o.no}</h2><span class="st">${st[o.st][0]}</span></div><p class="sub" style="margin-top:4px">${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}${o.demo ? t(", пример", ", namuna") : `. ${t("Получатель", "Oluvchi")}: ${esc(o.rname)}`}</p>
+const trackBody = o => { const st = steps(o); return `<div style="margin:0 -16px">${mapOf(o.city, PROG[o.st])}</div><div class="li" style="margin-top:16px;align-items:center"><h2>KG-${o.no}</h2><span class="st">${st[o.st][0]}</span></div><p class="sub" style="margin-top:4px">${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}${o.demo ? t(", пример", ", namuna") : `. ${t("Получатель", "Oluvchi")}: ${esc(o.rname)}`}</p>
   ${o.real && !o.demo && !o.paid ? `<div class="box" style="margin-top:14px"><h3>${t("Взвесили", "Tortildi")}: ${kgs(o.real)}</h3><div class="li all"><span>${t("К оплате", "To'lov")}</span><span>${won(sumOf(o))}</span></div><p class="sub">${t("По заявке было", "Arizada")} ≈ ${kgs(o.kg)}</p></div>` : ""}
   <ol class="steps">${st.map((s, i) => `<li class="${i <= o.st ? "ok" : ""} ${i === o.st ? "now" : ""}" ${i === o.st ? 'aria-current="step"' : ""}>${s[0]}<small>${i <= o.st ? [dm(o.log[i]), i === o.st || i === 1 ? s[1] : ""].filter(Boolean).join(". ") : ""}</small></li>`).join("")}</ol>`; };
-const track = () => { const o = orderByCode(code), my = mine(); return `<main class="page"><form class="find" id="find" novalidate><label class="f">${t("Номер отправления", "Jo'natma raqami")}<input name="code" value="${esc(code && !o ? code : o ? "DC-" + o.no : "")}" placeholder="DC-1042" autocapitalize="characters" autocomplete="off" maxlength="20"></label><button class="small">${t("Найти", "Topish")}</button></form>
-  ${code && !o ? `<p class="err" role="alert" style="margin-top:10px">${t("Такого номера нет. Проверьте цифры или позвоните нам.", "Bunday raqam yo'q. Raqamlarni tekshiring yoki bizga qo'ng'iroq qiling.")}</p>` : ""}
+const track = () => { const o = orderByCode(code), my = mine(); return `<main class="page"><form class="find" id="find" novalidate><label class="f">${t("Номер отправления", "Jo'natma raqami")}<input name="code" value="${esc(code && !o ? code : o ? "KG-" + o.no : "")}" placeholder="KG-1042" autocapitalize="characters" autocomplete="off" maxlength="20"></label><button class="small">${t("Найти", "Topish")}</button></form>
+  ${code && !o ? `<p class="err" role="alert" style="margin-top:10px">${t("Такого номера нет. Проверьте цифры или напишите нам.", "Bunday raqam yo'q. Raqamlarni tekshiring yoki bizga yozing.")}</p>` : ""}
   <div style="margin-top:18px">${o ? trackBody(o) : ""}</div>
-  ${my.length ? `<h2 class="gap">${t("Мои отправления", "Mening jo'natmalarim")}</h2>${my.map(m => `<button class="mine" data-track="${m.no}"><span><b>DC-${m.no}, ${nm(CITIES[m.city])}</b><br><span class="sub">${steps(m)[m.st][0]}</span></span>${IC.next}</button>`).join("")}` : o ? "" : `<p>${t("Введите номер из сообщения или посмотрите пример.", "Xabardagi raqamni yozing yoki namunani ko'ring.")}</p><button class="alt" data-track="1042">${t("Показать пример DC-1042", "DC-1042 namunasini ko'rish")}</button>`}</main>`; };
-const done = () => { const o = mine()[0]; return !o ? formPage() : `<main class="page" style="padding-top:28px"><h2>${t("Заявка", "Ariza")} DC-${o.no} ${t("принята", "qabul qilindi")}</h2><p style="margin:8px 0 16px">${o.hand === "courier" ? t("Курьер заберёт вещи по вашему адресу.", "Kuryer yukni manzilingizdan olib ketadi.") : t(`Привезите вещи на склад до ${dm(iso(plus(at(o.fl), -1)))}, ${CUT}.`, `Yukni ${dm(iso(plus(at(o.fl), -1)))}, soat ${CUT} gacha omborga olib keling.`)} ${t("После взвешивания пришлём точную цену.", "Tortgandan keyin aniq narxni yuboramiz.")}</p>
+  ${my.length ? `<h2 class="gap">${t("Мои отправления", "Mening jo'natmalarim")}</h2>${my.map(m => `<button class="mine" data-track="${m.no}"><span><b>KG-${m.no}, ${nm(CITIES[m.city])}</b><br><span class="sub">${steps(m)[m.st][0]}</span></span>${IC.next}</button>`).join("")}` : o ? "" : `<p>${t("Введите номер из сообщения или посмотрите пример.", "Xabardagi raqamni yozing yoki namunani ko'ring.")}</p><button class="alt" data-track="1042">${t("Показать пример KG-1042", "KG-1042 namunasini ko'rish")}</button>`}</main>`; };
+const done = () => { const o = mine()[0]; return !o ? formPage() : `<main class="page" style="padding-top:28px"><h2>${t("Заявка", "Ariza")} KG-${o.no} ${t("принята", "qabul qilindi")}</h2><p style="margin:8px 0 16px">${o.hand === "courier" ? t("Курьер заберёт вещи по вашему адресу.", "Kuryer yukni manzilingizdan olib ketadi.") : t(`Привезите вещи на склад до ${dm(iso(plus(at(o.fl), -1)))}, ${CUT}.`, `Yukni ${dm(iso(plus(at(o.fl), -1)))}, soat ${CUT} gacha omborga olib keling.`)} ${t("После взвешивания пришлём точную цену.", "Tortgandan keyin aniq narxni yuboramiz.")}</p>
   <div class="box"><h3>${t("Инчхон", "Inchon")} → ${nm(CITIES[o.city])}</h3><div class="li"><span>${t("Рейс", "Reys")}</span><span>${dm(o.fl)}</span></div><div class="li"><span>${t("Получатель", "Oluvchi")}</span><span>${esc(o.rname)}</span></div><div class="li all"><span>≈ ${kgs(o.kg)}</span><span>${won(sumOf(o))}</span></div></div>
   <p class="sub" style="margin:16px 0">${t("Это пример, заявка никуда не ушла. Откройте вид сотрудника, взвесьте посылку и посмотрите, как меняется отслеживание.", "Bu namuna, ariza hech qayerga ketmadi. Xodim ko'rinishini oching, yukni torting va kuzatuv qanday o'zgarishini ko'ring.")}</p><button class="main" data-go="owner">${t("Открыть вид сотрудника", "Xodim ko'rinishini ochish")}</button><button class="alt" data-track="${o.no}">${t("Отследить", "Kuzatish")}</button></main>`; };
 
@@ -424,7 +425,7 @@ const owner = () => {
   const plan = {}; orders.filter(o => o.st < 2).forEach(o => { const d = o.fl && o.fl >= today() ? o.fl : flights(o.city, 1)[0], k = d + o.city; const p = plan[k] ||= {d, city: o.city, n: 0, kg: 0}; p.n++; p.kg += o.real || o.kg; });
   const wait = asks.filter(a => !a.offer), rest = asks.filter(a => a.offer);
   return `<main class="page" style="padding-bottom:50px"><h2>${t("Загрузка рейсов", "Reyslar yuklamasi")}</h2><div style="margin-top:12px">${Object.values(plan).sort((a, b) => a.d < b.d ? -1 : 1).map(p => `<div class="fly"><div class="d num">${at(p.d).getDate()}<small>${wd(p.d)}</small></div><div><h3>${nm(CITIES[p.city])}</h3><p class="sub">${t("Отправлений", "Jo'natmalar")}: ${p.n}</p></div><b class="num" style="font-size:20px">${kgs(p.kg)}</b></div>`).join("") || `<p>${t("Всё уже отправлено.", "Hammasi jo'natilgan.")}</p>`}</div>
-  <h2 class="gap">${t("Отправления", "Jo'natmalar")}</h2>${[...orders].sort((a, b) => (a.st === 5) - (b.st === 5) || b.no - a.no).map(o => { const s = steps(o); return `<article class="ord ${o.st ? "" : "hot"}"><div class="li"><h3>DC-${o.no}${o.demo ? t(", пример", ", namuna") : ""}</h3><span class="st">${o.st ? s[o.st][0] : t("Новая", "Yangi")}</span></div><p><b>${nm(CITIES[o.city])}</b>, ${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}</p>${list(o.what) ? `<p>${list(o.what)}</p>` : ""}${o.memo ? `<p class="note">${esc(o.memo)}</p>` : ""}
+  <h2 class="gap">${t("Отправления", "Jo'natmalar")}</h2>${[...orders].sort((a, b) => (a.st === 5) - (b.st === 5) || b.no - a.no).map(o => { const s = steps(o); return `<article class="ord ${o.st ? "" : "hot"}"><div class="li"><h3>KG-${o.no}${o.demo ? t(", пример", ", namuna") : ""}</h3><span class="st">${o.st ? s[o.st][0] : t("Новая", "Yangi")}</span></div><p><b>${nm(CITIES[o.city])}</b>, ${wayName(o.way)}, ${o.real ? kgs(o.real) : "≈ " + kgs(o.kg)}</p>${list(o.what) ? `<p>${list(o.what)}</p>` : ""}${o.memo ? `<p class="note">${esc(o.memo)}</p>` : ""}
   <p class="sub">${t("Отправитель", "Yuboruvchi")}: ${who(o)}${o.hand === "courier" ? `<br>${t("Забрать", "Olib ketish")}: ${esc(o.adr)}` : ""}<br>${t("Получатель", "Oluvchi")}: ${who({name: o.rname, tel: o.rtel, demo: o.demo})}${o.radr ? `, ${esc(two(o, o.radr))}` : ""}</p>
   ${o.real ? `<div class="li"><b>${won(sumOf(o))}</b><span class="sub">${o.paid ? t("оплачено", "to'langan") : t("ждём оплату", "to'lov kutilmoqda")}</span></div>` : ""}
   ${!o.st ? `<form class="weigh" data-real="${o.no}" novalidate><label class="f">${t("Вес на складе, кг", "Ombordagi vazn, kg")}<input name="kg" inputmode="decimal" placeholder="${String(o.kg).replace(".", ",")}" autocomplete="off" maxlength="7"></label><button class="small">${t("Принять", "Qabul qilish")}</button></form>` : o.st === 1 && !o.paid ? `<button class="main" data-paid="${o.no}">${t("Отметить оплату", "To'landi deb belgilash")}</button>` : s[o.st][2] ? `<button class="main" data-step="${o.no}">${s[o.st][2]}</button>` : ""}</article>`; }).join("")}
@@ -442,7 +443,7 @@ const VIEWS = {home, form: formPage, done, track, flights: flyPage, tickets, own
 const go = h => { if (location.hash.slice(1) !== h) location.hash = h; else route(); };
 function chrome() {
   const own = view === "owner", n = orders.filter(o => !o.st).length + asks.filter(a => !a.offer).length;
-  document.documentElement.lang = L ? "uz" : "ru";
+  document.documentElement.lang = L ? "uz" : "ru"; document.title = SHOP || t("Карго из Кореи", "Koreyadan kargo");
   $("mode").innerHTML = `<button data-go="" ${press(!own)}>${t("Клиент", "Mijoz")}</button><button data-go="owner" ${press(own)}>${t("Сотрудник", "Xodim")}${n ? `<em>${n}</em>` : ""}</button>`;
   $("lang").textContent = t("O'zbekcha", "Русский"); $("lang").lang = t("uz", "ru");
   $("tabs").hidden = own || view === "form"; $("tabs").setAttribute("aria-label", t("Разделы", "Bo'limlar"));

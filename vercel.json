@@ -64,6 +64,10 @@
       "destination": "/usa-market.html"
     },
     {
+      "source": "/kargo",
+      "destination": "/kargo.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

@@ -353,7 +353,7 @@ function vElonP() {
 }
 function vTolovP() {
   const p = S.pay[0], old = [1, 2, 3].map(k => (PM - k + 12) % 12);
-  return `<div class="board"><div class="sum">${img("a-jamgarma")}<div><p class="kg">${mon(PM)} ${t("oyi to'lovi", "· оплата")}</p><b class="num">${sum(FEE)}</b><p class="kg">${p === 2 ? t("To'langan, rahmat", "Оплачено, спасибо") : p === 1 ? t("Chek ustozga yuborildi", "Чек отправлен воспитателю") : t(dm(DUE) + "gacha to'lanadi", "Оплатить до " + dm(DUE))}</p></div></div></div>
+  return `<div class="board"><div class="sum">${img("a-hamyon")}<div><p class="kg">${mon(PM)} ${t("oyi to'lovi", "· оплата")}</p><b class="num">${sum(FEE)}</b><p class="kg">${p === 2 ? t("To'langan, rahmat", "Оплачено, спасибо") : p === 1 ? t("Chek ustozga yuborildi", "Чек отправлен воспитателю") : t(dm(DUE) + "gacha to'lanadi", "Оплатить до " + dm(DUE))}</p></div></div></div>
 <div class="pad">${p ? "" : `<section class="stack"><div class="card"><span>${t("Bog'cha kartasi (namuna)", "Карта садика (пример)")}</span><b class="num">${CARD}</b><div><span>${tt(TEACHER)}</span><button class="sm" data-a="copy">${t("Nusxa olish", "Скопировать")}</button></div></div><label class="main" style="cursor:pointer"><input type="file" accept="image/*" data-i="chek">${t("To'ladim, chekni yuborish", "Оплачено, отправить чек")}</label></section>`}
 ${p === 1 ? `<section><h2>${t("Chek tekshirilmoqda", "Чек на проверке")}</h2><p class="sub">${t("Ustoz tasdiqlasa, shu yerda «To'langan» deb chiqadi. Sinab ko'ring: tepada «Ustoz»ni bosing va «To'lov» bo'limini oching.", "Когда воспитатель подтвердит, здесь появится «Оплачено». Попробуйте: сверху нажмите «Воспитатель» и откройте «Оплата».")}</p></section>` : ""}
 <section><h2>${t("Oldingi oylar", "Прошлые месяцы")}</h2>${old.map(m => `<div class="sent"><span>${mon(m)} · <span class="num">${sum(FEE)}</span></span><span class="good">${t("To'langan", "Оплачено")}</span></div>`).join("")}</section></div>`;
@@ -400,7 +400,7 @@ function vElonT() {
 }
 function vTolovT() {
   const paid = S.pay.filter(x => x === 2).length, no = S.pay.map((x, i) => i).filter(i => S.pay[i] === 0), ord = [1, 0, 2].flatMap(k => S.pay.map((x, i) => i).filter(i => S.pay[i] === k));
-  return `<div class="board"><div class="sum">${img("a-jamgarma")}<div><p class="kg">${mon(PM)}, ${t(dm(DUE) + "gacha", "до " + dm(DUE))}</p><b class="num">${sum(paid * FEE)}</b><p class="kg">${t(`${KIDS.length} boladan ${paid} tasi to'ladi`, `оплатили ${paid} из ${KIDS.length}`)}</p></div></div></div><div class="pad">
+  return `<div class="board"><div class="sum">${img("a-hamyon")}<div><p class="kg">${mon(PM)}, ${t(dm(DUE) + "gacha", "до " + dm(DUE))}</p><b class="num">${sum(paid * FEE)}</b><p class="kg">${t(`${KIDS.length} boladan ${paid} tasi to'ladi`, `оплатили ${paid} из ${KIDS.length}`)}</p></div></div></div><div class="pad">
 ${no.length ? `<button class="main" data-a="remind">${t(`To'lamagan ${no.length} kishiga eslatish`, `Напомнить неоплатившим: ${no.length}`)}</button>` : `<h2>${t("Hamma to'ladi", "Все оплатили")}</h2>`}
 <label class="sw" style="margin-top:12px"><input type="checkbox" data-i="auto"${S.auto ? " checked" : ""}><span>${t("Bot o'zi eslatib tursin", "Бот напоминает сам")}<span class="sub">${t("Muddatdan 5 kun oldin, 1 kun oldin va o'sha kuni", "За 5 дней, за 1 день и в день оплаты")}</span></span></label>
 <section><h2>${t("Bolalar bo'yicha", "По детям")}</h2>${ord.map(i => `<div class="payrow">${disc(i, "s")}<div><b>${nm(i)}</b><br><span class="${["bad", "sub", "good"][S.pay[i]]}">${[t("To'lanmagan", "Не оплачено"), t("Chek keldi", "Чек получен"), t("To'langan", "Оплачено")][S.pay[i]]}</span></div>${S.pay[i] < 2 ? `<button class="sm${S.pay[i] ? "" : " q"}" data-a="paid" data-v="${i}">${S.pay[i] ? t("Tasdiqlash", "Подтвердить") : t("Naqd to'ladi", "Наличными")}</button>` : ""}</div>`).join("")}</section></div>`;
@@ -420,8 +420,8 @@ function preview(h, m, view, photo) {
 }
 
 /* ---------- Chizish ---------- */
-const TABS = {p: [["bugun", "a-quyosh", "Bugun", "Сегодня"], ["albom", "a-oyin", "Albom", "Альбом"], ["elon", "a-karnay", "E'lonlar", "Новости"], ["tolov", "a-jamgarma", "To'lov", "Оплата"]],
-  t: [["guruh", "a-bino", "Guruh", "Группа"], ["hisobot", "f-likop", "Hisobot", "Отчёт"], ["elont", "a-karnay", "E'lon", "Объявление"], ["tolovt", "a-jamgarma", "To'lov", "Оплата"]]};
+const TABS = {p: [["bugun", "a-quyosh", "Bugun", "Сегодня"], ["albom", "a-oyin", "Albom", "Альбом"], ["elon", "a-karnay", "E'lonlar", "Новости"], ["tolov", "a-hamyon", "To'lov", "Оплата"]],
+  t: [["guruh", "a-bino", "Guruh", "Группа"], ["hisobot", "f-likop", "Hisobot", "Отчёт"], ["elont", "a-karnay", "E'lon", "Объявление"], ["tolovt", "a-hamyon", "To'lov", "Оплата"]]};
 const VIEW = {bugun: vBugun, albom: vAlbom, elon: vElonP, tolov: vTolovP, guruh: vGuruh, hisobot: vHisobot, elont: vElonT, tolovt: vTolovT};
 function draw(top) {
   document.documentElement.lang = RU ? "ru" : "uz"; document.title = t("Bog'chadan kunlik hisobot", "Дневной отчёт из садика");

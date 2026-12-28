@@ -1,4 +1,18 @@
-import { getPayments, handle, json, shopOf } from './_lib.js'
+import { getPayments, handle, HttpError, json, shopOf } from './_lib.js'
+import { isMumtoza, mumtozaGet, mumtozaPost, mumtozaPut } from './_mumtoza.js'
 
 // Ochiq sozlamalar: har davlat uchun to'lov kartasi (checkout sahifasida ko'rsatiladi).
-export const GET = handle(async (req) => json({ payments: await getPayments(shopOf(req)) }))
+// ?shop=mumtoza bo'lsa, konsultatsiya sahifasining matnlari va admini (_mumtoza.ts).
+export const GET = handle(async (req) =>
+  isMumtoza(req) ? mumtozaGet() : json({ payments: await getPayments(shopOf(req)) }),
+)
+
+export const POST = handle(async (req) => {
+  if (!isMumtoza(req)) throw new HttpError(404, 'not_found')
+  return mumtozaPost(req)
+})
+
+export const PUT = handle(async (req) => {
+  if (!isMumtoza(req)) throw new HttpError(404, 'not_found')
+  return mumtozaPut(req)
+})

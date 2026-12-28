@@ -48,6 +48,11 @@ Velosiped do'koni namunasi (faqat UI): `/velosiped` (`public/velosiped.html`, fa
 Xona rasm (`xona.webp`), 6 ta velosiped esa kod bilan chizilgan 3D (`velosiped.js` modellar, `sahna.js` xona va surish). Model, rang, narxlar html dagi `LIST` da (namunaviy).
 `three.js` three 0.188 ning kerakli qismi, qo'lda tahrirlanmaydi.
 
+Motosikl do'konlari uchun umumiy namuna (faqat UI): `/motosikl` (`public/motosikl.html`, fayllari `public/motosikl/`), o'zbek/rus tili (`?til=ru`), bazadan mustaqil, arizalar faqat brauzerda.
+Do'kon nomi havoladan keladi va zal devorida yonadi: `/motosikl?shop=Delta+Box&tel=998900771188`. 8 ta motosikl, rang va disk rangi, gaz ovozi (`ovoz.js`, kod bilan yaratiladi), chiroqni o'chirish,
+bo'yga moslik, solishtirish, bo'lib to'lash, ko'rishga va servisga yozilish. Narx, xususiyat, foiz, servis narxlari namunaviy: html dagi `LIST`, `RATE`, `JOBS`. Zal `sahna.js` da.
+Modellar Sketchfab'dan (CC BY 4.0): mualliflar ro'yxati (`CREDITS`, "Arizalarim" oynasida) olib tashlanmaydi. Har biri ikki nusxa: `nom.glb` va yengil `nom-uzoq.glb`. `three.js` boshqa sahifalarnikidan alohida to'plam.
+
 Shokolad do'koni namunasi (faqat UI): `/shokolad` (`public/shokolad.html`, fayllari `public/shokolad/`), Kakaoxona, o'zbek/rus tili, bazadan mustaqil, buyurtma yuborilmaydi.
 Xona rasm (`xona.webp`), 7 xil shokolad kod bilan chizilgan 3D (`shokolad.js` modellar va kesimlar, `sahna.js` xona, shokolad hovuzi, quyish). Nom, narx, shokolad turlari html dagi `LIST` va `C` da (namunaviy).
 Orqa devorda 2 ta javon, 24 ta brend (`BRAND` ro'yxati html da, qadoqlar `javon.js` da kod bilan chizilgan, asl logotiplar ishlatilmagan).

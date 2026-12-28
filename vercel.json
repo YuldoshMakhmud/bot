@@ -76,6 +76,10 @@
       "destination": "/qars.html"
     },
     {
+      "source": "/abrbonu",
+      "destination": "/abrbonu.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

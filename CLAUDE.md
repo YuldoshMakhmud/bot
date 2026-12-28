@@ -69,6 +69,10 @@ Uchta namuna (faqat UI, bazadan mustaqil, buyurtma yuborilmaydi, nom va narxlar 
 - `/bolalar` (`public/bolalar.html`, rasmlar `public/bolalar/`), Do'mboq: kiyimlar halqada aylanadi, rang (rasmlar kulrang, kodda bo'yaladi), lupa, bo'ydan razmer.
 - `/butik` (`public/butik.html`, rasmlar `public/butik/`), Zarhal: ilgichdagi liboslar, matoni yaqindan ko'rish, kiyib ko'rishga yozilish. Xona kod bilan chizilgan.
 
+Atlas-adras abaya va hijob do'koni namunasi (faqat UI): `/abrbonu` (`public/abrbonu.html`, rasmlar `public/abrbonu/`), dizayni Instagram reeldagi hind sari sayti bo'yicha, o'zbek tilida,
+bazadan mustaqil, buyurtma yuborilmaydi. Bosh ekran va pastki parda WebGL2 (matn matoga singgan), derazalar, lenta va dastgoh canvas'da. Mato, narx va nomlar namunaviy: fayldagi `F`, `LOOK`, `WED`, `EX`.
+Rasm nomlari: `t-` mato (takrorlanadigan naqsh), `k-` ilgichdagi abaya, `h-` naqshli hijob, `p-` bir rangli hijob, `m-` model, `b-` bezak, `s` manzara. Modellar AI rasmi, haqiqiy odamlar emas.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

@@ -92,6 +92,10 @@
       "destination": "/pastoria.html"
     },
     {
+      "source": "/sushi",
+      "destination": "/sushi.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

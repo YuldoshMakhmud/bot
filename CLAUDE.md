@@ -63,6 +63,11 @@ Bazadan mustaqil, buyurtma yuborilmaydi. Burgerlar tayyor rasm emas, qatlam rasm
 savat patnisda ko'rinadi, asosiy taom + gazak + ichimlik bo'lsa `OFF` chegirmasi. Taom va narxlar namunaviy: `LAY`, `LIST`, `SCENE`, `SETS`.
 Yetkazish `/pastoria` dagidek: mijoz turgan joyini belgilaydi, kuryer bo'limi (`/qars?kuryer`, sahifa oxirida ham havola) Yandex'da yo'l ochadi. Buyurtmalar faqat brauzerda.
 
+Sushi restoranlari uchun umumiy namuna (faqat UI): `/sushi` (`public/sushi.html`, fayllari `public/sushi/`), o'zbek/rus tili (`?til=ru`), bazadan mustaqil, buyurtma yuborilmaydi. G'oyasi Instagram reeldan, o'rniga do'ppili, qiyiqli o'zbek yigit.
+Nom havoladan: `/sushi?shop=Restoran+nomi`, berilmasa "Do'ppi Sushi". Bosh sahna `sahna.js` da: sahifa aylantirilganda yigit sakrab masalliqlarni va sarlavhani kesadi, qiyiq ekranni supuradi, keyin sushi o'rab uzatadi. Hammasi bitta `t` (0..10) dan chiziladi (`SEG`, `ING`, `CAPS`).
+Rasm nomlari: `p1`..`p8` yigit holatlari, `k1`..`k4` taxta ortida, `i-` masalliq va ikki bo'lagi, qolgani menyu. Yigit AI rasmi, haqiqiy odam emas. "Necha kishisiz?" 1 dan 8 kishigacha taxta yig'adi (`ROLL`, `NIG`, chegirma `OFF`).
+Taom va narxlar namunaviy: `LIST`. Yetkazish va kuryer bo'limi (`/sushi?kuryer`, sahifa oxirida ham havola) `/qars` dagidek.
+
 Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
 Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.

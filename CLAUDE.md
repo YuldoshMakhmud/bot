@@ -66,6 +66,8 @@ Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
 Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.
 Rasmlar: `you-` poster, `o-` tepadan ko'rinish, qolgani menyudan qirqilgan.
+Yetkazish: mijoz joyini belgilaydi, kuryer bo'limi (`/pastoria?kuryer`, sahifa oxirida ham havola) Yandex Xaritada yo'lni ochadi (`route`), holatni bosadi. Buyurtmalar faqat brauzerda.
+Fayldagi `YKEY` ga Yandex JS API kaliti yozilsa, mijoz xaritani surib joy tanlaydi; bo'sh bo'lsa faqat turgan joyi. Mashinani jonli kuzatish yo'q: Yandex bepul API'da taqiqlagan.
 
 Sotuv katalogi: `/katalog` (`public/katalog.html`, rasm va videolar `public/katalog/`), businessUp uslubida, o'zbek/rus tili. Pastdagi uchta namunani sotadi,
 narx ataylab yozilmagan. Aloqa uchun username fayldagi `TELEGRAM` da. Katalogdagi videolar namunalarning ekran yozuvi: namuna o'zgarsa, qayta yoziladi.

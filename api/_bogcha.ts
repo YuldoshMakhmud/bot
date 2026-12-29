@@ -5,7 +5,7 @@ import { appUrl } from './bot.js'
 // sinab ko'rayotgan odamning O'ZINING Telegram'iga keladi. Boshqa odamga yuborib bo'lmaydi, hech narsa saqlanmaydi.
 // Alohida fayl emas, /api/settings?shop=bogcha orqali ishlaydi (Vercel'da 12 ta funksiya chegarasi).
 
-const SAMPLE = ['plastilin', 'qorbobo', 'surat', 'qasr']
+const SAMPLE = ['rus', 'ingliz', 'mental', 'dzyudo', 'gimnastika']
 const VIEWS = ['bugun', 'elon', 'tolov']
 
 type Body = { title?: unknown; text?: unknown; photo?: unknown; view?: unknown; til?: unknown; shop?: unknown }

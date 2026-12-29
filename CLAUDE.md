@@ -62,6 +62,11 @@ Burger va fastfud namunasi (faqat UI): `/qars` (`public/qars.html`, rasmlar `pub
 Bazadan mustaqil, buyurtma yuborilmaydi. Burgerlar tayyor rasm emas, qatlam rasmlaridan taxlanadi: narxi va vazni ham qatlamlardan yig'iladi (`LAY`). Mijoz qatlam qo'shib o'z burgerini yig'adi,
 savat patnisda ko'rinadi, asosiy taom + gazak + ichimlik bo'lsa `OFF` chegirmasi. Taom va narxlar namunaviy: `LAY`, `LIST`, `SCENE`, `SETS`.
 
+Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
+Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
+Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.
+Rasmlar: `you-` poster, `o-` tepadan ko'rinish, qolgani menyudan qirqilgan.
+
 Sotuv katalogi: `/katalog` (`public/katalog.html`, rasm va videolar `public/katalog/`), businessUp uslubida, o'zbek/rus tili. Pastdagi uchta namunani sotadi,
 narx ataylab yozilmagan. Aloqa uchun username fayldagi `TELEGRAM` da. Katalogdagi videolar namunalarning ekran yozuvi: namuna o'zgarsa, qayta yoziladi.
 Uchta namuna (faqat UI, bazadan mustaqil, buyurtma yuborilmaydi, nom va narxlar namunaviy, `?til=ru` ruscha ochadi):

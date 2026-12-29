@@ -91,6 +91,11 @@ bazadan mustaqil, hammasi brauzerda. Nom havoladan: `/bogcha?shop=Bog'cha+nomi`.
 Bolalar yuzi yo'q: har bolaning kigiz belgisi bor (`b-*.webp`), `f-` taomlar, `a-` belgilar, `d-` darslar, `r-` dars rasmlari (AI, odamsiz). Bolalar, darslar, menyu, narx, karta namunaviy: `KIDS`, `LES`, `MENU`, `FEE`, `CARD`, `TPL`.
 Botda `/bogcha` buyrug'i yoki `t.me/Miniappuchun_bot?start=bogcha`: shu yo'l bilan ochilsa, ustoz yuborgan hisobot, e'lon va eslatma sinayotgan odamning o'z chatiga ham keladi (`/api/settings?shop=bogcha`, `api/_bogcha.ts`).
 
+O'zbekiston do'konlari uchun umumiy namuna: `/uz` (`public/uz.html`, rasmlar `public/uz/`), kundalik tovarlar, so'm, 14 viloyat, dona va optom narx, o'zbek/rus tili (`?til=ru`), Koreya yo'q.
+Botning `/start` dagi asosiy tugmasi va menyu tugmasi shuni ochadi (eski do'kon ikkinchi tugmada). Nom havoladan: `/uz?shop=Do'kon+nomi`, berilmasa "Dasturxon"; nom mashina bortida va hamma qadoqda chiqadi (`pack`).
+Savatdagi tovar yuk mashinasi kuzoviga taxlanadi (`truck`). Do'kon egasi tomoni: buyurtmalar, yuklash, narx va qoldiq (`?v=ega`). Hammasi brauzerda saqlanadi, bazaga yozilmaydi.
+Botda ochilsa, buyurtma va holat xabari sinayotgan odamning o'z chatiga keladi (`/api/settings?shop=uz`, `api/_uz.ts`). Tovar, narx, yetkazish namunaviy: `LIST`, `REG`, `FREE`, `PERKG`.
+
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
 Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni aylanib uchib, marvaridni o'raydi (`ROUTE`, `FLY`), yozuvlar yon va pastdan kiradi (`.kut`), orqada katta so'z chiqadi (`#soz`).

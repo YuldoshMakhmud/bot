@@ -16,7 +16,7 @@ export const GET = handle(async (req) => {
       allowed_updates: ['message'],
     }),
     menuButton: await tgApi('setChatMenuButton', {
-      menu_button: { type: 'web_app', text: "Do'kon", web_app: { url } },
+      menu_button: { type: 'web_app', text: "Do'kon", web_app: { url: `${url}/uz` } },
     }),
     // Hamma uchun faqat /start, /admin esa faqat adminlarning menyusida ko'rinadi
     commands: await tgApi('setMyCommands', { commands: [{ command: 'start', description: "Do'konni ochish" }] }),

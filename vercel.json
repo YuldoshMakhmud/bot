@@ -96,6 +96,10 @@
       "destination": "/sushi.html"
     },
     {
+      "source": "/uz",
+      "destination": "/uz.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

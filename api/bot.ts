@@ -19,7 +19,7 @@ export async function tgApi(method: string, body: unknown) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   })
-  return (await res.json()) as { ok: boolean; description?: string }
+  return (await res.json()) as { ok: boolean; description?: string; error_code?: number }
 }
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
@@ -68,8 +68,16 @@ export const POST = handle(async (req) => {
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {
       chat_id: msg.chat.id,
-      text: ru ? '👋 Добро пожаловать! Нажмите кнопку, чтобы открыть магазин.' : "👋 Xush kelibsiz! Do'konni ochish uchun tugmani bosing.",
-      reply_markup: { inline_keyboard: [[{ text: ru ? '🛍 Открыть магазин' : "🛍 Do'konni ochish", web_app: { url } }]] },
+      text: ru
+        ? '👋 Добро пожаловать!\n\nОткройте магазин и сделайте пробный заказ: он придёт сюда так, как его получает владелец магазина.'
+        : "👋 Xush kelibsiz!\n\nDo'konni ochib, sinab buyurtma bering: u do'kon egasiga qanday borsa, shu yerga xuddi shunday keladi.",
+      // Asosiy tugma: O'zbekiston namunasi (/uz). Koreyadagi mijozlar uchun eski do'kon ikkinchi tugmada.
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: ru ? '🛍 Открыть магазин' : "🛍 Do'konni ochish", web_app: { url: `${url}/uz${ru ? '?til=ru' : ''}` } }],
+          [{ text: ru ? 'Магазин для Кореи' : "Koreyadagi do'konlar uchun", web_app: { url } }],
+        ],
+      },
     })
   }
   return json({ ok: true })

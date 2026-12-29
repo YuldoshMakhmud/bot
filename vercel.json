@@ -84,6 +84,10 @@
       "destination": "/mumtoza.html"
     },
     {
+      "source": "/bogcha",
+      "destination": "/bogcha.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

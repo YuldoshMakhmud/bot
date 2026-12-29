@@ -24,7 +24,7 @@ export async function tgApi(method: string, body: unknown) {
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
 
-// Telegram bot webhook: /start, /kiyim va /admin buyruqlari.
+// Telegram bot webhook: /start, /kiyim, /bogcha (yoki ?start=bogcha havolasi) va /admin buyruqlari.
 export const POST = handle(async (req) => {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
   const update = (await req.json()) as Update
@@ -55,6 +55,15 @@ export const POST = handle(async (req) => {
       chat_id: msg.chat.id,
       text: ru ? '👕 Магазин одежды ILGAK/06' : "👕 ILGAK/06 kiyim do'koni",
       reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/ilgak` } }]] },
+    })
+  } else if (cmd === '/bogcha' || (cmd === '/start' && msg.text.split(/\s+/)[1] === 'bogcha')) {
+    // Bog'chalar uchun namuna: hisobot yuborilsa, shu chatga keladi
+    await tgApi('sendMessage', {
+      chat_id: msg.chat.id,
+      text: ru
+        ? '🧸 Дневной отчёт из детского сада.\n\nОткройте раздел «Воспитатель», отправьте отчёт, и он придёт сюда, как его получат родители.'
+        : "🧸 Bog'chadan kunlik hisobot.\n\n«Ustoz» bo'limini oching va hisobot yuboring: u ota-onalarga qanday borsa, shu yerga xuddi shunday keladi.",
+      reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/bogcha${ru ? '?til=ru' : ''}` } }]] },
     })
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {

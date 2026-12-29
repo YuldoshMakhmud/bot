@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bog'chadan kunlik hisobot</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Bola bugun nima yedi, nima o'rgandi, qancha uxladi: ustoz belgilaydi, ota-onaga Telegram'da keladi.">
+<meta property="og:title" content="Bog'chadan kunlik hisobot, Telegram'da">
+<meta property="og:description" content="Bola bugun nima yedi, nima o'rgandi, qancha uxladi: ota-ona bir qarashda ko'radi.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/bogcha/muqova.jpg">
+<meta name="theme-color" content="#2a1f55">
+<link rel="icon" href="/bogcha/a-quyosh.webp">
+<link rel="preload" as="image" href="/bogcha/f-likop.webp">
+<style>
+/* Bosh g'oya: bog'chadagi kigiz taxta. Bola nechta luqma yegani likopchaning o'zida ko'rinadi.
+   Har bolaning o'z belgisi bor (bog'cha shkafchasidagidek), shuning uchun bolalar yuzi ishlatilmaydi. */
+@font-face{font-family:Sh;src:url(/bogcha/sh-c.woff2);font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Sh;src:url(/bogcha/sh-l.woff2);font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+02BC,U+2000-206F,U+2212}
+@font-face{font-family:Go;src:url(/bogcha/go-c.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Go;src:url(/bogcha/go-l.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+02BC,U+2000-206F,U+2212}
+:root{color-scheme:light;--ink:#2a1f55;--mute:#5d5580;--line:#dcd7ec;--soft:#f3f0fb;--edge:#8a82ab;--board:#ffc533;--red:#c81e36;--violet:#5a3aa6;--ok:#1b6e3c}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:#fff;color:var(--ink);font:450 17px/1.42 Go,system-ui,sans-serif;overflow-wrap:break-word;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0;list-style:none;border:0}
+h1,h2{font-family:Sh,Go,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:min(33px,8.4vw)}h2{font-size:25px}h3{font-size:17px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+[hidden]{display:none!important}
+.sub{color:var(--mute);font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+
+.mode{position:relative;z-index:3;background:var(--ink);color:#fff;padding:6px 14px;display:flex;align-items:center;justify-content:space-between}
+.mode div{display:flex;background:#ffffff26;border-radius:12px;padding:3px}
+.mode button{white-space:nowrap;min-height:40px;padding:0 min(16px,3.4vw);border-radius:10px;font-weight:650;font-size:16px}
+.mode [aria-pressed=true]{background:#fff;color:var(--ink)}
+.mode i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6d7f;margin-left:7px;vertical-align:2px}
+.mode [aria-pressed=true] i{background:var(--red)}
+
+.board{background:url(/bogcha/kigiz.webp) 0 0/220px,var(--board);padding:16px 16px 24px;position:relative}
+.board+.pad{position:relative;margin-top:-12px;border-radius:20px 20px 0 0;background:#fff}
+.who{display:flex;align-items:center;gap:12px}
+.who>div:not(.mood){flex:1}
+.disc{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.disc img{width:42px;height:42px;object-fit:contain}
+.disc.s{width:44px;height:44px;background:var(--soft)}.disc.s img{width:31px;height:31px}
+.who h1{font-size:min(33px,7.9vw)}
+.kg{font-weight:600;font-size:15px}
+.mood{flex:none;text-align:center;font-weight:650;font-size:15px;line-height:1.2}
+.mood img{width:62px;height:54px;object-fit:contain;margin:0 auto 3px}
+
+.days,.kids{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:16px -16px 0;padding:3px 16px}
+.days::-webkit-scrollbar,.kids::-webkit-scrollbar,.pics::-webkit-scrollbar{display:none}
+.days button{flex:1 0 50px;min-height:50px;border-radius:13px;font-weight:650;line-height:1.15;font-size:15px;border:2px solid #2a1f5559}
+.days button b{display:block;font-size:18px}
+.days [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.plates{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:8px;align-items:start;margin-top:18px}
+.plates>:nth-child(odd) .plate{margin:11% 0}
+.plates>*{text-align:center;display:block;width:100%;border-radius:18px}
+.plate{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 3px #7a4a0066)}
+button .plate{transition:transform .15s}
+button:active .plate{transform:scale(.96)}
+.plates b{display:block;margin-top:9px;font-size:16px;line-height:1.2}
+.plates .how{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:2px}
+.plates small{display:block;font-size:14px;line-height:1.25;margin-top:2px}
+
+.pad{padding:20px 16px 26px}
+.pad>*+section,.pad>section+*{margin-top:28px}
+section>h2{margin-bottom:12px}
+.note{font:600 20px/1.38 Sh,Go,sans-serif}
+.by{margin-top:8px;font-size:15px;color:var(--mute)}
+.pics{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 0;padding:0 16px;scroll-padding:16px;scrollbar-width:none}
+.pics button{flex:none;width:84%;aspect-ratio:4/3;scroll-snap-align:start;border-radius:16px;overflow:hidden}
+.pics button:only-child{width:100%}
+.pics img,.grid img{width:100%;height:100%;object-fit:cover}
+.line li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:9px 0}
+.line li+li{border-top:1px solid var(--line)}
+.line img{width:46px;height:44px;object-fit:contain;justify-self:center}
+.line b{display:block;font-weight:700;line-height:1.25}
+.line .sub{display:block;line-height:1.3}
+
+.say{display:flex;gap:8px;margin-top:12px}
+.say input{flex:1}
+input,select,textarea{width:100%;min-height:50px;border:1.5px solid var(--edge);border-radius:13px;background:#fff;padding:10px 13px;font-size:17px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;min-height:0;padding:0}
+input::placeholder,textarea::placeholder{color:#6b648a}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f55' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 11px center/20px no-repeat;padding-right:36px}
+textarea{resize:vertical;line-height:1.4}
+legend{padding:0}
+.les img{height:46px}
+.top{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:end;margin-top:14px;font-weight:650}
+.top img{width:46px;height:50px;object-fit:contain}
+.top input{margin-top:5px;font-weight:450}
+.f{display:block;font-weight:650;margin-top:20px}
+.f>input,.f>select,.f>textarea{margin-top:7px;font-weight:450}
+.main{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;background:var(--red);color:#fff;font-weight:700;font-size:18px;line-height:1.2;padding:8px 20px;text-align:center;text-decoration:none;outline:1.5px dashed #ffffffa8;outline-offset:-6px}
+.main:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.main:active,.alt:active,.sm:active{transform:scale(.98)}
+.alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;border:2px solid var(--ink);font-weight:700;line-height:1.2;padding:6px 16px;text-align:center;text-decoration:none}
+.sm{flex:none;min-height:46px;padding:0 15px;border-radius:12px;background:var(--ink);color:#fff;font-weight:650}
+.sm.q{background:var(--soft);color:var(--ink)}
+.lnk{min-height:46px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.stack{display:grid;gap:10px}
+.menu li{display:flex;justify-content:space-between;gap:14px;padding:9px 0}
+.menu li+li{border-top:1px solid var(--line)}
+.menu li>:last-child{text-align:right;font-weight:650}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.asks button{background:var(--soft);border-radius:16px;padding:13px 6px 12px;font-weight:650;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:9px}
+.asks img{height:50px;width:62px;object-fit:contain}
+.sent{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.sent>:last-child{flex:none;font-size:15px;font-weight:650}
+.good{color:var(--ok)}.bad{color:var(--red)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid button{aspect-ratio:1;border-radius:14px;overflow:hidden}
+.grid button:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+.news article{padding:18px 0;border-top:1px solid var(--line)}
+.news article:first-of-type{border-top:0;padding-top:0}
+.news h2{font-size:21px}
+.news p{margin-top:6px;white-space:pre-line}
+.news .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;min-height:46px}
+
+.sum{display:flex;align-items:center;gap:16px}
+.sum img{width:min(96px,22vw)}
+.sum b{display:block;white-space:nowrap;font:800 min(28px,6.7vw)/1.15 Sh,Go,sans-serif}
+.card{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px}
+.card b{display:block;font-size:min(23px,6vw);letter-spacing:.04em;margin:3px 0 10px}
+.card .sm{background:#fff;color:var(--ink)}
+.card div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.room{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:18px}
+.room button{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:650;font-size:15px;line-height:1.15;padding:3px 0;border-radius:14px}
+.room .disc{width:min(70px,17vw);height:min(70px,17vw)}
+.room .disc img{width:min(50px,12vw);height:min(50px,12vw)}
+.room small{font-size:14px;font-weight:500}
+.room [aria-pressed=false] .disc{background:#ffffff70;outline:2px dashed #2a1f5580;outline-offset:-2px}
+.room [aria-pressed=false] .disc img{filter:grayscale(1);opacity:.4}
+.kids button{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:650;line-height:1.15;padding:5px 2px;border-radius:14px}
+.kids .disc{width:52px;height:52px}.kids .disc img{width:37px;height:37px}
+.kids [aria-pressed=true]{background:var(--ink);color:#fff}
+.kids small{font-size:14px;font-weight:500}
+.ask{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.ask:first-of-type{border-top:0}
+.ask b{display:block;line-height:1.25}
+
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:650}
+.step div{display:flex;align-items:center;gap:6px}
+.step output{min-width:58px;text-align:center;font-weight:700;font-size:18px}
+.step button{width:46px;height:46px;border-radius:13px;background:var(--soft);font-size:25px;font-weight:600;line-height:1}
+.step select{min-height:46px;width:104px;padding-left:11px;background-position:right 8px center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.opts button{min-height:46px;padding:5px 13px;border-radius:13px;border:1.5px solid var(--edge);font-weight:600;font-size:16px;line-height:1.2;display:flex;align-items:center;gap:8px;text-align:left}
+.opts [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts img{height:32px;width:36px;object-fit:contain}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.shots button,.shots label{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots [aria-pressed=true]{outline:4px solid var(--red);outline-offset:-4px}
+.shots [aria-pressed=true]:after{content:"";position:absolute;right:7px;top:7px;width:25px;height:25px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/19px no-repeat}
+.shots label{border:2px dashed var(--edge);display:grid;place-items:center;text-align:center;font-size:14px;font-weight:650;line-height:1.15;cursor:pointer;padding:4px}
+.shots label:focus-within{outline:3px solid #2f7de1}
+.go{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:2;margin:22px -16px -26px;padding:10px 16px 14px;background:linear-gradient(#fff0,#fff 16px)}
+.payrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);min-height:64px}
+.sw{display:flex;gap:14px;align-items:center;cursor:pointer;font-weight:650;background:var(--soft);border-radius:16px;padding:13px 15px}
+.sw input{flex:none;width:26px;height:26px;min-height:0;margin:0;accent-color:var(--violet)}
+.sw .sub{display:block;font-weight:450}
+
+.tabs{position:fixed;z-index:4;left:50%;translate:-50%;bottom:0;width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs button{min-height:66px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;color:var(--mute)}
+.tabs span{display:grid;place-items:center;width:58px;height:36px;border-radius:18px}
+.tabs img{width:32px;height:30px;object-fit:contain}
+.tabs [aria-current]{color:var(--ink);font-weight:750}
+.tabs [aria-current] span{background:var(--board)}
+.tabs em{position:absolute;top:3px;left:calc(50% + 14px);min-width:21px;height:21px;border-radius:11px;background:var(--red);color:#fff;font:700 14px/21px Go;padding:0 5px}
+
+dialog{border:0;padding:0;width:100%;max-width:520px;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a123acc}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.dh{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px}
+.x{flex:none;width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.x svg{width:20px}
+.db{padding:4px 16px calc(22px + env(safe-area-inset-bottom))}
+.db .main,.db .alt{margin-top:12px}
+.chat{background:#cfe0ee;margin:0 -16px;padding:16px}
+.bub{background:#fff;border-radius:16px 16px 16px 5px;overflow:hidden;max-width:330px}
+.bub img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bub p{padding:10px 13px 3px;white-space:pre-line;font-size:16px;line-height:1.38}
+.bub time{display:block;text-align:right;padding:0 12px 7px;font-size:14px;color:var(--mute)}
+.inl{display:block;width:100%;max-width:330px;min-height:46px;margin-top:6px;border-radius:12px;background:#37536bd9;color:#fff;font-weight:650}
+.view img{width:100%;border-radius:16px}
+.toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:calc(92px + env(safe-area-inset-bottom));width:max-content;max-width:min(88vw,440px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;text-align:center;line-height:1.3;animation:up .25s}
+.foot{font-size:14px;color:var(--mute);margin-top:30px}
+@media (max-width:349px){.who{gap:9px}.who .disc{width:48px;height:48px}.who .mood img{width:50px}.sm{padding:0 11px;font-size:16px}.payrow span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mode"><div id="mode"></div><button id="lang" data-a="lang" aria-label="Til / Язык"></button></div>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+"use strict";
+/* ---------- Sozlamalar. Bolalar, menyu, narx, karta va ustoz ismi NAMUNAVIY: haqiqiysi kelganda faqat shu qism almashadi ---------- */
+/* Bog'cha nomi havoladan: /bogcha?shop=Bog'cha+nomi  (&til=ru ruscha) */
+const Q = new URLSearchParams(location.search), SHOP = (Q.get("shop") || "").trim().slice(0, 40);
+const BOT = "https://t.me/Miniappuchun_bot?start=bogcha";
+const FEE = 1200000, CARD = "8600 0000 0000 0000";
+const TEACHER = ["Nargiza opa", "Наргиза опа"];
+/* [belgi, ism, ruscha ism]. Birinchisi ota-ona ko'rinishidagi bola */
+const KIDS = [["gilos", "Madina", "Мадина"], ["baliq", "Sardor", "Сардор"], ["ordak", "Zilola", "Зилола"], ["xonqizi", "Amir", "Амир"], ["sabzi", "Imona", "Имона"], ["kapalak", "Sevinch", "Севинч"],
+  ["mashina", "Jasur", "Жасур"], ["lola", "Laylo", "Лайло"], ["tipratikan", "Bobur", "Бобур"], ["soyabon", "Umar", "Умар"], ["qoziqorin", "Yasmina", "Ясмина"], ["fil", "Diyor", "Диёр"]];
+/* Dushanbadan jumagacha: nonushta, tushlik, poldnik. [rasm, o'zbekcha, ruscha] */
+const MENU = [
+  [["botqa", "Suli bo'tqasi", "Овсяная каша"], ["shorva", "Mastava", "Мастава"], ["meva", "Meva va pechenye", "Фрукты и печенье"]],
+  [["botqa", "Shirguruch", "Рисовая каша"], ["shorva", "Sabzavotli sho'rva", "Овощной суп"], ["non", "Issiq non va sut", "Тёплый хлеб и молоко"]],
+  [["botqa", "Arpa bo'tqasi", "Ячневая каша"], ["shorva", "Loviyali sho'rva", "Суп с фасолью"], ["meva", "Meva va pechenye", "Фрукты и печенье"]],
+  [["botqa", "Suli bo'tqasi", "Овсяная каша"], ["osh", "Osh", "Плов"], ["meva", "Meva va pechenye", "Фрукты и печенье"]],
+  [["botqa", "Shirguruch", "Рисовая каша"], ["osh", "Bolalar oshi", "Детский плов"], ["non", "Issiq non va sut", "Тёплый хлеб и молоко"]]];
+const MEAL = [["Nonushta", "Завтрак"], ["Tushlik", "Обед"], ["Poldnik", "Полдник"]];
+const ATE = [["yemadi", "не съедено"], ["ozgina yedi", "съедено немного"], ["yarmini yedi", "съедена половина"], ["hammasini yedi", "съедено всё"]];
+const MOOD = [["quyosh", "Quvnoq", "Весёлое"], ["bulut", "Tinch", "Спокойное"], ["oy", "Uyquchan", "Сонное"]];
+/* Darslar: [belgi, nomi, ruscha, bugungi mavzu]. Ustoz mavzuni o'zi o'zgartiradi */
+const LES = [["rus", "Rus tili", "Русский язык", ["А va Б harflari, «мама» so'zi", "Буквы А и Б, слово «мама»"]], ["ingliz", "Ingliz tili", "Английский язык", ["Ranglar: red, blue, green", "Цвета: red, blue, green"]],
+  ["matem", "Matematika", "Математика", ["10 gacha qo'shish", "Сложение до 10"]], ["mental", "Mental arifmetika", "Ментальная арифметика", ["Abakusda 5 + 3 va 9 − 5", "На абакусе 5 + 3 и 9 − 5"]],
+  ["dzyudo", "Dzyudo", "Дзюдо", ["To'g'ri yiqilish mashqi", "Учимся правильно падать"]], ["gimnastika", "Gimnastika va raqs", "Гимнастика и танцы", ["Lenta bilan mashq", "Упражнения с лентой"]]];
+const PICS = ["rus", "ingliz", "mental", "dzyudo", "gimnastika"];
+const QUICK = [["Mashg'ulotda faol qatnashdi.", "На занятии был активен весь день."], ["Tushlikdan keyin yaxshi uxladi.", "После обеда хороший сон."], ["Ertaga almashtirish kiyim olib keling.", "Завтра принесите сменную одежду."], ["Uyda ham birga takrorlang.", "Повторите вместе дома."]];
+const TPL = [
+  [["Ertalik", "Утренник"], ["Bayram ertaligi", "Праздничный утренник"], ["Juma kuni soat 10:00 da ertalik bo'ladi. Bolalarga chiroyli kiyim kiydiring, ota-onalarni ham kutamiz.", "В пятницу в 10:00 будет утренник. Оденьте детей нарядно, ждём и родителей."]],
+  [["Majlis", "Собрание"], ["Ota-onalar majlisi", "Родительское собрание"], ["Payshanba kuni soat 18:00 da guruhimizda majlis. Yarim soat davom etadi.", "В четверг в 18:00 собрание в нашей группе. Займёт полчаса."]],
+  [["Kiyim", "Одежда"], ["Issiq kiyim olib keling", "Принесите тёплую одежду"], ["Ertaga hovlida ko'proq sayr qilamiz. Qo'lqop, qalin paypoq va almashtirish kiyim bering.", "Завтра долго гуляем во дворе. Положите варежки, тёплые носки и сменную одежду."]],
+  [["Ochiq dars", "Открытый урок"], ["Ochiq darsga taklif qilamiz", "Приглашаем на открытый урок"], ["Chorshanba kuni soat 10:00 da rus va ingliz tilidan ochiq dars. Farzandingiz nima o'rganganini o'z ko'zingiz bilan ko'ring.", "В среду в 10:00 открытый урок русского и английского. Приходите увидеть, чему научился ваш ребёнок."]],
+  [["Dam olish", "Выходной"], ["Bog'cha ishlamaydi", "Садик не работает"], ["Dushanba kuni bayram munosabati bilan bog'cha yopiq. Seshanba kuni odatdagidek kutamiz.", "В понедельник садик закрыт из-за праздника. Во вторник ждём как обычно."]]];
+
+/* ---------- Yordamchilar ---------- */
+let RU = Q.get("til") === "ru";
+const $ = id => document.getElementById(id);
+const typ = s => s.replace(/([oOgG])'/g, "$1‘").replace(/'/g, "’");
+const t = (u, r) => RU ? r : typ(u), tt = a => t(a[0], a[1]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const nm = i => t(KIDS[i][1], KIDS[i][2]);
+const sum = n => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + t(" so'm", " сум");
+const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+const img = (n, a = "") => `<img src="/bogcha/${n}.webp" alt="${a}">`;
+const disc = (i, c = "") => `<span class="disc ${c}">${img("b-" + KIDS[i][0])}</span>`;
+const now = () => new Date().toTimeString().slice(0, 5);
+const DU = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"], DR = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+const D2 = [["Ya", "Вс"], ["Du", "Пн"], ["Se", "Вт"], ["Ch", "Ср"], ["Pa", "Чт"], ["Ju", "Пт"], ["Sh", "Сб"]];
+const MU = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"], MR = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], MN = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const dm = d => RU ? `${d.getDate()} ${MR[d.getMonth()]}` : `${d.getDate()}-${MU[d.getMonth()]}`;
+const day = d => `${RU ? DR[d.getDay()] : DU[d.getDay()]}, ${dm(d)}`;
+const mon = m => RU ? MN[m] : MU[m][0].toUpperCase() + MU[m].slice(1);
+const work = (d, s) => { d = new Date(d); do d.setDate(d.getDate() + s); while (d.getDay() % 6 === 0); return d; };
+/* Dam olish kuni ochilsa, oxirgi ish kuni ko'rinadi */
+let BASE = new Date(); if (BASE.getDay() % 6 === 0) BASE = work(BASE, -1);
+const DAYS = [BASE]; while (DAYS.length < 5) DAYS.unshift(work(DAYS[0], -1));
+const NEXT = work(BASE, 1), menu = d => MENU[d.getDay() - 1];
+/* Oyning 20-sanasidan keyin keyingi oy to'lovi yig'iladi */
+const late = BASE.getDate() >= 20, PM = (BASE.getMonth() + (late ? 1 : 0)) % 12, DUE = new Date(BASE.getFullYear(), BASE.getMonth() + (late ? 1 : 0), late ? 5 : 25);
+
+/* Telegram ichida ochilsa: hisobot shu odamning o'z chatiga ham keladi (api/_bogcha.ts) */
+let INIT = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "";
+try { if (INIT) sessionStorage.setItem("bogcha-tg", INIT); else INIT = sessionStorage.getItem("bogcha-tg") || ""; } catch {}
+if (location.hash.includes("tgWebApp")) { const s = document.createElement("script"); s.src = "https://telegram.org/js/telegram-web-app.js"; s.onload = () => { const w = window.Telegram.WebApp; w.ready(); w.expand(); try { w.setHeaderColor("#2a1f55"); } catch {} }; document.head.append(s); }
+async function toMe(m, view, photo) {
+  if (!INIT) return "no";
+  try {
+    const r = await fetch("/api/settings?shop=bogcha", {method: "POST", headers: {"content-type": "application/json", authorization: "tma " + INIT}, body: JSON.stringify({...m, view, photo, shop: SHOP, til: RU ? "ru" : "uz"})});
+    if (r.ok) return "ok"; return (await r.json()).error || "err";
+  } catch { return "err"; }
+}
+
+/* ---------- Holat: hammasi shu brauzerda, serverga saqlanmaydi ---------- */
+const KEY = "bogcha-2", TODAY = 4;
+function seed() {
+  const r = (eat, cup, sleep, mood, less, pics, note, at) => ({eat, cup, sleep, mood, less: less.map(i => [i, null]), pics, note, at, temp: 366});
+  return {on: BASE.toDateString(), att: KIDS.map((_, i) => i !== 7), seen: true,
+    /* Ota-ona ko'rinishidagi bolaning besh kuni */
+    rep: [r([3, 2, 3], 4, ["13:00", "14:20"], 0, [2, 3, 4], ["mental", "dzyudo"], ["Mental arifmetikada birinchi bo'lib javob topdi.", "На ментальной арифметике ответила первой."], "17:05"),
+      r([2, 3, 3], 3, ["13:10", "14:40"], 1, [0, 2, 5], ["rus"], ["Rus tilida yangi she'r yodladi. Uyda ham aytib bersin.", "Выучила новый стих на русском. Пусть расскажет дома."], "17:12"),
+      r([3, 3, 1], 4, ["13:00", "14:30"], 0, [1, 3], ["ingliz"], ["Ingliz tilida kartochkalarni o'zi o'qidi.", "Сама прочитала карточки на английском."], "16:58"),
+      r([3, 3, 3], 5, ["13:20", "14:30"], 0, [0, 4, 5], ["dzyudo", "gimnastika"], ["Dzyudoda yangi mashqni yaxshi bajardi.", "На дзюдо хорошо выполнила новое упражнение."], "17:20"),
+      r([3, 2, 1], 4, ["13:00", "14:40"], 0, [0, 1, 3], ["rus", "ingliz", "mental"], ["Madina bugun rus tilida «мама» so'zini o'zi terdi, ingliz tilida ranglarni aytib berdi. Mental arifmetikada hamma misolni yechdi.", "Мадина сегодня сама сложила слово «мама», на английском назвала цвета, а на ментальной арифметике решила все примеры."], "17:10")],
+    req: [{k: "med", kid: 1, text: ["Sirop, 5 ml, soat 13:00 da", "Сироп, 5 мл, в 13:00"]}, {k: "off", kid: 7, text: ["Shamollab qoldi, bugun kelmaydi", "Простуда, сегодня не придёт"], done: true}],
+    news: [{title: TPL[0][1], text: TPL[0][2], at: dm2(DAYS[3]), read: 9, me: false}, {title: TPL[2][1], text: TPL[2][2], at: dm2(DAYS[1]), read: 12, me: true}],
+    pay: KIDS.map((_, i) => [0, 3, 8, 11].includes(i) ? 0 : 2), auto: true,
+    form: {all: {eat: [3, 3, 3], cup: 4, sleep: ["13:00", "14:30"], mood: 0, less: [[0, null], [1, null], [3, null]], temp: 366, pics: ["rus", "ingliz"], note: null}, own: {0: {eat: [3, 2, 1]}}, sent: ""}, mine: []};
+}
+function dm2(d) { return d.getTime(); }
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!S || S.on !== BASE.toDateString()) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { S.mine = S.mine.slice(-1); } };
+const two = v => Array.isArray(v) ? tt(v) : v;               /* namunaviy matn ikki tilda, yozilgani bitta */
+const DEFNOTE = ["Bugun rus tili, ingliz tili va mental arifmetika bo'ldi, bolalar faol qatnashdi. Yangi so'zlarni uyda ham takrorlang.", "Сегодня были русский, английский и ментальная арифметика, дети активно занимались. Повторите новые слова дома."];
+const topic = l => l[1] ?? tt(LES[l[0]][3]), lname = i => t(LES[i][1], LES[i][2]);
+let mode = "p", tab = {bugun: "bugun", elon: "elon", tolov: "tolov"}[Q.get("v")] || "bugun", sel = TODAY, kid = -1, nibble = true;
+const src = p => p.startsWith("data:") ? p : `/bogcha/r-${p}.jpg`;
+const palt = p => esc(LES.some(l => l[0] === p) ? lname(LES.findIndex(l => l[0] === p)) : t("Ustoz yuborgan rasm", "Фото от воспитателя"));
+
+/* ---------- Likopcha: ovqat luqma-luqma kamayadi ---------- */
+const BITE = [[1, 78, 31, 11], [1, 83, 47, 12], [1, 73, 22, 9], [2, 80, 50, 21], [2, 72, 24, 13], [2, 73, 77, 13], [2, 60, 27, 9], [2, 57, 43, 9], [2, 65, 36, 8], [2, 59, 60, 10], [2, 62, 77, 9],
+  [3, 46, 24, 13], [3, 45, 45, 14], [3, 46, 66, 14], [3, 48, 80, 9], [3, 30, 33, 14], [3, 28, 52, 15], [3, 32, 70, 13], [3, 50, 50, 34]];
+const SOUP = [32, 27, 20, 0]; let uid = 0;
+function plate(food, lvl, from = lvl) {
+  const id = "m" + ++uid, soup = food === "shorva";
+  return `<svg class="plate" viewBox="0 0 100 100" data-l="${lvl}" data-f="${from}" aria-hidden="true"><mask id="${id}"><rect width="100" height="100" fill="${soup ? "#000" : "#fff"}"/>${soup ? `<circle cx="50" cy="50" r="${SOUP[from]}" fill="#fff"/>` : BITE.map(b => `<circle cx="${b[1]}" cy="${b[2]}" r="${b[0] <= from ? b[3] : 0}"/>`).join("")}</mask>
+<image href="/bogcha/f-likop.webp" x="0" y="0" width="100" height="100"/><g fill="${soup ? "#d9602b" : "#c79a55"}">${[[39, 58, 1.7], [58, 41, 1.3], [62, 62, 1.6], [46, 38, 1.1], [52, 66, 1.2]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join("")}</g><image href="/bogcha/f-${food}.webp" x="19" y="19" width="62" height="62" mask="url(#${id})"/></svg>`;
+}
+function eat(svg, to) {
+  const from = +svg.dataset.f, cs = [...svg.querySelectorAll("mask circle")]; svg.dataset.f = svg.dataset.l = to;
+  if (from === to) return;
+  const soup = cs.length === 1, tasks = [];
+  if (soup) tasks.push([cs[0], SOUP[from], SOUP[to], 0, 650]);
+  else { let n = 0; cs.forEach((c, i) => { const [l, , , r] = BITE[i], a = l <= from ? r : 0, b = l <= to ? r : 0; if (a !== b) tasks.push([c, a, b, to > from ? n++ * 95 : 0, 170]); }); }
+  if (still()) return tasks.forEach(k => k[0].setAttribute("r", k[2]));
+  const t0 = performance.now(), run = n => { let live = false; for (const [c, a, b, w, len] of tasks) { const q = Math.min(1, Math.max(0, (n - t0 - w) / len)); c.setAttribute("r", (a + (b - a) * q).toFixed(2)); if (q < 1) live = true; } if (live && svg.isConnected) requestAnimationFrame(run); };
+  requestAnimationFrame(run);
+}
+
+/* ---------- Ota-ona ---------- */
+const dur = s => { const m = s.map(x => +x.slice(0, 2) * 60 + +x.slice(3)), d = m[1] - m[0]; if (d <= 0) return ""; const h = d / 60 | 0, k = d % 60; return [h && `${h} ${t("soat", "ч")}`, k && `${k} ${t("daqiqa", "мин")}`].filter(Boolean).join(" "); };
+const deg = n => (n / 10).toFixed(1).replace(".", ",") + "°";
+const cups = n => RU ? `${n} ${n % 10 === 1 && n !== 11 ? "стакан" : n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? "стакана" : "стаканов"}` : `${n} stakan`;
+function vBugun() {
+  const r = sel === TODAY && !S.att[0] ? null : S.rep[sel], d = DAYS[sel], m = menu(d);
+  const head = `<div class="board"><div class="who">${disc(0)}<div><p class="kg">${esc(SHOP || t("Sizning bog'changiz", "Ваш детский сад"))}</p><h1>${t(nm(0) + "ning kuni", "День: " + nm(0))}</h1></div>${r ? `<div class="mood">${img("a-" + MOOD[r.mood][0])}${t(MOOD[r.mood][1], MOOD[r.mood][2])}</div>` : ""}</div>
+<div class="days">${DAYS.map((x, i) => `<button data-a="day" data-v="${i}" aria-pressed="${i === sel}" aria-label="${day(x)}">${tt(D2[x.getDay()])}<b class="num">${x.getDate()}</b></button>`).join("")}</div>
+${r ? `<div class="plates">${m.map((f, i) => `<figure>${plate(f[0], r.eat[i], nibble ? 0 : r.eat[i])}<figcaption><b>${tt(MEAL[i])}</b><span class="how">${tt(ATE[r.eat[i]])}</span><small>${t(f[1], f[2])}</small></figcaption></figure>`).join("")}</div>` : ""}</div>`;
+  if (!r) return head + `<div class="pad"><h2>${t("Bugun bog'chaga kelmadi", "Сегодня не в садике")}</h2><p class="sub" style="margin-top:8px">${t("Ustoz davomatda shunday belgilagan. Boshqa kunlarni tepadan ochib ko'ring.", "Так отметил воспитатель. Другие дни можно открыть сверху.")}</p>${asks()}</div>`;
+  const nx = menu(NEXT), my = S.req.filter(q => q.kid === 0);
+  return head + `<div class="pad">
+<section><p class="note">${esc(two(r.note))}</p><p class="by">${tt(TEACHER)}, ${t("ustoz", "воспитатель")} · ${day(d)}, <span class="num">${r.at}</span></p>
+${r.pics.length ? `<div class="pics">${r.pics.map(p => `<button data-a="pic" data-v="${esc(p)}" aria-label="${t("Rasmni ochish", "Открыть фото")}: ${palt(p)}"><img src="${src(p)}" alt="" width="960" height="720"></button>`).join("")}</div>` : ""}</section>
+${r.less.length ? `<section><h2>${t("Bugun nima o'rgandi", "Чему научились")}</h2><ul class="line les">${r.less.map(l => `<li>${img("d-" + LES[l[0]][0])}<div><b>${lname(l[0])}</b><span class="sub">${esc(topic(l))}</span></div></li>`).join("")}</ul></section>` : ""}
+<section><h2>${t("Kun qanday o'tdi", "Как прошёл день")}</h2><ul class="line">
+<li>${img("a-bino")}<div><b>${t("Bog'chaga keldi", "Приход в садик")}</b><span class="sub num">08:20 · ${t("harorati", "температура")} ${deg(r.temp)}</span></div></li>
+<li>${img("f-kurtka")}<div><b>${t("Hovlida sayr", "Прогулка во дворе")}</b><span class="sub num">11:40</span></div></li>
+<li>${img("a-karavot")}<div><b>${r.sleep ? dur(r.sleep) + t(" uxladi", " сна") : t("Uxlamadi", "Без дневного сна")}</b><span class="sub num">${r.sleep ? r.sleep.join(" – ") : t("Tushlikdan keyin", "После обеда")}</span></div></li>
+<li>${img("f-choy")}<div><b>${cups(r.cup)} ${t("suyuqlik ichdi", "жидкости выпито")}</b><span class="sub">${t("Suv, sut va choy birga", "Вода, молоко и чай вместе")}</span></div></li></ul></section>
+<section><h2>${t("Ustozga yozish", "Написать воспитателю")}</h2><button class="alt" data-a="thx">${t("Rahmat aytish ❤️", "Сказать спасибо ❤️")}</button><form class="say" data-f="say"><input name="x" maxlength="200" autocomplete="off" aria-label="${t("Xabar", "Сообщение")}" placeholder="${t("Savol yoki xabar", "Вопрос или сообщение")}"><button class="sm">${t("Yuborish", "Отправить")}</button></form></section>
+${asks()}
+${my.length ? `<section><h2>${t("Yuborganlaringiz", "Вы отправили")}</h2>${my.map(q => `<div class="sent"><span>${esc(two(q.text))}</span><span class="${q.done ? "good" : "sub"}">${q.done ? t("Ustoz ko'rdi", "Прочитано") : t("Yuborildi", "Отправлено")}</span></div>`).join("")}</section>` : ""}
+<section><h2>${t("Ertaga nima yeydi", "Меню на завтра")}</h2><p class="sub" style="margin:-6px 0 4px">${day(NEXT)}</p><ul class="menu">${nx.map((f, i) => `<li><span>${tt(MEAL[i])}</span><span>${t(f[1], f[2])}</span></li>`).join("")}</ul><button class="lnk" data-a="week">${t("Butun hafta menyusi", "Меню на неделю")}</button></section>
+<p class="foot">${t("Bu namuna: ism, menyu va narxlar o'ylab topilgan, kiritilgan narsa faqat shu telefonda turadi.", "Это пример: имена, меню и цены вымышлены, всё введённое остаётся только в этом телефоне.")}</p></div>`;
+}
+const asks = () => `<section><h2>${t("Bog'chani ogohlantirish", "Предупредить садик")}</h2><div class="asks"><button data-a="ask" data-v="off">${img("a-oy")}${t("Ertaga kelmaydi", "Завтра не придёт")}</button><button data-a="ask" data-v="med">${img("f-dori")}${t("Dori berish kerak", "Дать лекарство")}</button><button data-a="ask" data-v="pick">${img("b-mashina")}${t("Boshqa odam olib ketadi", "Заберёт другой человек")}</button></div></section>`;
+function vAlbom() {
+  const l = []; for (let i = TODAY; i >= 0; i--) if (S.rep[i].pics.length && (i !== TODAY || S.att[0])) l.push(i);
+  return `<div class="board"><div class="who">${disc(0)}<div><h1>${t(nm(0) + "ning albomi", "Альбом: " + nm(0))}</h1><p class="kg">${t("Faqat siz ko'rasiz", "Видите только вы")}</p></div></div></div><div class="pad">${l.map(i => `<section><h3 style="margin-bottom:9px">${day(DAYS[i])}</h3><div class="grid">${S.rep[i].pics.map(p => `<button data-a="pic" data-v="${esc(p)}" aria-label="${t("Rasmni ochish", "Открыть фото")}: ${palt(p)}"><img src="${src(p)}" alt=""></button>`).join("")}</div></section>`).join("")}</div>`;
+}
+function vElonP() {
+  return `<div class="board"><div class="who"><div style="flex:1"><h1>${t("E'lonlar", "Объявления")}</h1><p class="kg">${t("Bog'chadan hamma ota-onalarga", "От садика всем родителям")}</p></div><div class="mood">${img("a-karnay")}</div></div></div>
+<div class="pad news">${S.news.map((n, i) => `<article><h2>${esc(two(n.title))}</h2><p>${esc(two(n.text))}</p><div class="row"><span class="sub">${day(new Date(n.at))}</span>${n.me ? `<b class="good">${t("O'qidingiz", "Прочитано")}</b>` : `<button class="sm" data-a="read" data-v="${i}">${t("O'qidim", "Прочитано")}</button>`}</div></article>`).join("")}</div>`;
+}
+function vTolovP() {
+  const p = S.pay[0], old = [1, 2, 3].map(k => (PM - k + 12) % 12);
+  return `<div class="board"><div class="sum">${img("a-hamyon")}<div><p class="kg">${mon(PM)} ${t("oyi to'lovi", "· оплата")}</p><b class="num">${sum(FEE)}</b><p class="kg">${p === 2 ? t("To'langan, rahmat", "Оплачено, спасибо") : p === 1 ? t("Chek ustozga yuborildi", "Чек отправлен воспитателю") : t(dm(DUE) + "gacha to'lanadi", "Оплатить до " + dm(DUE))}</p></div></div></div>
+<div class="pad">${p ? "" : `<section class="stack"><div class="card"><span>${t("Bog'cha kartasi (namuna)", "Карта садика (пример)")}</span><b class="num">${CARD}</b><div><span>${tt(TEACHER)}</span><button class="sm" data-a="copy">${t("Nusxa olish", "Скопировать")}</button></div></div><label class="main" style="cursor:pointer"><input type="file" accept="image/*" data-i="chek">${t("To'ladim, chekni yuborish", "Оплачено, отправить чек")}</label></section>`}
+${p === 1 ? `<section><h2>${t("Chek tekshirilmoqda", "Чек на проверке")}</h2><p class="sub">${t("Ustoz tasdiqlasa, shu yerda «To'langan» deb chiqadi. Sinab ko'ring: tepada «Ustoz»ni bosing va «To'lov» bo'limini oching.", "Когда воспитатель подтвердит, здесь появится «Оплачено». Попробуйте: сверху нажмите «Воспитатель» и откройте «Оплата».")}</p></section>` : ""}
+<section><h2>${t("Oldingi oylar", "Прошлые месяцы")}</h2>${old.map(m => `<div class="sent"><span>${mon(m)} · <span class="num">${sum(FEE)}</span></span><span class="good">${t("To'langan", "Оплачено")}</span></div>`).join("")}</section></div>`;
+}
+
+/* ---------- Ustoz ---------- */
+const here = () => KIDS.map((_, i) => i).filter(i => S.att[i]);
+const REQ = {msg: ["Xabar", "Сообщение"], med: ["Dori berish", "Дать лекарство"], off: ["Kelmaydi", "Не придёт"], pick: ["Olib ketish", "Кто заберёт"]};
+function vGuruh() {
+  const n = here().length, o = S.req.filter(q => !q.done);
+  return `<div class="board"><h1>${t("Katta guruh", "Старшая группа")}</h1><p class="kg">${day(BASE)} · ${t(`${KIDS.length} boladan ${n} tasi keldi`, `пришли ${n} из ${KIDS.length}`)}</p><div class="room">${KIDS.map((_, i) => `<button data-a="att" data-v="${i}" aria-pressed="${S.att[i]}">${disc(i)}<span>${nm(i)}<br><small>${S.att[i] ? t("keldi", "в садике") : t("kelmadi", "нет")}</small></span></button>`).join("")}</div></div>
+<div class="pad"><p class="sub">${t("Kelmagan bolani bosib o'chiring. Uning ota-onasiga hisobot ketmaydi.", "Нажмите на ребёнка, которого нет. Его родителям отчёт не уйдёт.")}</p>
+<section><h2>${t("Ota-onalardan", "От родителей")}</h2>${S.req.length ? S.req.map((q, i) => `<div class="ask">${disc(q.kid, "s")}<div><b>${nm(q.kid)}: ${tt(REQ[q.k]).toLowerCase()}</b><span class="sub">${esc(two(q.text))}</span></div>${q.done ? `<b class="good">${t("Ko'rildi", "Готово")}</b>` : `<button class="sm" data-a="done" data-v="${i}">${q.k === "med" ? t("Berdim", "Дано") : t("Ko'rdim", "Принято")}</button>`}</div>`).join("") : `<p class="sub">${t("Hozircha xabar yo'q.", "Пока сообщений нет.")}</p>`}</section>
+<button class="main" data-a="tab" data-v="hisobot">${t("Kunlik hisobotni to'ldirish", "Заполнить отчёт за день")}</button></div>`;
+}
+const F = () => S.form, val = (k, i = kid) => (i >= 0 && F().own[i] && k in F().own[i]) ? F().own[i][k] : F().all[k];
+const put = (k, v) => { if (kid < 0) F().all[k] = v; else (F().own[kid] ||= {})[k] = v; save(); };
+const noteOf = i => val("note", i) ?? tt(DEFNOTE);
+function vHisobot() {
+  const m = menu(BASE), l = here(), sl = val("sleep"), who = kid < 0 ? t("hammaga", "всем") : nm(kid);
+  const times = (a, b) => { const o = []; for (let x = a; x <= b; x += 10) o.push(String(x / 60 | 0).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0")); return o; };
+  const pick = (id, arr, v) => `<select data-i="${id}" aria-label="${id === "s0" ? t("Uxlagan vaqti", "Уснул(а) в") : t("Uyg'ongan vaqti", "Проснулся(ась) в")}">${arr.map(x => `<option${x === v ? " selected" : ""}>${x}</option>`).join("")}</select>`;
+  return `<div class="board"><h1>${t("Bugungi hisobot", "Отчёт за сегодня")}</h1><p class="kg">${t("Avval hammaga birdan to'ldiring, keyin farq qilgan bolani tanlab o'zgartiring.", "Сначала заполните для всех, потом выберите ребёнка, у которого иначе.")}</p>
+<div class="kids"><button data-a="kid" data-v="-1" aria-pressed="${kid < 0}"><span class="disc">${img("a-bino")}</span><span>${t("Hammasi", "Все")}<br><small>${l.length} ${t("bola", "детей")}</small></span></button>${l.map(i => `<button data-a="kid" data-v="${i}" aria-pressed="${kid === i}">${disc(i)}<span>${nm(i)}${F().own[i] ? `<br><small>${t("alohida", "отдельно")}</small>` : ""}</span></button>`).join("")}</div>
+<div class="plates">${m.map((f, i) => `<button data-a="eat" data-v="${i}">${plate(f[0], val("eat")[i])}<b>${tt(MEAL[i])}</b><span class="how" aria-live="polite">${tt(ATE[val("eat")[i]])}</span><small>${t(f[1], f[2])}</small></button>`).join("")}</div>
+<p class="kg" style="margin-top:14px;text-align:center">${t("Likopchani bosib, qancha yeganini belgilang", "Нажимайте на тарелку: сколько съедено")}</p></div>
+<div class="pad">
+<fieldset class="f" style="margin-top:0"><legend>${t("Bugungi darslar", "Занятия сегодня")}: ${who}</legend><div class="opts">${LES.map((x, i) => `<button data-a="les" data-v="${i}" aria-pressed="${val("less").some(l => l[0] === i)}">${img("d-" + x[0])}${lname(i)}</button>`).join("")}</div></fieldset>
+${val("less").map(l => `<label class="top">${img("d-" + LES[l[0]][0])}<span>${lname(l[0])}<input data-i="topic" data-v="${l[0]}" maxlength="60" value="${esc(topic(l))}" placeholder="${t("Bugun nima o'rgandi?", "Что изучали?")}"></span></label>`).join("")}
+<fieldset class="f"><legend>${t("Rasmlar", "Фото")}: ${who}</legend><div class="shots"><label><input type="file" accept="image/*" data-i="pic">${t("O'z rasmim", "Своё фото")}</label>${[...S.mine, ...PICS].map(p => `<button data-a="shot" data-v="${esc(p)}" aria-pressed="${val("pics").includes(p)}" aria-label="${palt(p)}"><img src="${src(p)}" alt=""></button>`).join("")}</div></fieldset>
+<label class="f">${t("Izoh", "Комментарий")}: ${who}<textarea data-i="note" rows="4" maxlength="400">${esc(noteOf(kid))}</textarea></label><div class="opts">${QUICK.map((x, i) => `<button data-a="quick" data-v="${i}">${tt(x)}</button>`).join("")}</div>
+<div style="margin-top:22px"><div class="step"><span>${t("Ichgani", "Выпито")}</span><div><button data-a="cup" data-v="-1" aria-label="${t("Kamaytirish", "Меньше")}">−</button><output class="num" id="cup">${val("cup")}</output><button data-a="cup" data-v="1" aria-label="${t("Ko'paytirish", "Больше")}">+</button></div></div>
+<div class="step"><span>${t("Harorati", "Температура")}</span><div><button data-a="temp" data-v="-1" aria-label="${t("Kamaytirish", "Меньше")}">−</button><output class="num" id="temp">${deg(val("temp"))}</output><button data-a="temp" data-v="1" aria-label="${t("Ko'paytirish", "Больше")}">+</button></div></div>
+<div class="step" style="flex-wrap:wrap"><span>${t("Uyqusi", "Сон")}</span><div>${sl ? pick("s0", times(720, 840), sl[0]) + pick("s1", times(800, 960), sl[1]) : ""}<button data-a="nap" style="width:auto;padding:0 13px;font-size:16px">${sl ? t("Uxlamadi", "Без сна") : t("Uxladi", "Был сон")}</button></div></div>
+<fieldset class="f"><legend>${t("Kayfiyati", "Настроение")}</legend><div class="opts">${MOOD.map((x, i) => `<button data-a="mood" data-v="${i}" aria-pressed="${val("mood") === i}">${img("a-" + x[0])}${t(x[1], x[2])}</button>`).join("")}</div></fieldset></div>
+<div class="go"><button class="main" data-a="send">${t(`${l.length} ta ota-onaga yuborish`, `Отправить родителям: ${l.length}`)}</button></div></div>`;
+}
+let draft = null;
+function vElonT() {
+  draft ||= {i: 0, title: tt(TPL[0][1]), text: tt(TPL[0][2])};
+  return `<div class="board"><div class="who"><div style="flex:1"><h1>${t("Yangi e'lon", "Новое объявление")}</h1><p class="kg">${t("Tayyorini tanlang yoki o'zingiz yozing", "Выберите готовое или напишите своё")}</p></div><div class="mood">${img("a-karnay")}</div></div></div><div class="pad">
+<div class="opts" style="margin-top:0">${TPL.map((x, i) => `<button data-a="tpl" data-v="${i}" aria-pressed="${draft.i === i}">${tt(x[0])}</button>`).join("")}</div>
+<label class="f">${t("Sarlavha", "Заголовок")}<input data-i="nt" maxlength="80" value="${esc(draft.title)}"></label><label class="f">${t("Matn", "Текст")}<textarea data-i="nx" rows="4" maxlength="500">${esc(draft.text)}</textarea></label><p style="margin-top:14px"><button class="main" data-a="post">${t(`${KIDS.length} ta ota-onaga yuborish`, `Отправить родителям: ${KIDS.length}`)}</button></p>
+<section><h2>${t("Yuborilganlar", "Отправленные")}</h2>${S.news.map((n, i) => `<div class="sent" style="align-items:center"><div><b>${esc(two(n.title))}</b><br><span class="sub">${dm(new Date(n.at))} · ${t(`${KIDS.length} tadan ${n.read} tasi o'qidi`, `прочитали ${n.read} из ${KIDS.length}`)}</span></div>${n.read < KIDS.length ? `<button class="sm q" data-a="nudge" data-v="${i}">${t("Eslatish", "Напомнить")}</button>` : `<b class="good">${t("Hamma o'qidi", "Все")}</b>`}</div>`).join("")}</section></div>`;
+}
+function vTolovT() {
+  const paid = S.pay.filter(x => x === 2).length, no = S.pay.map((x, i) => i).filter(i => S.pay[i] === 0), ord = [1, 0, 2].flatMap(k => S.pay.map((x, i) => i).filter(i => S.pay[i] === k));
+  return `<div class="board"><div class="sum">${img("a-hamyon")}<div><p class="kg">${mon(PM)}, ${t(dm(DUE) + "gacha", "до " + dm(DUE))}</p><b class="num">${sum(paid * FEE)}</b><p class="kg">${t(`${KIDS.length} boladan ${paid} tasi to'ladi`, `оплатили ${paid} из ${KIDS.length}`)}</p></div></div></div><div class="pad">
+${no.length ? `<button class="main" data-a="remind">${t(`To'lamagan ${no.length} kishiga eslatish`, `Напомнить неоплатившим: ${no.length}`)}</button>` : `<h2>${t("Hamma to'ladi", "Все оплатили")}</h2>`}
+<label class="sw" style="margin-top:12px"><input type="checkbox" data-i="auto"${S.auto ? " checked" : ""}><span>${t("Bot o'zi eslatib tursin", "Бот напоминает сам")}<span class="sub">${t("Muddatdan 5 kun oldin, 1 kun oldin va o'sha kuni", "За 5 дней, за 1 день и в день оплаты")}</span></span></label>
+<section><h2>${t("Bolalar bo'yicha", "По детям")}</h2>${ord.map(i => `<div class="payrow">${disc(i, "s")}<div><b>${nm(i)}</b><br><span class="${["bad", "sub", "good"][S.pay[i]]}">${[t("To'lanmagan", "Не оплачено"), t("Chek keldi", "Чек получен"), t("To'langan", "Оплачено")][S.pay[i]]}</span></div>${S.pay[i] < 2 ? `<button class="sm${S.pay[i] ? "" : " q"}" data-a="paid" data-v="${i}">${S.pay[i] ? t("Tasdiqlash", "Подтвердить") : t("Naqd to'ladi", "Наличными")}</button>` : ""}</div>`).join("")}</section></div>`;
+}
+
+/* ---------- Telegram xabari matni ---------- */
+function msgOf(i) {
+  const m = menu(BASE), e = val("eat", i), s = val("sleep", i);
+  return {title: `${MOOD[val("mood", i)][0] === "quyosh" ? "☀️" : MOOD[val("mood", i)][0] === "bulut" ? "☁️" : "🌙"} ${t(nm(i) + "ning kuni", "День: " + nm(i))}, ${dm(BASE)}`,
+    text: [...m.map((f, k) => `${["🥣", "🍲", "🍎"][k]} ${tt(MEAL[k])} (${t(f[1], f[2])}): ${tt(ATE[e[k]])}`), `🥛 ${cups(val("cup", i))} ${t("ichdi", "выпито")}`, s ? `😴 ${s.join(" – ")}, ${dur(s)}` : `😴 ${t("Uxlamadi", "Без дневного сна")}`, `🌡 ${deg(val("temp", i))}`, ...val("less", i).map((l, k) => `${k ? "" : "\n"}📚 ${lname(l[0])}: ${topic(l)}`), "", noteOf(i)].join("\n").trim().slice(0, 850)};
+}
+const payMsg = () => ({title: `💳 ${mon(PM)} ${t("oyi to'lovi", "· оплата садика")}`, text: `${t("Assalomu alaykum! Bog'cha to'lovini eslatamiz.", "Здравствуйте! Напоминаем об оплате садика.")}\n\n${sum(FEE)}\n${t(dm(DUE) + "gacha", "До " + dm(DUE))}\n\n${t("To'lagan bo'lsangiz, chekni shu yerda yuboring.", "Если уже оплатили, отправьте чек здесь.")}`});
+function preview(h, m, view, photo) {
+  open(h, `<p class="sub" style="margin-bottom:12px">${t("Ota-onaning Telegram'iga shunday keladi:", "Так это приходит родителю в Telegram:")}</p><div class="chat"><div class="bub">${photo ? `<img src="${src(photo)}" alt="">` : ""}<p><b>${esc(m.title)}</b>\n\n${esc(m.text)}</p><time class="num">${now()}</time></div><button class="inl" data-a="asparent" data-v="${view}">${t("Ochish", "Открыть")}</button></div>
+<p class="sub" id="tgst" style="margin-top:12px" role="status">${INIT ? t("Sizning Telegram'ingizga ham yuborilmoqda...", "Отправляем и в ваш Telegram...") : ""}</p>${INIT ? "" : `<a class="alt" href="${BOT}" target="_blank" rel="noopener">${t("O'z Telegram'imda sinab ko'rish", "Попробовать в своём Telegram")}</a>`}<button class="main" data-a="asparent" data-v="${view}">${t("Ota-ona ko'zi bilan ko'rish", "Посмотреть глазами родителя")}</button>`);
+  if (INIT) toMe(m, view, photo).then(r => { const e = $("tgst"); if (e) e.textContent = r === "ok" ? t("Xuddi shu xabar hozir botdan sizning Telegram'ingizga keldi.", "Это же сообщение бот только что прислал в ваш Telegram.") : r === "start_bot" ? t("Xabar kelishi uchun avval botda «Start» tugmasini bosing.", "Чтобы получить сообщение, сначала нажмите «Start» в боте.") : r === "unauthorized" ? t("Telegram'ga yuborilmadi. Sahifani botdan qaytadan oching.", "В Telegram не отправлено. Откройте страницу из бота заново.") : t("Telegram'ga yuborilmadi. Internetni tekshirib, qayta yuboring.", "В Telegram не отправлено. Проверьте интернет и отправьте ещё раз."); });
+}
+
+/* ---------- Chizish ---------- */
+const TABS = {p: [["bugun", "a-quyosh", "Bugun", "Сегодня"], ["albom", "a-oyin", "Albom", "Альбом"], ["elon", "a-karnay", "E'lonlar", "Новости"], ["tolov", "a-hamyon", "To'lov", "Оплата"]],
+  t: [["guruh", "a-bino", "Guruh", "Группа"], ["hisobot", "f-likop", "Hisobot", "Отчёт"], ["elont", "a-karnay", "E'lon", "Объявление"], ["tolovt", "a-hamyon", "To'lov", "Оплата"]]};
+const VIEW = {bugun: vBugun, albom: vAlbom, elon: vElonP, tolov: vTolovP, guruh: vGuruh, hisobot: vHisobot, elont: vElonT, tolovt: vTolovT};
+function draw(top) {
+  document.documentElement.lang = RU ? "ru" : "uz"; document.title = t("Bog'chadan kunlik hisobot", "Дневной отчёт из садика");
+  if (tab === "bugun" && sel === TODAY && !S.seen) { S.seen = true; save(); }
+  const y = scrollY, kx = document.querySelector(".kids")?.scrollLeft || 0;
+  $("lang").textContent = RU ? "O‘zb" : "Рус";
+  $("mode").innerHTML = [["p", "Ota-ona", "Родитель"], ["t", "Ustoz", "Воспитатель"]].map(x => `<button data-a="mode" data-v="${x[0]}" aria-pressed="${mode === x[0]}">${t(x[1], x[2])}${x[0] === "p" && !S.seen && mode !== "p" ? "<i></i>" : ""}</button>`).join("");
+  $("app").innerHTML = VIEW[tab]();
+  const bad = {elon: S.news.filter(n => !n.me).length, guruh: S.req.filter(q => !q.done).length, tolovt: S.pay.filter(x => x === 1).length, bugun: S.seen ? 0 : 1};
+  $("tabs").innerHTML = TABS[mode].map(x => `<button data-a="tab" data-v="${x[0]}"${tab === x[0] ? ' aria-current="page"' : ""}><span>${img(x[1])}</span>${t(x[2], x[3])}${bad[x[0]] ? `<em>${bad[x[0]]}</em>` : ""}</button>`).join("");
+  scrollTo(0, top ? 0 : y); const k = document.querySelector(".kids"); if (k) k.scrollLeft = kx;
+  if (tab === "bugun") { if (nibble) { const ps = [...document.querySelectorAll(".plates .plate")]; setTimeout(() => ps.forEach((p, i) => setTimeout(() => p.isConnected && eat(p, +p.dataset.l), i * 420)), 450); nibble = false; } }
+}
+let tj; function toast(s) { document.querySelector(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.role = "status"; e.textContent = s; (($("dlg").open && $("dlg")) || document.body).append(e); clearTimeout(tj); tj = setTimeout(() => e.remove(), 2800); }
+function open(h, body) { $("dlg").innerHTML = `<div class="dh"><h2 id="dt">${h}</h2><button class="x" data-a="close" aria-label="${t("Yopish", "Закрыть")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="db">${body}</div>`; if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; }
+const shut = () => $("dlg").open && $("dlg").close();
+const go = (m, v) => { mode = m; tab = v; nibble = v === "bugun"; if (v === "bugun") sel = TODAY; shut(); draw(true); };
+function shrink(file, cb) {
+  const u = URL.createObjectURL(file), i = new Image();
+  i.onload = () => { const k = Math.min(1, 1000 / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = i.width * k; c.height = i.height * k; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); cb(c.toDataURL("image/jpeg", .78)); };
+  i.onerror = () => toast(t("Bu rasm ochilmadi, boshqasini tanlang", "Это фото не открылось, выберите другое")); i.src = u;
+}
+const addReq = (k, text) => { S.req.unshift({k, kid: 0, text}); save(); };
+
+const A = {
+  mode: v => go(v, TABS[v][0][0]), tab: v => go(mode, v), lang: () => { RU = !RU; draft = null; draw(); },
+  day: v => { sel = +v; nibble = true; draw(); }, close: shut, asparent: v => go("p", v),
+  pic: v => open(palt(v), `<div class="view"><img src="${src(v)}" alt="${palt(v)}"></div><a class="main" href="${src(v)}" download="bogcha.jpg">${t("Telefonga saqlash", "Сохранить в телефон")}</a>`),
+  thx: () => { addReq("msg", ["Rahmat ❤️", "Спасибо ❤️"]); draw(); toast(t("Rahmatingiz ustozga yetdi", "Спасибо передано воспитателю")); },
+  week: () => { const m0 = new Date(BASE.getDay() === 5 ? NEXT : BASE); while (m0.getDay() > 1) m0.setDate(m0.getDate() - 1); open(t("Hafta menyusi", "Меню на неделю"), MENU.map((r, i) => { const d = new Date(m0); d.setDate(d.getDate() + i); return `<h3 style="margin-top:${i ? 16 : 4}px">${day(d)}</h3><ul class="menu">${r.map((f, k) => `<li><span>${tt(MEAL[k])}</span><span>${t(f[1], f[2])}</span></li>`).join("")}</ul>`; }).join("")); },
+  ask: v => {
+    const c = {off: [t("Ertaga kelmaydi", "Завтра не придёт"), t("Sababi", "Причина"), t("Masalan: shamollab qoldi", "Например: простуда")], med: [t("Dori berish kerak", "Дать лекарство"), t("Qaysi dori, qancha, soat nechada", "Какое, сколько и во сколько"), t("Masalan: sirop, 5 ml, 13:00 da", "Например: сироп, 5 мл, в 13:00")], pick: [t("Boshqa odam olib ketadi", "Заберёт другой человек"), t("Kim va telefon raqami", "Кто и номер телефона"), t("Masalan: buvisi, 90 000 00 00", "Например: бабушка, 90 000 00 00")]}[v];
+    open(c[0], `<form data-f="ask" data-k="${v}"><label class="f" style="margin-top:0">${c[1]}<input name="x" required maxlength="160" autocomplete="off" placeholder="${c[2]}"></label><button class="main">${t("Ustozga yuborish", "Отправить воспитателю")}</button></form>`);
+  },
+  read: v => { const n = S.news[v]; n.me = true; n.read++; save(); draw(); },
+  copy: () => { navigator.clipboard?.writeText(CARD.replace(/ /g, "")).then(() => toast(t("Karta raqami nusxalandi", "Номер карты скопирован")), () => toast(CARD)); },
+  att: v => { S.att[v] = !S.att[v]; if (kid === +v) kid = -1; save(); draw(); },
+  done: v => { S.req[v].done = true; save(); draw(); toast(t("Ota-onaga javob ketdi", "Родителю отправлен ответ")); },
+  kid: v => { kid = +v; draw(); },
+  eat: (v, b) => { const e = [...val("eat")], to = (e[v] + 1) % 4; e[v] = to; put("eat", e); eat(b.querySelector(".plate"), to); b.querySelector(".how").textContent = tt(ATE[to]); mark(); },
+  cup: v => { put("cup", Math.min(12, Math.max(0, val("cup") + +v))); $("cup").textContent = val("cup"); mark(); },
+  temp: v => { put("temp", Math.min(400, Math.max(350, val("temp") + +v))); $("temp").textContent = deg(val("temp")); mark(); },
+  nap: () => { put("sleep", val("sleep") ? null : ["13:00", "14:30"]); draw(); }, mood: v => { put("mood", +v); draw(); },
+  les: v => { const l = val("less"); put("less", l.some(x => x[0] === +v) ? l.filter(x => x[0] !== +v) : [...l, [+v, null]].sort((a, b) => a[0] - b[0])); draw(); },
+  shot: v => { const p = val("pics"); put("pics", p.includes(v) ? p.filter(x => x !== v) : [...p, v]); draw(); },
+  quick: v => { const x = tt(QUICK[v]), n = noteOf(kid).trim(); if (!n.includes(x)) put("note", (n + " " + x).trim().slice(0, 400)); draw(); },
+  send: () => {
+    const l = here(), at = now(), one = kid >= 0 ? kid : l[0]; if (!l.length) return toast(t("Bugun kelgan bola belgilanmagan", "Никто не отмечен в садике"));
+    if (S.att[0]) { S.rep[TODAY] = {...Object.fromEntries(["eat", "cup", "sleep", "mood", "less", "pics", "temp"].map(k => [k, val(k, 0)])), note: noteOf(0), at}; S.seen = false; }
+    F().sent = at; save(); draw(); preview(t(`${l.length} ta hisobot yuborildi`, `Отправлено отчётов: ${l.length}`), msgOf(one), "bugun", val("pics", one)[0]);
+  },
+  tpl: v => { draft = {i: +v, title: tt(TPL[v][1]), text: tt(TPL[v][2])}; draw(); },
+  post: () => { const title = draft.title.trim(), text = draft.text.trim(); if (!title || !text) return toast(t("Sarlavha va matnni yozing", "Напишите заголовок и текст")); S.news.unshift({title, text, at: BASE.getTime(), read: 0, me: false}); save(); draw(); preview(t("E'lon yuborildi", "Объявление отправлено"), {title: "📣 " + title, text}, "elon"); },
+  nudge: v => { const n = KIDS.length - S.news[v].read; toast(t(`O'qimagan ${n} kishiga qayta yuborildi`, `Отправлено ещё раз: ${n}`)); },
+  remind: () => preview(t("Eslatma yuborildi", "Напоминание отправлено"), payMsg(), "tolov"),
+  paid: v => { S.pay[v] = 2; save(); draw(); toast(t(nm(v) + ": to'lov belgilandi", nm(v) + ": оплата отмечена")); }
+};
+/* Bir bola alohida o'zgarsa, uning tagida "alohida" yozuvi chiqadi */
+const mark = () => { const b = document.querySelector('.kids [aria-pressed=true] span:last-child'); if (kid >= 0 && b && !b.querySelector("small")) b.insertAdjacentHTML("beforeend", `<br><small>${t("alohida", "отдельно")}</small>`); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) A[b.dataset.a](b.dataset.v, b); else if (e.target === $("dlg")) shut(); });
+document.addEventListener("submit", e => { e.preventDefault(); const f = e.target, x = f.elements.x.value.trim(); if (!x) return f.elements.x.focus(); addReq(f.dataset.f === "say" ? "msg" : f.dataset.k, x); shut(); draw(); toast(t("Ustozga yuborildi", "Отправлено воспитателю")); });
+document.addEventListener("input", e => { const k = e.target.dataset.i, v = e.target.value; if (k === "note") { put("note", v); mark(); } else if (k === "topic") { const id = +e.target.dataset.v; put("less", val("less").map(l => l[0] === id ? [id, v] : l)); mark(); } else if (k === "nt") draft.title = v; else if (k === "nx") draft.text = v; });
+document.addEventListener("change", e => {
+  const k = e.target.dataset.i, v = e.target.value, f = e.target.files?.[0];
+  if (k === "s0" || k === "s1") { const s = [...val("sleep")]; s[+k[1]] = v; if (s[1] <= s[0]) { s[1] = s[0]; e.target.closest("div").querySelector("[data-i=s1]").value = s[1]; } put("sleep", s); mark(); }
+  else if (k === "auto") { S.auto = e.target.checked; save(); toast(S.auto ? t("Bot o'zi eslatadi", "Бот будет напоминать сам") : t("Avtomatik eslatma o'chirildi", "Автонапоминание выключено")); }
+  else if (k === "pic" && f) shrink(f, d => { S.mine = [d, ...S.mine].slice(0, 3); put("pics", [d, ...val("pics").filter(p => PICS.includes(p) || S.mine.includes(p))]); draw(); })
+  else if (k === "chek" && f) { S.pay[0] = 1; save(); draw(true); toast(t("Chek ustozga yuborildi", "Чек отправлен воспитателю")); }
+});
+draw(true);
+</script>
+</body>
+</html>

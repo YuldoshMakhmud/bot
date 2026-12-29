@@ -96,6 +96,11 @@ Botning `/start` dagi asosiy tugmasi va menyu tugmasi shuni ochadi (eski do'kon 
 Savatdagi tovar yuk mashinasi kuzoviga taxlanadi (`truck`). Do'kon egasi tomoni: buyurtmalar, yuklash, narx va qoldiq (`?v=ega`). Hammasi brauzerda saqlanadi, bazaga yozilmaydi.
 Botda ochilsa, buyurtma va holat xabari sinayotgan odamning o'z chatiga keladi (`/api/settings?shop=uz`, `api/_uz.ts`). Tovar, narx, yetkazish namunaviy: `LIST`, `REG`, `FREE`, `PERKG`.
 
+Klinikalar uchun umumiy namuna: `/klinika` (`public/klinika.html`, rasmlar `public/klinika/`), o'zbek/rus tili (`?til=ru`), bazadan mustaqil, hammasi brauzerda. Nom havoladan: `/klinika?shop=Klinika+nomi`, berilmasa "Oq Eshik klinikasi".
+Har shifokor eshik, har qabul vaqti stul: qizil bo'sh stul bo'sh vaqt, ustida narsa bo'lsa band (`seat`). Tahlillar (uyga hamshira bilan), palatadan karavot, natijalar. Klinika tomoni (`?v=ega`): jadval, so'rovlar, narxlar. Vaqt har doim Toshkent bo'yicha.
+Botda `/klinika` yoki `t.me/Miniappuchun_bot?start=klinika`: xabarlar sinayotgan odamning o'z chatiga keladi (`/api/settings?shop=klinika`, `api/_klinika.ts`). Natija xabarida qiymatlar yozilmaydi, ular faqat ilova ichida.
+Shifokor, narx, tahlil, palata namunaviy: `DOC`, `LAB`, `ROOM`, `HOMEFEE`, `RES`.
+
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
 Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni aylanib uchib, marvaridni o'raydi (`ROUTE`, `FLY`), yozuvlar yon va pastdan kiradi (`.kut`), orqada katta so'z chiqadi (`#soz`).

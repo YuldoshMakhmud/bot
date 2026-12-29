@@ -1,5 +1,6 @@
 import { getPayments, handle, HttpError, json, shopOf } from './_lib.js'
 import { bogchaPost, isBogcha } from './_bogcha.js'
+import { isKlinika, klinikaPost } from './_klinika.js'
 import { isUz, uzPost } from './_uz.js'
 import { isMumtoza, mumtozaGet, mumtozaPost, mumtozaPut } from './_mumtoza.js'
 
@@ -7,6 +8,7 @@ import { isMumtoza, mumtozaGet, mumtozaPost, mumtozaPut } from './_mumtoza.js'
 // ?shop=mumtoza bo'lsa, konsultatsiya sahifasining matnlari va admini (_mumtoza.ts).
 // ?shop=bogcha bo'lsa, bog'cha namunasidan o'ziga xabar yuborish (_bogcha.ts).
 // ?shop=uz bo'lsa, O'zbekiston namunasidan (/uz) o'ziga xabar yuborish (_uz.ts).
+// ?shop=klinika bo'lsa, klinika namunasidan (/klinika) o'ziga xabar yuborish (_klinika.ts).
 export const GET = handle(async (req) =>
   isMumtoza(req) ? mumtozaGet() : json({ payments: await getPayments(shopOf(req)) }),
 )
@@ -14,6 +16,7 @@ export const GET = handle(async (req) =>
 export const POST = handle(async (req) => {
   if (isBogcha(req)) return bogchaPost(req)
   if (isUz(req)) return uzPost(req)
+  if (isKlinika(req)) return klinikaPost(req)
   if (!isMumtoza(req)) throw new HttpError(404, 'not_found')
   return mumtozaPost(req)
 })

@@ -88,6 +88,10 @@
       "destination": "/bogcha.html"
     },
     {
+      "source": "/pastoria",
+      "destination": "/pastoria.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

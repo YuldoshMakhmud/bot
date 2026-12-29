@@ -156,6 +156,18 @@ input{display:block;width:100%;height:50px;margin-top:4px;border:1.5px solid #2c
 input[aria-invalid]{border-color:var(--red)}label em{color:#a81806;font-style:normal;display:block;margin-top:4px}
 .ck .btn{width:100%;margin-bottom:6px}.nt{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
 .big{font:64px/1 var(--big);color:var(--red);margin:8px 0}
+/* joylashuv va kuryer */
+.lc{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;background:var(--gold);font-weight:700;margin-bottom:12px;padding:6px 12px}
+.lm{height:160px;border-radius:12px;overflow:hidden;background:#ecdcbf}.lm iframe{border:0;width:100%;height:100%;pointer-events:none}
+.lk{min-height:44px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-bottom:4px}
+.er{color:#a81806;font-size:14px;font-weight:500;margin:-4px 0 12px}
+#kur{height:100dvh;max-height:100dvh;max-width:560px;background:linear-gradient(#c4210d,#8d1204);color:var(--paper)}
+#kur .in{padding:calc(12px + env(safe-area-inset-top)) var(--pad) calc(28px + env(safe-area-inset-bottom))}#kur .dh h2{font-size:34px;color:var(--cream)}
+.kd{background:var(--paper);color:var(--ink);padding:18px 16px 26px;margin-top:18px}.kd p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+.kd .kh{display:flex;justify-content:space-between;align-items:baseline;font:22px/1.1 var(--big)}.kd .ka{font-size:18px;font-weight:700;line-height:1.3;margin:12px 0 2px}
+.kb{display:grid;grid-template-columns:1fr 54px;gap:8px;margin:14px 0 12px}.kb a{min-height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:inherit;text-decoration:none;background:var(--gold)}.kb a+a{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.kd .btn{width:100%}.sms{border-top:2px dashed #2c0b0440;margin-top:18px;padding-top:12px}.sms b{display:block;font-size:14px;color:#a81806}
+footer button{display:block;min-height:44px;margin-top:4px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 #fly{position:fixed;z-index:40;pointer-events:none;left:0;top:0}
 .bump{animation:bump .4s}@keyframes bump{40%{height:calc(66px + env(safe-area-inset-top))}}
 
@@ -207,8 +219,8 @@ input[aria-invalid]{border-color:var(--red)}label em{color:#a81806;font-style:no
 
 <section id="aksiya"><div class="in"><h2>Tayyor to'plamlar</h2><ul id="cp"></ul></div></section>
 </main>
-<footer><div class="in">Bu namuna sahifa. Nom, taomlar va narxlar o'ylab topilgan, buyurtma hech qayerga yuborilmaydi.</div></footer>
-<dialog id="dlg" aria-label="Savat"></dialog><div id="fly"></div>
+<footer><div class="in">Bu namuna sahifa. Nom, taomlar va narxlar o'ylab topilgan, buyurtma hech qayerga yuborilmaydi.<button data-kur>Kuryer bo'limini ko'rish</button></div></footer>
+<dialog id="dlg" aria-label="Savat"></dialog><dialog id="kur" aria-label="Kuryer"></dialog><div id="fly"></div>
 <script>
 /* NAMUNA: narx (so'm) va og'irlik (gramm) o'ylab topilgan. Shu yerdan o'zgartiriladi. */
 /* Burger qatlamlari: nom, gramm, narx, rasm balandligi/eni, yig'ilganda egallaydigan joy, pastga surish */
@@ -250,7 +262,7 @@ const SETS=[
  {n:"Achchiq juftlik",d:"Ikkita Qars, qanotlar, ikkita kokteyl.",it:["qarsb","qarsb","qanot","kokteyl","kokteyl"],v:["kokteyl","qarsb"]}];
 
 const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,tg=()=>window.Telegram?.WebApp;
-const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM17 10l4 4M21 10l-4 4"/></svg>'};
+const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',minus:'<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',l:'<svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 21c5-5.500 7-8.500 7-11.500a7 7 0 0 0-14 0C5 12.500 7 15.500 12 21zM12 7v5M9.500 9.500h5"/></svg>',tel:'<svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>',nav:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM17 10l4 4M21 10l-4 4"/></svg>'};
 const sp=n=>String(n).replace(/\B(?=(\d{3})+$)/g," "),som=n=>sp(n)+" so'm",gr=n=>sp(n)+" g";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const add=(l,k)=>l.reduce((a,i)=>a+LAY[i][k],0);
@@ -337,22 +349,37 @@ $("adds").innerHTML=Object.keys(LAY).filter(i=>!i.startsWith("non")).map(i=>`<bu
 $("cp").innerHTML=SETS.map((s,i)=>{const t=total(setOf(s.it));return `<li class="zig"><div><h3>${s.n}</h3><p>${s.d}</p></div><div class="im">${s.v.map((v,k)=>{const x=by(v),w={pitsa:128,kokteyl:46}[v]||88;return `<div style="width:${w}px;${k?"left:0":"right:0"}">${pic(x)}</div>`}).join("")}</div><div class="ft num"><span><s>${som(t.p)}</s>${som(t.sum)}</span><button class="btn" data-set="${i}">Qo'shish</button></div></li>`}).join("");
 
 /* Chek */
-let how=0,F={tel:"",man:""},bad={};
+let how=0,F={tel:"",man:""},bad={},loc=null,lerr=false;
 const HOW=["Yetkazish","Olib ketish","Zalda"];
 function ck(){const D=$("dlg"),t=total(cart);let old=null;try{old=JSON.parse(localStorage.getItem(OLD))}catch{}
  D.innerHTML=`<div class="ck"><div class="dh"><h2>Chek</h2><button class="x" data-x aria-label="Yopish">${IC.x}</button></div>`+(cart.length?`${cart.map((c,i)=>{const x=thing(c);return `<div class="row"><div><div style="width:${x.k==="ichimlik"?24:x.id==="ketchup"?40:x.l?44:56}px">${pic(x)}</div></div><div><b>${x.n}</b><small class="num">${x.id==="own"?[...new Set(x.l.filter(q=>!q.startsWith("non")))].map(q=>LAY[q].n+(x.l.filter(z=>z===q).length>1?" ×"+x.l.filter(z=>z===q).length:"")).join(", ")+"<br>":""}${som(x.p*c.n)}</small></div><div class="q"><button data-m="${i}" aria-label="Kamaytirish">${IC.minus}</button><span>${c.n}</span><button data-p="${i}" aria-label="Ko'paytirish">${IC.plus}</button></div></div>`}).join("")}
  <div class="tot num">${t.off?`<p><span>To'plam chegirmasi</span><span>−${som(t.off)}</span></p>`:""}<p><span>Og'irligi</span><span>${gr(t.g)}</span></p><p><span>Jami</span><span>${som(t.sum)}</span></p></div>
  <div class="seg" role="group" aria-label="Olish usuli">${HOW.map((h,i)=>`<button data-h="${i}" aria-pressed="${i===how}">${h}</button>`).join("")}</div>
- ${how===1?"":`<label>${how?"Stol raqami":"Manzil"}<input id="man" value="${esc(F.man)}" ${how?'inputmode="numeric"':'autocomplete="street-address"'} ${bad.man?"aria-invalid=true":""}>${bad.man?`<em>${how?"Stol raqamini yozing":"Qayerga olib borishni yozing"}</em>`:""}</label>`}
+ ${how?"":locBox()}${how===1?"":`<label>${how?"Stol raqami":loc?"Uy, xonadon, mo'ljal":"Manzil"}<input id="man" value="${esc(F.man)}" ${how?'inputmode="numeric"':'autocomplete="street-address"'} ${bad.man?"aria-invalid=true":""}>${bad.man?`<em>${how?"Stol raqamini yozing":"Joyni belgilang yoki manzilni yozing"}</em>`:""}</label>`}
  <label>Telefon<input id="tel" type="tel" placeholder="+998 90 123 45 67" value="${esc(F.tel)}" autocomplete="tel" ${bad.tel?"aria-invalid=true":""}>${bad.tel?"<em>Telefon raqamni to'liq yozing</em>":""}</label>
  <button class="btn r" data-send>Buyurtma berish, ${som(t.sum)}</button><p class="nt">Bu namuna, buyurtma hech qayerga yuborilmaydi.</p>`
  :`<p style="padding:14px 0 18px">Patnis hali bo'sh.</p>${old?`<button class="btn r" data-old>Oxirgi buyurtmani takrorlash, ${som(total(old).sum)}</button>`:`<button class="btn r" data-menu>Menyuni ochish</button>`}`)+`</div>`;
  if(!D.open)D.showModal()}
 const keep=()=>{for(const k of["tel","man"]){const e=$(k);if(e)F[k]=e.value.trim()}};
-function send(){keep();bad={tel:F.tel.replace(/\D/g,"").length<9,man:how!==1&&!F.man};if(bad.tel||bad.man){ck();$("dlg").querySelector("[aria-invalid]").focus();return}
- const t=total(cart),no=100+Math.floor(Math.random()*900);try{localStorage.setItem(OLD,JSON.stringify(cart))}catch{}
- $("dlg").innerHTML=`<div class="ck"><div class="dh"><h2>Oshxonaga tushdi</h2><button class="x" data-x aria-label="Yopish">${IC.x}</button></div><p class="big">№${no}</p><div class="tot num">${cart.map(c=>`<p><span>${thing(c).n} ×${c.n}</span><span>${som(thing(c).p*c.n)}</span></p>`).join("")}${t.off?`<p><span>To'plam chegirmasi</span><span>−${som(t.off)}</span></p>`:""}<p><span>Jami</span><span>${som(t.sum)}</span></p></div><p>${HOW[how]}${how===1?"":": "+esc(F.man)}</p><p style="margin-bottom:16px">Telefon: ${esc(F.tel)}</p><button class="btn r" data-x>Yaxshi</button><p class="nt">Bu namuna, buyurtma hech qayerga yuborilmaydi.</p></div>`;
+function send(){keep();bad={tel:F.tel.replace(/\D/g,"").length<9,man:how!==1&&!F.man&&!(how===0&&loc)};if(bad.tel||bad.man){ck();$("dlg").querySelector("[aria-invalid]").focus();return}
+ const t=total(cart),no=100+Math.floor(Math.random()*900),dl=how===0,adr=[dl&&loc&&PT,F.man].filter(Boolean).join(", ");
+ if(dl){OR.unshift({no,s:0,sum:t.sum,g:t.g,it:cart.map(c=>`${c.n} x ${thing(c).n}`).join("\n"),tel:F.tel,adr,l:loc,man:F.man});OR=OR.slice(0,10);keepOR()}try{localStorage.setItem(OLD,JSON.stringify(cart))}catch{}
+ $("dlg").innerHTML=`<div class="ck"><div class="dh"><h2>Oshxonaga tushdi</h2><button class="x" data-x aria-label="Yopish">${IC.x}</button></div><p class="big">№${no}</p><div class="tot num">${cart.map(c=>`<p><span>${thing(c).n} ×${c.n}</span><span>${som(thing(c).p*c.n)}</span></p>`).join("")}${t.off?`<p><span>To'plam chegirmasi</span><span>−${som(t.off)}</span></p>`:""}<p><span>Jami</span><span>${som(t.sum)}</span></p></div><p>${HOW[how]}${how===1?"":": "+esc(adr)}</p><p style="margin-bottom:16px">Telefon: ${esc(F.tel)}</p>${dl?`<button class="lc" data-kur>${IC.nav}Kuryer buni qanday ko'radi</button>`:""}<button class="btn r" data-x>Yaxshi</button><p class="nt">Bu namuna, buyurtma hech qayerga yuborilmaydi.</p></div>`;
  cart=[];bad={};crunch(2);sync()}
+
+/* Joylashuv va kuryer. Buyurtmalar faqat shu brauzerda. l = [uzunlik, kenglik], Yandex rtext da tartib teskari */
+const PT="Xaritada belgilangan joy",STEPS=["Oldim","Yo'lga chiqdim","Yetkazdim"],SMS=["","Buyurtmangizni kuryer oldi.","Kuryer yo'lda.","Buyurtma yetkazildi. Yoqimli ishtaha!"];
+const SAMPLE={no:100,s:0,sum:LIST[0].p+9000,g:LIST[0].g+345,it:"1 x Qo'sha\n1 x Qars kola",tel:"+998 90 000 00 00",adr:PT,l:[69.2797,41.3111]}; /* namunaviy buyurtma */
+let OR=[],KL=null;try{OR=JSON.parse(localStorage.getItem("qars-kuryer")||"[]")}catch{}
+const keepOR=()=>{try{localStorage.setItem("qars-kuryer",JSON.stringify(OR))}catch{}};
+const locBox=()=>(loc?`<div class="lm"><iframe src="https://yandex.uz/map-widget/v1/?ll=${loc}&z=16&pt=${loc},pm2rdm&lang=uz_UZ" title="${PT}" tabindex="-1"></iframe></div><button class="lk" data-loc>Joyni yangilash</button>`:`<button class="lc" data-loc>${IC.pin}<span>Turgan joyimni belgilash</span></button>`)+(lerr?`<p class="er" role="alert">Joylashuv olinmadi. Telefonda ruxsat bering yoki manzilni yozing.</p>`:"");
+function where(){return new Promise((ok,no)=>{const f=g=>[+g.longitude.toFixed(6),+g.latitude.toFixed(6)],web=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(g=>ok(f(g.coords)),no,{enableHighAccuracy:true,timeout:12000}):no(),w=tg(),m=w?.initData&&w.isVersionAtLeast?.("8.0")&&w.LocationManager;
+ if(!m)return web();const run=()=>m.isLocationAvailable?m.getLocation(g=>g?ok(f(g)):no()):web();m.isInited?run():m.init(run)})}
+function spot(b){(b.querySelector("span")||b).textContent="Joylashuv olinmoqda…";b.disabled=true;where().then(l=>{loc=l;lerr=false;buzz()},()=>{lerr=true}).then(()=>{if($("dlg").open&&$("tel")){keep();ck()}})}
+const route=o=>o.l?`https://yandex.com/maps/?rtext=${KL?KL[1]+","+KL[0]:""}~${o.l[1]},${o.l[0]}&rtt=auto`:`https://yandex.com/maps/?text=${encodeURIComponent(o.adr)}`;
+function kuryer(){const D=$("kur"),real=OR.length>0,l=real?OR:[SAMPLE];D._l=l;D.innerHTML=`<div class="in"><div class="dh"><h2>Kuryer</h2><button class="x" data-x aria-label="Yopish">${IC.x}</button></div><p>Haydovchining telefonida shu sahifa ochiladi.${real?"":" Buyurtma hali yo'q, bu namunaviy."}</p>${l.map((o,i)=>`<article class="kd zig"><p class="kh num"><span>№${o.no}</span><span>${som(o.sum)}</span></p><p class="ka">${esc(o.adr)}</p><p>${esc(o.tel)}, ${gr(o.g)}</p><p>${esc(o.it)}</p>${o.s<3?`<div class="kb"><a href="${esc(route(o))}" target="_blank" rel="noopener" data-r="${i}">${IC.nav}Yandex'da yo'lni ochish</a><a href="tel:${o.tel.replace(/[^+\d]/g,"")}" aria-label="Qo'ng'iroq qilish">${IC.tel}</a></div><button class="btn r" data-st="${i}">${STEPS[o.s]}</button>`:`<p class="ka">Yetkazildi</p>`}${o.s?`<div class="sms"><b>Mijozga xabar</b><p>${SMS[o.s]}</p></div>`:""}</article>`).join("")}</div>`;
+ if(!D.open){D.showModal();where().then(g=>{KL=g;D.querySelectorAll("[data-r]").forEach(a=>a.href=route(D._l[a.dataset.r]))},()=>{})}}
+$("kur").addEventListener("click",e=>{const a=e.target.closest("[data-r]"),w=tg();if(a&&w?.initData){e.preventDefault();w.openLink(a.href)}});
 
 document.addEventListener("click",e=>{if(e.target.id==="dlg")return keep(),e.target.close();const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.go)go(+d.go);else if(d.sc){if(+d.sc!==cur)show(+d.sc,+d.sc>cur?1:-1)}
@@ -366,7 +393,10 @@ document.addEventListener("click",e=>{if(e.target.id==="dlg")return keep(),e.tar
  else if(d.add)put({id:d.add},b.closest("li").querySelector(".ph"));
  else if(d.q){lastId=d.q;crunch(.6);put({id:d.q})}
  else if(d.set){SETS[d.set].it.forEach((id,k)=>setTimeout(()=>put({id},b.closest("li").querySelector(".im")),calm?0:k*110))}
- else if("x" in d){keep();$("dlg").close()}
+ else if("x" in d){keep();b.closest("dialog").close()}
+ else if("loc" in d){keep();spot(b)}
+ else if("kur" in d){$("dlg").close();kuryer()}
+ else if(d.st){const D=$("kur"),y=D.scrollTop;D._l[d.st].s++;if(OR.length)keepOR();buzz();kuryer();D.scrollTop=y}
  else if(d.h){keep();how=+d.h;F.man="";bad={};ck()}
  else if(d.p){keep();cart[d.p].n++;sync();ck()}else if(d.m){keep();if(--cart[d.m].n<1)cart.splice(d.m,1);sync();ck()}
  else if("send" in d)send();
@@ -375,6 +405,7 @@ document.addEventListener("click",e=>{if(e.target.id==="dlg")return keep(),e.tar
 let rw=innerWidth;function fit(){word();[...$("plate").children].forEach(e=>e._i&&place(e,e._i));lay();if(rw!==innerWidth){rw=innerWidth;tray()}}
 addEventListener("resize",fit);addEventListener("scroll",onScroll,{passive:true});
 snd();sync();stack();show(0,1,true);onScroll();document.fonts?.ready.then(fit);
+if(new URLSearchParams(location.search).has("kuryer"))kuryer();
 addEventListener("load",()=>{try{const t=tg();t?.ready();t?.expand();t?.disableVerticalSwipes?.()}catch{}});
 </script>
 </body>

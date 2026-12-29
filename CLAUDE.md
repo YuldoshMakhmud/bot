@@ -61,6 +61,7 @@ Bu yerdagi `three.js` ham 0.188, lekin velosipednikidan boshqa to'plam, almashti
 Burger va fastfud namunasi (faqat UI): `/qars` (`public/qars.html`, rasmlar `public/qars/`), Qars Burger, faqat o'zbekcha, dizayni Instagram reel muqovasi bo'yicha (qizil sahna, katta so'z).
 Bazadan mustaqil, buyurtma yuborilmaydi. Burgerlar tayyor rasm emas, qatlam rasmlaridan taxlanadi: narxi va vazni ham qatlamlardan yig'iladi (`LAY`). Mijoz qatlam qo'shib o'z burgerini yig'adi,
 savat patnisda ko'rinadi, asosiy taom + gazak + ichimlik bo'lsa `OFF` chegirmasi. Taom va narxlar namunaviy: `LAY`, `LIST`, `SCENE`, `SETS`.
+Yetkazish `/pastoria` dagidek: mijoz turgan joyini belgilaydi, kuryer bo'limi (`/qars?kuryer`, sahifa oxirida ham havola) Yandex'da yo'l ochadi. Buyurtmalar faqat brauzerda.
 
 Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.

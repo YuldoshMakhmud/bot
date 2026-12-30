@@ -105,7 +105,7 @@ Kosmetika do'konlari uchun umumiy namuna: `/kosmetika` (`public/kosmetika.html`,
 Nom havoladan: `/kosmetika?shop=Do'kon+nomi`, berilmasa "Shabnam"; nom hamma idishda chiqadi (`pack`). Teri tahlili: yuz rasmi (ixtiyoriy) telefonning o'zida o'lchanadi, hech qayerga yuborilmaydi (`yuz.js`,
 `yuz/` = MediaPipe Face Landmarker 0.10.21, Apache 2.0, qo'lda tahrirlanmaydi), keyin 13 savol va qoidalar (`tahlil.js`, AI chaqirilmaydi). Reaksiya, homiladorlik, 18 yoshgacha uchun taqiqlar `no` da: yangi tovar qo'shilsa `has` to'g'ri yozilsin.
 Rasmdan faqat yaltirash, qizarish, dog' va ko'z osti o'lchanadi; "tashxis emas" yozuvi olib tashlanmaydi. Egasi tomoni `?v=ega`: buyurtmada mijoz terisi ko'rinadi. Botda `/kosmetika` yoki `?start=kosmetika`, xabarlar sinayotgan odamning o'ziga (`api/_kosmetika.ts`).
-Tovar, tarkib, narx, yetkazish namunaviy: `tovar.js` dagi `LIST`, `REG`, `FREE`. Yuz rasmi chizilgan (AI), haqiqiy odam emas.
+Tovar, tarkib, narx, yetkazish namunaviy: `tovar.js` dagi `LIST`, `REG`, `FREE`. Sahifada odam rasmi yo'q (makhmud shunday so'ragan): yuz chizmasi ham yo'q, joylar faqat mijozning o'z rasmi ustida bo'yaladi.
 
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.

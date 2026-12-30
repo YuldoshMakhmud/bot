@@ -11,7 +11,6 @@
 <meta property="og:image" content="https://bot-orpin-nine.vercel.app/kosmetika/muqova.jpg">
 <meta name="theme-color" content="#dd6177">
 <link rel="icon" href="/kosmetika/peptid.webp">
-<link rel="preload" as="image" href="/kosmetika/yuz.webp">
 <style>
 @font-face{font-family:Sen;src:url(/kosmetika/sen.woff2);font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Sen;src:url(/kosmetika/onest-c.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
@@ -49,16 +48,12 @@ img,svg,video,canvas{display:block}
 .top{background:var(--rose);color:#fff;position:relative;overflow:hidden}
 .top .nm{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;padding:16px 16px 0;color:var(--cream)}
 .top h1{padding:16px 16px 0;color:#fff;font-size:min(38px,9.8vw);max-width:11em}
-.hero{position:relative;margin-top:-6px;aspect-ratio:900/860;overflow:hidden}
-.hero img{width:100%;height:auto;position:absolute;top:0;left:0}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .go{position:absolute;left:16px;right:16px;bottom:16px}
-.hero .go .main{box-shadow:0 8px 22px #4a102952}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin:26px 16px 0;padding:0 4px 12px;border-bottom:10px solid var(--cream)}
+.hero>button{display:block}
+.hgo{padding:18px 16px 20px}
 .zn{fill-opacity:.5;stroke-opacity:0}
-.hero .zn{animation:zn 6s infinite both}
 @keyframes zn{0%,8%{opacity:0}16%,84%{opacity:1}92%,to{opacity:0}}
-.mine{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;padding:16px 16px 20px;width:100%;text-align:left;color:#fff}
-.mine .face{width:118px;border-radius:18px}
+.mine{display:block;padding:14px 16px 0;width:100%;text-align:left;color:#fff}
 .mine b{display:block;font-size:25px;line-height:1.12;font-weight:800;margin:2px 0 8px}
 .mine u{font-weight:700;text-underline-offset:4px}
 
@@ -132,8 +127,7 @@ nav.two{grid-template-columns:1fr 1fr}
 .cam .shot{position:absolute;left:50%;translate:-50%;bottom:calc(24px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--rose)}
 .cam .shot:active{background:var(--blush)}
 .load{text-align:center;padding:60px 24px;min-height:70dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.load .face{width:210px;border-radius:26px}
-.load .zn{animation:zn 1.8s infinite both}
+.scan{color:var(--deep);animation:zn 1.8s infinite both}.scan .i{width:110px;height:110px;stroke-width:1.2}
 .face{width:100%;height:auto;background:var(--rose)}
 .fbox{position:relative}
 .fbox .face{border-radius:0}
@@ -223,11 +217,10 @@ dialog[open]{animation:up .28s cubic-bezier(.16,1,.3,1)}
 <input type="file" id="selfie" accept="image/*" capture="user" hidden>
 <script type="module">
 /* Kosmetika do'konlari uchun umumiy namuna. Nom havoladan: /kosmetika?shop=Do'kon+nomi (&til=ru ruscha, &v=ega egasi tomoni).
-   tovar.js: tovar va narxlar, tahlil.js: 13 savol va xulosa, yuz.js: rasmni telefonda o'lchash, chizma.js: chizilgan yuz. */
+   tovar.js: tovar va narxlar, tahlil.js: 13 savol va xulosa, yuz.js: rasmni telefonda o'lchash */
 import {LIST, CATS, REG, FREE} from "/kosmetika/tovar.js";
 import {QS, conclude} from "/kosmetika/tahlil.js";
 import {analyse, poly, warm} from "/kosmetika/yuz.js";
-import {LINE, PTS} from "/kosmetika/chizma.js";
 
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const SHOP = (Q.get("shop") || "Shabnam").trim().slice(0, 28) || "Shabnam", KEY = "kosmetika-1", BOT = "https://t.me/Miniappuchun_bot?start=kosmetika";
@@ -253,7 +246,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const by = id => LIST.find(p => p.id === id), pr = p => S.price[p.id] || p.price, was = p => !S.price[p.id] && p.was, nm = p => tt(p.n);
 const lines = () => Object.entries(S.cart).filter(([k, n]) => n && by(k) && !S.off[k]), sumOf = l => l.reduce((s, [k, n]) => s + pr(by(k)) * n, 0), cnt = () => lines().reduce((s, l) => s + l[1], 0);
 const fee = (l, r) => sumOf(l) >= FREE ? 0 : REG[r][2];
-/* "Namuna yuz" natijasi saqlanmaydi (u mijozning o'z terisi emas), o'z rasmi ham: faqat o'lchov darajalari qoladi */
+/* Mijozning rasmi saqlanmaydi: faqat o'lchov darajalari qoladi */
 const undo = () => { if (S.prev) { Object.assign(S, S.prev); delete S.prev; } };
 undo();
 let R = S.done ? conclude(S.ans, S.lv, LIST) : null;
@@ -293,12 +286,9 @@ const curve = (q, c) => { const n = q.length, g = i => c ? q[(i + n) % n] : q[Ma
 /* Har joyda eng kuchli belgi butun joyni, ikkinchisi o'rtasini bo'yaydi */
 const zonePath = (P, z, k, n, i, sw, css = "") => { let q = poly(P, z); if (i) { const x = q.reduce((s, p) => s + p[0], 0) / q.length, y = q.reduce((s, p) => s + p[1], 0) / q.length; q = q.map(p => [x + (p[0] - x) * .42, y + (p[1] - y) * .42]); } return `<path class="zn" style="stroke-width:${i ? 3 : sw};${n > 1 || i ? "fill-opacity:.62;stroke-opacity:0;" : ""}${css}" d="${curve(q, 1)}" fill="${FIND[k][0]}" stroke="${FIND[k][0]}"/>`; };
 const zoneSvg = lv => Object.entries(lv || {}).flatMap(([z, o]) => { return Object.keys(o).filter(k => o[k]).sort((a, b) => o[b] - o[a]).slice(0, 2).map((k, i) => [z, k, o[k], i]); });
-/* Yuz: rasm bo'lsa rasm ustida, bo'lmasa chizilgan yuz ustida joylar bo'yaladi */
+/* Mijozning o'z rasmi ustida joylar bo'yaladi. Rasm bo'lmasa, yuz chizilmaydi */
 function faceSvg(lv, src, pts, crop) {
-  const P = pts || PTS, path = (l, c, k = 1) => { const q = l.map(i => P[i]), cy = q.reduce((a, b) => a + b[1], 0) / q.length; return curve(q.map(([x, y]) => [x, cy + (y - cy) * k]), c); };
-  const eye = k => { const m = k.map(i => P[i]), x = m.reduce((a, b) => a + b[0], 0) / m.length, y = m.reduce((a, b) => a + b[1], 0) / m.length; return `<path d="${path(k, 1)}" fill="#fff" stroke="none"/><circle cx="${x}" cy="${y}" r="9.500" fill="#4a1029"/><path d="${path(k.slice(0, 9))}" stroke-width="5"/>`; };
-  const base = src ? `<image href="${src}" width="560" height="700"/>` : `<path d="M96 330C62 180 140 76 282 74s220 106 184 256c-6 22-16 34-22 40-10-90-60-160-162-160S128 280 118 370c-6-6-16-18-22-40z" fill="#4a1029"/><path d="M196 520h170v120c30 30 90 40 130 60H70c40-20 96-30 126-60z" fill="#f6dfc0"/><path d="${path(LINE.oval, 1)}" fill="#fff4df"/><g fill="none" stroke="#4a1029" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${path(LINE.qO, 1, .62)}" fill="#4a1029" stroke="none"/><path d="${path(LINE.qC, 1, .62)}" fill="#4a1029" stroke="none"/>${eye(LINE.kO)}${eye(LINE.kC)}<path d="${path(LINE.lab, 1)}" fill="#dd6177" stroke="none"/><path d="${path(LINE.og)}" stroke-width="2.500"/><path d="${path(LINE.bur)}"/></g>`;
-  return `<svg class="face" viewBox="${crop || "60 40 440 540"}" role="img" aria-label="${t("Yuz xaritasi", "Карта лица")}">${base}${zoneSvg(lv).map(([z, k, n, i]) => zonePath(P, z, k, n, i, 0)).join("")}</svg>`;
+  return `<svg class="face" viewBox="${crop || "60 40 440 540"}" role="img" aria-label="${t("Yuz xaritasi", "Карта лица")}"><image href="${src}" width="560" height="700"/>${zoneSvg(lv).map(([z, k, n, i]) => zonePath(pts, z, k, n, i, 0)).join("")}</svg>`;
 }
 function findings(lv) {
   const f = {}; for (const [z, o] of Object.entries(lv || {})) for (const k in o) if (o[k]) (f[k] ??= {z: new Set(), n: 0}).z.add(tt(ZN[z])), f[k].n = Math.max(f[k].n, o[k]);
@@ -322,12 +312,10 @@ function grid() {
   if (R) l = [...l].sort((a, b) => (fits(b) ? 1 : 0) - (fits(a) ? 1 : 0) || (stop(a) ? 1 : 0) - (stop(b) ? 1 : 0));
   return l.length ? `<div class="grid">${l.map(p => `<article class="card${S.off[p.id] ? " out" : ""}"><button class="tile" style="background:${p.bg}" data-open="${p.id}" aria-label="${esc(nm(p))}">${pack(p, p.h, 1)}${was(p) ? `<span class="off">-${Math.round(100 - pr(p) / p.was * 100)}%</span>` : ""}</button><h3>${nm(p)}</h3>${reason(p)}<div class="pr">${S.off[p.id] ? `<b>${t("Tugagan", "Закончился")}</b>` : price(p) + plus(p)}</div></article>`).join("")}</div>` : `<div class="empty"><h2>${t("Hech narsa topilmadi", "Ничего не найдено")}</h2><p>${t("Boshqa so'z bilan qidiring yoki hamma mahsulotni oching.", "Попробуйте другое слово или откройте все товары.")}</p><button class="alt" data-all>${t("Hammasini ko'rish", "Показать все")}</button></div>`;
 }
-/* Bosh ekrandagi joylar: yuz.js namuna yuzda haqiqatan topgan joylar (900 x 1125 rasm nuqtalarida emas, 560 x 700 qirqimda) */
-const HT = "translate(95.5 76.7) scale(1.2563)";
-const HERO = {peshona: {yaltir: 1}, yonoqO: {qizil: 1}, yonoqC: {qizil: 1}, kozO: {qora: 1}, kozC: {qora: 1}};
+const HERO = ["kopik", "sentella", "gelkrem", "vitc", "spf"];
 function shop() {
-  const hero = R ? `<button class="mine" data-tab="skin">${faceSvg(R.zones || S.lv, "", null, "96 66 368 460")}<span>${t("Sizning teringiz", "Ваша кожа")}<b>${tt(TYPE[R.type])}</b><u>${t("Parvarishimni ko'rish", "Посмотреть мой уход")}</u></span></button>`
-    : `<h1>${t("Teringizga nima kerak?", "Что нужно вашей коже?")}</h1><div class="hero"><img src="/kosmetika/yuz.webp" width="900" height="1125" alt=""><svg viewBox="0 0 900 860" aria-hidden="true"><g transform="${HT}">${zoneSvg(HERO).map(([z, k]) => zonePath(PTS, z, k, 1, 0, 0, `animation-delay:${{yaltir: 0, qora: .5, qizil: 1}[k]}s`)).join("")}</g></svg><div class="go"><button class="main" data-start>${ic("face")}${t("Yuzimni tahlil qilish", "Проанализировать лицо")}</button></div></div>`;
+  const hero = R ? `<button class="mine" data-tab="skin"><span>${t("Sizning teringiz", "Ваша кожа")}<b>${tt(TYPE[R.type])}</b><u>${t("Parvarishimni ko'rish", "Посмотреть мой уход")}</u></span></button><div class="hero" style="margin-top:18px;justify-content:space-evenly">${R.am.map(([id]) => `<button data-open="${id}" aria-label="${esc(nm(by(id)))}">${pack(by(id), Math.round(by(id).h * .72))}</button>`).join("")}</div><div style="height:18px"></div>`
+    : `<h1>${t("Teringizga nima kerak?", "Что нужно вашей коже?")}</h1><div class="hero">${HERO.map(id => `<button data-open="${id}" aria-label="${esc(nm(by(id)))}">${pack(by(id), Math.round(by(id).h * .94))}</button>`).join("")}</div><div class="hgo"><button class="main" data-start>${ic("face")}${t("Teri tahlilini boshlash", "Начать анализ кожи")}</button></div>`;
   return `<header class="top"><p class="nm">${esc(SHOP)}</p>${hero}</header>
 <label class="find">${ic("find")}<input id="q" type="search" value="${esc(q)}" placeholder="${t("Krem, zardob, SPF...", "Крем, сыворотка, SPF...")}" aria-label="${t("Qidirish", "Поиск")}" autocomplete="off"></label>
 <div class="cats">${CATS.map(c => `<button data-cat="${c[0]}" aria-pressed="${cat === c[0]}"><span><img src="/kosmetika/${c[3]}.webp" alt=""></span>${c[1 + RU]}</button>`).join("")}</div>
@@ -353,20 +341,20 @@ const LW = {yonboshdan: ["Yorug'lik bir tomondan tushgan, shuning uchun yonoqlar
 const VIEW = {
   intro: () => `${bar(t("Teri tahlili", "Анализ кожи"))}<div class="q" style="padding-top:12px"><h1>${t("Avval yuzingizni suratga oling", "Сначала сфотографируйте лицо")}</h1><p class="sub">${t("Keyin 13 ta qisqa savol. Hammasi 2 daqiqa.", "Потом 13 коротких вопросов. Всего 2 минуты.")}</p>
 ${bad ? `<p class="warn red" role="alert">${tt(ERR[bad])}</p>` : ""}<ul class="tips"><li>${ic("sun")}${t("Derazaga qarab turing, chaqnoqsiz", "Встаньте лицом к окну, без вспышки")}</li><li>${ic("drop")}${t("Bo'yanishsiz, yuvilgan yuz bilan", "Без макияжа, с умытым лицом")}</li><li>${ic("hair")}${t("Sochni peshonadan oling", "Уберите волосы со лба")}</li></ul>
-<div class="foot"><p class="priv">${t("Rasm telefoningizning o'zida o'lchanadi. U hech kimga yuborilmaydi va saqlanmaydi.", "Фото обрабатывается прямо на вашем телефоне. Оно никуда не отправляется и не сохраняется.")}</p><button class="main" data-cam>${ic("cam")}${t("Suratga olish", "Сделать фото")}</button><button class="alt" data-pick>${t("Rasm tanlash", "Выбрать фото")}</button><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button><button class="alt" data-demo style="border:0;text-decoration:underline;text-underline-offset:4px">${t("Namuna yuzda sinab ko'rish", "Попробовать на примере")}</button></div></div>`,
+<div class="foot"><p class="priv">${t("Rasm telefoningizning o'zida o'lchanadi. U hech kimga yuborilmaydi va saqlanmaydi.", "Фото обрабатывается прямо на вашем телефоне. Оно никуда не отправляется и не сохраняется.")}</p><button class="main" data-cam>${ic("cam")}${t("Suratga olish", "Сделать фото")}</button><button class="alt" data-pick>${t("Rasm tanlash", "Выбрать фото")}</button><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button></div></div>`,
   cam: () => `<div class="cam"><video id="vid" playsinline muted autoplay></video><svg class="ov" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#1d0a12" fill-opacity=".55" fill-rule="evenodd" d="M-600-600h1600v2200h-1600zM195 180c-84 0-124 66-124 150 0 104 56 200 124 200s124-96 124-200c0-84-40-150-124-150z"/><path fill="none" stroke="#fff" stroke-width="3" d="M195 180c-84 0-124 66-124 150 0 104 56 200 124 200s124-96 124-200c0-84-40-150-124-150z"/></svg><p>${t("Yuzingizni doiraga to'g'rilang", "Поместите лицо в овал")}</p><button class="x" data-back>${t("Bekor", "Отмена")}</button><button class="shot" data-shot aria-label="${t("Suratga olish", "Снять")}"></button></div>`,
-  load: () => `<div class="load" role="status">${faceSvg({peshona: {yaltir: 1}, yonoqO: {qizil: 1}, yonoqC: {qizil: 1}, kozO: {qora: 1}, kozC: {qora: 1}, iyak: {yaltir: 1}}, "", null, "96 66 368 460")}<h2>${t("Yuzingiz o'lchanmoqda", "Измеряем лицо")}</h2><p class="sub">${t("Birinchi marta 10-20 soniya ketishi mumkin: o'lchov dasturi yuklanadi.", "В первый раз это может занять 10-20 секунд: загружается программа измерения.")}</p><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button></div>`,
-  photo: () => `${bar(shot.demo ? t("Namuna yuz", "Пример") : t("Yuzingiz xaritasi", "Карта вашего лица"))}<div class="fbox">${faceSvg(shot.lv, shot.src, shot.pts, "40 40 480 560")}</div><div class="wrap"><h2>${t("Rasmda ko'ringanlari", "Что видно на фото")}</h2>${mapList(shot.lv)}${shot.warn ? `<p class="warn">${tt(LW[shot.warn])}</p>` : ""}
+  load: () => `<div class="load" role="status"><span class="scan">${ic("face")}</span><h2>${t("Yuzingiz o'lchanmoqda", "Измеряем лицо")}</h2><p class="sub">${t("Birinchi marta 10-20 soniya ketishi mumkin: o'lchov dasturi yuklanadi.", "В первый раз это может занять 10-20 секунд: загружается программа измерения.")}</p><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button></div>`,
+  photo: () => `${bar(t("Yuzingiz xaritasi", "Карта вашего лица"))}<div class="fbox">${faceSvg(shot.lv, shot.src, shot.pts, "40 40 480 560")}</div><div class="wrap"><h2>${t("Rasmda ko'ringanlari", "Что видно на фото")}</h2>${mapList(shot.lv)}${shot.warn ? `<p class="warn">${tt(LW[shot.warn])}</p>` : ""}
 <p class="sub sm" style="margin:14px 0 18px">${t("Namlik, sezgirlik va ajinlar rasmdan bilinmaydi, buning uchun savollar kerak.", "Влажность, чувствительность и морщины по фото не определить, для этого нужны вопросы.")}</p><button class="main" data-qs>${t("Savollarga o'tish", "Перейти к вопросам")}</button><button class="alt" data-retake>${t("Boshqa rasm", "Другое фото")}</button></div>`,
   qs: () => { const x = QS[qi], a = S.ans[x.id] || []; return `${bar(t(`${qi + 1}-savol, jami 13`, `Вопрос ${qi + 1} из 13`), (qi + 1) / 13 * 100)}<div class="q"><h1 tabindex="-1">${x.q[+RU]}</h1>${x.many ? `<p class="sub">${t("Bir nechtasini tanlasa bo'ladi", "Можно выбрать несколько")}</p>` : ""}<div class="opts${x.many ? " many" : ""}">${x.o.map(o => `<button data-a="${o[0]}" aria-pressed="${a.includes(o[0])}"><i>${ic("ok")}</i>${o[1 + RU]}</button>`).join("")}</div>${x.many ? `<div class="foot"><button class="main" data-next${a.length || x.id === "concerns" ? "" : " disabled"}>${x.id === "concerns" && !a.length ? t("Hech narsa bezovta qilmaydi", "Ничего не беспокоит") : t("Keyingi", "Далее")}</button></div>` : ""}</div>`; },
 };
 function skin() {
   if (!R) return `<header class="top" style="padding-bottom:20px"><h1>${t("Teringiz hali tahlil qilinmagan", "Кожа ещё не проанализирована")}</h1></header><div class="wrap"><p>${t("Yuzingizni suratga oling va 13 savolga javob bering. Ertalabki va kechki parvarishingiz tayyor bo'ladi, do'konda esa sizga mos mahsulotlar belgilanadi.", "Сфотографируйте лицо и ответьте на 13 вопросов. Получите утренний и вечерний уход, а в магазине будут отмечены подходящие средства.")}</p><button class="main" data-start style="margin-top:20px">${ic("face")}${t("Boshlash", "Начать")}</button></div>`;
-  const inc = include(), l = R[part], buy = inc.filter(id => !S.off[id]), lv = R.zones || S.lv, sh = shot || (S.demo ? {src: "/kosmetika/yuz-kesim.webp", pts: null} : null);
+  const inc = include(), l = R[part], buy = inc.filter(id => !S.off[id]), lv = R.zones || S.lv, sh = shot;
   const needs = Object.keys(R.need).filter(k => R.need[k]).map(k => tt(NEED[k])), no = Object.entries(R.no);
   const row = ([id, w], i) => { const p = by(id), o = R.own.includes(id); return `<li><span class="n">${i + 1}</span><div><h3><button data-open="${id}">${nm(p)}</button></h3><p>${tt(WHY[w])}</p><p>${S.off[id] ? t("Tugagan", "Закончился") : `<span class="num">${som(pr(p))}</span>`}${o ? ` · ${t("sizda shunday vosita bor", "такое средство у вас есть")}` : ""}</p></div><button class="ck" data-inclu="${id}" aria-pressed="${inc.includes(id) && !S.off[id]}" aria-label="${esc(nm(p))}: ${t("to'plamga qo'shish", "добавить в набор")}"${S.off[id] ? " disabled" : ""}><i>${ic("ok")}</i></button></li>`; };
-  return `<header class="res">${S.demo ? `<p style="margin:0;padding-top:12px">${t("Namuna yuz bo'yicha natija", "Результат на примере")}</p>` : `<div style="height:14px"></div>`}<h1>${tt(TYPE[R.type])}${R.sens ? t(", sezgir", ", чувствительная") : ""}</h1><p>${tt(TD[R.type])}</p></header>
-<div class="fbox">${faceSvg(lv, sh?.src, sh?.pts, sh ? "40 40 480 560" : "20 60 520 500")}</div><div class="wrap">${mapList(lv, !R.zones)}${needs.length ? `<p style="margin-top:14px"><b>${t("E'tibor beramiz", "На что обращаем внимание")}:</b> ${needs.join(", ")}.</p>` : ""}
+  return `<header class="res"><div style="height:14px"></div><h1>${tt(TYPE[R.type])}${R.sens ? t(", sezgir", ", чувствительная") : ""}</h1><p>${tt(TD[R.type])}</p></header>
+${sh ? `<div class="fbox">${faceSvg(lv, sh.src, sh.pts, "40 40 480 560")}</div>` : ""}<div class="wrap">${mapList(lv, !R.zones)}${needs.length ? `<p style="margin-top:14px"><b>${t("E'tibor beramiz", "На что обращаем внимание")}:</b> ${needs.join(", ")}.</p>` : ""}
 ${R.doctor ? `<p class="warn red"><b>${t("Dermatologga ko'rining", "Покажитесь дерматологу")}</b>${t("Javoblaringizga ko'ra teringizni shifokor ko'rgani ma'qul. Kosmetika davolash o'rnini bosmaydi.", "Судя по ответам, кожу лучше показать врачу. Косметика не заменяет лечение.")}</p>` : ""}
 <section><h2>${t("Kundalik parvarishingiz", "Ваш ежедневный уход")}</h2><p class="sub sm" style="margin-top:6px">${R.teen ? t("18 yoshgacha shu uchtasi yetadi: yuvish, namlash, quyoshdan himoya.", "До 18 лет достаточно трёх шагов: очищение, увлажнение, защита от солнца.") : t("Belgilanganlaridan boshlang. Qolganini haftasiga bittadan qo'shing, shunda teringizga nima yoqqanini bilasiz.", "Начните с отмеченного. Остальное добавляйте по одному в неделю, так поймёте, что подходит.")}</p>
 <div class="seg">${[["am", t("Ertalab", "Утро")], ["pm", t("Kechqurun", "Вечер")], ...(R.wk.length ? [["wk", t("Haftada", "Неделя")]] : [])].map(a => `<button data-part="${a[0]}" aria-pressed="${part === a[0]}">${a[1]}</button>`).join("")}</div>
@@ -453,19 +441,19 @@ async function camera() {
   try { stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "user", width: {ideal: 1280}, height: {ideal: 960}}, audio: false}); go("cam"); }
   catch { bad = "kam"; go("intro"); }
 }
-async function measure(src, demo) {
+async function measure(src) {
   go("load"); await new Promise(r => setTimeout(r, 60));
   let r; try { r = await analyse(src); } catch (e) { console.warn(e); r = {ok: false, why: "ish"}; }
   if (flow !== "load") return;
   if (!r.ok) { bad = r.why; return go("intro"); }
-  bad = ""; shot = {lv: r.lv, warn: r.warn, pts: r.pts, src: r.cut.toDataURL("image/jpeg", .88), demo}; go("photo");
+  bad = ""; shot = {lv: r.lv, warn: r.warn, pts: r.pts, src: r.cut.toDataURL("image/jpeg", .88)}; go("photo");
 }
 async function fromFile(f) {
   if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.src = u;
   try { await i.decode(); } catch { bad = "yoq"; URL.revokeObjectURL(u); return go("intro"); }
   await measure(i); URL.revokeObjectURL(u);
 }
-function finish() { delete S.prev; S.lv = shot ? shot.lv : null; S.demo = !!shot?.demo; S.done = Date.now(); S.inc = null; R = conclude(S.ans, S.lv, LIST); part = "am"; tab = "skin"; go(null); }
+function finish() { delete S.prev; S.lv = shot ? shot.lv : null; S.done = Date.now(); S.inc = null; R = conclude(S.ans, S.lv, LIST); part = "am"; tab = "skin"; go(null); }
 const next = () => { if (qi < 12) { qi++; draw(1); document.querySelector(".q h1").focus({preventScroll: true}); } else finish(); };
 
 let lock = 0;
@@ -482,12 +470,11 @@ document.addEventListener("click", async e => {
   else if ("cat" in D) { cat = cat === D.cat ? "" : D.cat; redraw(`[data-cat="${D.cat}"]`); }
   else if ("only" in D) { only = !only; cat = ""; redraw("[data-only]"); }
   else if ("all" in D) { cat = q = ""; only = false; redraw(); }
-  else if ("start" in D) { qi = 0; undo(); S.prev = {ans: S.ans, lv: S.lv, done: S.done, demo: S.demo}; S.ans = {}; shot = null; bad = ""; warm(); go("intro"); }
+  else if ("start" in D) { qi = 0; undo(); S.prev = {ans: S.ans, lv: S.lv, done: S.done}; S.ans = {}; shot = null; bad = ""; warm(); go("intro"); }
   else if ("back" in D) back();
   else if ("cam" in D) camera();
   else if ("pick" in D) $("file").click();
   else if ("noface" in D) { shot = null; qi = 0; go("qs"); }
-  else if ("demo" in D) { const i = new Image(); i.src = "/kosmetika/yuz.webp"; await i.decode(); measure(i, true); }
   else if ("shot" in D) { const v = $("vid"); if (!v.videoWidth) return; const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; const g = c.getContext("2d"); g.translate(c.width, 0); g.scale(-1, 1); g.drawImage(v, 0, 0); off(); measure(c); }
   else if ("qs" in D) { qi = 0; go("qs"); }
   else if ("retake" in D) { shot = null; go("intro"); }

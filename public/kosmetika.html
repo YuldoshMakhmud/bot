@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kosmetika do'koni: teri tahlili bilan</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Yuzingizni suratga oling, 13 savolga javob bering: teringizga mos parvarish va mahsulotlar chiqadi.">
+<meta property="og:title" content="Teringizga nima kerak?">
+<meta property="og:description" content="Yuzingizni suratga oling, 13 savolga javob bering: ertalabki va kechki parvarishingiz tayyor bo'ladi.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/kosmetika/muqova.jpg">
+<meta name="theme-color" content="#dd6177">
+<link rel="icon" href="/kosmetika/peptid.webp">
+<link rel="preload" as="image" href="/kosmetika/yuz.webp">
+<style>
+@font-face{font-family:Sen;src:url(/kosmetika/sen.woff2);font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Sen;src:url(/kosmetika/onest-c.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+/* Ranglar Mumtoza Shop ilovasidan: pushti, krem, to'q olcha */
+:root{color-scheme:light;--rose:#dd6177;--deep:#b93352;--wine:#4a1029;--ink:#331320;--mute:#74505d;--cream:#fff4df;--blush:#ffe4ea;--page:#fffafa;--line:#f0d5dc;--edge:#a8808d}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--page);-webkit-text-size-adjust:100%;accent-color:var(--deep)}
+body{margin:0 auto;max-width:520px;min-height:100dvh;background:var(--page);color:var(--ink);font:400 16px/1.45 Sen,system-ui,sans-serif;overflow-wrap:break-word;padding-bottom:calc(84px + env(safe-area-inset-bottom));caret-color:var(--deep)}
+body.full{padding-bottom:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+h1,h2,h3{font-weight:800;line-height:1.14;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:min(32px,8.2vw)}h2{font-size:22px}h3{font-size:16px;font-weight:700;letter-spacing:0;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg,video,canvas{display:block}
+::selection{background:var(--wine);color:#fff}
+:focus-visible{outline:3px solid #1f6fd6;outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--mute)}
+.sm{font-size:15px}
+.wrap{padding:20px 16px 28px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.main,.alt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:10px 18px;border-radius:16px;font-weight:700;font-size:17px;line-height:1.2;text-align:center;text-decoration:none}
+.main{background:var(--wine);color:var(--cream)}.main:active{background:#2f0819}
+.main:disabled{background:#ddc9cf;color:#7a5f68;cursor:default}
+.alt{color:var(--wine);border:1.5px solid var(--edge)}
+.main+.alt,.alt+.alt{margin-top:10px}
+.mode{background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:5px 12px}
+.mode div{display:flex}
+.mode button{min-height:44px;padding:0 13px;font-weight:600;font-size:15px;opacity:.82}
+.mode [aria-pressed=true]{opacity:1;box-shadow:inset 0 -3px var(--rose)}
+
+/* Bosh ekran: yuz va undagi joylar */
+.top{background:var(--rose);color:#fff;position:relative;overflow:hidden}
+.top .nm{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;padding:16px 16px 0;color:var(--cream)}
+.top h1{padding:16px 16px 0;color:#fff;font-size:min(38px,9.8vw);max-width:11em}
+.hero{position:relative;margin-top:-6px;aspect-ratio:900/860;overflow:hidden}
+.hero img{width:100%;height:auto;position:absolute;top:0;left:0}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .go{position:absolute;left:16px;right:16px;bottom:16px}
+.hero .go .main{box-shadow:0 8px 22px #4a102952}
+.zn{fill-opacity:.5;stroke-opacity:0}
+.hero .zn{animation:zn 6s infinite both}
+@keyframes zn{0%,8%{opacity:0}16%,84%{opacity:1}92%,to{opacity:0}}
+.mine{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;padding:16px 16px 20px;width:100%;text-align:left;color:#fff}
+.mine .face{width:118px;border-radius:18px}
+.mine b{display:block;font-size:25px;line-height:1.12;font-weight:800;margin:2px 0 8px}
+.mine u{font-weight:700;text-underline-offset:4px}
+
+.find{display:flex;align-items:center;gap:10px;margin:16px 16px 0;padding:0 14px;border-radius:14px;background:#fff;border:1.5px solid var(--edge)}
+.find input{flex:1;border:0;background:none;min-height:50px;outline:0;font-size:16px}
+.find:focus-within{outline:3px solid #1f6fd6}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:16px 12px 6px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;width:76px;text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.cats span{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 7px;border-radius:50%;background:var(--blush);overflow:hidden}
+.cats img{height:50px;width:50px;object-fit:contain}
+.cats [aria-pressed=true]{color:var(--deep);font-weight:800}
+.cats [aria-pressed=true] span{box-shadow:0 0 0 3px var(--rose)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 16px 0}
+.hd button{flex:none;min-height:44px;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:12px 16px 24px}
+.card{display:flex;flex-direction:column}
+.tile{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:226px;padding-bottom:16px;border-radius:20px}
+.pk{position:relative;display:block}
+.pk img{width:100%;height:100%}
+.pk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pk:after{content:"";position:absolute;z-index:0;left:6%;right:6%;bottom:-5px;height:10px;border-radius:50%;background:#33132038;filter:blur(4px)}
+.pk>*{position:relative;z-index:1}.pk svg{position:absolute}
+.off{position:absolute;top:10px;left:10px;background:var(--deep);color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:3px 8px}
+.card h3{margin-top:10px}
+.card .fit{font-size:14px;line-height:1.3;margin-top:5px;font-weight:600;color:#176140}
+.card .fit.bad{color:#a3210f}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px}
+.pr b{font-size:17px;line-height:1.15;color:var(--deep)}
+s{font-weight:400;font-size:14px;color:var(--mute);display:block}
+.plus{flex:none;width:46px;height:46px;border-radius:14px;background:var(--wine);color:var(--cream);display:grid;place-items:center;font-weight:800;font-size:17px}
+.plus.on{background:var(--rose);color:#fff}
+.card.out .tile{filter:grayscale(1);opacity:.55}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--edge);border-radius:13px;background:#fff}
+.step button{width:44px;height:44px;display:grid;place-items:center}
+.step b{min-width:24px;text-align:center}
+.empty{padding:26px 16px 40px;text-align:center}.empty p{margin:8px auto 18px;max-width:30em}
+
+/* Pastki menyu */
+nav{position:fixed;z-index:6;left:0;right:0;bottom:0;max-width:520px;margin:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+nav button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;color:var(--mute);position:relative}
+nav [aria-current]{color:var(--deep);font-weight:800}
+nav em{position:absolute;top:4px;left:calc(50% + 6px);min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--deep);color:#fff;font:700 13px/21px Sen}
+nav.two{grid-template-columns:1fr 1fr}
+
+/* Tahlil */
+.bar{display:flex;align-items:center;gap:6px;padding:8px 8px 0;min-height:56px}
+.bar button{width:46px;height:46px;display:grid;place-items:center}
+.bar p{font-weight:700}
+.pg{height:8px;background:var(--blush);margin:4px 16px 0;border-radius:4px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--rose);border-radius:4px;transition:width .3s}
+.q{padding:24px 16px 28px;min-height:calc(100dvh - 130px);display:flex;flex-direction:column}
+.q h1{font-size:min(27px,7vw);margin-bottom:6px}
+.opts{display:grid;gap:10px;margin:16px 0 22px}
+.opts button{display:flex;align-items:center;gap:13px;text-align:left;min-height:58px;padding:11px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--edge);font-weight:600;font-size:17px;line-height:1.25}
+.opts i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center}
+.opts.many i{border-radius:7px}
+.opts [aria-pressed=true]{background:var(--blush);border-color:var(--deep)}
+.opts [aria-pressed=true] i{border-color:var(--deep);background:var(--deep);color:#fff}
+.opts svg{width:16px;height:16px;stroke-width:3.4;opacity:0}.opts [aria-pressed=true] svg{opacity:1}
+.foot{margin-top:auto}
+.tips{display:grid;gap:12px;margin:18px 0}
+.tips li{display:grid;grid-template-columns:26px 1fr;gap:11px;line-height:1.35}
+.tips .i{color:var(--deep);margin-top:1px}
+.priv{padding:13px 15px;border-radius:14px;background:#e3f0e6;color:#123f27;font-size:15px;line-height:1.4;margin-bottom:18px}
+.cam{position:relative;background:#1d0a12;height:100dvh;overflow:hidden;color:#fff}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam svg.ov{position:absolute;inset:0;width:100%;height:100%}
+.cam p{position:absolute;left:20px;right:20px;top:22px;text-align:center;font-weight:700;font-size:18px;text-shadow:0 1px 8px #000}
+.cam .x{position:absolute;left:18px;bottom:calc(38px + env(safe-area-inset-bottom));min-height:48px;padding:0 14px;font-weight:700;text-shadow:0 1px 6px #000}
+.cam .shot{position:absolute;left:50%;translate:-50%;bottom:calc(24px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--rose)}
+.cam .shot:active{background:var(--blush)}
+.load{text-align:center;padding:60px 24px;min-height:70dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.load .face{width:210px;border-radius:26px}
+.load .zn{animation:zn 1.8s infinite both}
+.face{width:100%;height:auto;background:var(--rose)}
+.fbox{position:relative}
+.fbox .face{border-radius:0}
+.map{display:grid;gap:0;margin-top:6px}
+.map li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.map i{width:20px;height:20px;border-radius:6px;margin-top:1px}
+.map b{display:block}
+.warn{padding:13px 15px;border-radius:14px;background:#fff0c9;color:#4f3500;line-height:1.4;font-size:15px;margin-top:14px}
+.warn b{display:block;font-size:16px}
+.warn.red{background:#fde4df;color:#7d1606}
+
+/* Natija */
+.res{background:var(--rose);color:#fff;padding:4px 16px 20px}
+.res h1{font-size:min(38px,9.8vw)}
+.res p{margin-top:8px;font-weight:600;line-height:1.4}
+.seg{display:flex;gap:6px;margin:14px 0 0}
+.seg button{flex:1;min-height:48px;border-radius:14px;font-weight:700;border:1.5px solid var(--edge);background:#fff}
+.seg [aria-pressed=true]{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.shelf{display:flex;align-items:flex-end;gap:10px;margin:16px -16px 0;padding:18px 16px 0;height:196px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(var(--blush) 0 calc(100% - 12px),var(--rose) 0)}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>button{flex:1 0 auto;display:flex;justify-content:center;align-items:flex-end;padding-bottom:12px}
+.shelf .no{opacity:.36}
+.rt{margin-top:4px}
+.rt li{display:grid;grid-template-columns:30px 1fr 46px;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
+.rt .n{width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--wine);font-weight:800;display:grid;place-items:center}
+.rt h3 button{font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
+.rt p{font-size:15px;line-height:1.38;margin-top:4px}
+.rt .num{font-weight:700;color:var(--deep)}
+.ck{width:46px;height:46px;display:grid;place-items:center;margin:-8px 0 0}
+.ck i{width:28px;height:28px;border-radius:9px;border:2px solid var(--edge);display:grid;place-items:center;color:#fff}
+.ck[aria-pressed=true] i{background:var(--deep);border-color:var(--deep)}
+.ck svg{width:17px;height:17px;stroke-width:3.4;opacity:0}.ck[aria-pressed=true] svg{opacity:1}
+.buy{position:sticky;z-index:4;bottom:calc(67px + env(safe-area-inset-bottom));margin:0 -16px;padding:12px 16px;background:var(--page);border-top:1px solid var(--line)}
+.no li{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.wrap section{margin-top:30px}
+
+/* Savat, buyurtma */
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.th{width:62px;height:72px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.sum{margin-top:12px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.sum .all{font-weight:800;font-size:20px}
+label.f{display:block;font-weight:700;margin-top:14px}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--edge);background:#fff;font-weight:400;font-size:16px}
+.f textarea{min-height:78px;resize:vertical}
+.cks{display:grid;grid-template-columns:26px 1fr;gap:12px;margin:18px 0 0;padding:14px;border-radius:14px;background:var(--blush);line-height:1.4}
+.cks input{width:24px;height:24px;margin:0}
+.err{color:#a3210f;font-weight:700;margin-top:14px}
+.chat{margin-top:12px;padding:14px;border-radius:18px;background:#d9e5d2}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-line;font-size:15px;line-height:1.42;color:#1c1c1c}
+.cb{margin-top:6px;text-align:center;border-radius:12px;background:#7d9874;color:#fff;font-weight:600;padding:10px}
+.ord{padding:18px 0;border-bottom:1px solid var(--line)}
+.ord header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ord header b{font-size:18px}
+.st{font-weight:700;font-size:15px;color:#176140}.st.nw{color:var(--deep)}
+.ord ul{margin:8px 0}.ord li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.skin{margin:12px 0;padding:14px;border-radius:14px;background:var(--blush);font-size:15px;line-height:1.42}
+.skin b{display:block;font-size:17px;margin-bottom:4px}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sts button{min-height:46px;border-radius:12px;border:1.5px solid var(--edge);font-weight:600;font-size:15px;background:#fff;line-height:1.15;padding:4px}
+.sts [aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.good{display:grid;grid-template-columns:62px 1fr 116px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.good input[type=text]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--edge);padding:8px 10px;text-align:right;background:#fff;font-weight:700}
+.sw{display:flex;align-items:center;gap:9px;min-height:40px;font-size:15px}.sw input{width:22px;height:22px;margin:0}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:24px 24px 0 0;background:var(--page);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#33132099}
+dialog[open]{animation:up .28s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.big{display:flex;justify-content:center;align-items:flex-end;height:290px;padding-bottom:22px}
+.dx{position:sticky;top:0;float:right;z-index:3;width:48px;height:48px;margin:10px 10px -58px 0;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sheet{padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:24px}
+.sheet dl{margin:16px 0}.sheet dt{font-weight:700;margin-top:12px}
+.swt{width:100%;height:150px;object-fit:cover;border-radius:16px;margin-top:16px}
+.act{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.act>b{font-size:23px;color:var(--deep);line-height:1.1}
+#say{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:488px;margin:auto;padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;line-height:1.35}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" aria-label="Menyu"></nav>
+<dialog id="dlg"></dialog>
+<div id="say" role="status" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="selfie" accept="image/*" capture="user" hidden>
+<script type="module">
+/* Kosmetika do'konlari uchun umumiy namuna. Nom havoladan: /kosmetika?shop=Do'kon+nomi (&til=ru ruscha, &v=ega egasi tomoni).
+   tovar.js: tovar va narxlar, tahlil.js: 13 savol va xulosa, yuz.js: rasmni telefonda o'lchash, chizma.js: chizilgan yuz. */
+import {LIST, CATS, REG, FREE} from "/kosmetika/tovar.js";
+import {QS, conclude} from "/kosmetika/tahlil.js";
+import {analyse, poly, warm} from "/kosmetika/yuz.js";
+import {LINE, PTS} from "/kosmetika/chizma.js";
+
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const SHOP = (Q.get("shop") || "Shabnam").trim().slice(0, 28) || "Shabnam", KEY = "kosmetika-1", BOT = "https://t.me/Miniappuchun_bot?start=kosmetika";
+let RU = Q.get("til") === "ru";
+const t = (uz, ru) => RU ? ru : uz, tt = a => a[+RU];
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const sp = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), som = n => sp(n) + "\u00a0" + t("so'm", "сум");
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${{
+  home: '<path d="M4 10.5 12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/>', face: '<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M9 9.500v1M15 9.500v1M8.500 14.500c1.900 2 5.100 2 7 0"/>',
+  bag: '<path d="M5.500 8.500h13L19.500 20h-15zM9 8.500V7a3 3 0 0 1 6 0v1.500"/>', list: '<path d="M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.1M4 12h.1M4 17.500h.1"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>', back: '<path d="M14.500 5.500 8 12l6.500 6.500"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', ok: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  cam: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', drop: '<path d="M12 3.500c3.500 4.500 6 7.300 6 10.500a6 6 0 0 1-12 0c0-3.200 2.500-6 6-10.500z"/>', hair: '<path d="M5 13c0-5 3-8.500 7-8.500s7 3.500 7 8.500M5 13c3-.5 6-2.500 7.500-5.500C14 10.500 16 12 19 13M7 14.500c.5 3.300 2.500 5.500 5 5.500s4.500-2.200 5-5.500"/>'
+}[n]}</svg>`;
+
+/* ---------- saqlash ---------- */
+const DAY = 864e5;
+const seed = () => ({cart: {}, ans: {}, lv: null, done: 0, inc: null, off: {}, price: {}, no: 1042, me: {name: "", tel: "", reg: 0, adr: "", izoh: "", skin: true}, ord: [
+  {n: 1042, at: Date.now() - 24e5, st: 0, who: ["Nilufar", "Нилуфар"], tel: "+998 90 123 45 67", reg: 0, adr: ["Chilonzor 9, 14-uy, 32-xonadon", "Чиланзар 9, дом 14, кв. 32"], l: [["kopik", 1], ["sentella", 1], ["seramid", 1], ["spf", 1]], skin: {type: "dry", sens: true, need: ["calm", "water"], no: ["atir", "retinol", "vitc", "kislota"], preg: false}},
+  {n: 1041, at: Date.now() - DAY, st: 1, who: ["Madina", "Мадина"], tel: "+998 93 765 43 21", reg: 10, adr: ["Registon ko'chasi 21", "ул. Регистан 21"], l: [["gel", 1], ["toner", 2]], skin: {type: "oily", sens: false, need: ["oil"], no: [], preg: false}},
+]});
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!S || !S.ord || !S.me) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const by = id => LIST.find(p => p.id === id), pr = p => S.price[p.id] || p.price, was = p => !S.price[p.id] && p.was, nm = p => tt(p.n);
+const lines = () => Object.entries(S.cart).filter(([k, n]) => n && by(k) && !S.off[k]), sumOf = l => l.reduce((s, [k, n]) => s + pr(by(k)) * n, 0), cnt = () => lines().reduce((s, l) => s + l[1], 0);
+const fee = (l, r) => sumOf(l) >= FREE ? 0 : REG[r][2];
+/* "Namuna yuz" natijasi saqlanmaydi (u mijozning o'z terisi emas), o'z rasmi ham: faqat o'lchov darajalari qoladi */
+const undo = () => { if (S.prev) { Object.assign(S, S.prev); delete S.prev; } };
+undo();
+let R = S.done ? conclude(S.ans, S.lv, LIST) : null;
+const include = () => S.inc || (S.inc = [...(R?.start || [])]);
+
+/* ---------- tilda ---------- */
+const TYPE = {dry: ["Quruq teri", "Сухая кожа"], oily: ["Yog'li teri", "Жирная кожа"], combination: ["Aralash teri", "Комбинированная кожа"], normal: ["Normal teri", "Нормальная кожа"]};
+const TD = {dry: ["Teringizga namlik va himoya qatlami yetishmayapti: yumshoq yuvish va quyuqroq krem kerak.", "Коже не хватает влаги и защиты: нужны мягкое очищение и более плотный крем."], oily: ["Teri yog'ni ko'p ishlab chiqaryapti. Uni quritib yubormasdan tozalash va yengil namlash kerak.", "Кожа вырабатывает много жира. Её нужно очищать, не пересушивая, и легко увлажнять."],
+  combination: ["Peshona, burun va iyak yog'lanadi, yonoqlar esa quruqroq. Yengil krem ikkisiga ham to'g'ri keladi.", "Лоб, нос и подбородок жирнятся, щёки суше. Лёгкий крем подойдёт и тем и другим."], normal: ["Teringiz muvozanatda. Vazifa oddiy: tozalash, namlash va quyoshdan asrash.", "Кожа в балансе. Задача простая: очищать, увлажнять и защищать от солнца."]};
+const NEED = {oil: ["yog'lanish va poralar", "жирность и поры"], calm: ["qizarish va ta'sirchanlik", "покраснение и чувствительность"], water: ["namlik yetishmasligi", "нехватка влаги"], tone: ["dog'lar va xira rang", "пятна и тусклый тон"], age: ["ajinlar", "морщины"], eye: ["ko'z osti qorasi", "тёмные круги"]};
+const BAD = {atir: ["Atir, xushbo'y moddalar", "Отдушки"], spirt: ["Spirt", "Спирт"], kislota: ["Kislotalar (salitsil, glikol)", "Кислоты (салициловая, гликолевая)"], retinol: ["Retinol", "Ретинол"], vitc: ["Kuchli C vitamini", "Витамин C в высокой концентрации"]};
+const BW = {reak: ["sizda reaksiya bo'lgan", "у вас была реакция"], sezgir: ["sezgir terini achishtirishi mumkin", "может раздражать чувствительную кожу"], yosh: ["18 yoshgacha kerak emas", "до 18 лет не нужен"], homila: ["homiladorlik va emizishda ishlatilmaydi yoki shifokor bilan kelishiladi", "при беременности и кормлении не используют или согласуют с врачом"]};
+const WHY = {
+  yumshoq: ["Terini tortishtirmaydi, sizga aynan shu kerak.", "Не стягивает кожу, вам нужно именно это."], tong: ["Kechasi yig'ilgan yog'ni yuvadi, terini quritmaydi.", "Смывает жир, скопившийся за ночь, и не сушит."],
+  yog: ["Yog'lanish va poralar uchun.", "От жирности и расширенных пор."], nam: ["Yuvgandan keyin teriga namlik qaytaradi.", "Возвращает влагу после умывания."],
+  rang: ["Dog'lar va xira rang uchun, faqat ertalab.", "От пятен и тусклого тона, только утром."], tinch: ["Qizarish va toshmalarni tinchlantirish uchun.", "Чтобы успокоить покраснения и высыпания."], suv: ["Teridagi namlikni ushlab turadi.", "Удерживает влагу в коже."],
+  yengil: ["Namlaydi, lekin yaltiratmaydi.", "Увлажняет, но не даёт блеска."], tosiq: ["Terining himoya qatlamini tiklashga yordam beradi.", "Помогает восстановить защитный слой."],
+  spf: ["Dog' va ajinlarning asosiy sababi quyosh. Har kuni kerak.", "Солнце главная причина пятен и морщин. Нужен каждый день."], spfbor: ["Har kuni surtarkansiz, shunday davom eting.", "Вы пользуетесь каждый день, продолжайте."], spfkop: ["Quyoshda 2 soatdan ko'p bo'lasiz: har 2 soatda yangilang.", "Вы на солнце больше 2 часов: обновляйте каждые 2 часа."],
+  spfyuv: ["Kunduzgi SPF oddiy ko'pik bilan to'liq ketmaydi.", "Дневной SPF обычной пенкой до конца не смыть."], pora: ["Poralarni tozalaydi. Haftasiga 3 kechadan boshlang.", "Очищает поры. Начните с 3 вечеров в неделю."],
+  ajin: ["Ajinlar uchun, asta-sekin boshlanadi.", "От морщин, вводится постепенно."], koz: ["Ko'z osti terisi uchun.", "Для кожи под глазами."]};
+const FIND = {yaltir: ["#ffc928", ["Yaltirash", "Блеск"]], qizil: ["#e8203a", ["Qizarish", "Покраснение"]], dog: ["#7a3512", ["Dog'lar", "Пятна"]], qora: ["#6b46d6", ["Ko'z osti qorasi", "Тёмные круги"]], quruq: ["#2f86e6", ["Quruqlik", "Сухость"]]};
+const ZN = {peshona: ["peshona", "лоб"], burun: ["burun", "нос"], yonoqO: ["yonoqlar", "щёки"], yonoqC: ["yonoqlar", "щёки"], iyak: ["iyak", "подбородок"], kozO: ["ko'z osti", "под глазом"], kozC: ["ko'z osti", "под глазом"]};
+const HOW = {yaltir: ["Shu joylarda yog' ko'proq chiqadi.", "Здесь выделяется больше жира."], qizil: ["Teringizning boshqa joylaridan qizilroq.", "Краснее, чем остальная кожа."], dog: ["Atrofidagi teridan to'qroq nuqtalar bor.", "Есть точки темнее окружающей кожи."], qora: ["Yonoqqa nisbatan to'qroq.", "Темнее, чем щёки."], quruq: ["Yuvgandan keyin shu joylar tortishadi.", "Эти места стягивает после умывания."]};
+
+/* ---------- rasmlar ---------- */
+const mx = document.createElement("canvas").getContext("2d");
+const tw = (s, w) => { mx.font = `${w} 100px Sen, sans-serif`; return mx.measureText(s).width / 100; };
+/* Shisha: ustiga do'kon nomi va mahsulot turi yoziladi */
+function pack(p, h, lazy) {
+  const [w, H] = p.wh, [cx, cy, cw, col] = p.lb, bw = w * cw;
+  const words = SHOP.split(/\s+/); let L = [SHOP];
+  if (words.length > 1 && SHOP.length > 9) { let k = 1, best = 1e9; for (let i = 1; i < words.length; i++) { const m = Math.max(words.slice(0, i).join(" ").length, words.slice(i).join(" ").length); if (m < best) best = m, k = i; } L = [words.slice(0, k).join(" "), words.slice(k).join(" ")]; }
+  const fs = Math.min(w > 300 ? 46 : 42, bw / Math.max(...L.map(s => tw(s, 800)))), g = p.tag, f2 = Math.min(23, bw / tw(g, 600)), y0 = H * cy - (L.length - 1) * fs * .5;
+  return `<span class="pk" style="height:${h}px;width:${(h * w / H).toFixed(1)}px"><img src="/kosmetika/${p.id}.webp" alt=""${lazy ? ' loading="lazy"' : ""}><svg viewBox="0 0 ${w} ${H}" aria-hidden="true"><g fill="${col}" text-anchor="middle" font-family="Sen,sans-serif">${L.map((s, i) => `<text x="${w * cx}" y="${(y0 + i * fs).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="800">${esc(s)}</text>`).join("")}<text x="${w * cx}" y="${(y0 + (L.length - 1) * fs + f2 * 1.55).toFixed(1)}" font-size="${f2.toFixed(1)}" font-weight="600">${g}</text></g></svg></span>`;
+}
+const curve = (q, c) => { const n = q.length, g = i => c ? q[(i + n) % n] : q[Math.max(0, Math.min(n - 1, i))]; let d = "M" + q[0].map(v => v.toFixed(1)); for (let i = 0; i < (c ? n : n - 1); i++) { const [a, b, e, f] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; d += "C" + [b[0] + (e[0] - a[0]) / 6, b[1] + (e[1] - a[1]) / 6, e[0] - (f[0] - b[0]) / 6, e[1] - (f[1] - b[1]) / 6, e[0], e[1]].map(v => v.toFixed(1)); } return d + (c ? "Z" : ""); };
+/* Har joyda eng kuchli belgi butun joyni, ikkinchisi o'rtasini bo'yaydi */
+const zonePath = (P, z, k, n, i, sw, css = "") => { let q = poly(P, z); if (i) { const x = q.reduce((s, p) => s + p[0], 0) / q.length, y = q.reduce((s, p) => s + p[1], 0) / q.length; q = q.map(p => [x + (p[0] - x) * .42, y + (p[1] - y) * .42]); } return `<path class="zn" style="stroke-width:${i ? 3 : sw};${n > 1 || i ? "fill-opacity:.62;stroke-opacity:0;" : ""}${css}" d="${curve(q, 1)}" fill="${FIND[k][0]}" stroke="${FIND[k][0]}"/>`; };
+const zoneSvg = lv => Object.entries(lv || {}).flatMap(([z, o]) => { return Object.keys(o).filter(k => o[k]).sort((a, b) => o[b] - o[a]).slice(0, 2).map((k, i) => [z, k, o[k], i]); });
+/* Yuz: rasm bo'lsa rasm ustida, bo'lmasa chizilgan yuz ustida joylar bo'yaladi */
+function faceSvg(lv, src, pts, crop) {
+  const P = pts || PTS, path = (l, c, k = 1) => { const q = l.map(i => P[i]), cy = q.reduce((a, b) => a + b[1], 0) / q.length; return curve(q.map(([x, y]) => [x, cy + (y - cy) * k]), c); };
+  const eye = k => { const m = k.map(i => P[i]), x = m.reduce((a, b) => a + b[0], 0) / m.length, y = m.reduce((a, b) => a + b[1], 0) / m.length; return `<path d="${path(k, 1)}" fill="#fff" stroke="none"/><circle cx="${x}" cy="${y}" r="9.500" fill="#4a1029"/><path d="${path(k.slice(0, 9))}" stroke-width="5"/>`; };
+  const base = src ? `<image href="${src}" width="560" height="700"/>` : `<path d="M96 330C62 180 140 76 282 74s220 106 184 256c-6 22-16 34-22 40-10-90-60-160-162-160S128 280 118 370c-6-6-16-18-22-40z" fill="#4a1029"/><path d="M196 520h170v120c30 30 90 40 130 60H70c40-20 96-30 126-60z" fill="#f6dfc0"/><path d="${path(LINE.oval, 1)}" fill="#fff4df"/><g fill="none" stroke="#4a1029" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${path(LINE.qO, 1, .62)}" fill="#4a1029" stroke="none"/><path d="${path(LINE.qC, 1, .62)}" fill="#4a1029" stroke="none"/>${eye(LINE.kO)}${eye(LINE.kC)}<path d="${path(LINE.lab, 1)}" fill="#dd6177" stroke="none"/><path d="${path(LINE.og)}" stroke-width="2.500"/><path d="${path(LINE.bur)}"/></g>`;
+  return `<svg class="face" viewBox="${crop || "60 40 440 540"}" role="img" aria-label="${t("Yuz xaritasi", "Карта лица")}">${base}${zoneSvg(lv).map(([z, k, n, i]) => zonePath(P, z, k, n, i, 0)).join("")}</svg>`;
+}
+function findings(lv) {
+  const f = {}; for (const [z, o] of Object.entries(lv || {})) for (const k in o) if (o[k]) (f[k] ??= {z: new Set(), n: 0}).z.add(tt(ZN[z])), f[k].n = Math.max(f[k].n, o[k]);
+  return Object.entries(f).sort((a, b) => b[1].n - a[1].n);
+}
+const HOW2 = {yaltir: ["Kun davomida shu joylar yog'lanadi.", "Эти места жирнятся в течение дня."], qizil: ["Qizarish va toshma shu yerda bilinadi.", "Покраснение и высыпания заметны здесь."], dog: ["Dog'lar bezovta qilishini aytdingiz.", "Вы отметили, что беспокоят пятна."], qora: ["Bu sizni bezovta qilishini aytdingiz.", "Вы отметили, что это беспокоит."]};
+const mapList = (lv, ph = 1) => { const f = findings(lv); return f.length ? `<ul class="map">${f.map(([k, o]) => `<li><i style="background:${FIND[k][0]}"></i><div><b>${tt(FIND[k][1])}${k === "qora" ? "" : ": " + [...o.z].join(", ")}</b>${o.n > 1 ? t("Yaqqol ko'rinadi. ", "Заметно явно. ") : ""}${tt(ph ? HOW[k] : HOW2[k] || HOW[k])}</div></li>`).join("")}</ul>` : `<p style="margin-top:10px">${t("Alohida ajralib turgan joy topilmadi.", "Выделяющихся участков не найдено.")}</p>`; };
+
+/* ---------- holat ---------- */
+let own = Q.get("v") === "ega", tab = Q.get("v") === "buyurtma" ? "ord" : Q.get("v") === "teri" ? "skin" : "shop", cat = "", q = "", only = false, seg = "ord";
+let flow = null, qi = 0, shot = null, part = "am", done = null, tgst = "", stream = null, bad = "";
+
+/* ---------- do'kon ---------- */
+const fits = p => R && R.all.includes(p.id), stop = p => R && p.has.find(h => R.no[h]);
+const reason = p => { const h = stop(p); if (h) return `<p class="fit bad">${t("Ehtiyot bo'ling", "Осторожно")}: ${tt(BW[R.no[h]])}</p>`; const r = fits(p) && [...R.am, ...R.pm, ...R.wk].find(x => x[0] === p.id); return r ? `<p class="fit">${t("Teringizga mos", "Подходит вашей коже")}</p>` : ""; };
+function plus(p) { const n = S.cart[p.id] || 0; return `<button class="plus${n ? " on" : ""}" data-inc="${p.id}" aria-label="${esc(nm(p))}: ${t("savatga qo'shish", "добавить в корзину")}${n ? ", " + n : ""}">${n || ic("plus")}</button>`; }
+const price = p => `<b class="num">${was(p) ? `<s>${sp(p.was)}</s>` : ""}${som(pr(p))}</b>`;
+function grid() {
+  const s = q.trim().toLowerCase();
+  let l = LIST.filter(p => (!cat || p.step === cat) && (!only || fits(p)) && (!s || (p.n.join(" ") + p.d.join(" ") + p.i.join(" ") + p.tag).toLowerCase().includes(s)));
+  if (R) l = [...l].sort((a, b) => (fits(b) ? 1 : 0) - (fits(a) ? 1 : 0) || (stop(a) ? 1 : 0) - (stop(b) ? 1 : 0));
+  return l.length ? `<div class="grid">${l.map(p => `<article class="card${S.off[p.id] ? " out" : ""}"><button class="tile" style="background:${p.bg}" data-open="${p.id}" aria-label="${esc(nm(p))}">${pack(p, p.h, 1)}${was(p) ? `<span class="off">-${Math.round(100 - pr(p) / p.was * 100)}%</span>` : ""}</button><h3>${nm(p)}</h3>${reason(p)}<div class="pr">${S.off[p.id] ? `<b>${t("Tugagan", "Закончился")}</b>` : price(p) + plus(p)}</div></article>`).join("")}</div>` : `<div class="empty"><h2>${t("Hech narsa topilmadi", "Ничего не найдено")}</h2><p>${t("Boshqa so'z bilan qidiring yoki hamma mahsulotni oching.", "Попробуйте другое слово или откройте все товары.")}</p><button class="alt" data-all>${t("Hammasini ko'rish", "Показать все")}</button></div>`;
+}
+/* Bosh ekrandagi joylar: yuz.js namuna yuzda haqiqatan topgan joylar (900 x 1125 rasm nuqtalarida emas, 560 x 700 qirqimda) */
+const HT = "translate(95.5 76.7) scale(1.2563)";
+const HERO = {peshona: {yaltir: 1}, yonoqO: {qizil: 1}, yonoqC: {qizil: 1}, kozO: {qora: 1}, kozC: {qora: 1}};
+function shop() {
+  const hero = R ? `<button class="mine" data-tab="skin">${faceSvg(R.zones || S.lv, "", null, "96 66 368 460")}<span>${t("Sizning teringiz", "Ваша кожа")}<b>${tt(TYPE[R.type])}</b><u>${t("Parvarishimni ko'rish", "Посмотреть мой уход")}</u></span></button>`
+    : `<h1>${t("Teringizga nima kerak?", "Что нужно вашей коже?")}</h1><div class="hero"><img src="/kosmetika/yuz.webp" width="900" height="1125" alt=""><svg viewBox="0 0 900 860" aria-hidden="true"><g transform="${HT}">${zoneSvg(HERO).map(([z, k]) => zonePath(PTS, z, k, 1, 0, 0, `animation-delay:${{yaltir: 0, qora: .5, qizil: 1}[k]}s`)).join("")}</g></svg><div class="go"><button class="main" data-start>${ic("face")}${t("Yuzimni tahlil qilish", "Проанализировать лицо")}</button></div></div>`;
+  return `<header class="top"><p class="nm">${esc(SHOP)}</p>${hero}</header>
+<label class="find">${ic("find")}<input id="q" type="search" value="${esc(q)}" placeholder="${t("Krem, zardob, SPF...", "Крем, сыворотка, SPF...")}" aria-label="${t("Qidirish", "Поиск")}" autocomplete="off"></label>
+<div class="cats">${CATS.map(c => `<button data-cat="${c[0]}" aria-pressed="${cat === c[0]}"><span><img src="/kosmetika/${c[3]}.webp" alt=""></span>${c[1 + RU]}</button>`).join("")}</div>
+<div class="hd"><h2>${only ? t("Teringizga mos", "Для вашей кожи") : cat ? CATS.find(c => c[0] === cat)[1 + RU] : t("Hamma mahsulotlar", "Все товары")}</h2>${R ? `<button data-only>${only ? t("Hammasi", "Все") : t("Menga mosi", "Подходящие мне")}</button>` : cat ? `<button data-all>${t("Hammasi", "Все")}</button>` : ""}</div><div id="grid">${grid()}</div>`;
+}
+function sheet(id) {
+  const p = by(id), h = stop(p), n = S.cart[id] || 0, r = R && [...R.am, ...R.pm, ...R.wk].find(x => x[0] === id);
+  const when = R && [R.am, R.pm, R.wk].map((l, i) => { const k = l.findIndex(x => x[0] === id); return k < 0 ? "" : i === 2 ? t("haftada bir", "раз в неделю") : [t("ertalab", "утром"), t("kechqurun", "вечером")][i] + ", " + t(`${k + 1}-qadam`, `шаг ${k + 1}`); }).filter(Boolean).join("; ");
+  $("dlg").dataset.id = id;
+  $("dlg").innerHTML = `<button class="dx" data-close aria-label="${t("Yopish", "Закрыть")}">${ic("x")}</button><div class="big" style="background:${p.bg}">${pack(p, Math.round(p.h * 1.32))}</div><div class="sheet"><h2>${nm(p)}</h2><p class="sub">${p.ml}</p>
+${h ? `<p class="warn red"><b>${t("Sizga tavsiya qilinmaydi", "Вам не рекомендуется")}</b>${tt(BAD[h])}: ${tt(BW[R.no[h]])}.</p>` : r ? `<p class="priv" style="margin:14px 0 0"><b>${t("Teringizga mos", "Подходит вашей коже")}.</b> ${tt(WHY[r[1]])}${when ? ` ${t("Qachon", "Когда")}: ${when}.` : ""}</p>` : ""}
+<p style="margin-top:14px">${tt(p.d)}</p><img class="swt" src="/kosmetika/s-${p.s}.webp" alt="${t("Mahsulotning ko'rinishi", "Текстура средства")}"><dl><dt>${t("Asosiy tarkibi", "Главное в составе")}</dt><dd>${tt(p.i)}</dd></dl>
+<div class="act">${S.off[id] ? `<b>${t("Tugagan", "Закончился")}</b>` : price(p) + (n ? stepper(p) : `<button class="main" style="width:auto" data-inc="${id}">${t("Savatga", "В корзину")}</button>`)}</div></div>`;
+  if (!$("dlg").open) $("dlg").showModal();
+}
+const stepper = p => `<span class="step"><button data-dec="${p.id}" aria-label="${esc(nm(p))}: ${t("kamaytirish", "убрать")}">${ic("minus")}</button><b class="num">${S.cart[p.id]}</b><button data-inc="${p.id}" aria-label="${esc(nm(p))}: ${t("ko'paytirish", "добавить")}">${ic("plus")}</button></span>`;
+
+/* ---------- tahlil ---------- */
+const bar = (s, n) => `<div class="bar"><button data-back aria-label="${t("Orqaga", "Назад")}">${ic("back")}</button><p>${s}</p></div>${n == null ? "" : `<div class="pg"><i style="width:${n}%"></i></div>`}`;
+const ERR = {yoq: ["Rasmda yuz topilmadi. Yuzingiz to'liq ko'rinsin.", "Лицо не найдено. Покажите его целиком."], kop: ["Rasmda bir nechta odam bor. Yolg'iz suratga tushing.", "На фото несколько человек. Снимитесь в одиночку."], uzoq: ["Yuz juda kichik chiqqan. Telefonni yaqinroq tuting.", "Лицо слишком мелкое. Поднесите телефон ближе."], yon: ["Boshingiz yonga burilgan. Kameraga to'g'ri qarang.", "Голова повёрнута. Смотрите прямо в камеру."], qorongi: ["Rasm qorong'i. Deraza oldiga o'ting.", "Слишком темно. Подойдите к окну."], yorug: ["Rasm juda yorug'. Quyosh yoki chaqnoqdan qoching.", "Слишком ярко. Избегайте прямого солнца и вспышки."],
+  ish: ["Bu telefonda rasm tahlili ishlamadi. Savollar orqali davom etsangiz ham natija chiqadi.", "На этом телефоне анализ фото не сработал. Результат можно получить и по вопросам."], kam: ["Kamera ochilmadi. Rasm tanlang yoki rasmsiz davom eting.", "Камера не открылась. Выберите фото или продолжите без него."]};
+const LW = {yonboshdan: ["Yorug'lik bir tomondan tushgan, shuning uchun yonoqlardagi natija aniq bo'lmasligi mumkin.", "Свет падает сбоку, поэтому результат по щекам может быть неточным."], xira: ["Rasm biroz qorong'i. Deraza oldida olingani aniqroq bo'ladi.", "Фото тёмное. У окна получится точнее."], soch: ["Peshonani soch yopgan, u joy o'lchanmadi.", "Лоб закрыт волосами, его не измеряли."]};
+const VIEW = {
+  intro: () => `${bar(t("Teri tahlili", "Анализ кожи"))}<div class="q" style="padding-top:12px"><h1>${t("Avval yuzingizni suratga oling", "Сначала сфотографируйте лицо")}</h1><p class="sub">${t("Keyin 13 ta qisqa savol. Hammasi 2 daqiqa.", "Потом 13 коротких вопросов. Всего 2 минуты.")}</p>
+${bad ? `<p class="warn red" role="alert">${tt(ERR[bad])}</p>` : ""}<ul class="tips"><li>${ic("sun")}${t("Derazaga qarab turing, chaqnoqsiz", "Встаньте лицом к окну, без вспышки")}</li><li>${ic("drop")}${t("Bo'yanishsiz, yuvilgan yuz bilan", "Без макияжа, с умытым лицом")}</li><li>${ic("hair")}${t("Sochni peshonadan oling", "Уберите волосы со лба")}</li></ul>
+<div class="foot"><p class="priv">${t("Rasm telefoningizning o'zida o'lchanadi. U hech kimga yuborilmaydi va saqlanmaydi.", "Фото обрабатывается прямо на вашем телефоне. Оно никуда не отправляется и не сохраняется.")}</p><button class="main" data-cam>${ic("cam")}${t("Suratga olish", "Сделать фото")}</button><button class="alt" data-pick>${t("Rasm tanlash", "Выбрать фото")}</button><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button><button class="alt" data-demo style="border:0;text-decoration:underline;text-underline-offset:4px">${t("Namuna yuzda sinab ko'rish", "Попробовать на примере")}</button></div></div>`,
+  cam: () => `<div class="cam"><video id="vid" playsinline muted autoplay></video><svg class="ov" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#1d0a12" fill-opacity=".55" fill-rule="evenodd" d="M-600-600h1600v2200h-1600zM195 180c-84 0-124 66-124 150 0 104 56 200 124 200s124-96 124-200c0-84-40-150-124-150z"/><path fill="none" stroke="#fff" stroke-width="3" d="M195 180c-84 0-124 66-124 150 0 104 56 200 124 200s124-96 124-200c0-84-40-150-124-150z"/></svg><p>${t("Yuzingizni doiraga to'g'rilang", "Поместите лицо в овал")}</p><button class="x" data-back>${t("Bekor", "Отмена")}</button><button class="shot" data-shot aria-label="${t("Suratga olish", "Снять")}"></button></div>`,
+  load: () => `<div class="load" role="status">${faceSvg({peshona: {yaltir: 1}, yonoqO: {qizil: 1}, yonoqC: {qizil: 1}, kozO: {qora: 1}, kozC: {qora: 1}, iyak: {yaltir: 1}}, "", null, "96 66 368 460")}<h2>${t("Yuzingiz o'lchanmoqda", "Измеряем лицо")}</h2><p class="sub">${t("Birinchi marta 10-20 soniya ketishi mumkin: o'lchov dasturi yuklanadi.", "В первый раз это может занять 10-20 секунд: загружается программа измерения.")}</p><button class="alt" data-noface>${t("Rasmsiz davom etish", "Продолжить без фото")}</button></div>`,
+  photo: () => `${bar(shot.demo ? t("Namuna yuz", "Пример") : t("Yuzingiz xaritasi", "Карта вашего лица"))}<div class="fbox">${faceSvg(shot.lv, shot.src, shot.pts, "40 40 480 560")}</div><div class="wrap"><h2>${t("Rasmda ko'ringanlari", "Что видно на фото")}</h2>${mapList(shot.lv)}${shot.warn ? `<p class="warn">${tt(LW[shot.warn])}</p>` : ""}
+<p class="sub sm" style="margin:14px 0 18px">${t("Namlik, sezgirlik va ajinlar rasmdan bilinmaydi, buning uchun savollar kerak.", "Влажность, чувствительность и морщины по фото не определить, для этого нужны вопросы.")}</p><button class="main" data-qs>${t("Savollarga o'tish", "Перейти к вопросам")}</button><button class="alt" data-retake>${t("Boshqa rasm", "Другое фото")}</button></div>`,
+  qs: () => { const x = QS[qi], a = S.ans[x.id] || []; return `${bar(t(`${qi + 1}-savol, jami 13`, `Вопрос ${qi + 1} из 13`), (qi + 1) / 13 * 100)}<div class="q"><h1 tabindex="-1">${x.q[+RU]}</h1>${x.many ? `<p class="sub">${t("Bir nechtasini tanlasa bo'ladi", "Можно выбрать несколько")}</p>` : ""}<div class="opts${x.many ? " many" : ""}">${x.o.map(o => `<button data-a="${o[0]}" aria-pressed="${a.includes(o[0])}"><i>${ic("ok")}</i>${o[1 + RU]}</button>`).join("")}</div>${x.many ? `<div class="foot"><button class="main" data-next${a.length || x.id === "concerns" ? "" : " disabled"}>${x.id === "concerns" && !a.length ? t("Hech narsa bezovta qilmaydi", "Ничего не беспокоит") : t("Keyingi", "Далее")}</button></div>` : ""}</div>`; },
+};
+function skin() {
+  if (!R) return `<header class="top" style="padding-bottom:20px"><h1>${t("Teringiz hali tahlil qilinmagan", "Кожа ещё не проанализирована")}</h1></header><div class="wrap"><p>${t("Yuzingizni suratga oling va 13 savolga javob bering. Ertalabki va kechki parvarishingiz tayyor bo'ladi, do'konda esa sizga mos mahsulotlar belgilanadi.", "Сфотографируйте лицо и ответьте на 13 вопросов. Получите утренний и вечерний уход, а в магазине будут отмечены подходящие средства.")}</p><button class="main" data-start style="margin-top:20px">${ic("face")}${t("Boshlash", "Начать")}</button></div>`;
+  const inc = include(), l = R[part], buy = inc.filter(id => !S.off[id]), lv = R.zones || S.lv, sh = shot || (S.demo ? {src: "/kosmetika/yuz-kesim.webp", pts: null} : null);
+  const needs = Object.keys(R.need).filter(k => R.need[k]).map(k => tt(NEED[k])), no = Object.entries(R.no);
+  const row = ([id, w], i) => { const p = by(id), o = R.own.includes(id); return `<li><span class="n">${i + 1}</span><div><h3><button data-open="${id}">${nm(p)}</button></h3><p>${tt(WHY[w])}</p><p>${S.off[id] ? t("Tugagan", "Закончился") : `<span class="num">${som(pr(p))}</span>`}${o ? ` · ${t("sizda shunday vosita bor", "такое средство у вас есть")}` : ""}</p></div><button class="ck" data-inclu="${id}" aria-pressed="${inc.includes(id) && !S.off[id]}" aria-label="${esc(nm(p))}: ${t("to'plamga qo'shish", "добавить в набор")}"${S.off[id] ? " disabled" : ""}><i>${ic("ok")}</i></button></li>`; };
+  return `<header class="res">${S.demo ? `<p style="margin:0;padding-top:12px">${t("Namuna yuz bo'yicha natija", "Результат на примере")}</p>` : `<div style="height:14px"></div>`}<h1>${tt(TYPE[R.type])}${R.sens ? t(", sezgir", ", чувствительная") : ""}</h1><p>${tt(TD[R.type])}</p></header>
+<div class="fbox">${faceSvg(lv, sh?.src, sh?.pts, sh ? "40 40 480 560" : "20 60 520 500")}</div><div class="wrap">${mapList(lv, !R.zones)}${needs.length ? `<p style="margin-top:14px"><b>${t("E'tibor beramiz", "На что обращаем внимание")}:</b> ${needs.join(", ")}.</p>` : ""}
+${R.doctor ? `<p class="warn red"><b>${t("Dermatologga ko'rining", "Покажитесь дерматологу")}</b>${t("Javoblaringizga ko'ra teringizni shifokor ko'rgani ma'qul. Kosmetika davolash o'rnini bosmaydi.", "Судя по ответам, кожу лучше показать врачу. Косметика не заменяет лечение.")}</p>` : ""}
+<section><h2>${t("Kundalik parvarishingiz", "Ваш ежедневный уход")}</h2><p class="sub sm" style="margin-top:6px">${R.teen ? t("18 yoshgacha shu uchtasi yetadi: yuvish, namlash, quyoshdan himoya.", "До 18 лет достаточно трёх шагов: очищение, увлажнение, защита от солнца.") : t("Belgilanganlaridan boshlang. Qolganini haftasiga bittadan qo'shing, shunda teringizga nima yoqqanini bilasiz.", "Начните с отмеченного. Остальное добавляйте по одному в неделю, так поймёте, что подходит.")}</p>
+<div class="seg">${[["am", t("Ertalab", "Утро")], ["pm", t("Kechqurun", "Вечер")], ...(R.wk.length ? [["wk", t("Haftada", "Неделя")]] : [])].map(a => `<button data-part="${a[0]}" aria-pressed="${part === a[0]}">${a[1]}</button>`).join("")}</div>
+<div class="shelf">${l.map(([id]) => `<button data-open="${id}" class="${inc.includes(id) ? "" : "no"}" aria-label="${esc(nm(by(id)))}">${pack(by(id), Math.round(by(id).h * .84))}</button>`).join("")}</div><ol class="rt">${l.map(row).join("")}</ol>
+<div class="buy"><button class="main" data-addall${buy.length ? "" : " disabled"}>${buy.length ? t(`${buy.length} ta mahsulot savatga, `, `${buy.length} шт. в корзину, `) + som(buy.reduce((s, id) => s + pr(by(id)), 0)) : t("Mahsulot belgilanmagan", "Ничего не отмечено")}</button></div></section>
+${no.length ? `<section><h2>${t("Ehtiyot bo'ling", "Будьте осторожны")}</h2><ul class="no" style="margin-top:6px">${no.map(([k, w]) => `<li><b>${tt(BAD[k])}</b>: ${tt(BW[w])}</li>`).join("")}</ul><p class="sub sm" style="margin-top:10px">${t("Do'konda bular bor mahsulotlar siz uchun alohida belgilangan.", "Товары с этими компонентами отмечены для вас в магазине.")}</p></section>` : ""}
+${R.lowSleep ? `<p class="warn">${t("6 soatdan kam uxlaysiz. Ko'z osti va teri rangiga kremdan ham ko'proq uyqu ta'sir qiladi.", "Вы спите меньше 6 часов. На круги под глазами и тон кожи сон влияет сильнее крема.")}</p>` : ""}
+<section><p class="warn" style="margin:0"><b>${t("Bu tibbiy tashxis emas", "Это не медицинский диагноз")}</b>${t("Natija rasm va javoblaringiz asosida hisoblangan. Aniq xulosani dermatolog ko'rikdan keyin beradi. Yangi vositani avval bilagingizda sinab ko'ring.", "Результат рассчитан по фото и вашим ответам. Точное заключение даёт дерматолог после осмотра. Новое средство сначала проверьте на запястье.")}</p><button class="alt" data-start style="margin-top:16px">${t("Qayta tahlil qilish", "Пройти заново")}</button></section></div>`;
+}
+
+/* ---------- savat va buyurtma ---------- */
+const skinCard = () => R ? {type: R.type, sens: R.sens, need: Object.keys(R.need).filter(k => R.need[k]), no: Object.keys(R.no)} : null;
+function cart() {
+  const l = lines(), m = S.me, f = fee(l, m.reg), left = FREE - sumOf(l);
+  if (!l.length) return `<div class="empty" style="padding-top:60px"><h1>${t("Savat bo'sh", "Корзина пуста")}</h1><p>${R ? t("Teringizga mos to'plam tayyor turibdi.", "Набор для вашей кожи уже готов.") : t("Nimadan boshlashni bilmasangiz, teringizni tahlil qiling.", "Не знаете, с чего начать? Проанализируйте кожу.")}</p><button class="main" ${R ? 'data-tab="skin"' : "data-start"}>${R ? t("To'plamimni ko'rish", "Посмотреть набор") : t("Yuzimni tahlil qilish", "Проанализировать лицо")}</button><button class="alt" data-tab="shop">${t("Do'konga o'tish", "В магазин")}</button></div>`;
+  return `<div class="wrap"><h1>${t("Savat", "Корзина")}</h1><div style="margin-top:8px">${l.map(([k]) => { const p = by(k); return `<div class="row"><div class="th" style="background:${p.bg}">${pack(p, Math.round(p.h * .34))}</div><div><h3>${nm(p)}</h3><p class="num">${som(pr(p) * S.cart[k])}</p>${stop(p) ? `<p class="fit bad" style="font-size:14px;color:#a3210f;line-height:1.3">${t("Ehtiyot bo'ling", "Осторожно")}: ${tt(BW[R.no[stop(p)]])}</p>` : ""}</div>${stepper(p)}</div>`; }).join("")}</div>
+<div class="sum"><div><span>${t("Mahsulotlar", "Товары")}</span><span class="num">${som(sumOf(l))}</span></div><div><span>${t("Yetkazish", "Доставка")}, ${REG[m.reg][+RU]}</span><span class="num">${f ? som(f) : t("bepul", "бесплатно")}</span></div><div class="all"><span>${t("Jami", "Итого")}</span><span class="num">${som(sumOf(l) + f)}</span></div></div>${left > 0 ? `<p class="sub sm">${t(`Yana ${som(left)}lik olsangiz, yetkazish bepul.`, `Добавьте ещё на ${som(left)}, и доставка бесплатна.`)}</p>` : ""}
+<form id="form" novalidate style="margin-top:26px"><h2>${t("Qayerga yetkazamiz?", "Куда доставить?")}</h2><label class="f">${t("Ism", "Имя")}<input name="name" value="${esc(m.name)}" autocomplete="name" maxlength="60"></label><label class="f">${t("Telefon", "Телефон")}<input name="tel" type="tel" inputmode="tel" value="${esc(m.tel)}" placeholder="+998 90 123 45 67" autocomplete="tel" maxlength="20"></label><label class="f">${t("Viloyat", "Регион")}<select name="reg">${REG.map((r, i) => `<option value="${i}"${i === m.reg ? " selected" : ""}>${r[+RU]}</option>`).join("")}</select></label><label class="f">${t("Manzil", "Адрес")}<input name="adr" value="${esc(m.adr)}" autocomplete="street-address" maxlength="120"></label><label class="f">${t("Izoh (ixtiyoriy)", "Комментарий (необязательно)")}<textarea name="izoh" maxlength="200">${esc(m.izoh)}</textarea></label>
+${skinCard() ? `<label class="cks"><input type="checkbox" name="skin"${m.skin ? " checked" : ""}><span><b>${t("Teri natijamni do'konga yuborish", "Отправить результат анализа магазину")}</b><br>${t("Maslahatchi buyurtmangiz teringizga mosligini tekshiradi. Rasm yuborilmaydi.", "Консультант проверит, подходит ли заказ вашей коже. Фото не отправляется.")}</span></label>` : ""}
+<p class="sub sm" style="margin-top:16px">${t("To'lov yetkazilganda: naqd yoki karta.", "Оплата при получении: наличными или картой.")}</p><p class="err" id="err" role="alert" hidden></p><button class="main" style="margin-top:14px">${t("Buyurtma berish", "Оформить заказ")}</button></form></div>`;
+}
+const skinText = s => `${tt(TYPE[s.type])}${s.sens ? t(", sezgir", ", чувствительная") : ""}`;
+const STN = [["Yangi", "Новый"], ["Yig'ilmoqda", "Собирается"], ["Yo'lda", "В пути"], ["Yetkazildi", "Доставлен"]];
+const total = o => sumOf(o.l) + (o.fee ?? fee(o.l, o.reg));
+const forOwner = o => ({title: `💗 ${t("Yangi buyurtma", "Новый заказ")} №${o.n}`, text: `${o.l.map(([k, n]) => `${nm(by(k))} x ${n}`).join("\n")}\n\n${t("Jami", "Итого")}: ${som(total(o))}\n${tt(o.who)}, ${o.tel}\n${REG[o.reg][+RU]}, ${tt(o.adr)}${o.izoh ? `\n${t("Izoh", "Комментарий")}: ${o.izoh}` : ""}${o.skin ? `\n\n🧴 ${t("Mijoz terisi", "Кожа клиента")}: ${skinText(o.skin)}${o.skin.no.length ? `\n⚠️ ${t("Mumkin emas", "Нельзя")}: ${o.skin.no.map(k => tt(BAD[k])).join(", ")}` : ""}` : ""}`});
+const forBuyer = o => ({title: [`✅ ${t("Buyurtmangiz qabul qilindi", "Заказ принят")}`, `🧴 ${t("Buyurtmangiz yig'ilmoqda", "Заказ собирается")}`, `🚚 ${t("Buyurtmangiz yo'lda", "Заказ в пути")}`, `💗 ${t("Buyurtmangiz yetkazildi", "Заказ доставлен")}`][o.st], text: `№${o.n}, ${som(total(o))}.${o.st === 3 ? `\n${t("Yangi vositani avval bilagingizda sinab ko'ring.", "Новое средство сначала проверьте на запястье.")}` : ""}\n\n${SHOP}`});
+const chat = (m, b) => `<div class="chat"><div class="bub"><b>${esc(m.title)}</b>\n\n${esc(m.text)}</div><div class="cb" aria-hidden="true">${b}</div></div>`;
+const thanks = () => `<div class="wrap"><h1>${t("Buyurtma qabul qilindi", "Заказ принят")}</h1><p class="sub" style="margin-top:6px">№${done.n}. ${REG[done.reg][+RU]}, ${REG[done.reg][3 + RU]}.</p><h3 style="margin-top:24px;font-size:18px">${t("Do'kon egasiga Telegram'da shu xabar boradi:", "Владелец магазина получает в Telegram:")}</h3>${chat(forOwner(done), t("Buyurtmani ochish", "Открыть заказ"))}<p class="sub sm" id="tgst" role="status" style="margin:10px 0 14px">${INIT ? tgst || t("Sizning Telegram'ingizga ham yuborilmoqda...", "Отправляем и в ваш Telegram...") : ""}</p><button class="main" data-own="1">${t("Do'kon egasi tomonini ko'rish", "Посмотреть глазами владельца")}</button>${INIT ? "" : `<a class="alt" href="${BOT}" target="_blank" rel="noopener">${t("Botda sinab ko'rish", "Попробовать в боте")}</a>`}<button class="alt" data-tab="shop">${t("Do'konga qaytish", "Вернуться в магазин")}</button></div>`;
+const when = a => { const d = Math.floor((new Date().setHours(23, 59, 59) - a) / DAY), h = new Date(a).toTimeString().slice(0, 5); return (d < 1 ? t("bugun", "сегодня") : d < 2 ? t("kecha", "вчера") : new Date(a).toLocaleDateString("ru-RU", {day: "2-digit", month: "2-digit"})) + ", " + h; };
+const oList = o => `<ul>${o.l.map(([k, n]) => `<li><span>${nm(by(k))}</span><b class="num">${n}</b></li>`).join("")}</ul>`;
+function orders() {
+  const l = S.ord.filter(o => o.mine);
+  return l.length ? `<div class="wrap"><h1>${t("Buyurtmalarim", "Мои заказы")}</h1>${l.map(o => `<article class="ord"><header><b>№${o.n}</b><span class="st${o.st ? "" : " nw"}">${tt(STN[o.st])}</span></header><p class="sub sm">${when(o.at)}</p>${oList(o)}<p><b class="num">${som(total(o))}</b></p><button class="alt" data-again="${o.n}" style="margin-top:12px">${t("Yana buyurtma berish", "Заказать снова")}</button></article>`).join("")}</div>`
+    : `<div class="empty" style="padding-top:60px"><h1>${t("Buyurtma hali yo'q", "Заказов пока нет")}</h1><p>${t("Birinchi buyurtmangiz va uning holati shu yerda ko'rinadi.", "Здесь появится ваш первый заказ и его статус.")}</p><button class="main" data-tab="shop">${t("Do'konga o'tish", "В магазин")}</button></div>`;
+}
+function owner() {
+  if (seg === "tov") return `<div class="wrap"><h1>${t("Mahsulotlar", "Товары")}</h1><p class="sub" style="margin-top:6px">${t("Narxni o'zgartiring yoki tugaganini o'chiring. Mijozda va uning tavsiyasida darrov yangilanadi.", "Меняйте цены и отключайте то, что закончилось. У клиента и в его подборке всё обновится сразу.")}</p>${LIST.map(p => `<div class="good"><div class="th" style="background:${p.bg}">${pack(p, Math.round(p.h * .34))}</div><div><h3>${nm(p)}</h3><label class="sw"><input type="checkbox" data-off="${p.id}"${S.off[p.id] ? "" : " checked"}>${t("Sotuvda", "В продаже")}</label></div><input type="text" inputmode="numeric" class="num" data-price="${p.id}" value="${sp(pr(p))}" aria-label="${esc(nm(p))}: ${t("narxi, so'm", "цена, сум")}"></div>`).join("")}</div>`;
+  const nw = S.ord.filter(o => !o.st).length;
+  return `<div class="wrap"><h1>${t("Buyurtmalar", "Заказы")}</h1><p class="sub" style="margin-top:6px">${nw ? t(`${nw} ta yangi`, `Новых: ${nw}`) : t("Yangi buyurtma yo'q", "Новых заказов нет")}</p>${S.ord.map(o => { const s = o.skin, cl = s ? o.l.filter(([k]) => by(k).has.some(h => s.no.includes(h))) : []; return `<article class="ord"><header><b>№${o.n}, ${esc(tt(o.who))}</b><span class="st${o.st ? "" : " nw"}">${tt(STN[o.st])}</span></header><p class="sub sm">${when(o.at)}. ${REG[o.reg][+RU]}, ${esc(tt(o.adr))}</p><p><a href="tel:${esc(o.tel.replace(/[^+\d]/g, ""))}" style="color:var(--deep);font-weight:700">${esc(o.tel)}</a></p>${o.izoh ? `<p>${t("Izoh", "Комментарий")}: ${esc(o.izoh)}</p>` : ""}${oList(o)}<p><b class="num">${som(total(o))}</b></p>
+${s ? `<div class="skin"><b>${skinText(s)}</b>${s.need.length ? `${t("Muammosi", "Что беспокоит")}: ${s.need.map(k => tt(NEED[k])).join(", ")}.<br>` : ""}${s.no.length ? `${t("Mumkin emas", "Нельзя")}: ${s.no.map(k => tt(BAD[k])).join(", ")}.` : ""}${cl.length ? `<p class="warn red">${t("Tekshiring, mos kelmasligi mumkin", "Проверьте, может не подойти")}: ${cl.map(([k]) => nm(by(k))).join(", ")}</p>` : ""}</div>` : ""}<div class="sts">${[1, 2, 3].map(i => `<button data-st="${o.n}:${i}" aria-pressed="${o.st === i}">${tt(STN[i])}</button>`).join("")}</div></article>`; }).join("")}</div>`;
+}
+
+/* ---------- Telegram ---------- */
+let INIT = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "", TG = null;
+try { if (INIT) sessionStorage.setItem("kosmetika-tg", INIT); else INIT = sessionStorage.getItem("kosmetika-tg") || ""; } catch {}
+if (location.hash.includes("tgWebApp")) { const s = document.createElement("script"); s.src = "https://telegram.org/js/telegram-web-app.js"; s.onload = () => { TG = window.Telegram.WebApp; TG.ready(); TG.expand(); try { TG.setHeaderColor("#4a1029"); TG.BackButton.onClick(back); } catch {} bb(); }; document.head.append(s); }
+const bb = () => { try { flow ? TG.BackButton.show() : TG.BackButton.hide(); } catch {} };
+/* Sinab ko'rayotgan odamning o'z chatiga yuboradi (api/_kosmetika.ts), boshqa hech kimga bormaydi */
+async function toMe(m, view) {
+  if (!INIT) return "no";
+  try {
+    const r = await fetch("/api/settings?shop=kosmetika", {method: "POST", headers: {"content-type": "application/json", authorization: "tma " + INIT}, body: JSON.stringify({...m, view, shop: Q.get("shop") || "", til: RU ? "ru" : "uz"})});
+    return r.ok ? "ok" : (await r.json()).error || "err";
+  } catch { return "err"; }
+}
+const sent = r => r === "ok" ? t("Shu xabar hozir botdan sizning Telegram'ingizga ham keldi.", "Это сообщение бот прислал и в ваш Telegram.") : r === "start_bot" ? t("Xabar kelishi uchun avval botda Start tugmasini bosing.", "Чтобы получить сообщение, сначала нажмите Start в боте.") : t("Telegram'ga yuborib bo'lmadi. Botni qayta ochib ko'ring.", "Не удалось отправить в Telegram. Откройте бот заново.");
+let st; const say = s => { $("say").textContent = s; $("say").hidden = false; clearTimeout(st); st = setTimeout(() => $("say").hidden = true, 3200); };
+
+/* ---------- chizish ---------- */
+function draw(top) {
+  save(); document.documentElement.lang = RU ? "ru" : "uz";
+  const n = cnt(), mode = `<div class="mode"><div><button data-own="0" aria-pressed="${!own}">${t("Xaridor", "Покупатель")}</button><button data-own="1" aria-pressed="${own}">${t("Do'kon egasi", "Владелец")}</button></div><button data-ru="${+!RU}">${RU ? "O'zbekcha" : "Русский"}</button></div>`;
+  $("app").innerHTML = flow ? VIEW[flow]() : mode + (own ? owner() : done && tab === "cart" ? thanks() : {shop, skin, cart, ord: orders}[tab]());
+  document.body.classList.toggle("full", !!flow); $("nav").hidden = !!flow; $("nav").className = own ? "two" : "";
+  $("nav").innerHTML = (own ? [["ord", "list", t("Buyurtmalar", "Заказы")], ["tov", "bag", t("Mahsulotlar", "Товары")]].map(a => `<button data-seg="${a[0]}"${seg === a[0] ? ' aria-current="page"' : ""}>${ic(a[1])}${a[2]}</button>`)
+    : [["shop", "home", t("Do'kon", "Магазин")], ["skin", "face", t("Terim", "Моя кожа")], ["cart", "bag", t("Savat", "Корзина")], ["ord", "list", t("Buyurtmalar", "Заказы")]].map(a => `<button data-tab="${a[0]}"${tab === a[0] ? ' aria-current="page"' : ""}>${ic(a[1])}${a[2]}${a[0] === "cart" && n ? `<em>${n}</em>` : ""}</button>`)).join("");
+  if (flow === "cam" && stream) $("vid").srcObject = stream;
+  bb(); if (top) scrollTo(0, 0);
+}
+function redraw(sel) { const c = document.querySelector(".cats"), x = c?.scrollLeft || 0, h = document.querySelector(".shelf")?.scrollLeft || 0; draw(); const d = document.querySelector(".cats"), f = document.querySelector(".shelf"); if (d) d.scrollLeft = x; if (f) f.scrollLeft = h; if (sel) ($("dlg").open ? $("dlg") : document).querySelector(sel)?.focus({preventScroll: true}); }
+const keep = () => { const f = $("form"); if (f) { for (const k of ["name", "tel", "adr", "izoh"]) S.me[k] = f[k].value; S.me.reg = +f.reg.value; if (f.skin) S.me.skin = f.skin.checked; } };
+const go = f => { flow = f; draw(1); };
+const off = () => { stream?.getTracks().forEach(x => x.stop()); stream = null; };
+function back() {
+  if ($("dlg").open) return $("dlg").close();
+  if (flow === "cam") { off(); go("intro"); }
+  else if (flow === "qs") { if (qi) { qi--; draw(1); } else go(shot ? "photo" : "intro"); }
+  else if (flow === "photo") { shot = null; go("intro"); }
+  else if (flow) { undo(); R = S.done ? conclude(S.ans, S.lv, LIST) : null; go(null); }
+}
+async function camera() {
+  bad = "";
+  if (!navigator.mediaDevices?.getUserMedia) return $("selfie").click();
+  try { stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "user", width: {ideal: 1280}, height: {ideal: 960}}, audio: false}); go("cam"); }
+  catch { bad = "kam"; go("intro"); }
+}
+async function measure(src, demo) {
+  go("load"); await new Promise(r => setTimeout(r, 60));
+  let r; try { r = await analyse(src); } catch (e) { console.warn(e); r = {ok: false, why: "ish"}; }
+  if (flow !== "load") return;
+  if (!r.ok) { bad = r.why; return go("intro"); }
+  bad = ""; shot = {lv: r.lv, warn: r.warn, pts: r.pts, src: r.cut.toDataURL("image/jpeg", .88), demo}; go("photo");
+}
+async function fromFile(f) {
+  if (!f) return; const u = URL.createObjectURL(f), i = new Image(); i.src = u;
+  try { await i.decode(); } catch { bad = "yoq"; URL.revokeObjectURL(u); return go("intro"); }
+  await measure(i); URL.revokeObjectURL(u);
+}
+function finish() { delete S.prev; S.lv = shot ? shot.lv : null; S.demo = !!shot?.demo; S.done = Date.now(); S.inc = null; R = conclude(S.ans, S.lv, LIST); part = "am"; tab = "skin"; go(null); }
+const next = () => { if (qi < 12) { qi++; draw(1); document.querySelector(".q h1").focus({preventScroll: true}); } else finish(); };
+
+let lock = 0;
+document.addEventListener("click", async e => {
+  if (e.target === $("dlg")) return $("dlg").close();
+  const b = e.target.closest("button"); if (!b || b.disabled) return; const D = b.dataset; keep();
+  if (D.inc || D.dec) { const k = D.inc || D.dec; S.cart[k] = Math.max(0, (S.cart[k] || 0) + (D.inc ? 1 : -1)); if (!S.cart[k]) delete S.cart[k]; done = null; if ($("dlg").open) sheet($("dlg").dataset.id); redraw(`[data-${D.inc ? "inc" : "dec"}="${k}"],[data-inc="${k}"]`); }
+  else if ("close" in D) $("dlg").close();
+  else if (D.open) sheet(D.open);
+  else if (D.tab) { if (D.tab !== "cart") done = null; tab = D.tab; draw(1); }
+  else if (D.own) { own = D.own === "1"; if (own) { seg = "ord"; done = null; if (tab === "cart") tab = "shop"; } draw(1); }
+  else if (D.seg) { seg = D.seg; draw(1); }
+  else if (D.ru) { RU = D.ru === "1"; draw(); }
+  else if ("cat" in D) { cat = cat === D.cat ? "" : D.cat; redraw(`[data-cat="${D.cat}"]`); }
+  else if ("only" in D) { only = !only; cat = ""; redraw("[data-only]"); }
+  else if ("all" in D) { cat = q = ""; only = false; redraw(); }
+  else if ("start" in D) { qi = 0; undo(); S.prev = {ans: S.ans, lv: S.lv, done: S.done, demo: S.demo}; S.ans = {}; shot = null; bad = ""; warm(); go("intro"); }
+  else if ("back" in D) back();
+  else if ("cam" in D) camera();
+  else if ("pick" in D) $("file").click();
+  else if ("noface" in D) { shot = null; qi = 0; go("qs"); }
+  else if ("demo" in D) { const i = new Image(); i.src = "/kosmetika/yuz.webp"; await i.decode(); measure(i, true); }
+  else if ("shot" in D) { const v = $("vid"); if (!v.videoWidth) return; const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; const g = c.getContext("2d"); g.translate(c.width, 0); g.scale(-1, 1); g.drawImage(v, 0, 0); off(); measure(c); }
+  else if ("qs" in D) { qi = 0; go("qs"); }
+  else if ("retake" in D) { shot = null; go("intro"); }
+  else if (D.a) { const x = QS[qi], a = S.ans[x.id] || [], solo = ["none", "unknown"];
+    if (!x.many) { if (Date.now() < lock) return; lock = Date.now() + 260; S.ans[x.id] = [D.a]; redraw(`[data-a="${D.a}"]`); setTimeout(next, 200); }
+    else { S.ans[x.id] = a.includes(D.a) ? a.filter(v => v !== D.a) : solo.includes(D.a) ? [D.a] : [...a.filter(v => !solo.includes(v)), D.a]; redraw(`[data-a="${D.a}"]`); } }
+  else if ("next" in D) next();
+  else if (D.part) { part = D.part; redraw(`[data-part="${part}"]`); }
+  else if (D.inclu) { const i = include(); S.inc = i.includes(D.inclu) ? i.filter(v => v !== D.inclu) : [...i, D.inclu]; redraw(`[data-inclu="${D.inclu}"]`); }
+  else if ("addall" in D) { for (const id of include()) if (!S.off[id]) S.cart[id] ||= 1; done = null; tab = "cart"; draw(1); }
+  else if (D.again) { const o = S.ord.find(o => o.n === +D.again); S.cart = Object.fromEntries(o.l); done = null; tab = "cart"; draw(1); const g = o.l.filter(([k]) => S.off[k]).length; if (g) say(t(`${g} xil mahsulot tugagan, qo'shilmadi.`, `Закончилось и не добавлено: ${g}.`)); }
+  else if (D.st) { const [n, i] = D.st.split(":").map(Number), o = S.ord.find(o => o.n === n); if (o.st === i) return; o.st = i; redraw(`[data-st="${D.st}"]`); say(t("Mijozga Telegram'da xabar boradi: ", "Клиент получит в Telegram: ") + forBuyer(o).title); toMe(forBuyer(o), "buyurtma"); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); keep(); const m = S.me, l = lines();
+  const er = !m.name.trim() ? ["name", t("Ismingizni yozing.", "Укажите имя.")] : m.tel.replace(/\D/g, "").replace(/^998/, "").length !== 9 ? ["tel", t("Telefon raqamini to'liq yozing: +998 va 9 ta raqam.", "Укажите номер полностью: +998 и 9 цифр.")] : !m.adr.trim() ? ["adr", t("Manzilni yozing.", "Укажите адрес.")] : null;
+  if (er) { $("err").hidden = false; $("err").textContent = er[1]; $("form")[er[0]].focus(); return; }
+  const v = s => [s.trim(), s.trim()];
+  done = {n: ++S.no, mine: 1, who: v(m.name), tel: m.tel.trim(), reg: m.reg, adr: v(m.adr), izoh: m.izoh.trim(), l, fee: fee(l, m.reg), st: 0, at: Date.now(), skin: m.skin ? skinCard() : null};
+  S.ord.unshift(done); S.cart = {}; tgst = ""; draw(1);
+  if (INIT) toMe(forOwner(done), "ega").then(r => { tgst = sent(r); if ($("tgst")) $("tgst").textContent = tgst; });
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; $("grid").innerHTML = grid(); } });
+document.addEventListener("change", e => {
+  const D = e.target.dataset, T = e.target;
+  if (T.type === "file") { fromFile(T.files[0]); T.value = ""; }
+  else if (T.name === "reg") { keep(); redraw("[name=reg]"); }
+  else if (D.off) { S.off[D.off] = !T.checked; save(); }
+  else if (D.price) { const p = by(D.price), v = +T.value.replace(/\D/g, "").slice(0, 9); if (v) S.price[p.id] = v; T.value = sp(pr(p)); save(); if (v) say(t("Narx o'zgardi: ", "Цена изменена: ") + nm(p) + ", " + som(v)); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && flow === "cam") { off(); flow = "intro"; draw(); } });
+document.title = SHOP + ": " + t("teri tahlili bilan kosmetika", "косметика с анализом кожи");
+draw();
+document.fonts?.load("800 20px Sen").then(() => { if (!flow && scrollY < 5) draw(); });
+</script>
+</body>
+</html>

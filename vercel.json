@@ -104,6 +104,10 @@
       "destination": "/klinika.html"
     },
     {
+      "source": "/kosmetika",
+      "destination": "/kosmetika.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

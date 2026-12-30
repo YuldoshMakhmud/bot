@@ -24,7 +24,7 @@ export async function tgApi(method: string, body: unknown) {
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
 
-// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika (yoki ?start=bogcha, ?start=klinika havolasi) va /admin buyruqlari.
+// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika, /kosmetika (yoki ?start=bogcha, ?start=klinika, ?start=kosmetika havolasi) va /admin buyruqlari.
 export const POST = handle(async (req) => {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
   const update = (await req.json()) as Update
@@ -73,6 +73,15 @@ export const POST = handle(async (req) => {
         ? '🩺 Запись в клинику.\n\nВыберите врача и свободный стул: подтверждение придёт сюда. В разделе «Клиника» видно, как запись получает администратор.'
         : "🩺 Klinikaga yozilish.\n\nShifokorni va bo'sh stulni tanlang: tasdiq xabari shu yerga keladi. «Klinika» bo'limida yozuv administratorga qanday ko'rinishini ko'rasiz.",
       reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/klinika${ru ? '?til=ru' : ''}` } }]] },
+    })
+  } else if (cmd === '/kosmetika' || (cmd === '/start' && msg.text.split(/\s+/)[1] === 'kosmetika')) {
+    // Kosmetika do'konlari uchun namuna: teri tahlili, buyurtma xabari shu chatga keladi
+    await tgApi('sendMessage', {
+      chat_id: msg.chat.id,
+      text: ru
+        ? '💗 Магазин косметики с анализом кожи.\n\nСфотографируйте лицо и ответьте на 13 вопросов: приложение подберёт уход. Сделайте пробный заказ, и он придёт сюда так, как его получает владелец магазина.'
+        : "💗 Teri tahlili bilan kosmetika do'koni.\n\nYuzingizni suratga oling va 13 savolga javob bering: ilova sizga mos parvarishni tanlaydi. Sinab buyurtma bering, u do'kon egasiga qanday borsa, shu yerga xuddi shunday keladi.",
+      reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/kosmetika${ru ? '?til=ru' : ''}` } }]] },
     })
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {

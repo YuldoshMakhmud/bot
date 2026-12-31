@@ -116,6 +116,14 @@
       "destination": "/qahva.html"
     },
     {
+      "source": "/sadaf",
+      "destination": "/sadaf.html"
+    },
+    {
+      "source": "/sadaf-dokon",
+      "destination": "/sadaf-dokon.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

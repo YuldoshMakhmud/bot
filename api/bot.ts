@@ -24,7 +24,7 @@ export async function tgApi(method: string, body: unknown) {
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
 
-// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika, /kosmetika (yoki ?start=bogcha, ?start=klinika, ?start=kosmetika havolasi) va /admin buyruqlari.
+// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika, /kosmetika, /sadaf (yoki ?start=bogcha, ?start=klinika, ?start=kosmetika, ?start=sadaf havolasi) va /admin buyruqlari.
 export const POST = handle(async (req) => {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
   const update = (await req.json()) as Update
@@ -82,6 +82,15 @@ export const POST = handle(async (req) => {
         ? '💗 Магазин косметики с анализом кожи.\n\nСфотографируйте лицо и ответьте на 13 вопросов: приложение подберёт уход. Сделайте пробный заказ, и он придёт сюда так, как его получает владелец магазина.'
         : "💗 Teri tahlili bilan kosmetika do'koni.\n\nYuzingizni suratga oling va 13 savolga javob bering: ilova sizga mos parvarishni tanlaydi. Sinab buyurtma bering, u do'kon egasiga qanday borsa, shu yerga xuddi shunday keladi.",
       reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/kosmetika${ru ? '?til=ru' : ''}` } }]] },
+    })
+  } else if (cmd === '/sadaf' || (cmd === '/start' && msg.text.split(/\s+/)[1] === 'sadaf')) {
+    // Sadaf Sut uchun namuna: buyurtma va kuryer xabarlari shu chatga keladi
+    await tgApi('sendMessage', {
+      chat_id: msg.chat.id,
+      text: ru
+        ? '🥛 Sadaf Sut: заказ и доставка (образец).\n\nСделайте пробный заказ: он придёт сюда так, как его получит сотрудник магазина. Во вкладках «Магазин» и «Курьер» видна другая сторона.'
+        : "🥛 Sadaf Sut: buyurtma va yetkazish (namuna).\n\nSinab buyurtma bering: u do'kon xodimiga qanday borsa, shu yerga xuddi shunday keladi. «Do'kon» va «Kuryer» bo'limlarida boshqa tomoni ko'rinadi.",
+      reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/sadaf-dokon${ru ? '?til=ru' : ''}` } }]] },
     })
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {

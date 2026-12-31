@@ -68,6 +68,11 @@ Nom havoladan: `/sushi?shop=Restoran+nomi`, berilmasa "Do'ppi Sushi". Bosh sahna
 Rasm nomlari: `p1`..`p8` yigit holatlari, `k1`..`k4` taxta ortida, `i-` masalliq va ikki bo'lagi, qolgani menyu. Yigit AI rasmi, haqiqiy odam emas. "Necha kishisiz?" 1 dan 8 kishigacha taxta yig'adi (`ROLL`, `NIG`, chegirma `OFF`).
 Taom va narxlar namunaviy: `LIST`. Yetkazish va kuryer bo'limi (`/sushi?kuryer`, sahifa oxirida ham havola) `/qars` dagidek.
 
+Italyan (pasta) restoranlari uchun umumiy namuna (faqat UI): `/pasta` (`public/pasta.html`, fayllari `public/pasta/`), faqat o'zbekcha, dizayni Instagram reeldagi ROSSO sayti bo'yicha. Bazadan mustaqil, buyurtma yuborilmaydi.
+Nom havoladan: `/pasta?shop=Restoran+nomi`, berilmasa "Sanchqi". Bosh sahna `sahna.js` da: sahifa aylantirilganda sanchqidagi spagetti cho'ziladi, buralib aylanadi, likopchaga tushadi; hammasi bitta `s` (0..4) dan.
+`b-00`..`b-47.webp` buralgan spagettining to'liq bir aylanishi, Blender'da chizilgan (kodi loyiha fayllarida, `pasta-namuna/kod/`). `t-` taomlar, `q-` quruq pasta turlari, qolgani masalliqlar.
+Mijoz pasta turi va qo'shimcha tanlaydi, zaldan stol band qiladi (`TAB`, `VAQT`, band stollar o'ylab topilgan), savatni o'sha stolga, uyga yoki olib ketishga buyuradi. Restoran tomoni `?v=ega`. Taom va narxlar namunaviy: `LIST`, `EXT`.
+
 Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
 Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.

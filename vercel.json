@@ -112,6 +112,10 @@
       "destination": "/pasta.html"
     },
     {
+      "source": "/qahva",
+      "destination": "/qahva.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

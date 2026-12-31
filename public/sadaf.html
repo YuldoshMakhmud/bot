@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Sadaf Sut, Qo'qon: har kuni yangi sutdan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Qo'qonda 2003-yildan beri 40 dan ortiq sut mahsuloti. Quruq sut va palma yog'isiz.">
+<meta property="og:title" content="Sadaf Sut: har kuni yangi sutdan">
+<meta property="og:description" content="Qo'qonda 2003-yildan beri 40 dan ortiq sut mahsuloti. Quruq sut va palma yog'isiz.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/sadaf/muqova.jpg">
+<meta name="theme-color" content="#ff938a">
+<link rel="icon" href="sadaf/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="sadaf/geo-l.woff2" crossorigin>
+<link rel="preload" as="image" href="sadaf/tog.webp">
+<style>
+@font-face{font-family:Geologica;font-weight:400 900;font-display:swap;src:url(sadaf/geo-l.woff2) format("woff2")}
+@font-face{font-family:Geologica;font-weight:400 900;font-display:swap;src:url(sadaf/geo-c.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:light;--g:#0f4a2c;--o:#ff8a2b;--ink:#0d2f1c;--red:#c92a1e;--pad:20px;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--g);color:var(--ink);font:400 18px/1.45 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+h1,h2{font-weight:900;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,10.5vw,84px)}
+img{display:block;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #0b57b7;outline-offset:3px}.dk :focus-visible{outline-color:#ffd06a}
+.mato{position:relative;isolation:isolate}
+.mato::before{content:"";position:absolute;inset:0;background:url(sadaf/mato.webp) 0 0/96px;z-index:-1;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 26px;border-radius:16px;background:var(--o);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;text-align:center;transition:transform .15s;position:relative}
+.btn::after{content:"";position:absolute;inset:5px;border:2px dashed #0d2f1c80;border-radius:12px;pointer-events:none}
+.btn:active{transform:scale(.97)}
+.btn.w{background:#fff}
+
+/* ---------- Bosh sahna: tong otadi ---------- */
+#tong{height:175svh}
+#sah{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#ff857d,#ffb08c 52%,#ffd9a0 74%)}
+#sah .kun{position:absolute;inset:0;background:linear-gradient(#4fa9e6,#a5d8f3 55%,#e6f5fb 78%);opacity:var(--p,0)}
+#sah .to{position:absolute;inset:0;background:url(sadaf/mato.webp) 0 0/96px}
+#sah img{position:absolute;max-width:none;filter:drop-shadow(0 4px 4px #0d2f1c4d)}
+.quyosh{width:min(46vw,38svh,420px);left:50%;top:46%;translate:-50% calc(var(--p,0)*-11svh);animation:chiq 2.2s var(--out) both}
+.quyosh img{position:static!important;width:100%;animation:ayl 90s linear infinite}
+#sah .quyosh{position:absolute}
+@keyframes chiq{from{transform:translateY(34svh)}}@keyframes ayl{to{rotate:360deg}}
+#sah .b1{width:min(25vw,210px);left:7%;top:41%;translate:calc(var(--p,0)*13vw) 0}
+#sah .b2{width:min(18vw,150px);right:6%;top:47%;translate:calc(var(--p,0)*-17vw) 0}
+#sah .tog{width:max(150vw,min(1500px,112vw));left:50%;bottom:min(27svh,calc(49svh - 50vw));translate:-50% calc(var(--p,0)*5svh)}
+#sah .yay{width:max(100%,78svh);left:50%;bottom:0;height:40svh;object-fit:cover;object-position:50% 0;translate:-50% calc(8% - var(--p,0)*8%);scale:1 calc(1 + var(--p,0)*.25);transform-origin:50% 100%}
+#sah .sig{width:min(33vw,27svh,270px);left:calc(8% + var(--p,0)*26%);bottom:calc(27svh + var(--p,0)*4svh)}
+#bosh{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(12px + env(safe-area-inset-top)) var(--pad) calc(22px + env(safe-area-inset-bottom))}
+#bosh .logo{position:static;width:min(27vw,15svh,128px);filter:drop-shadow(0 3px 3px #0d2f1c59)}
+#bosh h1{font-size:clamp(42px,min(13.2vw,8.2svh),104px);margin-top:1.6svh;max-width:9.5em}
+#bosh p{margin-top:1.4svh;font-size:clamp(17px,2.4svh,22px);font-weight:500;line-height:1.35;max-width:25em;text-wrap:balance}
+#cta{margin-top:auto;display:flex;gap:10px;width:100%;max-width:520px}#cta .btn{flex:1;padding:8px 12px}#cta .btn:first-child{flex:1.7}
+#lang{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;font-weight:700}
+
+/* ---------- Ip yo'li ---------- */
+#yol{background:var(--g);color:#fff;padding:92px var(--pad) 110px;margin-top:-1px}
+.chok{position:absolute;left:0;right:0;top:12px;border-top:4px dashed #ffffffb8}
+#yol .in{position:relative;max-width:860px;margin:auto}
+#yol h2{position:relative;z-index:2;max-width:9em}
+#ip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+#qad{position:relative;z-index:1;display:grid;gap:74px;margin-top:64px}
+#qad li{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:20px;align-items:center}
+#qad li:nth-child(even){grid-template-columns:1fr minmax(120px,42%)}
+#qad li:nth-child(even) img{order:2}#qad li:nth-child(even) div{text-align:right}
+#qad img{width:100%;max-width:230px;max-height:210px;object-fit:contain;margin:auto;filter:drop-shadow(0 6px 5px #04180d99)}
+#qad div{background:var(--g);box-shadow:0 0 22px 16px var(--g)}
+#qad h3{font-weight:800;font-size:clamp(24px,6.4vw,40px);line-height:1.05;letter-spacing:-.025em}
+#qad p{margin-top:8px;color:#d3e8db}
+
+/* ---------- Yo'q ---------- */
+#yoq{background:#fff;padding:96px var(--pad) 100px;text-align:center;overflow:hidden}
+html[lang=ru] #yoq li{font-size:clamp(30px,9.4vw,116px)}
+#yoq .kn{font-weight:600;font-size:20px}
+#yoq li{position:relative;width:max-content;white-space:nowrap;margin:26px auto 0;font-weight:900;font-size:clamp(50px,15.2vw,150px);line-height:1;letter-spacing:-.045em;color:var(--g)}
+#yoq svg{position:absolute;left:-3%;top:56%;width:106%;height:30px;translate:0 -50%;overflow:visible;clip-path:inset(-20px 100% -20px -20px);transition:clip-path 1.3s cubic-bezier(.5,0,.2,1)}
+#yoq path{fill:none;stroke:var(--red);stroke-width:clamp(7px,2vw,14px);stroke-linecap:round;stroke-dasharray:30 19;vector-effect:non-scaling-stroke}
+#yoq li+li svg{transition-delay:.5s}
+#yoq .bor svg{clip-path:inset(-20px)}
+#yoq .ha{margin:42px auto 0;font-size:clamp(20px,5.4vw,30px);font-weight:700;line-height:1.25;max-width:20em;text-wrap:balance}
+
+/* ---------- Cho'ntaklar ---------- */
+#tur{background:#cfe9f6;padding:90px 0 96px}
+#tur h2{padding:0 var(--pad);max-width:1240px;margin:auto}
+#cho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px var(--pad) 8px;scroll-padding-left:var(--pad);max-width:1240px;margin:auto}
+#cho::-webkit-scrollbar{display:none}
+#cho li{flex:0 0 min(76vw,320px);scroll-snap-align:start;height:500px;border-radius:22px;background:var(--f);overflow:hidden;position:relative}
+#cho a{position:absolute;inset:0;color:inherit}#cho img{position:absolute;left:50%;bottom:var(--b,118px);translate:-50% 0;height:var(--ih);width:auto;max-width:92%;object-fit:contain;transition:translate .6s var(--out);filter:drop-shadow(0 8px 8px #0d2f1c40)}
+#cho li:hover img{translate:-50% -14px}
+.cn{position:absolute;inset:auto 0 0;min-height:158px;background:var(--k);color:var(--t,#fff);padding:26px 22px 20px;box-shadow:0 -5px 10px #0d2f1c38}
+.cn::after{content:"";position:absolute;inset:9px 9px -20px;border:3px dashed currentColor;opacity:.62;border-radius:8px 8px 0 0;pointer-events:none}
+.cn h3{font-weight:900;font-size:32px;line-height:1;letter-spacing:-.03em}.cn p{font-size:16px;line-height:1.35;margin-top:7px}
+#tur .btn{margin:28px var(--pad) 0}
+
+/* ---------- Hafta ---------- */
+#haf{background:#ff857d;padding:90px var(--pad) 100px;text-align:center;overflow:hidden}
+#haf p{max-width:30em;margin:18px auto 0;font-weight:500}
+#dor{position:relative;display:grid;grid-template-columns:repeat(7,1fr);max-width:760px;margin:44px auto 0;gap:2px}
+#dor svg{position:absolute;left:-30vw;top:-6px;width:calc(100% + 60vw);height:40px;overflow:visible}
+#dor button{position:relative;padding:24px 0 10px;font-weight:700;font-size:17px;display:grid;justify-items:center;gap:10px;border-radius:12px}
+#dor img{width:86%;max-width:74px;transform-origin:50% 0;transition:filter .3s,opacity .3s;filter:drop-shadow(0 5px 4px #7a1d1759)}
+#dor button::before{content:"";position:absolute;top:8px;left:50%;width:9px;height:26px;margin-left:-4px;border-radius:3px;background:#fbe3c0;box-shadow:0 2px 3px #7a1d1766;z-index:1}
+#dor [aria-pressed=false] img{opacity:.34;filter:grayscale(1) brightness(1.5)}
+#dor .teb img{animation:teb .8s var(--out)}@keyframes teb{20%{rotate:11deg}50%{rotate:-7deg}75%{rotate:3deg}}
+#haf .btn{margin-top:26px}
+#hs{font-weight:700!important;font-size:21px;min-height:1.45em}
+
+/* ---------- Aloqa ---------- */
+#alo{background:var(--g);color:#fff;padding:90px var(--pad) 0;text-align:center}
+#alo .tel{display:block;width:max-content;max-width:100%;margin:24px auto 0;color:#fff;font-weight:900;font-size:clamp(33px,9.7vw,88px);letter-spacing:-.045em;line-height:1.1;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#alo .hv{display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:center;margin-top:16px}
+#alo .hv a{color:#fff;font-weight:600;line-height:48px;text-underline-offset:5px;text-decoration-thickness:2px}
+#alo .jy{margin-top:22px;color:#d3e8db}
+#alo .oxr{position:relative;height:min(52vw,420px);margin:36px calc(var(--pad)*-1) 0;overflow:hidden}
+#alo .oxr img{position:absolute;left:50%;translate:-50% 0;max-width:none}
+#alo .oxr .t{width:max(130vw,1000px);bottom:9%}#alo .oxr .t{filter:brightness(1.5)}
+#alo .oxr .y{width:100%;height:42%;object-fit:cover;object-position:50% 0;bottom:0}
+footer{background:#0a3520;color:#c6ddd0;font-size:15px;padding:20px var(--pad) calc(24px + env(safe-area-inset-bottom));text-align:center}
+footer p{max-width:62ch;margin:auto}
+
+@media(min-width:820px){
+ #cho li{flex:1;height:560px}
+ #qad{gap:60px}
+ #yol,#yoq,#tur,#haf,#alo{padding-top:130px}
+ #sah .tog{width:104vw;bottom:min(20svh,calc(49svh - 33vw))}.quyosh{top:38%;width:min(26vw,33svh);translate:-50% calc(var(--p,0)*-4svh)}#bosh h1{max-width:none}#bosh .logo{width:min(27vw,14svh)}#sah .sig{bottom:calc(25svh + var(--p,0)*5svh);left:calc(12% + var(--p,0)*12%);width:23svh}
+ #sah .b1{left:15%;top:26%}#sah .b2{right:14%;top:33%}
+}
+@media(max-height:700px) and (max-width:819px){#sah .b1,#sah .b2{display:none}#bosh h1{font-size:min(11vw,42px)}#bosh p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}#tong{height:100svh}}
+</style>
+</head>
+<body>
+<main>
+<section id="tong"><div id="sah">
+ <div class="kun"></div><div class="to"></div>
+ <div class="quyosh"><img src="sadaf/k-quyosh.webp" alt=""></div>
+ <img class="b1" src="sadaf/k-bulut.webp" alt=""><img class="b2" src="sadaf/k-bulut.webp" alt="">
+ <img class="tog" src="sadaf/tog.webp" alt=""><img class="yay" src="sadaf/yaylov.webp" alt=""><img class="sig" src="sadaf/k-sigir.webp" alt="">
+ <div id="bosh"><img class="logo" src="sadaf/logo.webp" alt="Sadaf Sut Smons"><button id="lang"></button><h1 data-t="h1"></h1><p data-t="p1"></p><div id="cta"><a class="btn" data-shop data-t="buy"></a><a class="btn w" href="#alo" data-t="tel"></a></div></div>
+</div></section>
+
+<section id="yol" class="mato dk"><div class="chok"></div><div class="in"><svg id="ip" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="-500" y="-500" width="4000" height="6000"><path id="ip2" fill="none" stroke="#fff" stroke-width="26"/></mask></defs><path id="ip0" fill="none" stroke="#062617" stroke-width="7" stroke-linecap="round" stroke-dasharray="17 14" transform="translate(1 4)" mask="url(#mk)"/><path id="ip1" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="17 14" mask="url(#mk)"/><g id="ig"><path d="M-6-3 62 -1.200 70 0 62 1.200 -6 3Q-12 0-6-3Z" fill="#dfe8ec" stroke="#6f8790" stroke-width="1"/><ellipse cx="-2" cy="0" rx="5" ry="1.100" fill="#0f4a2c"/></g></svg>
+ <h2 data-t="h2"></h2><ul id="qad"></ul></div></section>
+
+<section id="yoq"><p class="kn" data-t="kn"></p><ul><li><span data-t="y1"></span><svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19Q100 8 200 15T396 11"/></svg></li><li><span data-t="y2"></span><svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19Q100 8 200 15T396 11"/></svg></li></ul><p class="ha" data-t="ha"></p></section>
+
+<section id="tur" class="mato"><h2 data-t="h3"></h2><ul id="cho"></ul><div style="text-align:center"><a class="btn" data-shop data-t="all"></a></div></section>
+
+<section id="haf" class="mato"><h2 data-t="h4"></h2><p data-t="p4"></p><div id="dor" role="group"></div><p id="hs" aria-live="polite"></p><a class="btn w" id="hb"></a></section>
+
+<section id="alo" class="mato dk"><h2 data-t="h5"></h2><a class="tel" href="tel:+998910030009">+998 91 003 00 09</a><div class="hv"><a href="https://t.me/SadafSutMarketing" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/sadafsutsmons/" target="_blank" rel="noopener">Instagram</a></div><p class="jy" data-t="jy"></p><div class="oxr"><img class="t" src="sadaf/tog.webp" alt="" loading="lazy"><img class="y" src="sadaf/yaylov.webp" alt="" loading="lazy"></div></section>
+</main>
+<footer><p data-t="ft"></p></footer>
+<script>
+/* Faktlar Sadaf Sut'ning Instagram profilidan: 2003-yildan beri, Qo'qon, har kuni yangi sutdan 40+ xil mahsulot, quruq sut va palma yog'isiz, telefon.
+   Kefir, ayran va tvorog rasmlari ham ularniki. Buyurtma tugmalari /sadaf-dokon ni ochadi. */
+const T = {
+  h1: ["Har kuni yangi sutdan", "Свежее каждый день"], p1: ["Qo'qonda 2003-yildan beri 40 dan ortiq sut mahsuloti tayyorlaymiz", "Более 40 молочных продуктов из Коканда, с 2003 года"],
+  buy: ["Uyga buyurtma", "Заказать домой"], tel: ["Aloqa", "Контакты"],
+  h2: ["Yaylovdan eshigingizgacha", "От пастбища до вашей двери"],
+  kn: ["Mahsulotlarimizda", "В наших продуктах нет"], y1: ["quruq sut", "сухого молока"], y2: ["palma yog'i", "пальмового масла"], ha: ["ishlatilmaydi. Har kuni yangi keltirilgan sutdan tayyorlanadi.", "Только молоко, которое привозят каждый день."],
+  h3: ["Kefirdan qurutgacha", "От кефира до курта"], all: ["Hamma mahsulotni ko'rish", "Посмотреть все продукты"],
+  h4: ["Sut qaysi kunlari kerak?", "В какие дни нужно молоко?"], p4: ["Kunlarni bir marta belgilaysiz, keyin har hafta o'zimiz olib boramiz. Kerak bo'lmagan kunni o'tkazib yuborsa bo'ladi.", "Отметьте дни один раз, и мы будем привозить каждую неделю. Ненужный день можно пропустить."],
+  h5: ["Savol bormi? Qo'ng'iroq qiling", "Есть вопрос? Позвоните"], jy: ["Qo'qon va Farg'onadagi brend do'kon", "Коканд и фирменный магазин в Фергане"],
+  ft: ["Bu Sadaf Sut uchun tayyorlangan namuna sahifa, rasmiy sayt emas. Yetkazib berish xizmati taklif sifatida ko'rsatilgan.", "Это образец сайта, подготовленный для Sadaf Sut, а не официальный сайт. Служба доставки показана как предложение."]
+};
+const QAD = [
+  ["sigir", ["Yangi sut", "Свежее молоко"], ["Har kuni keltiriladi", "Привозят каждый день"]],
+  ["koza", ["Tabiiy tarkib", "Натуральный состав"], ["Quruq sut va palma yog'isiz", "Без сухого молока и пальмового масла"]],
+  ["pishloqk", ["40 dan ortiq mahsulot", "Более 40 продуктов"], ["Ichimlikdan qurutgacha", "От напитков до курта"]],
+  ["mashina", ["Yo'lga chiqadi", "Выезжает к вам"], ["Siz tanlagan kun va soatda", "В выбранный день и час"]],
+  ["uy", ["Eshigingizda", "У вашей двери"], ["Do'konga chiqish shart emas", "Не нужно идти в магазин"]]
+];
+/* rasm, fon, cho'ntak, yozuv rangi, rasm balandligi, pastdan masofasi */
+const CHO = [
+  ["kefir", "#8ed04b", "#143a8c", "#fff", 338, 122, ["Kefir", "Кефир"], ["Yog'liligi 1%", "Жирность 1%"]],
+  ["ayran", "#ff857d", "#17854a", "#fff", 352, 124, ["Ayran", "Айран"], ["Muzdek holda iching", "Пейте охлаждённым"]],
+  ["tvorog", "#b9c4f0", "#0f4a2c", "#fff", 190, 172, ["Tvorog", "Творог"], ["Smetana va shakari ichida, 400 g", "Сметана и сахар внутри, 400 г"]],
+  ["qurut", "#ffc764", "#8a3c14", "#fff", 200, 146, ["Qurut", "Курт"], ["Yo'lda ham, choy bilan ham", "И в дорогу, и к чаю"]]
+];
+const WD = [["Du", "Пн"], ["Se", "Вт"], ["Cho", "Ср"], ["Pa", "Чт"], ["Ju", "Пт"], ["Sha", "Сб"], ["Ya", "Вс"]];
+const $ = i => document.getElementById(i), $$ = s => document.querySelectorAll(s), Q = new URLSearchParams(location.search), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let RU = Q.get("til") === "ru", kun = [0, 2, 4];
+const tt = a => a[+RU], shopUrl = x => "/sadaf-dokon" + ((RU ? "?til=ru" : "") + (x ? (RU ? "&" : "?") + x : ""));
+
+function week() {
+  $("hs").textContent = kun.length === 7 ? tt(["Har kuni ertalab", "Каждое утро"]) : kun.length ? tt([`Haftasiga ${kun.length} marta: `, `${kun.length} ${kun.length === 1 || kun.length > 4 ? "раз" : "раза"} в неделю: `]) + kun.map(i => tt(WD[i])).join(", ") : tt(["Kunni bosing", "Нажмите на день"]);
+  $("hb").textContent = tt(kun.length ? ["Shu kunlarga buyurtma", "Заказать на эти дни"] : ["Bir marta buyurtma", "Заказать один раз"]); $("hb").href = shopUrl(kun.length ? "kun=" + kun.join("") : "");
+  $$("#dor button").forEach((b, i) => b.setAttribute("aria-pressed", kun.includes(i)));
+}
+function draw() {
+  document.documentElement.lang = RU ? "ru" : "uz";
+  $$("[data-t]").forEach(e => e.textContent = tt(T[e.dataset.t])); $$("[data-shop]").forEach(a => a.href = shopUrl());
+  $("lang").textContent = RU ? "O'z" : "Ру"; $("lang").setAttribute("aria-label", RU ? "O'zbekcha" : "Русский");
+  $("qad").innerHTML = QAD.map(([k, h, p]) => `<li><img src="sadaf/k-${k}.webp" alt=""><div><h3>${tt(h)}</h3><p>${tt(p)}</p></div></li>`).join("");
+  $("cho").innerHTML = CHO.map(([k, f, c, t, ih, b, n, d]) => `<li style="--f:${f};--k:${c};--t:${t};--ih:${ih}px;--b:${b}px"><a href="${shopUrl("tovar=" + k)}"><img src="sadaf/${k}.webp" alt=""><div class="cn mato"><h3>${tt(n)}</h3><p>${tt(d)}</p></div></a></li>`).join("");
+  $("cho").setAttribute("aria-label", tt(T.h3)); $("dor").setAttribute("aria-label", tt(T.h4));
+  $("dor").innerHTML = `<svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q500 38 1000 0" fill="none" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>` + WD.map((w, i) => `<button data-i="${i}"><img src="sadaf/k-shisha.webp" alt="">${tt(w)}</button>`).join("");
+  week();
+  route();
+}
+/* Ip: rasmlar markazidan o'tadi, sahifa surilgan sari tikiladi */
+let len = 0;
+function route() {
+  const o = $("ip").getBoundingClientRect(), W = o.width, pts = [...$$("#qad img")].map(m => { const r = m.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; });
+  const hb = document.querySelector("#yol h2").getBoundingClientRect().bottom - o.top, x0 = innerWidth < 820 ? W + 4 : W * .8; let d = `M${x0} -90L${x0} ${hb - 30}`, a = [x0, hb - 30];
+  pts.forEach((b, i) => { const h = (b[1] - a[1]) * .52, bow = (b[0] - W / 2) * .28; d += i ? `C${a[0]} ${a[1] + h} ${b[0]} ${b[1] - h} ${b[0]} ${b[1]}` : `C${a[0]} ${a[1] + h * 1.5} ${b[0] - bow} ${b[1] - h * 1.5} ${b[0]} ${b[1]}`; a = b; });
+  d += `C${a[0]} ${a[1] + 130} ${W * .5} ${a[1] + 90} ${W * .5} ${o.height + 30}`;
+  for (const i of ["ip0", "ip1", "ip2"]) $(i).setAttribute("d", d);
+  len = $("ip2").getTotalLength(); $("ip2").style.strokeDasharray = len; scroll();
+}
+let q = 0; const ask = () => { if (!q) q = requestAnimationFrame(() => { q = 0; scroll(); }); };
+function scroll() {
+  const v = innerHeight, r = $("tong").getBoundingClientRect(); $("sah").style.setProperty("--p", calm ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - v || 1))).toFixed(4));
+  const b = $("ip").getBoundingClientRect(); if (!len || b.top > v * 1.3 || b.bottom < -200) return;
+  /* ignaning balandligi ekranning 64% ida turishi uchun yo'l uzunligini topamiz */
+  const y = v * .64 - b.top; let lo = 0, hi = len; if (calm) lo = len; else for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; $("ip2").getPointAtLength(m).y < y ? lo = m : hi = m; }
+  $("ip2").style.strokeDashoffset = len - lo; const p = $("ip2").getPointAtLength(lo), z = $("ip2").getPointAtLength(Math.min(len, lo + 3));
+  const an = Math.atan2(z.y - p.y, z.x - p.x) * 180 / Math.PI; $("ig").setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${lo > len - 4 ? 90 : an})`); $("ig").style.opacity = calm || lo > len - 6 ? 0 : 1;
+}
+$("lang").onclick = () => { RU = !RU; draw(); };
+$("dor").onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; kun = kun.includes(i) ? kun.filter(x => x !== i) : [...kun, i].sort(); b.classList.remove("teb"); void b.offsetWidth; b.classList.add("teb"); week(); };
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $("yoq").querySelector("ul").classList.add("bor"); o.disconnect(); } }, {threshold: .55}).observe($("yoq").querySelector("ul"));
+addEventListener("scroll", ask, {passive: true}); new ResizeObserver(() => route()).observe($("qad"));
+draw(); document.fonts?.ready.then(route);
+</script>
+</body>
+</html>

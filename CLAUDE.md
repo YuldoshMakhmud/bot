@@ -117,6 +117,12 @@ Nom havoladan: `/kosmetika?shop=Do'kon+nomi`, berilmasa "Shabnam"; nom hamma idi
 Rasmdan faqat yaltirash, qizarish, dog' va ko'z osti o'lchanadi; "tashxis emas" yozuvi olib tashlanmaydi. Egasi tomoni `?v=ega`: buyurtmada mijoz terisi ko'rinadi. Botda `/kosmetika` yoki `?start=kosmetika`, xabarlar sinayotgan odamning o'ziga (`api/_kosmetika.ts`).
 Tovar, tarkib, narx, yetkazish namunaviy: `tovar.js` dagi `LIST`, `REG`, `FREE`. Sahifada odam rasmi yo'q (makhmud shunday so'ragan): yuz chizmasi ham yo'q, joylar faqat mijozning o'z rasmi ustida bo'yaladi.
 
+Mijoz uchun namuna: Sadaf Sut (Qo'qon, sut mahsulotlari), o'zbek/rus tili (`?til=ru`), ikki sahifa, rasmlar `public/sadaf/`, bazadan mustaqil, hammasi brauzerda.
+`/sadaf` (`public/sadaf.html`) landing: logotipidagi kashta uslubi, surilganda tong otadi (`--p`), oq ip rasmdan rasmga tikiladi (`route`, `scroll`). Undagi faktlar ularning Instagram profilidan, o'ylab qo'shilmasin.
+`/sadaf-dokon` (`public/sadaf-dokon.html`) mini app: muzlatkich javonlari, yashik (savat), bir martalik yoki hafta kunlari bo'yicha doimiy buyurtma. Do'kon (`?v=dokon`: buyurtmalar, kunlik yuklash hisobi, narxlar) va kuryer (`?v=kuryer`, Yandex yo'li).
+Sana Toshkent bo'yicha (`day`), holat har kun uchun alohida (`o.st[sana]`). Botda `/sadaf` yoki `?start=sadaf`, xabarlar sinayotgan odamning o'ziga (`api/_sadaf.ts`).
+Tovar, narx, yetkazish namunaviy: `LIST`, `SHIP`, `FREE`, `SLOT`. Haqiqiy qadoq faqat kefir, ayran, tvorog, qolgani maket. `k-` kashta rasmlar.
+
 Teri konsultatsiyasi landing sahifasi (haqiqiy mijoz): `/mumtoza` (`public/mumtoza.html`, fayllari `public/mumtoza/`), Mumtoza K-Beauty, o'zbek tilida, ayollar uchun.
 Yozilish va buyurtma tugmalari tayyor matn bilan Telegram'ni ochadi, buyurtma bazaga yozilmaydi. 3D sahna `sahna.js` da: marvarid = teri, ipak ro'mol, 6 bosqichning har biri uchun joylashuv `POSE` da.
 Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni aylanib uchib, marvaridni o'raydi (`ROUTE`, `FLY`), yozuvlar yon va pastdan kiradi (`.kut`), orqada katta so'z chiqadi (`#soz`).

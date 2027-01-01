@@ -78,6 +78,11 @@ Nom havoladan: `/qahva?shop=Kafe+nomi`, berilmasa "Salqin"; `?tam=mango` kerakli
 Ranglar, katta so'z va uchadigan narsalar `sahna.js` dagi `SAHNA` da; nom, narx, hajm html dagi `LIST`, `HAJM`, `YET` da (namunaviy). Rasmlar: `g-` stakan (hammasi bir o'lchamda, 330x770), `x-` sachragan halqa, qolgani mevalar, AI rasmlar.
 Kafe egasi tomoni `?v=ega`: buyurtma holati, narx, "sotuvda bor". Hammasi brauzerda.
 
+Kiyim va poyabzal do'konlari uchun umumiy namuna (faqat UI): `/qomat` (`public/qomat.html`, fayllari `public/qomat/`), faqat o'zbekcha, dizayni Instagram reeldagi "Try the Look" sayti bo'yicha. Bazadan mustaqil, buyurtma yuborilmaydi.
+Nom havoladan: `/qomat?shop=Do'kon+nomi`, berilmasa "Qomat". `sahna.js` da ikki 2D canvas: `halqa` (5 ta model aylana bo'ylab, suriladi, kiyimga yaqinlashadi) va `spiral` (poyabzallar, sahifa aylantirilishi bilan).
+Kiyimlar `LIST` da (`joy` = modeldagi o'rni, kamera shu yerga boradi), obrazlar `OBRAZ` da, to'liq obraz chegirmasi `OFF`, poyabzal `POY`. Nom, narx, manzil namunaviy. Do'kon egasi tomoni `?v=ega`.
+Rasmlar: `o1`..`o5` modellar (1700px bo'y, AI rasmi, haqiqiy odamlar emas), `i-` modeldan qirqilgan kiyim, `k-` poyabzal (logotipsiz), oxiri `x` bo'lgani xira va tumanli nusxa (chetida bo'yining 8% i bo'sh joy), `iz` tezlik izi.
+
 Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
 Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.

@@ -116,6 +116,10 @@
       "destination": "/qahva.html"
     },
     {
+      "source": "/qomat",
+      "destination": "/qomat.html"
+    },
+    {
       "source": "/sadaf",
       "destination": "/sadaf.html"
     },

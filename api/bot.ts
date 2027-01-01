@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { crmTelegram, isWa, waPost, waVerify } from './_crm.js'
 import { handle, isAdmin, json, type TgUser } from './_lib.js'
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? ''
@@ -24,8 +25,12 @@ export async function tgApi(method: string, body: unknown) {
 
 type Update = { message?: { chat: { id: number; type: string }; from?: TgUser; text?: string } }
 
-// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika, /kosmetika, /sadaf (yoki ?start=bogcha, ?start=klinika, ?start=kosmetika, ?start=sadaf havolasi) va /admin buyruqlari.
+// Telegram bot webhook: /start, /kiyim, /bogcha, /klinika, /kosmetika, /sadaf, /crm (yoki ?start=bogcha, ?start=klinika, ?start=kosmetika, ?start=sadaf, ?start=crm havolasi) va /admin buyruqlari.
+// ?wa=1 bo'lsa, WhatsApp webhook'i: CRM buyruqlari (_crm.ts).
+export const GET = handle(async (req) => (isWa(req) ? waVerify(req) : json({ ok: false }, 404)))
+
 export const POST = handle(async (req) => {
+  if (isWa(req)) return waPost(req)
   if (req.headers.get('x-telegram-bot-api-secret-token') !== webhookSecret()) return json({ ok: false }, 401)
   const update = (await req.json()) as Update
   const msg = update.message
@@ -92,6 +97,8 @@ export const POST = handle(async (req) => {
         : "🥛 Sadaf Sut: buyurtma va yetkazish (namuna).\n\nSinab buyurtma bering: u do'kon xodimiga qanday borsa, shu yerga xuddi shunday keladi. «Do'kon» va «Kuryer» bo'limlarida boshqa tomoni ko'rinadi.",
       reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть' : 'Ochish', web_app: { url: `${url}/sadaf-dokon${ru ? '?til=ru' : ''}` } }]] },
     })
+  } else if (cmd === '/crm' || (cmd === '/start' && msg.text.split(/\s+/)[1] === 'crm')) {
+    await crmTelegram(url, msg.chat.id, msg.text, msg.from.language_code, true)
   } else if (cmd === '/start') {
     await tgApi('sendMessage', {
       chat_id: msg.chat.id,
@@ -106,6 +113,9 @@ export const POST = handle(async (req) => {
         ],
       },
     })
+  } else {
+    // Qolgan matn: CRM buyrug'i bo'lishi mumkin (hisobot, yangi Aziza 901234567 ...)
+    await crmTelegram(url, msg.chat.id, msg.text, msg.from.language_code, false)
   }
   return json({ ok: true })
 })

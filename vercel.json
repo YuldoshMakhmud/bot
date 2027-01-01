@@ -128,11 +128,25 @@
       "destination": "/sadaf-dokon.html"
     },
     {
+      "source": "/crm",
+      "destination": "/crm.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ],
   "regions": [
     "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/settings",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/settings",
+      "schedule": "0 15 * * *"
+    }
   ]
 }

@@ -1,5 +1,6 @@
 import { getPayments, handle, HttpError, json, shopOf } from './_lib.js'
 import { bogchaPost, isBogcha } from './_bogcha.js'
+import { crmCron, crmGet, crmPost, isCrm } from './_crm.js'
 import { isKlinika, klinikaPost } from './_klinika.js'
 import { isKosmetika, kosmetikaPost } from './_kosmetika.js'
 import { isSadaf, sadafPost } from './_sadaf.js'
@@ -13,11 +14,13 @@ import { isMumtoza, mumtozaGet, mumtozaPost, mumtozaPut } from './_mumtoza.js'
 // ?shop=klinika bo'lsa, klinika namunasidan (/klinika) o'ziga xabar yuborish (_klinika.ts).
 // ?shop=kosmetika bo'lsa, kosmetika namunasidan (/kosmetika) o'ziga xabar yuborish (_kosmetika.ts).
 // ?shop=sadaf bo'lsa, Sadaf Sut namunasidan (/sadaf-dokon) o'ziga xabar yuborish (_sadaf.ts).
+// ?shop=crm bo'lsa, CRM (/crm) ma'lumotlari va kunlik xabarlar (_crm.ts).
 export const GET = handle(async (req) =>
-  isMumtoza(req) ? mumtozaGet() : json({ payments: await getPayments(shopOf(req)) }),
+  req.headers.has('x-vercel-cron-schedule') ? crmCron(req) : isCrm(req) ? crmGet(req) : isMumtoza(req) ? mumtozaGet() : json({ payments: await getPayments(shopOf(req)) }),
 )
 
 export const POST = handle(async (req) => {
+  if (isCrm(req)) return crmPost(req)
   if (isBogcha(req)) return bogchaPost(req)
   if (isUz(req)) return uzPost(req)
   if (isKlinika(req)) return klinikaPost(req)

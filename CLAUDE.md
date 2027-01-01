@@ -134,6 +134,12 @@ Kirish animatsiyasi Instagram reeldagi qush uchishi bo'yicha: ro'mol ekranni ayl
 Boshlang'ich matnlar html dagi `ASL` da, admin o'zgartirgani `mumtoza_settings` jadvalida (`supabase/mumtoza.sql`) turadi va ustidan yoziladi. Admin: sahifa oxiridagi "Admin" yoki `/mumtoza#admin`, parol bilan (`admin.js`).
 API: `/api/settings?shop=mumtoza` (`api/_mumtoza.ts`), parol xeshi jadvaldagi `auth` qatorida. `three.js` alohida to'plam, almashtirmang.
 
+CRM (haqiqiy ishlaydi va namuna ham): `/crm` (`public/crm.html`, fayllari `public/crm/`), o'zbek/rus tili (`?til=ru`), nom havoladan: `/crm?shop=Biznes+nomi`. Dizayni YouTube shorts'dagi shisha panelli CRM bo'yicha (iliq xona surati ustida).
+Oddiy brauzerda hammasi shu brauzerda saqlanadi. Telegram ichida (`/crm` yoki `?start=crm`) har kimning o'z CRM'i `crm_spaces` jadvalida (`supabase/crm.sql`), API `/api/settings?shop=crm` (`api/_crm.ts`). Jadval bo'lmasa, sahifa brauzer rejimida ishlayveradi.
+Hisobot matni va chat buyruqlari (`hisobot`, `yangi Aziza 901234567 1200000`, `sotildi Aziza`...) bitta faylda: `public/crm/miya.js`, uni sahifa ham, server ham ishlatadi. Kunlik xabar: Vercel Cron (`vercel.json`), Toshkent vaqti bilan 9:00 reja, 20:00 hisobot (Hobby'da bir soatgacha kechikadi).
+WhatsApp: rasmiy Cloud API, webhook `/api/bot?wa=1`. Ishlashi uchun Vercel'da `WA_TOKEN`, `WA_PHONE_ID`, `WA_APP_SECRET`, `WA_VERIFY`, `WA_NUMBER`; 24 soatdan keyin xabar faqat tasdiqlangan shablon bilan (`WA_TEMPLATE`). U yerda mini app yo'q, sahifa imzoli havola bilan ochiladi (24 soat).
+Boshlanishidagi mijozlar namunaviy (`seed`, `demo` belgisi), sozlamadan tozalanadi. Xona suratlari `tun`/`kun` (AI), `-x` xira nusxasi.
+
 ## Stack
 - React + TypeScript + Vite (frontend, `src/`)
 - Vercel serverless funksiyalari (`api/`), Supabase (service role kaliti faqat serverda)

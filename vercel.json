@@ -132,6 +132,10 @@
       "destination": "/crm.html"
     },
     {
+      "source": "/mebel",
+      "destination": "/mebel.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

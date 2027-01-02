@@ -83,6 +83,11 @@ Nom havoladan: `/qomat?shop=Do'kon+nomi`, berilmasa "Qomat". `sahna.js` da ikki 
 Kiyimlar `LIST` da (`joy` = modeldagi o'rni, kamera shu yerga boradi), obrazlar `OBRAZ` da, to'liq obraz chegirmasi `OFF`, poyabzal `POY`. Nom, narx, manzil namunaviy. Do'kon egasi tomoni `?v=ega`.
 Rasmlar: `o1`..`o5` modellar (1700px bo'y, AI rasmi, haqiqiy odamlar emas), `i-` modeldan qirqilgan kiyim, `k-` poyabzal (logotipsiz), oxiri `x` bo'lgani xira va tumanli nusxa (chetida bo'yining 8% i bo'sh joy), `iz` tezlik izi.
 
+Mebel do'konlari uchun umumiy namuna (faqat UI): `/mebel` (`public/mebel.html`, fayllari `public/mebel/`), o'zbek/rus tili (`?til=ru`), dizayni Instagram reeldagi mebel sayti bo'yicha (egri chetli xona rasmi, yashil menyu, tungi ko'rinish).
+Telefonda mini app (pastda menyu), kompyuterda to'liq sayt. Bazadan mustaqil, buyurtma yuborilmaydi. Nom havoladan: `/mebel?shop=Do'kon+nomi`, berilmasa "Yong'oq". Sahifalar `#/katalog`, `#/t/divan`, `#/xona`, `#/rasmiy`, `#/buyurtma`; egasi tomoni `?v=ega`.
+Xona rejasi `reja.js` da: o'lchamlar sm da, mebel va eshik suriladi, `tekshir` ustma-ust tushish, eshik va 60 sm o'tish yo'lini tekshiradi. Yangi tovar qo'shilsa `w`, `d` to'g'ri yozilsin, tepadan chizmasi `shakl` da.
+Divan va kreslo 4 xil matoda (`divan-gisht.webp` kabi, `RANG`), tayyor xonalar va rasmdagi joylari `TOP` da (to'plam chegirmasi `OFF`). Nom, narx, o'lcham, muddat namunaviy: `LIST`, `FREE`, `SHIP`, `QAVAT`, `OY`. Rasmlar AI, odamsiz.
+
 Mijoz uchun namuna do'kon: `/pastoria` (`public/pastoria.html`, rasmlar `public/pastoria/`), Pastoria, The Cheesecake Lab (Farg'ona), o'zbek/rus tili (`?til=ru`), mustaqil, buyurtma yuborilmaydi.
 Menyu (45 tur) va narxlar haqiqiy, mijoz yuborgan menyudan: fayldagi `CATS`. Bosh ekran mijozning YOU posterlari (`YOU`): O harfi o'rnidagi tort aylanadi, `id` siz ta'mlarning (Berry Mix, Lotus) narxi yo'q.
 Limonaddagi ikki narx "kichik/katta" deb olingan, qopqoqqa yozuv yozish bizning g'oyamiz: ikkalasi mijoz bilan tasdiqlanmagan.

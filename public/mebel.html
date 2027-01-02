@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Yong'oq</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Mebel do'koni: matoni tanlang, xonangiz o'lchamini kiriting va mebel sig'ishini oldindan ko'ring.">
+<meta property="og:title" content="Xonangizga sig'adigan mebel">
+<meta property="og:description" content="Matoni tanlang, xonangizga qo'yib ko'ring, uyingizda yig'ib beramiz.">
+<meta property="og:image" content="https://bot-orpin-nine.vercel.app/mebel/muqova.jpg">
+<meta name="theme-color" content="#f8efe5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23a84c16'/><path d='M8 13q8-5 16 0M10 13l-2 11M22 13l2 11M9.500 18h13' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500..700&family=Golos+Text:wght@400..700&display=swap">
+<link rel="preload" as="image" href="mebel/xona1.webp">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<style>
+:root{color-scheme:light;--fon:#f8efe5;--kar:#fffaf3;--ink:#2a1a13;--soft:#6c584c;--line:#2a1a131f;--zang:#a84c16;--zt:#fff;--zm:#9a4310;--yash:#3e4a2e;--yt:#f4eedf;--och:#f0ddc8;--pol:#e9d6bd;--pol2:#d5bd9e;--devor:#4b372b;--pad:18px;--tab:calc(62px + env(safe-area-inset-bottom));--top:calc(60px + env(safe-area-inset-top));--out:cubic-bezier(.16,1,.3,1);--soya:0 10px 30px -14px #5a351f55}
+:root.tun{color-scheme:dark;--fon:#15100c;--kar:#221913;--ink:#f5eadc;--soft:#bba999;--line:#f5eadc24;--zang:#e38643;--zt:#21120a;--zm:#ee9a5c;--yash:#323d26;--och:#3b2a1e;--pol:#4a3829;--pol2:#392a1e;--devor:#a78d78;--soya:0 10px 30px -14px #000}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fon);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--tab);transition:background .3s}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0;list-style:none}
+h1,h2,h3,.gg{font-family:Geologica,"Golos Text",sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;-webkit-user-select:none;user-select:none}
+svg.i{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2.5px solid var(--zang);outline-offset:3px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{min-height:50px;padding:0 22px;border-radius:10px;background:var(--zang);color:var(--zt);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;transition:transform .15s,background .2s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45}.btn.b2{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.keng{width:100%}
+.dum{width:44px;height:44px;border-radius:50%;background:var(--kar);display:grid;place-items:center;flex:none;position:relative}
+.sahifa{max-width:1240px;margin:auto;padding:0 var(--pad)}
+.soft{color:var(--soft)}
+.havola{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--zm)}
+
+/* tepa */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fon) 90%,#0000);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header>div{height:var(--top);padding-top:env(safe-area-inset-top);display:flex;align-items:center;gap:8px}
+#logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:650 20px/1.05 Geologica,sans-serif;letter-spacing:-.03em;min-height:44px;overflow-wrap:anywhere}
+#logo svg{width:34px;height:34px;flex:none;color:var(--zang)}
+#nav{display:none}
+#son{position:absolute;right:-3px;top:-3px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--zang);color:var(--zt);font-size:12px;font-weight:700;display:grid;place-items:center}#son:empty{display:none}
+.til{min-width:44px;height:44px;border-radius:22px;background:var(--kar);font-weight:600;font-size:14px;display:grid;place-items:center}
+.ur{animation:ur .5s var(--out)}@keyframes ur{35%{transform:scale(1.35)}}
+#tab{position:fixed;z-index:20;inset:auto 0 0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);background:var(--yash);color:var(--yt);display:grid;grid-template-columns:repeat(4,1fr)}
+#tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:500;opacity:.78;position:relative}#tab a[aria-current]{opacity:1;font-weight:600}#tab a[aria-current]::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 3px 3px;background:#e9965a}
+#tab #son2{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#e9965a;color:#21120a;font-size:11.5px;font-weight:700;display:grid;place-items:center}#tab #son2:empty{display:none}
+body.tovarda #tab{display:none}
+
+/* bosh ekran */
+#bosh{position:relative;display:grid}
+.hm{padding:16px var(--pad) 0;position:relative;z-index:2}
+.hm h1{font-size:clamp(34px,10.4vw,64px);line-height:1.04;min-height:3.12em;font-weight:650;letter-spacing:-.035em}
+.hm h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.hm h1 i{display:block;font-style:normal}.hm h1 span:last-child{color:var(--zm)}
+.hm.al h1 i{animation:chiq .8s var(--out) backwards}.hm.al h1 span:nth-child(2) i{animation-delay:.07s}.hm.al h1 span:nth-child(3) i{animation-delay:.14s}.hm.al p{animation:och .7s .2s backwards}
+@keyframes chiq{from{transform:translateY(105%)}}@keyframes och{from{opacity:0}}
+.hm p{margin-top:12px;max-width:34ch;color:var(--soft);min-height:3em}
+.hb{display:flex;align-items:center;gap:clamp(8px,4vw,20px);margin-top:16px}
+.nq{display:flex;align-items:center;margin-left:-10px}.nq button{width:32px;height:44px;display:grid;place-items:center}.nq i{width:7px;height:7px;border-radius:4px;background:var(--ink);opacity:.28;transition:width .4s var(--out),background .3s,opacity .3s}.nq [aria-current=true] i{width:22px;background:var(--zang);opacity:1}
+.hr{position:relative;margin-top:6px;height:min(84vw,50svh);overflow:hidden;clip-path:url(#egri);animation:kir 1.1s var(--out)}@keyframes kir{from{transform:translateX(70%)}}
+.hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hr img.ust{animation:surt .95s cubic-bezier(.65,0,.15,1)}@keyframes surt{from{clip-path:inset(0 0 0 100%);transform:scale(1.12)}to{clip-path:inset(0);transform:none}}
+.nu{position:absolute;z-index:3;width:44px;height:44px;margin:-22px;display:grid;place-items:center;animation:och .4s .5s backwards}
+.nu i{width:24px;height:24px;border-radius:50%;background:#fffaf3;color:#2a1a13;box-shadow:0 2px 10px #0005;display:grid;place-items:center;transition:transform .25s var(--out)}.nu svg.i{width:13px;height:13px;stroke-width:2.6}
+.nu em{position:absolute;bottom:38px;left:50%;translate:-50%;background:#2a1a13;color:#fff6ea;font-style:normal;font-size:13.5px;line-height:1.3;padding:7px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(5px);transition:.2s}
+.nu em b{display:block;font-weight:600}.nu.chap em{left:auto;right:0;translate:none}
+@media(hover:hover){.nu:hover i{transform:scale(1.25)}.nu:hover em{opacity:1;transform:none}}.nu:focus-visible em{opacity:1;transform:none}
+.va{position:relative;z-index:4;margin:-22px var(--pad) 0;background:var(--kar);border-radius:14px;box-shadow:var(--soya);padding:6px 16px}
+.va li{display:flex;gap:14px;align-items:center;padding:12px 0}.va li+li{border-top:1px solid var(--line)}.va svg.i{color:var(--zm);width:24px;height:24px}.va b{font-weight:600;display:block;line-height:1.3}.va span{font-size:14.5px;color:var(--soft);line-height:1.35;display:block}
+
+section.b{padding-top:72px}
+.sar{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.sar h2{font-size:clamp(27px,7.2vw,40px)}
+/* tovar kartasi */
+.kat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qat{display:grid;grid-auto-flow:column;grid-auto-columns:min(66vw,270px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 22px;scroll-padding:var(--pad)}.qat::-webkit-scrollbar{display:none}.qat>*{scroll-snap-align:start}
+.tv{position:relative;background:var(--kar);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tv .r{aspect-ratio:4/3;overflow:hidden;background:#d9cbb6}.tv .r img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
+.tv .m{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.tv h3{font-size:16.5px;letter-spacing:-.01em;line-height:1.22}.tv h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.tv .m>span.num{font-weight:600;color:var(--zm);margin-top:auto;padding-top:5px}.tv small{font-size:13.5px;color:var(--soft)}
+.tv .yq{position:absolute;z-index:2;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center}.tv .yq i{width:36px;height:36px;border-radius:50%;background:#fffaf3;color:#2a1a13;display:grid;place-items:center}
+[aria-pressed=true]>i svg.yu,[aria-pressed=true]>svg.yu{fill:#a84c16;stroke:#a84c16}
+.tv .rl{display:flex;gap:5px;margin-top:8px}.tv .rl i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.tv.tug .r img{filter:grayscale(.8);opacity:.6}
+@media(hover:hover){.tv:hover .r img{transform:scale(1.05)}}
+
+/* mato */
+.mato{display:grid;gap:12px}
+.mr{position:relative;aspect-ratio:880/660;border-radius:18px;overflow:hidden;background:#d9cbb6}.mr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mr img.ust{animation:mat .7s cubic-bezier(.65,0,.2,1)}@keyframes mat{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ms button{height:118px;border-radius:12px;overflow:hidden;position:relative;color:#fff;transition:flex .5s var(--out)}.ms img{width:100%;height:100%;object-fit:cover}
+.ms [aria-pressed=true]{box-shadow:0 0 0 2.5px var(--fon),0 0 0 5px var(--zang)}
+.mi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:6px}.mi h3{font-size:20px}.mi p{color:var(--soft);font-size:15px}
+
+/* xonalar */
+.xn{display:grid;gap:10px;grid-template-columns:1fr 1fr}.xn a{background:var(--kar);border-radius:14px;overflow:hidden}.xn a:first-child{grid-column:1/-1}.xn .r{aspect-ratio:4/3;overflow:hidden}.xn a:first-child .r{aspect-ratio:2/1}.xn img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}.xn a:hover img{transform:scale(1.04)}
+.xn .m{padding:12px 14px 14px}.xn h3{font-size:18px}.xn p{font-size:14.5px;color:var(--soft);margin-top:3px;line-height:1.35}
+
+/* yashil lenta */
+.yas{background:var(--yash);color:var(--yt);margin-top:76px;border-radius:0;padding:44px var(--pad) 40px;display:grid;gap:26px;--pol:#dcc8a8;--pol2:#c9b28e;--devor:#1e2515;overflow:hidden}
+.yas h2{font-size:clamp(31px,8.6vw,48px)}.yas p{margin:14px 0 22px;max-width:40ch;color:#dcd9c4}.yas .reja{width:100%;max-height:400px}
+
+/* to'plam */
+.tp{display:grid;gap:14px}.tpr{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden}.tpr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1) 16px;padding:3px var(--pad)}.chip::-webkit-scrollbar{display:none}
+.chip button,.chip a{min-height:44px;padding:0 16px;border-radius:22px;background:var(--kar);font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}.chip [aria-pressed=true]{background:var(--ink);color:var(--fon)}
+.tl li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);position:relative}.tl img{width:60px;height:60px;border-radius:9px;object-fit:cover}.tl b{font-weight:600}.tl a::after{content:"";position:absolute;inset:0}
+.jm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0}.jm .gg{font-size:22px}.jm>.num{margin-left:auto;text-align:right}.jm s{color:var(--soft);font-size:15px;}
+
+/* ustaxona */
+.us{display:grid;gap:22px}.us figure{position:relative;padding:0 0 30px}.us figure>img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}.us figure img+img{position:absolute;right:14px;bottom:0;width:34%;aspect-ratio:1;border-radius:14px;border:5px solid var(--fon)}
+.us h2{font-size:clamp(29px,8vw,46px)}.us h2+p{margin:14px 0 10px;color:var(--soft);max-width:52ch}.us ol{margin:0;padding:0;list-style:none}.us li{padding:13px 0;border-top:1px solid var(--line)}.us li b{font-weight:600;display:block}.us li span{color:var(--soft);font-size:15px}
+footer.sahifa{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--soft);font-size:15px}footer p{max-width:66ch}footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:20px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+
+/* katalog */
+.kt{padding-top:18px}.kt h1{font-size:clamp(34px,9.5vw,56px);margin-bottom:16px}
+.ktq{display:flex;gap:8px;margin-bottom:14px}.ktq label{flex:1;position:relative}.ktq svg.i{position:absolute;left:14px;top:14px;color:var(--soft);pointer-events:none}
+.may input,.may select,.ktq input,.ktq select{width:100%;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--kar);padding:0 14px;font-size:16px}.ktq input{padding-left:42px}.ktq select{width:auto;max-width:42vw}
+.bosh{padding:40px 0;color:var(--soft);max-width:44ch}.bosh .btn{margin-top:16px}
+
+/* tovar sahifasi */
+.ts{display:grid;gap:20px}.ts .g{margin:0 calc(var(--pad)*-1)}
+.ga{position:relative;aspect-ratio:4/3;max-height:62svh;width:100%;overflow:hidden;background:#d9cbb6}.ga img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ga img.ust{animation:mat .6s cubic-bezier(.65,0,.2,1)}
+.gk{display:flex;gap:8px;padding:10px var(--pad) 0}.gk button{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none}.gk img{width:100%;height:100%;object-fit:cover}.gk [aria-current=true]{box-shadow:0 0 0 2px var(--fon),0 0 0 4px var(--zang)}
+.orq{position:absolute;z-index:3;left:12px;top:12px}.ts .yq2{width:50px;height:50px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;flex:none}
+.ts h1{font-size:clamp(31px,8.6vw,46px)}.ts .nx{font:600 24px Geologica,sans-serif;color:var(--zm);margin-top:8px}.ts .nx+p{font-size:15px;color:var(--soft)}.ts .tav{margin:14px 0 18px;max-width:54ch}
+.rg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.rg button{min-height:46px;padding:0 16px 0 6px;border-radius:23px;background:var(--kar);display:flex;align-items:center;gap:9px;font-weight:500}.rg img{width:34px;height:34px;border-radius:50%;object-fit:cover}.rg [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.sq{display:flex;gap:8px;align-items:center}.sq .btn{flex:1;padding:0 12px}
+.nech{display:flex;align-items:center;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}.nech button{width:42px;height:48px;display:grid;place-items:center}.nech span{min-width:20px;text-align:center}.nech svg.i{width:16px;height:16px}
+.xq{display:grid;grid-template-columns:92px 1fr 20px;gap:14px;align-items:center;width:100%;text-align:left;margin:18px 0 6px;padding:12px 14px 12px 12px;border-radius:14px;background:var(--och)}.xq .tb{width:92px;height:76px}.xq b{font-weight:600;display:block;line-height:1.3}.xq span{font-size:14.5px;color:var(--soft);display:block;line-height:1.35}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary svg.i{transition:transform .3s}details[open] summary svg.i{transform:rotate(180deg)}details>div{padding:0 0 16px;color:var(--soft)}details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px}details dd{color:var(--ink);font-weight:500}
+@media(max-width:899px){body.tovarda .sq{position:fixed;z-index:19;inset:auto 0 0;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:var(--fon);border-top:1px solid var(--line)}body.tovarda{padding-bottom:84px}}
+
+@media(max-width:379px){.ts .sq .btn .num{display:none}.nech button{width:36px}:root{--pad:14px}#tab a{font-size:11.5px}}
+
+/* xona rejasi */
+.rj{padding-top:14px;display:grid;gap:16px}.rj .k2{display:grid;gap:12px}.rj h1{font-size:clamp(30px,8.4vw,48px)}.rj h1+p{color:var(--soft);margin-top:8px;max-width:50ch}
+#maydon{touch-action:pan-y;background:var(--kar);border-radius:18px;padding:8px;position:relative}
+.reja{display:block;width:100%;max-height:56svh;user-select:none;-webkit-user-select:none}
+#maydon svg{pointer-events:none}#maydon .mb{outline:none}#maydon:active{cursor:grabbing}
+.ram{fill:#0000;stroke:none}.tan .ram{stroke:var(--zang);stroke-width:3;stroke-dasharray:9 6}.yom .ram{stroke:#c3201c;stroke-width:4;fill:#c3201c33;stroke-dasharray:none}:root.tun .yom .ram{stroke:#ff7a6b;fill:#ff7a6b3a}.mb:focus-visible .ram{stroke:var(--zang);stroke-width:4}
+.ol{fill:var(--soft);font-family:"Golos Text";font-weight:600}.ma{stroke:var(--zang);stroke-width:2;fill:none}.mas{pointer-events:none}.mf{fill:var(--zang)}.mt{fill:var(--zt);font-family:"Golos Text";font-weight:600}
+#xulosa{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:12px;background:var(--yash);color:var(--yt);line-height:1.4}#xulosa.yom{background:#a3241b;color:#fff}#xulosa svg.i{margin-top:1px}
+.olch{display:grid;grid-template-columns:1fr 1fr;gap:14px}.olch label{font-weight:600;display:block}.olch label span{float:right;color:var(--zm)}.olch input{width:100%;height:44px;margin:0;accent-color:var(--zang)}
+.am{display:flex;gap:8px;min-height:46px;flex-wrap:wrap}.am .btn{min-height:46px;padding:0 15px;font-size:15px}
+.qm{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.qm button{background:var(--kar);border-radius:12px;padding:8px 5px 9px;font-size:13.5px;line-height:1.2;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:96px}.qm .tb{width:54px;height:54px}
+.rj h2{font-size:20px;margin:8px 0 10px}
+
+/* savat, rasmiylashtirish */
+dialog{border:0;padding:0;color:var(--ink);background:var(--fon)}dialog::backdrop{background:#1a0f0999}
+#dsav{margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}#dsav[open]{animation:past .42s var(--out)}@keyframes past{from{transform:translateY(100%)}}
+.din{padding:0 var(--pad) calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100%}.dt{position:sticky;top:0;z-index:2;background:var(--fon);display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}.dt h2{font-size:24px}
+.yl{font-size:15px;margin:4px 0 8px}.yl i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}.yl i::after{content:"";display:block;height:100%;width:100%;background:var(--zang);border-radius:3px;transform-origin:0 0;transform:scaleX(var(--k));transition:transform .6s var(--out)}
+.qt{display:grid;grid-template-columns:76px 1fr;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.qt>img{width:76px;height:76px;object-fit:cover;border-radius:11px}.qt .a{display:flex;justify-content:space-between;gap:10px;font-weight:600;line-height:1.3}.qt small{color:var(--soft);font-size:14px}.qt .p{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.qt .nech button{height:40px;width:40px}.qt .oc{min-height:40px;padding:0 4px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
+.hs{margin-top:auto;padding-top:14px}.hs p{display:flex;justify-content:space-between;gap:14px;padding:3px 0}.hs .jami{font:600 21px Geologica,sans-serif;border-top:1px solid var(--line);margin-top:8px;padding:12px 0}.hs .ch{color:var(--zm);font-weight:600}
+.rs{display:grid;gap:18px;padding-top:18px}.rs h1{font-size:clamp(32px,9vw,50px)}.qz{background:var(--kar);border-radius:16px;padding:18px}.qz h2{font-size:20px;margin-bottom:12px}
+.may{display:block;font-weight:600;margin-top:14px}.may>input,.may>select{margin-top:6px;font-weight:400;display:block;background:var(--fon)}.may em{display:none;font-style:normal;font-weight:500;font-size:14px;color:#b3261e;margin-top:5px}:root.tun .may em{color:#ff9a8c}.may.xato em{display:block}.may.xato input{border-color:#b3261e}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg label{cursor:pointer}.sg input{position:absolute;opacity:0}.sg span{min-height:52px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;text-align:center;font-weight:500;line-height:1.25}.sg :checked+span{border-color:var(--zang);background:var(--och)}.sg :focus-visible+span{outline:2.5px solid var(--zang);outline-offset:2px}
+.ik2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bu{background:var(--kar);border-radius:16px;padding:16px;margin-top:12px}.bu h2,.bu h3{font-size:19px;display:flex;justify-content:space-between;gap:12px}.bu p{color:var(--soft);font-size:15px;margin-top:8px}.bu .btn{margin-top:12px}.bu .hol{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px;font-size:13px;line-height:1.25;color:var(--soft)}.bu .hol span{border-top:4px solid var(--line);padding-top:7px}.bu .hol .b{border-color:var(--zang);color:var(--ink);font-weight:600}
+.et{display:grid;grid-template-columns:64px 1fr;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.et>img{width:64px;height:64px;border-radius:10px;object-fit:cover}.et div div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:5px}.et input[type=number]{width:150px;height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--kar);padding:0 12px;font-size:16px}.et label{display:flex;gap:8px;align-items:center;min-height:44px}.et input[type=checkbox]{width:22px;height:22px;accent-color:var(--zang)}
+
+#xab{position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(var(--tab) + 14px);background:#2a1a13;color:#fff6ea;border-radius:12px;padding:0 6px 0 16px;min-height:50px;display:flex;align-items:center;gap:8px;font-size:15px;width:max-content;max-width:calc(100vw - 28px);box-shadow:0 10px 30px -8px #0008;transition:transform .45s var(--out),opacity .25s;inset-inline-end:auto}#xab:not(.k){transform:translateY(24px);opacity:0;pointer-events:none;visibility:hidden;transition:transform .3s,opacity .2s,visibility 0s .3s}#xab a,#xab button{color:#f2a46d;font-weight:600;min-height:44px;padding:0 12px;display:flex;align-items:center}
+::view-transition-group(rasm){animation-duration:.42s;animation-timing-function:cubic-bezier(.16,1,.3,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+
+@media(min-width:620px){.kat{grid-template-columns:repeat(3,1fr)}.va ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}.va li+li{border:0}.xn{grid-template-columns:repeat(2,1fr)}#dsav{margin:0 0 0 auto;width:430px;height:100%;max-height:100%;border-radius:0}@keyframes past{from{transform:translateX(100%)}}}
+@media(min-width:900px){:root{--pad:40px;--tab:0px;--top:84px}#tab{display:none}body.tovarda{padding:0}
+#nav{display:flex;position:absolute;left:50%;translate:-50%;background:var(--yash);color:var(--yt);border-radius:26px;padding:4px}#nav a{min-height:44px;padding:0 20px;border-radius:22px;display:flex;align-items:center;font-weight:500;font-size:15.5px;transition:background .2s}#nav a:hover{background:#ffffff1a}#nav a[aria-current]{background:#b4561d;color:#fff}:root.tun #nav a[aria-current]{background:#a94f1a}
+header>div{gap:10px}#logo{font-size:24px;max-width:24vw}
+#bosh{grid-template-columns:minmax(0,41%) minmax(0,1fr);min-height:min(74svh,700px);align-items:stretch;max-width:1680px;margin:auto}.hm{padding:clamp(20px,6vh,70px) 0 110px max(var(--pad),calc((100vw - 1160px)/2));align-self:center}.hm h1{font-size:clamp(44px,4.7vw,76px)}.hm p{font-size:18px}.hr{margin:0;height:auto;border-radius:0 0 0 0}
+.va{max-width:1160px;margin:-56px auto 0;padding:14px 32px;width:calc(100% - 80px)}
+section.b{padding-top:116px}.sar{margin-bottom:28px}.qat{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;gap:20px;overflow:visible;padding-bottom:0}.kat{grid-template-columns:repeat(4,1fr);gap:20px}.tv .m{padding:14px 18px 18px}.tv h3{font-size:18px}
+.mato{grid-template-columns:1.55fr 1fr;gap:20px}.ms{grid-template-columns:1fr 1fr}.ms button{height:auto;min-height:150px}.mr{aspect-ratio:auto;min-height:460px}.mm{display:flex;flex-direction:column;gap:22px}.ms{flex:1}.mi{display:block}.mi .btn{margin-top:16px}
+.xn{grid-template-columns:repeat(5,1fr);gap:16px}.xn a:first-child{grid-column:auto}.xn .r,.xn a:first-child .r{aspect-ratio:1/1.2}.xn .m{padding:16px 16px 20px}
+.yas{max-width:1160px;margin:116px auto 0;border-radius:22px;grid-template-columns:1fr 1.05fr;align-items:center;padding:52px 56px;gap:56px;width:calc(100% - 80px)}
+.tp{grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}.chip{margin:0 0 20px;padding:3px}
+.us{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.kt,.rs{padding-top:34px}.ktq{max-width:560px}.ktb{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.ktb .chip,.ktb .ktq{margin-bottom:22px}
+.ts{grid-template-columns:1.12fr 1fr;gap:56px;padding-top:26px;align-items:start}.ts .g{margin:0;position:sticky;top:calc(var(--top) + 12px)}.ga{border-radius:20px;aspect-ratio:4/3;max-height:none}.gk{padding:12px 0 0}.gk button{width:92px;height:76px}.orq{display:none}
+.rj{grid-template-columns:1.45fr 1fr;gap:20px 44px;padding-top:30px;align-items:start}.rj .k1{grid-column:1/-1}#maydon .reja{max-height:60svh}#xulosa{order:-1}.rj .k2{display:grid;gap:14px;position:sticky;top:var(--top)}
+.din{padding:0 26px 24px}.rs.ik{grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}.rs.ik h1{grid-column:1/-1}.rs aside{position:sticky;top:calc(var(--top) + 12px)}.qz{padding:26px}#xab{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::view-transition-group(*){animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="egri" clipPathUnits="objectBoundingBox"><path d="M1 0H.4C.235 0 .165.1.135.33C.105.57.13.8 0 1H1z"/></clipPath></svg>
+<header><div class="sahifa" id="tepa"></div></header>
+<main id="app"></main>
+<nav id="tab" aria-label="Menyu"></nav>
+<dialog id="dsav"><div class="din"></div></dialog>
+<div id="xab" role="status"></div>
+
+<script type="module">
+import { chiz as rejaChiz, belgi, tekshir, qis, qut, eshik } from './mebel/reja.js'
+// ---- Shu yerdan o'zgartiriladi (nom, narx, o'lcham, muddat namunaviy) ----
+// n: nomi [uz, ru], x: bo'limlari, p: narx so'mda, w d h: eni, chuqurligi, balandligi sm, kun: necha kunda tayyor, rang: mato tanlanadi, xr: xona rasmi
+const LIST = {
+  divan: { n: ['Chinor divan', 'Диван «Чинар»'], x: ['zal'], p: 8900000, w: 214, d: 92, h: 80, kun: 21, rang: 1, xr: 1, t: ["Uch kishilik, orqasi yumshoq yostiqli. Bitta uzun o'tirg'ich: o'rtada choki yo'q, yotsa ham bo'ladi.", 'Трёхместный, со съёмными подушками. Сиденье цельное, без шва посередине: на нём удобно и лежать.'], m: ["Yong'oq oyoq, qayin karkas", 'Ножки из ореха, каркас из берёзы'] },
+  kreslo: { n: ['Soya kreslo', 'Кресло «Тень»'], x: ['zal'], p: 3400000, w: 76, d: 82, h: 80, kun: 14, rang: 1, t: ["Yong'oq romli, tirsakligi keng: piyola qo'ysa turadi. Yostiqlari yechilib yuviladi.", 'Рама из ореха, широкие подлокотники: пиала стоит устойчиво. Чехлы снимаются и стираются.'], m: ["Yaxlit yong'oq rom", 'Рама из массива ореха'] },
+  stolcha: { n: ["Novcha stolcha", 'Столик «Новча»'], x: ['zal'], p: 2300000, w: 90, d: 90, h: 38, kun: 10, xr: 1, t: ["Dumaloq, o'tkir burchagi yo'q. Oyog'i novchalab o'yilgan bitta ustun, og'ir va qimirlamaydi.", 'Круглый, без острых углов. Основание одно, с желобками, тяжёлое и устойчивое.'], m: ["Yaxlit yong'oq", 'Массив ореха'] },
+  xontaxta: { n: ["O'ymakor xontaxta", 'Хонтахта с резьбой'], x: ['zal', 'oshxona'], p: 2600000, w: 100, d: 100, h: 35, kun: 21, t: ["Ko'rpacha atrofida olti kishi sig'adi. Yon taxtalaridagi islimiy naqsh qo'lda o'yiladi.", 'За ним на курпачах помещаются шестеро. Растительный узор на боках режут вручную.'], m: ["Yaxlit yong'oq, qo'lda o'yilgan", 'Массив ореха, ручная резьба'] },
+  puf: { n: ['Paxta puf', 'Пуф «Пахта»'], x: ['zal', 'yotoq'], p: 890000, w: 65, d: 65, h: 38, kun: 7, t: ["Oyoq qo'yishga ham, qo'shimcha o'rindiq sifatida ham. 6 kilo, bola ham sura oladi.", 'И под ноги, и как запасное место. Весит 6 кг, сдвинет даже ребёнок.'], m: ['Bukle mato', 'Ткань букле'] },
+  tvstol: { n: ['Panjara TV tumba', 'ТВ-тумба «Панджара»'], x: ['zal', 'saqlash'], p: 3700000, w: 180, d: 42, h: 48, kun: 14, t: ["Eshiklari yonga suriladi, kreslo turgan joyda ham ochiladi. Orqasida sim uchun tirqish bor.", 'Дверцы сдвижные, открываются, даже если рядом кресло. Сзади отверстие для проводов.'], m: ["Yong'oq shpon, yaxlit oyoq", 'Шпон ореха, ножки из массива'] },
+  karavot: { n: ['Tong karavot', 'Кровать «Тонг»'], x: ['yotoq'], p: 7600000, w: 174, d: 214, h: 105, kun: 21, xr: 2, t: ["160 × 200 matras uchun. Bosh tomoni yumshoq, suyanib kitob o'qisa bo'ladi.", 'Под матрас 160 × 200. Мягкое изголовье: удобно читать, опираясь спиной.'], m: ["Yaxlit yong'oq rom, bukle bosh qismi", 'Рама из массива ореха, изголовье букле'] },
+  tumba: { n: ['Novcha tumba', 'Тумба «Новча»'], x: ['yotoq', 'saqlash'], p: 1450000, w: 45, d: 45, h: 55, kun: 10, xr: 2, t: ["Karavot yoniga. Bitta tortmasi bor, ichi movut bilan qoplangan.", 'К кровати. Один ящик, внутри обит сукном.'], m: ["Yaxlit yong'oq, jez tutqich", 'Массив ореха, латунная ручка'] },
+  shkaf: { n: ["Ikki eshikli shkaf", 'Шкаф двухдверный'], x: ['yotoq', 'saqlash'], p: 8200000, w: 110, d: 60, h: 205, kun: 28, t: ["Chapda ilgich, o'ngda to'rtta tokcha. Devorga mahkamlab ketamiz.", 'Слева штанга, справа четыре полки. Крепим к стене при сборке.'], m: ["Yong'oq shpon, jez tugma", 'Шпон ореха, латунные ручки'] },
+  stol: { n: ['Oila stoli', 'Стол «Семья»'], x: ['oshxona'], p: 5900000, w: 180, d: 100, h: 75, kun: 21, xr: 3, t: ["Olti kishilik, oval. Oyoqlari chetda, tizza urilmaydi.", 'Овальный, на шестерых. Ножки по краям, колени не задевают.'], m: ["Yaxlit yong'oq, moy bilan ishlangan", 'Массив ореха под маслом'] },
+  stul: { n: ["To'qima stul", 'Стул плетёный'], x: ['oshxona'], p: 1150000, w: 50, d: 52, h: 78, kun: 10, xr: 3, t: ["O'rindig'i qog'oz ipdan qo'lda to'qilgan, vaqt o'tgan sari yumshaydi.", 'Сиденье сплетено вручную из бумажного шнура и со временем становится мягче.'], m: ["Yaxlit yong'oq, qog'oz ip", 'Массив ореха, бумажный шнур'] },
+  javon: { n: ['Ochiq javon', 'Стеллаж открытый'], x: ['saqlash', 'zal'], p: 3900000, w: 110, d: 36, h: 200, kun: 14, xr: 3, t: ["Olti tokcha, har biri 30 kilogacha ko'taradi. Kitob va idish uchun.", 'Шесть полок, каждая держит до 30 кг. Для книг и посуды.'], m: ["Yaxlit yong'oq", 'Массив ореха'] },
+  torsher: { n: ['Jez torsher', 'Торшер латунный'], x: ['yoruq', 'zal'], p: 1250000, w: 28, d: 28, h: 150, kun: 3, xr: 1, t: ["Boshi buriladi, yorug'lik kitobga tushadi. Tugmasi oyoqda bosiladi.", 'Плафон поворачивается, свет падает на книгу. Выключатель ножной.'], m: ['Jez, E27 chiroq', 'Латунь, лампа E27'] },
+  lampa: { n: ['Sopol lampa', 'Лампа керамическая'], x: ['yoruq', 'yotoq'], p: 690000, w: 34, d: 34, h: 52, kun: 3, xr: 2, yer: 1, t: ["Loy rangli sopol asos, burma mato qalpoq. Yorug'ligi iliq, ko'zga urmaydi.", 'Терракотовое основание и плиссированный абажур. Свет тёплый, не слепит.'], m: ['Sopol, paxta mato', 'Керамика, хлопок'] },
+}
+const RANG = { sut: { n: ['Sut bukle', 'Молочное букле'], c: '#e3d8c6' }, zaytun: { n: ['Zaytun jun', 'Оливковая шерсть'], c: '#5d6540' }, gisht: { n: ["G'isht jun", 'Кирпичная шерсть'], c: '#ab4a2c' }, kul: { n: ['Kulrang jun', 'Серая шерсть'], c: '#54565b' } }
+const MATO = { sut: ["Tugunchali, yumshoq. Ochiq rang, lekin dog' nam latta bilan ketadi.", 'Мягкая, с узелками. Светлая, но пятна уходят влажной тканью.'], zaytun: ["Zich to'qilgan, tuk yig'maydi. Mushugi borlar shuni oladi.", 'Плотная, не собирает шерсть. Подойдёт, если дома кошка.'], gisht: ["Iliq rang, kichik xonani ham jonlantiradi.", 'Тёплый цвет, оживляет даже маленькую комнату.'], kul: ["Eng chidamlisi: bolali uy uchun.", 'Самая износостойкая: для дома с детьми.'] }
+const XON = { zal: { n: ['Mehmonxona', 'Гостиная'], t: ['Divan, kreslo, xontaxta', 'Диваны, кресла, столики'], r: 'kreslo-zaytun' }, yotoq: { n: ['Yotoqxona', 'Спальня'], t: ['Karavot, tumba, shkaf', 'Кровати, тумбы, шкафы'], r: 'karavot' }, oshxona: { n: ['Oshxona', 'Кухня'], t: ['Stol va stullar', 'Столы и стулья'], r: 'stol' }, yoruq: { n: ["Yorug'lik", 'Свет'], t: ['Kechqurun uchun iliq nur', 'Тёплый свет для вечера'], r: 'lampa' }, saqlash: { n: ['Saqlash', 'Хранение'], t: ['Javon, shkaf, tumba', 'Стеллажи, шкафы, тумбы'], r: 'javon' } }
+// Tayyor xonalar: rasmdagi joyi [x, y] ulushda, hammasi olinsa OFF chegirma
+const TOP = [
+  { r: 'xona1', n: ['Mehmonxona', 'Гостиная'], q: [['divan', .54, .62, 1, 'zaytun'], ['stolcha', .7, .74, 1], ['torsher', .375, .46, 1]], h: [['Xonangizga', "sig'adigan", 'mebel'], ['Мебель,', 'которая', 'поместится']], t: ["Xona o'lchamini kiriting, divan sig'ishini olishdan oldin ko'ring.", 'Введите размеры комнаты и проверьте, встанет ли диван, ещё до покупки.'] },
+  { r: 'xona2', n: ['Yotoqxona', 'Спальня'], q: [['karavot', .82, .66, 1], ['tumba', .425, .66, 1], ['lampa', .43, .42, 1]], h: [['Ertalab', 'shoshmay', "turasiz"], ['Утро', 'начинается', 'без спешки']], t: ["Yong'oq karavot, yoniga tumba va lampa. Uchalasi birga arzonroq.", 'Кровать из ореха, тумба и лампа. Втроём выходит дешевле.'] },
+  { r: 'xona3', n: ['Oshxona', 'Кухня'], q: [['stol', .74, .6, 1], ['stul', .635, .8, 4], ['javon', .77, .22, 1]], h: [['Oila', "yig'iladigan", 'stol'], ['Стол,', 'за которым', 'все свои']], t: ["Olti kishilik oval stol va qo'lda to'qilgan stullar.", 'Овальный стол на шестерых и стулья ручного плетения.'] },
+]
+const OFF = .07, FREE = 10000000, SHIP = 350000, QAVAT = 40000, OY = 12, FOIZ = Math.round(OFF * 100)   // to'plam chegirmasi, bepul yetkazish, yetkazish, liftsiz har qavat, bo'lib to'lash oyi
+const KOP = ['divan', 'kreslo', 'xontaxta', 'karavot']
+const HOL = [['Qabul qilindi', 'Yasalmoqda', "Yo'lda", "Yig'ib berildi"], ['Принят', 'Делаем', 'В пути', 'Собран у вас']]
+// --------------------------------------------------------
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], Q = new URLSearchParams(location.search), tg = () => window.Telegram?.WebApp
+const LS = { ol(k, d) { try { return JSON.parse(localStorage.getItem('mebel-' + k)) ?? d } catch { return d } }, yoz(k, v) { try { localStorage.setItem('mebel-' + k, JSON.stringify(v)) } catch {} } }
+let til = ['uz', 'ru'].includes(Q.get('til')) ? Q.get('til') : LS.ol('til', 'uz')
+const L = (a, b) => til === 'ru' ? b : a, T = a => a[til === 'ru' ? 1 : 0]
+const NOM = (Q.get('shop') || "Yong'oq").slice(0, 40), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), pul = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' '), som = n => `${pul(n)} ${L("so'm", 'сум')}`
+const sekin = matchMedia('(prefers-reduced-motion:reduce)').matches
+const I = (d, k = '') => `<svg class="i ${k}" viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(x => `<path d="${x}"/>`).join('')}</svg>`
+const IK = { ong: I('M4 12h15M13 6l6 6-6 6'), chap: I('M20 12H5M11 6l-6 6 6 6'), x: I('M6 6l12 12M18 6L6 18'), p: I('M12 5v14M5 12h14'), m: I('M5 12h14'), past: I('M6 9l6 6 6-6'), yur: I('M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z', 'yu'), sav: I('M4 5h2l2.200 10.500h9.300L20 8H6.700|M9.500 19.500h.01M16.500 19.500h.01'), oy: I('M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z'), kun: I('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400'), qid: I('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.500 4.500'), uy: I('M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z'), kat: I('M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3|M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2'), rej: I('M4 4h16v16H4z|M4 13h6M14 4v7h6M10 20v-3'), mash: I('M3 6h11v10H3zM14 10h4l3 3v3h-7|M7 19a1.800 1.800 0 1 0 0-3.600A1.800 1.800 0 0 0 7 19zM17 19a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z'), kal: I('M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-3-3z'), barg: I('M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l8-8'), bur: I('M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6'), ok: I('M5 12.500l4.500 4.500L19 7.500'), och: I('M12 8v5M12 16.500h.01M12 3l9.500 17h-19z') }
+
+let sozl = LS.ol('sozl', {}), savat = LS.ol('savat', []).filter(x => LIST[x.id]), buy = LS.ol('buy', []), yoq = LS.ol('yoq', []), mr = LS.ol('mato', 'zaytun')
+let X = LS.ol('xona', null) || { w: 420, l: 360, e: [2, .96], q: [{ id: 'divan', r: 'zaytun', x: 190, y: 46, a: 0 }, { id: 'stolcha', x: 190, y: 185, a: 0 }, { id: 'torsher', x: 330, y: 20, a: 0 }, { id: 'kreslo', r: 'gisht', x: 52, y: 215, a: 3 }] }
+const narx = id => sozl[id]?.narx ?? LIST[id].p, tug = id => !!sozl[id]?.tug, src = (id, r) => `mebel/${LIST[id].rang ? `${id}-${r || (id === 'divan' ? 'zaytun' : 'sut')}` : id}.webp`, rTan = id => LIST[id].rang ? mr : undefined
+const turt = k => { try { tg()?.HapticFeedback?.impactOccurred(k || 'light') } catch {} }
+const sana = k => { const d = new Date(Date.now() + k * 864e5), O = L('yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr', 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря').split(' '); return L(`${d.getDate()}-${O[d.getMonth()]}`, `${d.getDate()} ${O[d.getMonth()]}`) }
+function hisob(s) { const n = {}; s.forEach(x => n[x.id] = (n[x.id] || 0) + x.n); let off = 0; for (const t of TOP) off += Math.min(...t.q.map(q => Math.floor((n[q[0]] || 0) / q[3]))) * t.q.reduce((a, q) => a + narx(q[0]) * q[3], 0) * OFF; const j = s.reduce((a, x) => a + narx(x.id) * x.n, 0); return { j, off, t: j - off, ship: !s.length || j - off >= FREE ? 0 : SHIP, kun: Math.max(0, ...s.map(x => LIST[x.id].kun)) } }
+const qosh = (id, r, n = 1) => { r = LIST[id].rang ? r || mr : undefined; const q = savat.find(x => x.id === id && x.r === r); q ? q.n += n : savat.push({ id, r, n }); son(true) }
+function son(ur) { LS.yoz('savat', savat); const n = savat.reduce((a, x) => a + x.n, 0) || ''; for (const b of [$('#son'), $('#son2')]) if (b) { b.textContent = n; if (ur) { b.classList.remove('ur'); void b.offsetWidth; b.classList.add('ur') } } }
+let xt = 0; const xabar = (m, h = '') => { const x = $('#xab'); ($('dialog[open]') || document.body).append(x); x.innerHTML = `<span>${m}</span>${h || '<i style="width:10px"></i>'}`; void x.offsetWidth; x.classList.add('k'); clearTimeout(xt); xt = setTimeout(() => x.classList.remove('k'), 3200) }
+const savT = () => `<button data-savat>${L("Savatni ko'rish", 'Открыть корзину')}</button>`
+
+// ---- qobiq ----
+const EGA = Q.get('v') === 'ega'; let tun = LS.ol('tun', null)
+function mavzu() { const t = tun ?? (tg()?.initData ? tg().colorScheme === 'dark' : false); document.documentElement.classList.toggle('tun', t); const c = t ? '#15100c' : '#f8efe5'; $('meta[name=theme-color]').content = c; try { if (tg()?.initData) { tg().setHeaderColor(c); tg().setBackgroundColor(c) } } catch {} return t }
+const param = o => { const p = new URLSearchParams(); if (Q.get('shop')) p.set('shop', NOM); if (til === 'ru') p.set('til', 'ru'); for (const k in o) p.set(k, o[k]); const s = p.toString(); return s ? '?' + s : location.pathname }
+function qobiq() {
+  const t = mavzu(), h = yol()[0]; document.documentElement.lang = til; document.title = NOM
+  const nav = [['', L('Bosh', 'Главная'), IK.uy], ['katalog', L('Katalog', 'Каталог'), IK.kat], ['xona', L('Xonam', 'Моя комната'), IK.rej]]
+  const yul = h === 't' ? 'katalog' : h
+  $('#tepa').innerHTML = `<a id="logo" href="${EGA ? param({}) : '#/'}"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="1" width="32" height="32" rx="9"/><path d="M9 14q8-5 16 0M11 14L9 25M23 14l2 11M10.500 19h13"/></svg><span${NOM.length > 14 ? ' style="font-size:16px"' : ''}>${esc(NOM)}</span></a>${EGA ? '' : `<nav id="nav">${[...nav, ['buyurtma', L('Buyurtmalarim', 'Мои заказы')]].map(([k, n]) => `<a href="#/${k}"${k === yul ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`}<button class="til" data-til aria-label="${L('Русский язык', "O'zbek tili")}">${L('Ru', "O'z")}</button><button class="dum" data-tun aria-label="${t ? L("Yorug' ko'rinish", 'Светлая тема') : L("Tungi ko'rinish", 'Тёмная тема')}">${t ? IK.kun : IK.oy}</button>${EGA ? '' : `<button class="dum" data-savat aria-label="${L('Savat', 'Корзина')}">${IK.sav}<b id="son" class="num"></b></button>`}`
+  $('#tab').hidden = EGA; if (!EGA) $('#tab').innerHTML = [...nav, ['buyurtma', L('Buyurtmalar', 'Заказы'), IK.mash]].map(([k, n, i]) => `<a href="#/${k}"${k === yul ? ' aria-current="page"' : ''}>${i}${n}</a>`).join('')
+  if (!EGA) son()
+}
+const yol = () => location.hash.replace(/^#\/?/, '').split('/')
+
+// ---- umumiy bo'laklar ----
+const karta = id => { const t = LIST[id], r = LIST[id].rang ? mr : 0; return `<article class="tv${tug(id) ? ' tug' : ''}"><div class="r"><img src="${src(id, r)}" alt="" loading="lazy"></div><button class="yq" data-yoq="${id}" aria-pressed="${yoq.includes(id)}" aria-label="${L('Yoqdi', 'В избранное')}: ${T(t.n)}"><i>${IK.yur}</i></button><div class="m"><h3><a href="#/t/${id}">${T(t.n)}</a></h3><small class="num">${t.w} × ${t.d} × ${t.h} ${L('sm', 'см')}</small>${t.rang ? `<div class="rl">${Object.values(RANG).map(c => `<i style="background:${c.c}"></i>`).join('')}</div>` : ''}<span class="num">${tug(id) ? L('Hozir tugagan', 'Нет в наличии') : som(narx(id))}</span></div></article>` }
+// rasm object-fit:cover bo'lganda nuqtalarni joyiga qo'yadi
+function nuqta(el, k, py = .62) {
+  const W = el.clientWidth, H = el.clientHeight, s = Math.max(W / 4, H / 3), iw = 4 * s, ih = 3 * s
+  $$('.nu', el).forEach(n => n.remove()); el.insertAdjacentHTML('beforeend', TOP[k].q.map(([id, x, y]) => { const a = x * iw - (iw - W) * .5, b = y * ih - (ih - H) * py; return b < 26 || b > H - 26 ? '' : `<a class="nu${a > W * .72 ? ' chap' : ''}" href="#/t/${id}" aria-label="${T(LIST[id].n)}" style="left:${a}px;top:${b}px"><i>${IK.p}</i><em><b>${T(LIST[id].n)}</b><span class="num">${som(narx(id))}</span></em></a>` }).join(''))
+}
+const almash = (el, s) => { const e = $$('img', el), o = e.at(-1); if (o?.getAttribute('src') === s) return; const i = new Image(); i.alt = o?.alt || ''; i.src = s; el.dataset.k = s; i.decode().catch(() => {}).then(() => { if (el.dataset.k !== s) return; i.className = 'ust'; $$('img', el).slice(0, -1).forEach(x => x.remove()); $$('img', el).at(-1).after(i); setTimeout(() => $$('img', el).forEach(x => x !== i && i.isConnected && el.dataset.k === s && x.remove()), 1000) }) }
+
+// ---- bosh sahifa ----
+let sl = 0, soat = 0
+function bosh(app) {
+  const st = { k: 0 }
+  app.innerHTML = `<section id="bosh"><div class="hm"><h1></h1><p></p><div class="hb"><a class="btn" href="#/katalog">${L("Katalogni ko'rish", 'Смотреть каталог')}${IK.ong}</a><div class="nq">${TOP.map((t, i) => `<button data-sl="${i}" aria-label="${T(t.n)}"><i></i></button>`).join('')}</div></div></div><div class="hr"><img src="mebel/${TOP[sl].r}.webp" alt="" fetchpriority="high"></div></section>
+<div class="va"><ul><li>${IK.mash}<div><b>${L('Bepul yetkazamiz', 'Бесплатная доставка')}</b><span>${L(`${pul(FREE / 1e6)} million so'mdan boshlab`, `от ${pul(FREE / 1e6)} млн сум`)}</span></div></li><li>${IK.kal}<div><b>${L("Uyingizda yig'ib beramiz", 'Соберём у вас дома')}</b><span>${L("Narxga kirgan, qutisini ham olib ketamiz", 'Входит в цену, упаковку увозим')}</span></div></li><li>${IK.barg}<div><b>${L("Yong'oq yog'ochi", 'Дерево грецкого ореха')}</b><span>${L("Laksiz, moy bilan ishlangan", 'Без лака, под маслом')}</span></div></li></ul></div>
+<section class="b sahifa"><div class="sar"><h2>${L("Ko'p olinadiganlar", 'Берут чаще всего')}</h2><a class="havola" href="#/katalog">${L('Hammasi', 'Все')}${IK.ong}</a></div><div class="qat">${KOP.map(karta).join('')}</div></section>
+<section class="b sahifa"><div class="sar"><h2>${L('Matoni divanda koʻring', 'Ткань сразу на диване').replace('ʻ', "'")}</h2></div><div class="mato"><div class="mr"><img src="${src('divan', mr)}" alt="${T(LIST.divan.n)}"></div><div class="mm"><div class="ms">${Object.entries(RANG).map(([k, c]) => `<button data-m="${k}" aria-pressed="${k === mr}" aria-label="${T(c.n)}"><img src="mebel/m-${k}.webp" alt="" loading="lazy"></button>`).join('')}</div><div class="mi"></div></div></div></section>
+<section class="b sahifa"><div class="sar"><h2>${L("Xona bo'yicha", 'По комнатам')}</h2></div><div class="xn">${Object.entries(XON).map(([k, x]) => `<a href="#/katalog/${k}"><div class="r"><img src="mebel/${x.r}.webp" alt="" loading="lazy"></div><div class="m"><h3>${T(x.n)}</h3><p>${T(x.t)}</p></div></a>`).join('')}</div></section>
+<section class="yas"><div><h2>${L("Xonangizga sig'adimi?", 'Поместится ли в вашу комнату?')}</h2><p>${L("Xonaning eni va bo'yini kiriting, mebelni barmoq bilan suring. Tegib qolsa yoki o'tish joyi tor bo'lsa, darhol aytamiz.", 'Введите длину и ширину, двигайте мебель пальцем. Если что-то упирается или проход узкий, сразу подскажем.')}</p><a class="btn" href="#/xona">${L("Xonamni o'lchayman", 'Измерить комнату')}${IK.ong}</a></div>${rejaChiz(X, LIST, RANG, { jonli: false })}</section>
+<section class="b sahifa"><div class="sar"><h2>${L('Tayyor xona', 'Готовая комната')}</h2></div><div class="chip">${TOP.map((t, i) => `<button data-tp="${i}">${T(t.n)}</button>`).join('')}</div><div class="tp"><div class="tpr"><img src="mebel/${TOP[0].r}.webp" alt="" loading="lazy"></div><div class="tpm"></div></div></section>
+<section class="b sahifa us"><figure><img src="mebel/ustaxona.webp" alt="${L('Ustaxona: dastgohda yigʻilayotgan stul', 'Мастерская: стул на верстаке')}" loading="lazy"><img src="mebel/m-burchak.webp" alt="" loading="lazy"></figure><div><h2>${L("Mixsiz yig'iladi, yillab turadi", 'Собрано без гвоздей, стоит годами')}</h2><p>${L("Har bir mebel buyurtmadan keyin yasaladi. Shuning uchun matoni o'zingiz tanlaysiz va omborda chang bosib turmaydi.", 'Каждую вещь делаем после заказа. Поэтому ткань выбираете вы, а мебель не пылится на складе.')}</p><ol><li><b>${L('Taxta tanlanadi', 'Подбираем доску')}</b><span>${L("Yog'och tolasi bir tekis tushadigan qilib saralanadi.", 'Так, чтобы рисунок дерева совпадал.')}</span></li><li><b>${L("Tirnoqlab ulanadi", 'Соединяем в шип')}</b><span>${L("Metall burchak va mix ishlatilmaydi.", 'Без уголков и гвоздей.')}</span></li><li><b>${L('Uch marta moylanadi', 'Покрываем маслом трижды')}</b><span>${L("Tirnalsa, uyda o'zingiz moylab yuborasiz.", 'Царапину легко убрать дома самому.')}</span></li></ol></div></section>
+<footer class="sahifa"><p>${L("Bu namuna: nom, narx, o'lcham va muddatlar o'ylab topilgan, rasmlar sun'iy intellektda chizilgan, buyurtma hech qayerga yuborilmaydi.", 'Это образец: название, цены, размеры и сроки придуманы, фото созданы ИИ, заказ никуда не отправляется.')}</p><a href="${esc(param({ v: 'ega' }))}">${L("Do'kon egasi tomoni", 'Сторона владельца магазина')}</a></footer>`
+  const hm = $('.hm'), hr = $('.hr')
+  const matn = al => { const t = TOP[sl], a = T(t.h); $('h1', hm).innerHTML = a.map(x => `<span><i>${x}</i></span>`).join(' '); $('p', hm).textContent = T(t.t); hm.classList.remove('al'); if (al) { void hm.offsetWidth; hm.classList.add('al') } $$('.nq button').forEach((b, i) => b.setAttribute('aria-current', i === sl)); nuqta(hr, sl) }
+  const ot = i => { sl = (i + TOP.length) % TOP.length; almash(hr, `mebel/${TOP[sl].r}.webp`); matn(true); yur() }
+  const yur = () => { clearTimeout(soat); if (!sekin) soat = setTimeout(() => { if (!hr.isConnected) return; document.hidden || scrollY > innerHeight * .6 || $('dialog[open]') || hr.matches(':hover') ? yur() : ot(sl + 1) }, 6000) }
+  matn(true); yur(); $('.nq').onclick = e => { const b = e.target.closest('button'); if (b) ot(+b.dataset.sl) }
+  let px = null; hr.onpointerdown = e => px = e.clientX; hr.onpointerup = e => { if (px != null && Math.abs(e.clientX - px) > 40) ot(sl + (e.clientX < px ? 1 : -1)); px = null }; hr.style.touchAction = 'pan-y'; $$('img', hr).forEach(i => i.draggable = false)
+  const mat = () => { $('.mi').innerHTML = `<div><h3>${T(RANG[mr].n)}</h3><p>${T(MATO[mr])}</p></div><a class="btn" href="#/t/divan">${som(narx('divan'))}${IK.ong}</a>`; $$('.ms button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mr)) }; mat()
+  $('.ms').onclick = e => { const b = e.target.closest('button'); if (!b) return; mr = b.dataset.m; LS.yoz('mato', mr); turt(); mat(); almash($('.mr'), src('divan', mr)) }
+  const tp = () => {
+    const t = TOP[st.k], j = t.q.reduce((a, q) => a + narx(q[0]) * q[3], 0), y = t.q.some(q => tug(q[0])); almash($('.tpr'), `mebel/${t.r}.webp`); nuqta($('.tpr'), st.k); $$('[data-tp]').forEach((b, i) => b.setAttribute('aria-pressed', i === st.k))
+    $('.tpm').innerHTML = `<ul class="tl">${t.q.map(([id, , , n, r]) => `<li><img src="${src(id, r)}" alt=""><a href="#/t/${id}"><b>${T(LIST[id].n)}</b>${n > 1 ? ` <span class="soft num">× ${n}</span>` : ''}</a><span class="num">${pul(narx(id) * n)}</span></li>`).join('')}</ul><div class="jm"><span>${L(`Birga olinsa ${FOIZ}% arzon`, `Вместе дешевле на ${FOIZ}%`)}</span><span class="num"><s>${pul(j)}</s><br><b class="gg num">${som(j * (1 - OFF))}</b></span></div><button class="btn keng" data-hamma${y ? ' disabled' : ''}>${y ? L('Hozir toʻliq emas', 'Сейчас не всё в наличии').replace('ʻ', "'") : L('Hammasini savatga', 'Всё в корзину')}</button>`
+  }; tp()
+  app.onclick = e => { const b = e.target.closest('[data-tp]'); if (b) { st.k = +b.dataset.tp; return tp() } if (e.target.closest('[data-hamma]')) { TOP[st.k].q.forEach(q => qosh(q[0], q[4], q[3])); turt('medium'); savOch() } }
+  olch = () => { nuqta(hr, sl); nuqta($('.tpr'), st.k) }
+}
+
+// ---- katalog ----
+const KT = { q: '', s: 'kop' }
+function katalog(app, x) {
+  if (!XON[x] && x !== 'yoqdi') x = ''
+  app.innerHTML = `<section class="sahifa kt"><h1>${x === 'yoqdi' ? L('Yoqqanlar', 'Избранное') : x ? T(XON[x].n) : L('Hamma mebel', 'Вся мебель')}</h1><div class="ktb"><div class="chip">${[['', L('Hammasi', 'Все')], ...Object.entries(XON).map(([k, v]) => [k, T(v.n)]), ['yoqdi', L('Yoqqanlar', 'Избранное')]].map(([k, n]) => `<a href="#/katalog${k && '/' + k}" role="button" aria-pressed="${k === x}">${n}</a>`).join('')}</div><div class="ktq"><label>${IK.qid}<input type="search" placeholder="${L('Qidirish', 'Поиск')}" aria-label="${L('Qidirish', 'Поиск')}" value="${esc(KT.q)}"></label><select aria-label="${L('Tartib', 'Порядок')}">${[['kop', L('Tavsiya', 'Советуем')], ['arzon', L('Avval arzon', 'Дешевле')], ['qimmat', L('Avval qimmat', 'Дороже')], ['tez', L('Tez tayyor', 'Быстрее')]].map(([k, n]) => `<option value="${k}"${k === KT.s ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div><div class="kn"></div></section>`
+  const ch = () => {
+    const q = KT.q.trim().toLowerCase().replace(/[ʻʼ‘’`]/g, "'"); let a = Object.keys(LIST).filter(id => (!x || (x === 'yoqdi' ? yoq.includes(id) : LIST[id].x.includes(x))) && (!q || [...LIST[id].n, ...LIST[id].m].join(' ').toLowerCase().includes(q)))
+    const f = { arzon: (a, b) => narx(a) - narx(b), qimmat: (a, b) => narx(b) - narx(a), tez: (a, b) => LIST[a].kun - LIST[b].kun }[KT.s]; if (f) a = a.sort(f)
+    $('.kn').innerHTML = a.length ? `<div class="kat">${a.map(karta).join('')}</div>` : `<div class="bosh">${x === 'yoqdi' && !q ? L("Yoqqan mebelning yuragini bosing, shu yerda yig'iladi.", 'Нажмите на сердечко, и вещь появится здесь.') : L("Bunday mebel topilmadi. Boshqa so'z yozib ko'ring.", 'Ничего не нашлось. Попробуйте другое слово.')}<br><a class="btn" href="#/katalog" data-tozala>${L("Hammasini ko'rish", 'Показать всё')}</a></div>`
+  }; ch(); qayta = x === 'yoqdi' ? ch : null
+  $('input', app).oninput = e => { KT.q = e.target.value; ch() }; $('select', app).onchange = e => { KT.s = e.target.value; ch() }; app.onclick = e => { if (e.target.closest('[data-tozala]')) { KT.q = ''; if (!x) { e.preventDefault(); katalog(app, '') } } }
+  const c = $('.chip [aria-pressed=true]'), p = c?.parentNode; if (p) p.scrollLeft = c.offsetLeft - 40
+}
+
+// ---- tovar ----
+function tovar(app, id) {
+  const t = LIST[id]; if (!t) return location.replace('#/katalog'); let n = 1, k = 0
+  const ras = () => [src(id, mr), ...(t.rang ? [`mebel/m-${mr}.webp`] : []), ...(t.xr ? [`mebel/xona${t.xr}.webp`] : []), ...(id === 'puf' ? ['mebel/m-sut.webp'] : id === 'torsher' || id === 'lampa' ? [] : ['mebel/m-burchak.webp'])]
+  const yon = Object.keys(LIST).filter(i => i !== id).sort((a, b) => (LIST[b].xr === t.xr && !!t.xr) - (LIST[a].xr === t.xr && !!t.xr) || LIST[b].x.filter(z => t.x.includes(z)).length - LIST[a].x.filter(z => t.x.includes(z)).length).slice(0, 4)
+  app.innerHTML = `<section class="sahifa ts"><div class="g"><div class="ga"><a class="dum orq" href="#/katalog" data-orqa aria-label="${L('Orqaga', 'Назад')}">${IK.chap}</a><img src="${src(id, mr)}" alt="${T(t.n)}"></div><div class="gk"></div></div>
+<div><h1>${T(t.n)}</h1><p class="nx num">${som(narx(id))}</p><p>${L(`${OY} oyga bo'lib to'lasangiz, oyiga ${som(narx(id) / OY)}`, `В рассрочку на ${OY} мес.: ${som(narx(id) / OY)} в месяц`)}</p><p class="tav">${T(t.t)}</p>${t.rang ? `<b class="rn"></b><div class="rg">${Object.entries(RANG).map(([r, c]) => `<button data-r="${r}"><img src="mebel/m-${r}.webp" alt="">${T(c.n)}</button>`).join('')}</div>` : ''}
+<div class="sq"><div class="nech"><button data-n="-1" aria-label="${L('Kamaytirish', 'Меньше')}">${IK.m}</button><span class="num">1</span><button data-n="1" aria-label="${L("Ko'paytirish", 'Больше')}">${IK.p}</button></div><button class="btn" data-qosh${tug(id) ? ' disabled' : ''}></button><button class="yq2" data-yoq="${id}" aria-pressed="${yoq.includes(id)}" aria-label="${L('Yoqdi', 'В избранное')}">${IK.yur}</button></div>
+${t.yer ? '' : `<button class="xq" data-xona><span class="bl"></span><div><b>${L("Xonamga qo'yib ko'rish", 'Примерить в моей комнате')}</b><span>${L(`Polda ${t.w} × ${t.d} sm joy oladi`, `Займёт на полу ${t.w} × ${t.d} см`)}</span></div>${IK.ong}</button>`}
+<details open><summary>${L("O'lcham va material", 'Размеры и материал')}${IK.past}</summary><div><dl><dt>${L('Eni', 'Ширина')}</dt><dd class="num">${t.w} ${L('sm', 'см')}</dd><dt>${L('Chuqurligi', 'Глубина')}</dt><dd class="num">${t.d} ${L('sm', 'см')}</dd><dt>${L('Balandligi', 'Высота')}</dt><dd class="num">${t.h} ${L('sm', 'см')}</dd><dt>${L('Material', 'Материал')}</dt><dd>${T(t.m)}</dd></dl></div></details>
+<details><summary>${L("Yetkazish va yig'ish", 'Доставка и сборка')}${IK.past}</summary><div>${L(`Bugun buyurtma qilsangiz, ${sana(t.kun)} kuni olib boramiz va yig'ib beramiz. Yetkazish ${som(SHIP)}, ${pul(FREE / 1e6)} million so'mdan boshlab bepul. Lift bo'lmasa, har qavat uchun ${som(QAVAT)}.`, `Закажите сегодня, и ${sana(t.kun)} привезём и соберём. Доставка ${som(SHIP)}, от ${pul(FREE / 1e6)} млн сум бесплатно. Без лифта ${som(QAVAT)} за этаж.`)}</div></details></div></section>
+<section class="b sahifa"><div class="sar"><h2>${L('Yoniga yarashadi', 'Хорошо рядом')}</h2></div><div class="qat">${yon.map(karta).join('')}</div></section><div style="height:60px"></div>`
+  const ga = $('.ga'), y = () => {
+    const R = ras(); $('.gk').innerHTML = R.length > 1 ? R.map((s, i) => `<button data-k="${i}" aria-current="${i === k}" aria-label="${L('Rasm', 'Фото')} ${i + 1}"><img src="${s}" alt=""></button>`).join('') : ''
+    $$('.rg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === mr)); if (t.rang) $('.rn').textContent = `${L('Mato', 'Ткань')}: ${T(RANG[mr].n)}`; if ($('.bl')) $('.bl').innerHTML = belgi(id, LIST, RANG[mr].c)
+    $('.sq .nech span').textContent = n; $('[data-qosh]').innerHTML = tug(id) ? L('Hozir tugagan', 'Нет в наличии') : `<span>${L('Savatga', 'В корзину')}</span><span class="num">${pul(narx(id) * n)}</span>`
+  }; y()
+  app.onclick = e => {
+    const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset
+    if (d.r) { mr = d.r; LS.yoz('mato', mr); k = 0; turt(); y(); almash(ga, src(id, mr)) } else if (d.k) { k = +d.k; y(); almash(ga, ras()[k]) } else if (d.n && b.closest('.sq')) { n = Math.max(1, Math.min(20, n + +d.n)); y() }
+    else if ('qosh' in d) { qosh(id, mr, n); turt('medium'); innerWidth >= 900 ? savOch() : xabar(L("Savatga qo'shildi", 'Добавлено в корзину'), savT()) }
+    else if ('xona' in d) { xonaga(id); location.hash = '#/xona' } else if ('orqa' in d && tarix > 0) { e.preventDefault(); history.back() }
+  }
+}
+
+// ---- xona rejasi ----
+let tan = -1
+function xonaga(id, r) {
+  const t = LIST[id], q = { id, r: t.rang ? r || mr : undefined, x: 0, y: 0, a: 0 }
+  // bo'sh joy qidiriladi: avval devor bo'ylab, keyin o'rtada
+  const J = []; for (const a of t.w === t.d ? [0] : [0, 1, 3]) { q.a = a; const b = qut({ ...q, x: 0, y: 0 }, LIST); for (let y = b.h / 2; y <= X.l - b.h / 2; y += 15) for (let x = b.w / 2; x <= X.w - b.w / 2; x += 15) J.push({ x, y, a, k: Math.min(y - b.h / 2, x - b.w / 2, X.w - b.w / 2 - x) + a * 2 }) }
+  J.sort((a, b) => a.k - b.k); let eng = null
+  for (const j of J) { Object.assign(q, { x: j.x, y: j.y, a: j.a }); const B = qut(q, LIST); const b = X.q.every(o => { const c = qut(o, LIST); return B.x >= c.r || c.x >= B.r || B.y >= c.b || c.y >= B.b }); if (!b) continue; const e = tekshir({ ...X, q: [...X.q, q] }, LIST); if (!e.length) { eng = { ...q }; break } if (!eng && !e.some(z => z.tur === 'eshik')) eng = { ...q } }
+  X.q.push(eng || { ...q, x: X.w / 2, y: X.l / 2, a: 0 }); qis(X, X.q.at(-1), LIST); tan = X.q.length - 1; LS.yoz('xona', X)
+}
+function reja(app) {
+  app.innerHTML = `<section class="sahifa rj"><div class="k1"><h1>${L("Xonangizga sig'adimi?", 'Поместится ли в комнату?')}</h1><p>${L("Mebelni va eshikni suring. Raqamlar devorgacha yoki qo'shni mebelgacha santimetrda.", 'Двигайте мебель и дверь. Цифры показывают сантиметры до стены или соседней вещи.')}</p></div><div class="k2"><div id="maydon"></div><div id="xulosa" role="status"></div></div><div class="k3"><div class="am"></div><div class="olch" style="margin-top:14px"><label>${L('Eni', 'Ширина')}<span class="num" id="ow"></span><input type="range" min="200" max="800" step="10" data-o="w" value="${X.w}"></label><label>${L("Bo'yi", 'Длина')}<span class="num" id="ol"></span><input type="range" min="200" max="800" step="10" data-o="l" value="${X.l}"></label></div><h2 style="margin-top:20px">${L("Mebel qo'shish", 'Добавить мебель')}</h2><div class="qm">${Object.keys(LIST).filter(i => !LIST[i].yer).map(i => `<button data-add="${i}">${belgi(i, LIST, RANG[mr].c)}<span>${T(LIST[i].n)}</span></button>`).join('')}</div><div class="jm" style="margin-top:12px"></div><button class="btn keng" data-hamma></button></div></section>`
+  const M = $('#maydon'), nom = i => T(LIST[X.q[i].id].n); let xt = []
+  const rasm = () => { xt = tekshir(X, LIST); const f = document.activeElement?.closest?.('.mb')?.dataset.i; M.innerHTML = rejaChiz(X, LIST, RANG, { tan, xato: xt, nom: i => T(LIST[i].n) }); if (f != null) $(`.mb[data-i="${f}"]`, M)?.focus({ preventScroll: true }) }
+  const matn = () => {
+    LS.yoz('xona', X); const e = xt[0], x = $('#xulosa'); x.className = e ? 'yom' : ''; const u = X.q.reduce((a, q) => a + LIST[q.id].w * LIST[q.id].d, 0) / (X.w * X.l)
+    x.innerHTML = (e ? IK.och : IK.ok) + '<span>' + (!X.q.length ? L("Xona bo'sh. Pastdan mebel qo'shing.", 'Комната пуста. Добавьте мебель ниже.') : !e ? L(`Hammasi sig'adi, o'tish joyi yetarli. Polning ${Math.round(100 - u * 100)}% i bo'sh.`, `Всё помещается, проходы свободны. Свободно ${Math.round(100 - u * 100)}% пола.`) : e.tur === 'katta' ? L(`${nom(e.i)} bu xonaga sig'maydi.`, `${nom(e.i)}: не помещается в эту комнату.`) : e.tur === 'teg' ? L(`${nom(e.i)} va ${nom(e.j)} bir-biriga tegib turibdi.`, `${nom(e.i)} и ${nom(e.j)} перекрывают друг друга.`) : e.tur === 'eshik' ? L(`${nom(e.i)} eshik ochilishiga xalaqit beradi.`, `${nom(e.i)} мешает открыть дверь.`) : L(`${nom(e.i)} oldiga o'tib bo'lmaydi: yo'l 60 sm dan tor.`, `${nom(e.i)}: не подойти, проход уже 60 см.`)) + '</span>'
+    $('#ow').textContent = (X.w / 100).toFixed(1) + ' m'; $('#ol').textContent = (X.l / 100).toFixed(1) + ' m'
+    const q = X.q[tan]; $('.am').innerHTML = q ? `<button class="btn b2" data-bur>${IK.bur}${L('Burish', 'Повернуть')}</button><button class="btn b2" data-och>${IK.x}${L('Olib tashlash', 'Убрать')}</button><a class="btn b2" href="#/t/${q.id}">${L('Batafsil', 'Подробнее')}</a>` : `<p class="soft">${L("Burish yoki olib tashlash uchun mebelni bosing.", 'Нажмите на мебель, чтобы повернуть или убрать.')}</p>`
+    const s = X.q.map(q => ({ id: q.id, n: 1 })), h = hisob(s), b = $('[data-hamma]'); $('.k3>.jm').innerHTML = X.q.length ? `<span>${L(`Xonadagi ${X.q.length} ta mebel`, `Вещей в комнате: ${X.q.length}`)}</span><b class="gg num">${som(h.t)}</b>` : ''; b.disabled = !X.q.length || X.q.some(q => tug(q.id)); b.textContent = L('Shu xonani savatga', 'Всю комнату в корзину')
+  }
+  const hm = () => { rasm(); matn() }; hm()
+  const nuq = e => { const s = $('svg.reja', M), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse()); return p }
+  let d = null, fr = 0
+  // hodisalar M ning o'ziga keladi (chizma har surishda qayta chiziladi, barmoq ostidagi element yo'qolib qolmasin)
+  const top = p => { let k = -1; X.q.forEach((q, i) => { const b = qut(q, LIST); if (p.x > b.x - 7 && p.x < b.r + 7 && p.y > b.y - 7 && p.y < b.b + 7 && (k < 0 || q.id === 'stol' || X.q[k].id !== 'stol')) k = i }); if (k >= 0) return k; const e = eshik(X); return p.x > e.x - 16 && p.x < e.x + e.w + 16 && p.y > e.y - 16 && p.y < e.y + e.h + 16 ? 'e' : null }
+  M.onpointerdown = e => { const p = nuq(e), g = top(p); if (g == null) { if (tan >= 0) { tan = -1; hm() } return } e.preventDefault(); try { M.setPointerCapture(e.pointerId) } catch {} if (g !== 'e') { tan = g; const q = X.q[tan]; d = { i: tan, dx: q.x - p.x, dy: q.y - p.y }; turt() } else d = { e: 1 }; hm() }
+  M.onpointermove = e => {
+    const p = nuq(e); if (!d) { M.style.cursor = top(p) == null ? '' : 'grab'; return }
+    if (d.e) { const m = [p.y, X.w - p.x, X.l - p.y, p.x], w = m.indexOf(Math.min(...m)), u = w % 2 ? X.l : X.w; X.e = [w, Math.max(0, Math.min(1, ((w % 2 ? p.y : p.x) - 42) / (u - 85)))] }
+    else { const q = X.q[d.i]; q.x = p.x + d.dx; q.y = p.y + d.dy; const b = qut(q, LIST), S = 9; if (Math.abs(b.x) < S) q.x = b.w / 2; if (Math.abs(X.w - b.r) < S) q.x = X.w - b.w / 2; if (Math.abs(b.y) < S) q.y = b.h / 2; if (Math.abs(X.l - b.b) < S) q.y = X.l - b.h / 2; qis(X, q, LIST) }
+    if (!fr) fr = requestAnimationFrame(() => { fr = 0; if (M.isConnected) hm() })
+  }
+  M.onpointerup = M.onpointercancel = () => { d = null }
+  // sahifa surilmasin: barmoq mebel ustida bo'lsa
+  M.addEventListener('touchstart', e => { if (e.touches.length === 1 && top(nuq(e.touches[0])) != null) e.preventDefault() }, { passive: false })
+  M.onkeydown = e => { const g = e.target.closest('.mb'); if (!g) return; const v = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; tan = +g.dataset.i; const q = X.q[tan]; if (v) { q.x += v[0]; q.y += v[1] } else if (e.key === 'r' || e.key === 'Enter') q.a = (q.a + 1) % 4; else if (e.key === 'Delete') { X.q.splice(tan, 1); tan = -1; e.preventDefault(); return hm() } else return; e.preventDefault(); qis(X, q, LIST); hm() }
+  M.addEventListener('focusin', e => { const g = e.target.closest('.mb'); if (g && !d && +g.dataset.i !== tan) { tan = +g.dataset.i; hm() } })
+  app.oninput = e => { const o = e.target.dataset.o; if (!o) return; X[o] = +e.target.value; X.q.forEach(q => qis(X, q, LIST)); hm() }
+  app.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const s = b.dataset
+    if (s.add) { if (X.q.length >= 16) return xabar(L("16 tadan ko'p qo'yib bo'lmaydi", 'Не больше 16 вещей')); xonaga(s.add); turt(); hm(); if (M.getBoundingClientRect().top < 0) M.scrollIntoView({ block: 'center', behavior: sekin ? 'auto' : 'smooth' }) }
+    else if ('bur' in s) { const q = X.q[tan]; q.a = (q.a + 1) % 4; qis(X, q, LIST); turt(); hm() } else if ('och' in s) { X.q.splice(tan, 1); tan = -1; hm() } else if ('hamma' in s) { X.q.forEach(q => qosh(q.id, q.r)); turt('medium'); savOch() }
+  }
+}
+
+// ---- savat ----
+const dsav = $('#dsav')
+const qator = (x, i) => `<div class="qt"><img src="${src(x.id, x.r)}" alt=""><div><div class="a"><span>${T(LIST[x.id].n)}</span><span class="num">${pul(narx(x.id) * x.n)}</span></div><small>${x.r ? T(RANG[x.r].n) : T(LIST[x.id].m)}</small><div class="p"><div class="nech"><button data-sn="${i},-1" aria-label="${L('Kamaytirish', 'Меньше')}">${IK.m}</button><span class="num">${x.n}</span><button data-sn="${i},1" aria-label="${L("Ko'paytirish", 'Больше')}">${IK.p}</button></div><button class="oc" data-oc="${i}">${L("O'chirish", 'Удалить')}</button></div></div></div>`
+const yolak = h => { const q = FREE - h.t; return `<div class="yl" style="--k:${Math.min(1, h.t / FREE)}">${q > 0 ? L(`Bepul yetkazishgacha yana <b class="num">${som(q)}</b>`, `До бесплатной доставки ещё <b class="num">${som(q)}</b>`) : L('Yetkazish bepul', 'Доставка бесплатна')}<i></i></div>` }
+const hsb = (h, qv = 0, olib = 0) => `<p><span>${L('Mebel', 'Мебель')}</span><span class="num">${pul(h.j)}</span></p>${h.off ? `<p class="ch"><span>${L("To'plam chegirmasi", 'Скидка за комплект')}</span><span class="num">−${pul(h.off)}</span></p>` : ''}<p><span>${L('Yetkazish', 'Доставка')}</span><span class="num">${olib || !h.ship ? L('Bepul', 'Бесплатно') : pul(h.ship)}</span></p>${qv ? `<p><span>${L("Qavatga ko'tarish", 'Подъём на этаж')}</span><span class="num">${pul(qv)}</span></p>` : ''}<p class="jami"><span>${L('Jami', 'Итого')}</span><span class="num">${som(h.t + (olib ? 0 : h.ship) + qv)}</span></p>`
+function savChiz() {
+  const h = hisob(savat), y = dsav.scrollTop
+  $('.din', dsav).innerHTML = `<div class="dt"><h2>${L('Savat', 'Корзина')}</h2><button class="dum" data-yop aria-label="${L('Yopish', 'Закрыть')}">${IK.x}</button></div>` + (savat.length ? yolak(h) + savat.map(qator).join('') + `<div class="hs">${hsb(h)}<a class="btn keng" href="#/rasmiy" data-yop>${L('Buyurtma berish', 'Оформить заказ')}${IK.ong}</a></div>` : `<div class="bosh">${L("Savat hozircha bo'sh. Mebel tanlang yoki xonangizni o'lchashdan boshlang.", 'Корзина пуста. Выберите мебель или начните с размеров комнаты.')}<br><a class="btn" href="#/katalog" data-yop>${L("Katalogni ko'rish", 'Смотреть каталог')}</a></div>`); dsav.scrollTop = y
+}
+function savOch() { savChiz(); $('#xab').classList.remove('k'); if (!dsav.open) { dsav.showModal(); document.documentElement.style.overflow = 'hidden'; orqaT() } dsav.scrollTop = 0 }
+dsav.addEventListener('close', () => { document.body.append($('#xab')); document.documentElement.style.overflow = ''; orqaT() })
+dsav.addEventListener('click', e => {
+  if (e.target === dsav || e.target.closest('[data-yop]')) return dsav.close(); const a = e.target.closest('[data-sn]'), o = e.target.closest('[data-oc]')
+  if (a) { const [i, k] = a.dataset.sn.split(',').map(Number); savat[i].n += k; if (savat[i].n < 1) savat.splice(i, 1); son(); savChiz(); $(`[data-sn="${i},${k}"]`, dsav)?.focus() } else if (o) { savat.splice(+o.dataset.oc, 1); son(); savChiz() } else return
+  if (yol()[0] === 'rasmiy') chizYol()
+})
+
+// ---- rasmiylashtirish ----
+let R = { ol: 'uy', qv: 1, lift: 1, to: 'naqd', ism: '', tel: '', man: '', ...LS.ol('mij', {}) }
+function rasmiy(app) {
+  if (!savat.length) { app.innerHTML = `<section class="sahifa rs"><h1>${L('Buyurtma', 'Заказ')}</h1><div class="bosh">${L("Savat bo'sh, avval mebel tanlang.", 'Корзина пуста, сначала выберите мебель.')}<br><a class="btn" href="#/katalog">${L("Katalogni ko'rish", 'Смотреть каталог')}</a></div></section>`; return }
+  const sg = (n, a) => `<div class="sg">${a.map(([v, t]) => `<label><input type="radio" name="${n}" value="${v}"${String(R[n]) === String(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`
+  app.innerHTML = `<form class="sahifa rs ik" novalidate><h1>${L('Buyurtma berish', 'Оформление заказа')}</h1><div><div class="qz"><h2>${L('Qanday olasiz?', 'Как получите?')}</h2>${sg('ol', [['uy', L("Uyga olib borib, yig'ib bering", 'Доставить и собрать')], ['olib', L("Ustaxonadan o'zim olaman", 'Заберу из мастерской')]])}<div class="uyga"><label class="may">${L('Manzil', 'Адрес')}<input name="man" autocomplete="street-address" placeholder="${L("Tuman, ko'cha, uy", 'Район, улица, дом')}" value="${esc(R.man)}"><em>${L('Manzilni yozing', 'Укажите адрес')}</em></label><div class="ik2"><label class="may">${L('Nechanchi qavat', 'Этаж')}<input name="qv" type="number" inputmode="numeric" min="1" max="30" value="${R.qv}"></label><label class="may">${L('Yuk lifti', 'Грузовой лифт')}<select name="lift"><option value="1"${+R.lift ? ' selected' : ''}>${L('Bor', 'Есть')}</option><option value="0"${+R.lift ? '' : ' selected'}>${L("Yo'q", 'Нет')}</option></select></label></div></div></div>
+<div class="qz" style="margin-top:14px"><h2>${L("Siz bilan bog'lanamiz", 'Ваши контакты')}</h2><label class="may">${L('Ismingiz', 'Имя')}<input name="ism" autocomplete="name" value="${esc(R.ism)}"><em>${L('Ismingizni yozing', 'Укажите имя')}</em></label><label class="may">${L('Telefon', 'Телефон')}<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" value="${esc(R.tel)}"><em>${L("Raqamni to'liq yozing", 'Введите номер полностью')}</em></label></div>
+<div class="qz" style="margin-top:14px"><h2>${L("To'lov", 'Оплата')}</h2>${sg('to', [['naqd', L("Yig'ib berilgach", 'После сборки')], ['bolib', L(`${OY} oyga bo'lib`, `Рассрочка ${OY} мес.`)]])}</div></div>
+<aside class="qz"><h2>${L('Buyurtmangiz', 'Ваш заказ')}</h2><ul class="tl">${savat.map(x => `<li><img src="${src(x.id, x.r)}" alt=""><span><b>${T(LIST[x.id].n)}</b>${x.n > 1 ? ` × ${x.n}` : ''}<br><small class="soft">${x.r ? T(RANG[x.r].n) : ''}</small></span><span class="num">${pul(narx(x.id) * x.n)}</span></li>`).join('')}</ul><div class="hs"></div><button class="btn keng">${L('Buyurtmani tasdiqlash', 'Подтвердить заказ')}</button><button type="button" class="havola" data-savat>${L("Savatni o'zgartirish", 'Изменить корзину')}</button></aside></form>`
+  const f = $('form', app), qv = () => R.ol === 'uy' && !+R.lift ? Math.max(0, R.qv - 1) * QAVAT : 0
+  const ch = () => { const h = hisob(savat); $('.uyga').hidden = R.ol !== 'uy'; $('.hs', f).innerHTML = hsb(h, qv(), R.ol !== 'uy') + `<p style="display:block" class="soft">${L(`${sana(h.kun)} kuni tayyor bo'ladi.`, `Будет готово ${sana(h.kun)}.`)}${R.to === 'bolib' ? ' ' + L(`Oyiga ${som((h.t + (R.ol === 'uy' ? h.ship : 0) + qv()) / OY)}.`, `По ${som((h.t + (R.ol === 'uy' ? h.ship : 0) + qv()) / OY)} в месяц.`) : ''}</p>` }; ch()
+  f.oninput = e => { const { name, value } = e.target; if (!name) return; R[name] = name === 'qv' ? Math.max(1, Math.min(30, Math.round(+value) || 1)) : value; LS.yoz('mij', R); e.target.closest('.may')?.classList.remove('xato'); ch() }
+  f.onsubmit = e => {
+    e.preventDefault(); const b = [['man', R.ol === 'uy' && !R.man.trim()], ['ism', !R.ism.trim()], ['tel', R.tel.replace(/\D/g, '').length < 9]].filter(([n, x]) => { f[n].closest('.may').classList.toggle('xato', x); return x }); if (b[0]) return f[b[0][0]].focus()
+    const h = hisob(savat); buy = LS.ol('buy', []); const kod = 201 + buy.length; buy.unshift({ kod, q: savat, ...R, j: h.t + (R.ol === 'uy' ? h.ship : 0) + qv(), h: 0, t: Date.now(), kun: Date.now() + h.kun * 864e5 }); LS.yoz('buy', buy); savat = []; son(); try { tg()?.HapticFeedback?.notificationOccurred('success') } catch {} yangi = kod; location.replace('#/buyurtma')
+  }
+}
+let yangi = 0
+const nomq = q => q.map(x => `${T(LIST[x.id].n)}${x.r ? ', ' + T(RANG[x.r].n).toLowerCase() : ''}${x.n > 1 ? ` × ${x.n}` : ''}`).join('<br>'), qachon = b => sana((b.kun - Date.now()) / 864e5)
+function buyurtma(app) {
+  buy = LS.ol('buy', []); app.innerHTML = `<section class="sahifa rs" style="max-width:820px"><h1>${yangi ? L('Rahmat, qabul qildik', 'Спасибо, заказ принят') : L('Buyurtmalarim', 'Мои заказы')}</h1>${yangi ? `<p class="soft">${L("Usta shu raqamga qo'ng'iroq qilib, xona o'lchamini yana bir bor so'raydi.", 'Мастер позвонит и ещё раз уточнит размеры комнаты.')}</p>` : ''}<div>${buy.length ? buy.map(b => `<div class="bu"><h2><span>${L(`${b.kod}-buyurtma`, `Заказ ${b.kod}`)}</span><span class="num">${som(b.j)}</span></h2><div class="hol">${T(HOL).map((x, i) => `<span class="${i <= b.h ? 'b' : ''}">${i === 3 && b.ol !== 'uy' ? L('Topshirildi', 'Выдан') : i === 2 && b.ol !== 'uy' ? L('Tayyor', 'Готов') : x}</span>`).join('')}</div><p>${nomq(b.q)}</p><p>${b.h < 3 ? L(`${qachon(b)} kuni tayyor bo'ladi`, `Будет готов ${qachon(b)}`) : ''}</p></div>`).join('') : `<div class="bosh">${L("Hali buyurtma yo'q.", 'Заказов пока нет.')}<br><a class="btn" href="#/katalog">${L("Katalogni ko'rish", 'Смотреть каталог')}</a></div>`}</div></section>`; yangi = 0; qayta = () => buyurtma(app)
+}
+
+// ---- do'kon egasi ----
+function ega(app) {
+  buy = LS.ol('buy', []); const bg = buy.filter(b => b.h < 3)
+  app.innerHTML = `<section class="sahifa rs" style="max-width:820px"><a class="havola" href="${esc(param({}))}">${IK.chap}${L('Mijoz tomoniga qaytish', 'К стороне покупателя')}</a><h1>${L('Buyurtmalar', 'Заказы')}</h1><p class="soft">${L(`Jarayonda ${bg.length} ta, `, `В работе: ${bg.length}, `)}<b class="num">${som(bg.reduce((a, b) => a + b.j, 0))}</b></p><div>${buy.length ? buy.map((b, i) => `<div class="bu"><h3><span>${b.kod}. ${esc(b.ism)}</span><span class="num">${som(b.j)}</span></h3><p>${nomq(b.q)}</p><p>${b.ol === 'uy' ? `${esc(b.man)}, ${L(`${b.qv}-qavat, lift ${+b.lift ? 'bor' : "yo'q"}`, `${b.qv} этаж, лифт ${+b.lift ? 'есть' : 'нет'}`)}` : L("O'zi olib ketadi", 'Самовывоз')}. ${esc(b.tel)}. ${b.to === 'bolib' ? L(`${OY} oyga bo'lib`, `Рассрочка ${OY} мес.`) : L("To'lov yig'ilgach", 'Оплата после сборки')}</p><p><b>${T(HOL)[b.h]}</b>, ${L(`muddati ${qachon(b)}`, `срок ${qachon(b)}`)}</p>${b.h < 3 ? `<button class="btn" data-b="${i}">${[L('Yasashni boshladik', 'Начали делать'), L("Tayyor, yo'lga chiqdi", 'Готов, отправлен'), b.ol === 'uy' ? L("Yig'ib berildi", 'Собран у клиента') : L('Topshirildi', 'Выдан')][b.h]}</button>` : ''}</div>`).join('') : `<p>${L("Hali buyurtma yo'q. Mijoz tomonidan bitta buyurtma berib ko'ring, shu yerda chiqadi.", 'Заказов пока нет. Оформите один со стороны покупателя, он появится здесь.')}</p>`}</div><h2>${L('Narx va mavjudlik', 'Цены и наличие')}</h2><div>${Object.entries(LIST).map(([id, t]) => `<div class="et"><img src="${src(id)}" alt=""><div><b>${T(t.n)}</b><div><input type="number" inputmode="numeric" min="10000" step="10000" data-p="${id}" value="${narx(id)}" aria-label="${T(t.n)}: ${L('narxi', 'цена')}"><label><input type="checkbox" data-g="${id}"${tug(id) ? '' : ' checked'}>${L('Sotuvda bor', 'В продаже')}</label></div></div></div>`).join('')}</div></section>`
+  app.onclick = e => { const b = e.target.closest('[data-b]'); if (b) { buy[b.dataset.b].h++; LS.yoz('buy', buy); ega(app) } }
+  app.onchange = e => { const { p, g } = e.target.dataset, id = p || g; if (!id) return; sozl[id] ??= {}; if (p) { const n = Math.round(+e.target.value); if (n >= 10000) sozl[id].narx = n; else e.target.value = narx(id) } else sozl[id].tug = !e.target.checked; LS.yoz('sozl', sozl) }
+  qayta = () => ega(app)
+}
+
+// ---- yo'nalish ----
+let olch = null, qayta = null, tarix = -1; const joy = {}; let eski = null
+function chizYol() {
+  const a0 = $('#app'), app = a0.cloneNode(false); a0.replaceWith(app); clearTimeout(soat); olch = qayta = null; const [h, p] = yol(); document.body.classList.toggle('tovarda', !EGA && h === 't'); qobiq(); orqaT()
+  EGA ? ega(app) : h === 'katalog' ? katalog(app, p) : h === 't' ? tovar(app, p) : h === 'xona' ? reja(app) : h === 'rasmiy' ? rasmiy(app) : h === 'buyurtma' ? buyurtma(app) : bosh(app)
+}
+let orqada = false; addEventListener('popstate', () => orqada = true)
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { orqada = false; bosildi = true; setTimeout(() => bosildi = false, 50) } }, true); let bosildi = false
+addEventListener('hashchange', () => {
+  tarix++; const y = location.hash, qay = orqada && !bosildi && joy[y] != null, id = yol()[0] === 't' && yol()[1]; orqada = false
+  const r = id && $$(`.tv h3 a[href="#/t/${id}"]`).map(a => a.closest('.tv').querySelector('.r img')).find(i => { const b = i.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.left < innerWidth && b.right > 0 })
+  const q = () => { if (r) r.style.viewTransitionName = ''; chizYol(); scrollTo({ top: qay ? joy[y] : 0, behavior: 'instant' }); if (r) { const g = $('.ga img'); g.style.viewTransitionName = 'rasm'; setTimeout(() => g.style.viewTransitionName = '', 700) } }
+  if (dsav.open) dsav.close(); $('#xab').classList.remove('k'); eski = y
+  if (document.startViewTransition && !sekin && !document.hidden) { if (r) r.style.viewTransitionName = 'rasm'; const v = document.startViewTransition(q); for (const x of [v.ready, v.finished]) x.catch(() => {}) } else q()
+})
+history.scrollRestoration = 'manual'; eski = location.hash; addEventListener('scroll', () => { joy[eski] = scrollY }, { passive: true })
+let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => olch?.(), 120) })
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset
+  if ('savat' in d) savOch(); else if ('tun' in d) { tun = !document.documentElement.classList.contains('tun'); LS.yoz('tun', tun); qobiq() } else if ('til' in d) { til = til === 'uz' ? 'ru' : 'uz'; LS.yoz('til', til); const y = scrollY; chizYol(); scrollTo({ top: y, behavior: 'instant' }) }
+  else if (d.yoq) { const k = yoq.indexOf(d.yoq), q = k < 0; q ? yoq.push(d.yoq) : yoq.splice(k, 1); LS.yoz('yoq', yoq); $$(`[data-yoq="${d.yoq}"]`).forEach(x => x.setAttribute('aria-pressed', q)); turt(); if (q) xabar(`${T(LIST[d.yoq].n)}: ${L('yoqqanlarda', 'в избранном')}`, `<a href="#/katalog/yoqdi">${L("Ko'rish", 'Открыть')}</a>`); else qayta?.() }
+})
+addEventListener('storage', () => { sozl = LS.ol('sozl', {}); buy = LS.ol('buy', []); qayta?.() })
+// Telegram "orqaga" tugmasi
+function orqaT() { try { const b = tg()?.BackButton; if (b) dsav.open || (!EGA && yol()[0]) ? b.show() : b.hide() } catch {} }
+addEventListener('load', () => { const w = tg(); if (!w?.initData) return; try { w.ready(); w.expand(); qobiq(); orqaT(); w.disableVerticalSwipes?.(); w.onEvent?.('themeChanged', () => tun == null && qobiq()); w.BackButton.onClick(() => { if (dsav.open) dsav.close(); else if (tarix >= 0) history.back(); else location.hash = '#/' }) } catch {} })
+chizYol()
+</script>
+</body>
+</html>
